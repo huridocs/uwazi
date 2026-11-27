@@ -11,6 +11,7 @@ import {
 import { EMPTY_ICON } from '../../Components/IconField.js';
 
 describe('formatMetadataForEntity', () => {
+  const marks = ['ai_generated', 'sync_off'];
   const rel = (id: string, name: string, label: string): FormMetadataProperty => ({
     _id: id,
     type: 'relationship',
@@ -29,19 +30,16 @@ describe('formatMetadataForEntity', () => {
   it('should sync grouped relationship values before mapping to entity metadata', () => {
     const result = formatMetadataForEntity(
       {
-        simple_text: [{ value: 'hello', attributes: ['ai_generated', 'sync_off'] }],
+        simple_text: [{ value: 'hello', attributes: marks }],
         related_people: [{ value: 'shared-1', label: 'One' }],
         related_residents: [{ value: 'stale' }],
         location: [{ value: { lat: 1, lon: 2 } }],
       },
       properties
     );
-
-    expect(result?.related_people).toEqual([{ value: 'shared-1', label: 'One' }]);
-    expect(result?.related_residents).toEqual([{ value: 'shared-1', label: 'One' }]);
-    expect(result?.simple_text).toEqual([
-      { value: 'hello', attributes: ['ai_generated', 'sync_off'] },
-    ]);
+    const shared = [{ value: 'shared-1', label: 'One' }, { value: 'stale' }];
+    expect([result?.related_people, result?.related_residents]).toEqual([shared, shared]);
+    expect(result?.simple_text).toEqual([{ value: 'hello', attributes: marks }]);
   });
 
   it('should drop null geolocation values', () => {
