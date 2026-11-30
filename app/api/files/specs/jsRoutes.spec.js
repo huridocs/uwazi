@@ -4,7 +4,6 @@ import { getConnection } from '#api/core/infrastructure/mongodb/common/getConnec
 import { PUBLIC_USER_ID } from '#api/core/domain/user/User.js';
 import { setUpApp } from '#api/utils/testingRoutes.js';
 import { appContext } from '#api/utils/AppContext.js';
-import mailer from '#api/utils/mailer.js';
 import entities from '#api/entities/index.js';
 import { search } from '#api/search/index.js';
 import { testingEnvironment } from '#api/utils/testingEnvironment.js';
@@ -57,7 +56,6 @@ describe('upload routes', () => {
       }
 
       jest.spyOn(Date, 'now').mockReturnValue(1000);
-      jest.spyOn(mailer, 'send').mockImplementation(() => {});
 
       baseReq = {
         language: 'es',
