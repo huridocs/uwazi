@@ -1,7 +1,11 @@
 import React, { type ReactNode } from 'react';
 import { Translate } from '#app/I18N/index.js';
 import { toSearchEndpointQuery } from '#V2/services/search/librarySearchEndpoint.js';
-import type { LibraryAggregations, LibraryFacetBucket } from '#shared/types/librarySearch.js';
+import type {
+  LibraryAggregations,
+  LibraryFacetBucket,
+  LibraryPermissionPick,
+} from '#shared/types/librarySearch.js';
 import type { PropertySchema } from '#shared/types/commonTypes.js';
 import type { Template } from '#app/apiResponseTypes.js';
 import { templateContextForProperty } from '../filterChipLabel.js';
@@ -27,6 +31,9 @@ type PropertyFacetProps = {
   typeIds: string[];
   andFilters: string[];
   onAndFiltersChange: (andFilters: string[]) => void;
+  permissionFilters?: LibraryPermissionPick[];
+  permissionsAnd?: boolean;
+  applyPermissions?: boolean;
 };
 
 type PropertyFacetShared = PropertyFacetProps & {
@@ -161,11 +168,15 @@ const relationshipLookupQuery = (shared: PropertyFacetShared) => {
   const propertyFilters = Object.fromEntries(
     Object.entries(shared.filters).filter(([key]) => key !== 'type' && key !== 'status')
   );
+  const picks = shared.permissionFilters ?? [];
   return toSearchEndpointQuery({
     templateIds: shared.typeIds,
     filters: propertyFilters,
     andFilters: shared.andFilters,
     publishedStatus: publishedStatusFromFilters(shared.filters.status),
+    ...(shared.applyPermissions && picks.length
+      ? { permissionFilters: picks, ...(shared.permissionsAnd ? { permissionsAnd: true } : {}) }
+      : {}),
   });
 };
 

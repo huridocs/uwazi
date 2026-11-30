@@ -100,6 +100,36 @@ describe('resolveFilterChipParts', () => {
     });
   });
 
+  it('names a permission chip by level so the same member can appear twice', () => {
+    const withPermissions: LibraryAggregations = {
+      ...aggregations,
+      permissions: {
+        read: [{ id: 'user1', label: 'afarah', count: 4, group: false }],
+        write: [{ id: 'group1', label: 'Litigation', count: 1, group: true }],
+      },
+    };
+    expect(
+      resolveFilterChipParts('permissions.read', 'user1', {
+        templates,
+        aggregations: withPermissions,
+      })
+    ).toEqual({
+      propertyLabel: 'Can view',
+      valueLabel: 'afarah',
+      translateValue: false,
+    });
+    expect(
+      resolveFilterChipParts('permissions.write', 'group1', {
+        templates,
+        aggregations: withPermissions,
+      })
+    ).toEqual({
+      propertyLabel: 'Can edit',
+      valueLabel: 'Litigation',
+      translateValue: false,
+    });
+  });
+
   it('falls back to the thesaurus label when aggregations have no match', () => {
     expect(resolveFilterChipParts('country', 'FR', { templates, thesauri })).toEqual({
       propertyLabel: 'Country',
