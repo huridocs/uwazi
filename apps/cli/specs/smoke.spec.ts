@@ -20,7 +20,7 @@ const RECORD_LOADS = `data:text/javascript,${encodeURIComponent(
 )}`;
 
 const uwazi = (args: string[], env: Record<string, string> = {}) =>
-  spawnSync('node', ['--no-experimental-fetch', '--import', 'tsx', ...[BIN, ...args]], {
+  spawnSync('node', ['--import', 'tsx', ...[BIN, ...args]], {
     cwd: ROOT,
     encoding: 'utf-8',
     env: { ...process.env, NODE_ENV: 'development', ...env },

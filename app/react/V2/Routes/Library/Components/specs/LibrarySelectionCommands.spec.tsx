@@ -1,5 +1,5 @@
 /**
- * @jest-environment jsdom
+ * @jest-environment ./jestJsdomWithFetchEnvironment.cjs
  */
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import * as notifyBridge from '#V2/utils/notifyBridge.js';

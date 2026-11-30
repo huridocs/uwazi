@@ -1,4 +1,4 @@
-/** @jest-environment jsdom */
+/** @jest-environment ./jestJsdomWithFetchEnvironment.cjs */
 /* eslint-disable react/no-multi-comp */
 import React from 'react';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';

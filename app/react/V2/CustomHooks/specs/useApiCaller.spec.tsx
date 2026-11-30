@@ -1,5 +1,5 @@
 /**
- * @jest-environment jsdom
+ * @jest-environment ./jestJsdomWithFetchEnvironment.cjs
  */
 import { act, renderHook } from '@testing-library/react';
 import { Provider } from 'jotai';

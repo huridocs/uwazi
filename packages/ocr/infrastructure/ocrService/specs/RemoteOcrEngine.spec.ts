@@ -18,6 +18,8 @@ import { OcrEngineFactory } from '../../factories/OcrEngineFactory.js';
 const PORT = 1238;
 const INFO_PORT = 1239;
 const SERVICE_URL = `http://localhost:${PORT}`;
+// Nothing listens here. Not a fetch-blocked port (like 1), so the connection is actually refused.
+const UNREACHABLE_URL = 'http://localhost:1240';
 const PDF_PATH = path.join(path.dirname(fileURLToPath(import.meta.url)), 'fixtures/result.pdf');
 
 const settingsWithOcrUrl = (url?: string) => ({
@@ -147,7 +149,7 @@ describe('RemoteOcrEngine', () => {
 
     it('should report the service as unavailable when it cannot be reached', async () => {
       await expect(
-        sut().fetchResult({ fileUrl: 'http://localhost:1/ocr_result' })
+        sut().fetchResult({ fileUrl: `${UNREACHABLE_URL}/ocr_result` })
       ).rejects.toBeInstanceOf(OcrServiceUnavailable);
     });
 

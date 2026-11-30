@@ -1,5 +1,5 @@
 /**
- * @jest-environment jsdom
+ * @jest-environment ./jestJsdomWithFetchEnvironment.cjs
  */
 /* eslint-disable max-statements */
 import React, { act } from 'react';

@@ -1,5 +1,5 @@
 /**
- * @jest-environment jsdom
+ * @jest-environment ./jestJsdomWithFetchEnvironment.cjs
  */
 import React from 'react';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';

@@ -1,5 +1,5 @@
 /**
- * @jest-environment jsdom
+ * @jest-environment ./jestJsdomWithFetchEnvironment.cjs
  */
 /* eslint-disable react/jsx-props-no-spreading */
 import React from 'react';

@@ -1,5 +1,4 @@
 /* eslint-disable max-statements */
-import 'isomorphic-fetch';
 import { Server } from 'http';
 // eslint-disable-next-line no-restricted-imports
 import { rm, writeFile } from 'fs/promises';
@@ -186,10 +185,10 @@ describe('syncWorker', () => {
     app.use(appContextMiddleware);
 
     const multitenantMiddleware = (req: Request, _res: Response, next: NextFunction) => {
-      if (req.get('host') === 'localhost:6667') {
+      if (req.get('host') === 'localhost:6670') {
         appContext.set('tenant', 'target1');
       }
-      if (req.get('host') === 'localhost:6668') {
+      if (req.get('host') === 'localhost:6671') {
         appContext.set('tenant', 'target2');
       }
       next();
@@ -212,12 +211,13 @@ describe('syncWorker', () => {
       await writeFile(attachmentsPath('test2.txt'), '');
       await writeFile(customUploadsPath('customUpload.gif'), '');
     }, 'host1');
+    // Ports outside fetch's blocked list (6665-6669 among them), which native fetch refuses.
     await Promise.all([
       new Promise<void>(resolve => {
-        server = app.listen(6667, resolve);
+        server = app.listen(6670, resolve);
       }),
       new Promise<void>(resolve => {
-        server2 = app.listen(6668, resolve);
+        server2 = app.listen(6671, resolve);
       }),
     ]);
   });
@@ -627,7 +627,7 @@ describe('syncWorker', () => {
       const { host1db, host2db } = await applyFixtures();
       const originalLogin = syncWorker.login.bind(syncWorker);
       jest.spyOn(syncWorker, 'login').mockImplementation(async config => {
-        if (config.url === 'http://localhost:6667') {
+        if (config.url === 'http://localhost:6670') {
           throw new Error('login failed for target1');
         }
         return originalLogin(config);
@@ -660,7 +660,7 @@ describe('syncWorker', () => {
         expect.objectContaining({
           tenant: 'host1',
           syncConfig: 'target1',
-          url: 'http://localhost:6667',
+          url: 'http://localhost:6670',
         })
       );
 
@@ -673,7 +673,7 @@ describe('syncWorker', () => {
     const failTarget1Login = () => {
       const originalLogin = syncWorker.login.bind(syncWorker);
       jest.spyOn(syncWorker, 'login').mockImplementation(async config => {
-        if (config.url === 'http://localhost:6667') {
+        if (config.url === 'http://localhost:6670') {
           throw new Error('login failed for target1');
         }
         return originalLogin(config);
@@ -735,7 +735,7 @@ describe('syncWorker', () => {
         expect.objectContaining({
           tenant: 'host1',
           syncConfig: 'target1',
-          url: 'http://localhost:6667',
+          url: 'http://localhost:6670',
           consecutiveFailures: 5,
           notify: true,
         })

@@ -41,8 +41,8 @@ role="${1:-backend}"
 echo "$role" > "$ROLE_FILE" 2>/dev/null || true
 
 case "$role" in
-  backend|server)     exec node --no-experimental-fetch server.js ;;
-  queue-worker|queue) exec node --no-experimental-fetch app/queueWorker.js ;;
-  legacy-worker)      exec node --no-experimental-fetch app/worker.js ;;
+  backend|server)     exec node server.js ;;
+  queue-worker|queue) exec node app/queueWorker.js ;;
+  legacy-worker)      exec node app/worker.js ;;
   *)                  exec "$@" ;;
 esac
