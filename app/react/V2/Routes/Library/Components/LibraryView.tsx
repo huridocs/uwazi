@@ -5,7 +5,7 @@ import { LibraryMultiSelectFooter } from './LibraryMultiSelectFooter.js';
 import { LibraryResultsFooter } from './LibraryResultsFooter.js';
 import { LibraryToolbar } from './LibraryToolbar.js';
 import { DEFAULT_LIBRARY_URL_STATE } from '../libraryUrlState.js';
-import { libraryPaneMode, type LibraryViewProps } from './libraryViewProps.js';
+import { libraryPaneMode, resultsRegionClass, type LibraryViewProps } from './libraryViewProps.js';
 import { uploadChosenLibraryPdfs } from './libraryUploadPdf.js';
 import { LibraryViewerHost } from './Viewers/index.js';
 import { librarySidePanes } from './LibrarySidePanes.js';
@@ -164,11 +164,7 @@ const LibraryView = ({
               onTableDensityChange={onTableDensityChange}
             />
             <div
-              className={
-                view === 'map'
-                  ? 'relative min-h-0 flex-1 overflow-hidden bg-warm'
-                  : 'min-h-0 flex-1 overflow-auto bg-warm p-3'
-              }
+              className={resultsRegionClass(view)}
               role="region"
               aria-label={t('System', 'Library results', null, false)}
             >
@@ -291,5 +287,6 @@ const LibraryView = ({
     </div>
   );
 };
+
 export type { LibraryViewProps } from './libraryViewProps.js';
 export { LibraryView };

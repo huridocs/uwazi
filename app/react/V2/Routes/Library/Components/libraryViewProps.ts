@@ -41,11 +41,17 @@ type LibraryViewProps = {
   onEntitiesDeleted?: (sharedIds: readonly string[]) => void;
 };
 
+const resultsRegionClass = (view: LibraryViewMode) => {
+  if (view === 'map') return 'relative min-h-0 flex-1 overflow-hidden bg-warm';
+  const scroll = view === 'table' ? 'overflow-hidden' : 'overflow-auto';
+  return `min-h-0 flex-1 ${scroll} bg-warm p-3`;
+};
+
 const libraryPaneMode = (creating: boolean, selectedCount: number) => {
   if (creating) return 'create';
   if (selectedCount > 0) return 'entity';
   return 'filters';
 };
 
-export { libraryPaneMode };
+export { libraryPaneMode, resultsRegionClass };
 export type { LibraryViewProps };

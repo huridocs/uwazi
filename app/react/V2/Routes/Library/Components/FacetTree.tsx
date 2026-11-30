@@ -2,6 +2,7 @@ import React from 'react';
 import { Translate } from '#app/I18N/index.js';
 import { EntityIcon } from '#V2/Components/CustomIcons/EntityIcon.js';
 import type { LibraryFacetBucket } from '#shared/types/librarySearch.js';
+import { facetValueLabel } from '../missingFacetLabel.js';
 import { FacetRow } from './FacetRow.js';
 import { TreeChildren } from './TreeChildren.js';
 import { useNestedGroupExpansion } from './useNestedGroupExpansion.js';
@@ -10,6 +11,7 @@ type FacetTreeProps = {
   buckets: LibraryFacetBucket[];
   selected: string[];
   onToggle: (id: string) => void;
+  valueContext?: string;
   defaultExpanded?: boolean;
   forceExpanded?: boolean;
 };
@@ -21,6 +23,7 @@ const FacetTree = ({
   buckets,
   selected,
   onToggle,
+  valueContext,
   defaultExpanded = false,
   forceExpanded = false,
 }: FacetTreeProps) => {
@@ -43,7 +46,7 @@ const FacetTree = ({
             <FacetRow
               checked={selected.includes(bucket.id)}
               onToggle={() => onToggle(bucket.id)}
-              label={bucket.label || bucket.id}
+              label={facetValueLabel(bucket.id, bucket.label || bucket.id, valueContext)}
               count={bucket.count}
               icon={bucketIcon(bucket)}
               bold
@@ -60,7 +63,7 @@ const FacetTree = ({
                     child
                     checked={selected.includes(child.id)}
                     onToggle={() => onToggle(child.id)}
-                    label={child.label || child.id}
+                    label={facetValueLabel(child.id, child.label || child.id, valueContext)}
                     count={child.count}
                     icon={bucketIcon(child)}
                   />

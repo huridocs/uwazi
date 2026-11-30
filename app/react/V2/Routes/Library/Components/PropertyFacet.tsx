@@ -1,13 +1,19 @@
 import React, { type ReactNode } from 'react';
 import { Translate } from '#app/I18N/index.js';
 import { toSearchEndpointQuery } from '#V2/services/search/librarySearchEndpoint.js';
+import type {
+  LibraryAggregations,
+  LibraryFacetBucket,
+  LibraryPermissionPick,
+} from '#shared/types/librarySearch.js';
 import type { PropertySchema } from '#shared/types/commonTypes.js';
-import type { LibraryAggregations, LibraryPermissionPick } from '#shared/types/librarySearch.js';
 import type { Template } from '#app/apiResponseTypes.js';
+import { templateContextForProperty } from '../filterChipLabel.js';
+import { MISSING_FACET_ID } from '../missingFacetLabel.js';
 import { publishedStatusFromFilters, type LibraryFiltersState } from '../libraryUrlState.js';
 import { filterPropertyType, isDateFilterType } from '../filterPropertyType.js';
 import { lookupAggregation } from '../lookupAggregation.js';
-import type { FacetMode } from './FacetCard.js';
+import { type FacetMode } from './FacetCard.js';
 import { KeywordFacet } from './KeywordFacet.js';
 import { RelationshipFacet } from './RelationshipFacet.js';
 import { NestedFacet, toggleValue } from './NestedFacet.js';
@@ -25,19 +31,17 @@ type PropertyFacetProps = {
   typeIds: string[];
   andFilters: string[];
   onAndFiltersChange: (andFilters: string[]) => void;
-  permissionFilters: LibraryPermissionPick[];
-  permissionsAnd: boolean;
-  applyPermissions: boolean;
+  permissionFilters?: LibraryPermissionPick[];
+  permissionsAnd?: boolean;
+  applyPermissions?: boolean;
 };
 
-type FacetShared = {
-  type: ReturnType<typeof filterPropertyType>;
-  buckets: LibraryAggregations['properties'][string];
+type PropertyFacetShared = PropertyFacetProps & {
+  buckets: LibraryFacetBucket[];
   title: ReactNode;
   selected: string[];
   mode: FacetMode;
   onModeChange: (next: FacetMode) => void;
-  lookupQuery: () => ReturnType<typeof toSearchEndpointQuery>;
 };
 
 const rangeFromValues = (values: string[] | undefined) => ({
@@ -64,178 +68,182 @@ const dateToValues = (from?: number, to?: number): string[] => {
   return [from === undefined ? '' : String(from), to === undefined ? '' : String(to)];
 };
 
-const facetShared = ({
-  property,
-  templates,
-  aggregations,
-  filters,
-  andFilters,
-  onAndFiltersChange,
-  permissionFilters,
-  permissionsAnd,
-  applyPermissions,
-  typeIds,
-}: PropertyFacetProps): FacetShared => {
-  const type = filterPropertyType(property, templates);
-  const buckets = (aggregations.properties[property.name] ?? []).filter(bucket => bucket.count > 0);
-  const title = (
-    <Translate context={property._id ? String(property._id) : property.name}>
-      {property.label}
-    </Translate>
-  );
-  const selected = filters[property.name] ?? [];
-  const mode: FacetMode = andFilters.includes(property.name) ? 'and' : 'or';
-  const onModeChange = (next: FacetMode) => {
-    const without = andFilters.filter(name => name !== property.name);
-    onAndFiltersChange(next === 'and' ? [...without, property.name] : without);
-  };
-  const lookupQuery = () =>
-    toSearchEndpointQuery({
-      templateIds: typeIds,
-      filters: Object.fromEntries(
-        Object.entries(filters).filter(([key]) => key !== 'type' && key !== 'status')
-      ),
-      andFilters,
-      publishedStatus: publishedStatusFromFilters(filters.status),
-      ...(applyPermissions && permissionFilters.length
-        ? { permissionFilters, ...(permissionsAnd ? { permissionsAnd: true } : {}) }
-        : {}),
-    });
-  return { type, buckets, title, selected, mode, onModeChange, lookupQuery };
+const omitMissingBuckets = (buckets: LibraryFacetBucket[]): LibraryFacetBucket[] =>
+  buckets
+    .filter(bucket => bucket.id !== MISSING_FACET_ID)
+    .map(bucket =>
+      bucket.values ? { ...bucket, values: omitMissingBuckets(bucket.values) } : bucket
+    );
+
+const facetTitle = (property: PropertySchema, templates: Template[], typeIds: string[]) => (
+  <Translate
+    context={templateContextForProperty(templates, property.name, typeIds) ?? property.name}
+  >
+    {property.label}
+  </Translate>
+);
+
+const changeFacetMode = (
+  andFilters: string[],
+  name: string,
+  change: { next: FacetMode; onAndFiltersChange: (andFilters: string[]) => void }
+) => {
+  const without = andFilters.filter(item => item !== name);
+  change.onAndFiltersChange(change.next === 'and' ? [...without, name] : without);
 };
 
-const nestedFacet = (
-  { property, filters, setFilter, locale }: PropertyFacetProps,
-  { buckets, title }: FacetShared
-) => {
-  if (!buckets.length) {
+const propertyFacetShared = (
+  props: PropertyFacetProps,
+  buckets: LibraryFacetBucket[]
+): PropertyFacetShared => ({
+  ...props,
+  buckets,
+  title: facetTitle(props.property, props.templates, props.typeIds),
+  selected: props.filters[props.property.name] ?? [],
+  mode: props.andFilters.includes(props.property.name) ? 'and' : 'or',
+  onModeChange: next =>
+    changeFacetMode(props.andFilters, props.property.name, {
+      next,
+      onAndFiltersChange: props.onAndFiltersChange,
+    }),
+});
+
+const nestedPropertyFacet = (shared: PropertyFacetShared) => {
+  if (!shared.buckets.length) {
     return null;
   }
   const selectedByGroup = Object.fromEntries(
-    Object.entries(filters).filter(([key]) => key.startsWith(`${property.name}.`))
+    Object.entries(shared.filters).filter(([key]) => key.startsWith(`${shared.property.name}.`))
   );
   return (
     <NestedFacet
-      title={title}
-      property={property}
-      groups={buckets}
+      title={shared.title}
+      property={shared.property}
+      groups={shared.buckets}
       selectedByGroup={selectedByGroup}
-      onChangeGroup={(groupId, values) => setFilter(`${property.name}.${groupId}`, values)}
-      locale={locale}
+      onChangeGroup={(groupId, values) =>
+        shared.setFilter(`${shared.property.name}.${groupId}`, values)
+      }
+      locale={shared.locale}
     />
   );
 };
 
-const numericFacet = (
-  { property, setFilter }: PropertyFacetProps,
-  { title, selected }: FacetShared
-) => {
-  const range = rangeFromValues(selected);
+const numericPropertyFacet = (shared: PropertyFacetShared) => {
+  const range = rangeFromValues(shared.selected);
   return (
     <NumericFacet
-      title={title}
-      name={property.name}
+      title={shared.title}
+      name={shared.property.name}
       from={range.from}
       to={range.to}
-      onChange={({ from, to }) => setFilter(property.name, rangeToValues(from, to))}
+      onChange={({ from, to }) => shared.setFilter(shared.property.name, rangeToValues(from, to))}
     />
   );
 };
 
-const dateFacet = (
-  { property, setFilter }: PropertyFacetProps,
-  { title, selected }: FacetShared
-) => {
-  const range = dateFromValues(selected);
+const datePropertyFacet = (shared: PropertyFacetShared) => {
+  const range = dateFromValues(shared.selected);
   return (
     <DateFacet
-      title={title}
-      name={property.name}
+      title={shared.title}
+      name={shared.property.name}
       from={range.from}
       to={range.to}
-      onChange={({ from, to }) => setFilter(property.name, dateToValues(from, to))}
+      onChange={({ from, to }) => shared.setFilter(shared.property.name, dateToValues(from, to))}
     />
   );
 };
 
-const textFacet = (
-  { property, setFilter }: PropertyFacetProps,
-  { title, selected }: FacetShared
-) => (
+const textPropertyFacet = (shared: PropertyFacetShared) => (
   <TextFacet
-    title={title}
-    name={property.name}
-    value={selected[0] ?? ''}
-    onChange={value => setFilter(property.name, value.trim() ? [value.trim()] : [])}
+    title={shared.title}
+    name={shared.property.name}
+    value={shared.selected[0] ?? ''}
+    onChange={value => shared.setFilter(shared.property.name, value.trim() ? [value.trim()] : [])}
   />
 );
 
-const relationshipFacet = (
-  { property, setFilter }: PropertyFacetProps,
-  { buckets, title, selected, mode, onModeChange, lookupQuery }: FacetShared
-) => (
-  <RelationshipFacet
-    title={title}
-    buckets={buckets}
-    selected={selected}
-    onToggle={id => setFilter(property.name, toggleValue(selected, id))}
-    lookup={async searchTerm => lookupAggregation(property.name, searchTerm, lookupQuery())}
-    mode={mode}
-    onModeChange={onModeChange}
-    onClear={() => setFilter(property.name, [])}
-  />
-);
-
-const keywordFacet = (
-  { property, setFilter }: PropertyFacetProps,
-  { type, buckets, title, selected, mode, onModeChange }: FacetShared
-) => {
-  if (!buckets.length) {
-    return null;
-  }
-  return (
-    <KeywordFacet
-      title={title}
-      buckets={buckets}
-      selected={selected}
-      onToggle={id => setFilter(property.name, toggleValue(selected, id))}
-      mode={mode}
-      onModeChange={type === 'multiselect' ? onModeChange : undefined}
-      onClear={() => setFilter(property.name, [])}
-    />
+const relationshipLookupQuery = (shared: PropertyFacetShared) => {
+  const propertyFilters = Object.fromEntries(
+    Object.entries(shared.filters).filter(([key]) => key !== 'type' && key !== 'status')
   );
+  const picks = shared.permissionFilters ?? [];
+  return toSearchEndpointQuery({
+    templateIds: shared.typeIds,
+    filters: propertyFilters,
+    andFilters: shared.andFilters,
+    publishedStatus: publishedStatusFromFilters(shared.filters.status),
+    ...(shared.applyPermissions && picks.length
+      ? { permissionFilters: picks, ...(shared.permissionsAnd ? { permissionsAnd: true } : {}) }
+      : {}),
+  });
 };
 
-const renderScalarFacet = (props: PropertyFacetProps, shared: FacetShared) => {
-  if (shared.type === 'numeric') {
-    return numericFacet(props, shared);
+const relationshipPropertyFacet = (shared: PropertyFacetShared) => (
+  <RelationshipFacet
+    title={shared.title}
+    buckets={shared.buckets}
+    selected={shared.selected}
+    onToggle={id => shared.setFilter(shared.property.name, toggleValue(shared.selected, id))}
+    lookup={async searchTerm =>
+      lookupAggregation(shared.property.name, searchTerm, relationshipLookupQuery(shared))
+    }
+    mode={shared.mode}
+    onModeChange={shared.onModeChange}
+    onClear={() => shared.setFilter(shared.property.name, [])}
+  />
+);
+
+const keywordPropertyFacet = (shared: PropertyFacetShared, type: string) => (
+  <KeywordFacet
+    title={shared.title}
+    buckets={shared.buckets}
+    selected={shared.selected}
+    onToggle={id => shared.setFilter(shared.property.name, toggleValue(shared.selected, id))}
+    mode={shared.mode}
+    onModeChange={type === 'multiselect' ? shared.onModeChange : undefined}
+    valueContext={type === 'select' || type === 'multiselect' ? shared.property.content : undefined}
+    onClear={() => shared.setFilter(shared.property.name, [])}
+  />
+);
+
+const renderScalarFacet = (shared: PropertyFacetShared, type: string) => {
+  if (type === 'numeric') {
+    return numericPropertyFacet(shared);
   }
-  if (isDateFilterType(shared.type)) {
-    return dateFacet(props, shared);
+  if (isDateFilterType(type)) {
+    return datePropertyFacet(shared);
   }
-  if (shared.type === 'text' || shared.type === 'markdown') {
-    return textFacet(props, shared);
+  if (type === 'text' || type === 'markdown') {
+    return textPropertyFacet(shared);
   }
   return undefined;
 };
 
-const renderListedFacet = (props: PropertyFacetProps, shared: FacetShared) => {
-  if (shared.type === 'nested') {
-    return nestedFacet(props, shared);
+const renderListFacet = (shared: PropertyFacetShared, type: string, bucketCount: number) => {
+  if (type === 'nested') {
+    return nestedPropertyFacet(shared);
   }
-  if (shared.type === 'relationship') {
-    return relationshipFacet(props, shared);
+  if (type === 'relationship') {
+    return relationshipPropertyFacet(shared);
   }
-  return keywordFacet(props, shared);
+  if (!bucketCount) {
+    return null;
+  }
+  return keywordPropertyFacet(shared, type);
 };
 
 const PropertyFacet = (props: PropertyFacetProps) => {
-  const shared = facetShared(props);
-  const scalar = renderScalarFacet(props, shared);
-  if (scalar !== undefined) {
-    return scalar;
-  }
-  return renderListedFacet(props, shared);
+  const type = filterPropertyType(props.property, props.templates);
+  const counted = (props.aggregations.properties[props.property.name] ?? []).filter(
+    bucket => bucket.count > 0
+  );
+  const buckets = props.typeIds.length ? counted : omitMissingBuckets(counted);
+  const shared = propertyFacetShared(props, buckets);
+  const scalar = renderScalarFacet(shared, type);
+  return scalar === undefined ? renderListFacet(shared, type, buckets.length) : scalar;
 };
 
+export type { PropertyFacetProps };
 export { PropertyFacet };

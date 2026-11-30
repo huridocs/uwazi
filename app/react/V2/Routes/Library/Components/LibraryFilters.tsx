@@ -1,7 +1,6 @@
 import React from 'react';
 import { GlobeAltIcon, LockClosedIcon } from '@heroicons/react/24/outline';
 import { useAtomValue } from 'jotai';
-import type { Template } from '#app/apiResponseTypes.js';
 import { Translate } from '#app/I18N/index.js';
 import { templatesAtom } from '#V2/atoms/templatesAtom.js';
 import { localeAtom, userAtom } from '#V2/atoms/index.js';
@@ -12,13 +11,12 @@ import type {
   LibraryPermissionPick,
 } from '#shared/types/librarySearch.js';
 import { UserRole } from '#shared/types/userSchema.js';
-import { type LibraryFiltersState } from '../libraryUrlState.js';
-import { filterableProperties } from '../filterableProperties.js';
-import { filterPropertyType, isDateFilterType } from '../filterPropertyType.js';
+import type { LibraryFiltersState } from '../libraryUrlState.js';
+import { visibleFilterProperties } from '../filterableProperties.js';
 import { FacetCard, FacetRow } from './FacetCard.js';
 import { toggleValue } from './NestedFacet.js';
-import { TypeFacet } from './TypeFacet.js';
 import { PropertyFacet } from './PropertyFacet.js';
+import { TypeFacet } from './TypeFacet.js';
 import { PermissionsFacet } from './PermissionsFacet.js';
 import { LibraryFooterButton } from './LibraryFooterButton.js';
 import { ActiveFiltersSheet, type Chip } from './ActiveFiltersSheet.js';
@@ -53,62 +51,28 @@ const togglePermissionPick = (
   return [...picks, { level, refId }];
 };
 
-const useFacetList = (
-  templates: Template[],
+const nextFilters = (
   filters: LibraryFiltersState,
-  aggregations: LibraryAggregations
-) => {
-  const typeIds = filters.type ?? [];
-  const status = filters.status ?? [];
-  const properties = filterableProperties(templates, typeIds);
-  const publishedCount = aggregations.published.published;
-  const restrictedCount = aggregations.published.restricted;
-  const propertyFacets = properties.filter(property => {
-    const type = filterPropertyType(property, templates);
-    if (type === 'text' || type === 'markdown' || type === 'numeric' || isDateFilterType(type)) {
-      return true;
-    }
-    return (aggregations.properties[property.name] ?? []).some(bucket => bucket.count > 0);
-  });
-  return {
-    typeIds,
-    status,
-    propertyFacets,
-    publishedCount,
-    restrictedCount,
-    showStatus: publishedCount + restrictedCount > 0,
-  };
+  key: string,
+  values: string[]
+): LibraryFiltersState => {
+  const next = { ...filters };
+  if (values.length) {
+    next[key] = values;
+  } else {
+    delete next[key];
+  }
+  return next;
 };
 
-const useFilterActions = ({
-  filters,
-  onChange,
-  onClear,
-  onAndFiltersChange,
-  onPermissionFiltersChange,
-  onPermissionsAndChange,
-}: LibraryFiltersProps) => {
-  const setFilter = (key: string, values: string[]) => {
-    const next = { ...filters };
-    if (values.length) {
-      next[key] = values;
-    } else {
-      delete next[key];
-    }
-    onChange(next);
-  };
-  const clearAll = () => {
-    if (onClear) {
-      onClear();
-      return;
-    }
-    onChange({});
-    onAndFiltersChange?.([]);
-    onPermissionFiltersChange?.([]);
-    onPermissionsAndChange?.(false);
-  };
-  return { setFilter, clearAll };
+const statusCounts = (aggregations: LibraryAggregations) => {
+  const publishedCount = aggregations.published.published;
+  const restrictedCount = aggregations.published.restricted;
+  return { publishedCount, restrictedCount, showStatus: publishedCount + restrictedCount > 0 };
 };
+
+const activeFilterCount = (filters: LibraryFiltersState) =>
+  Object.values(filters).reduce((sum, values) => sum + values.length, 0);
 
 const LibraryFilters = ({
   aggregations,
@@ -126,21 +90,18 @@ const LibraryFilters = ({
   const templates = useAtomValue(templatesAtom);
   const locale = useAtomValue(localeAtom) || 'en';
   const applyPermissions = useAtomValue(userAtom)?.role === UserRole.ADMIN;
-  const facets = useFacetList(templates, filters, aggregations);
+  const selection = { typeIds: filters.type ?? [], status: filters.status ?? [] };
+  const { publishedCount, restrictedCount, showStatus } = statusCounts(aggregations);
+  const propertyFacets = visibleFilterProperties(templates, selection.typeIds, aggregations);
   const { expansion, expandAll, collapseAll } = useNestedGroupsExpansionControls();
-  const { setFilter, clearAll } = useFilterActions({
-    aggregations,
-    filters,
-    onChange,
-    onAndFiltersChange,
-    onPermissionFiltersChange,
-    onPermissionsAndChange,
-    onClear,
-  });
-  const activeCount =
-    Object.values(filters).reduce((sum, values) => sum + values.length, 0) +
-    permissionFilters.length;
-  const { typeIds, status, propertyFacets, publishedCount, restrictedCount, showStatus } = facets;
+  const setFilter = (key: string, values: string[]) => onChange(nextFilters(filters, key, values));
+  const clearAll = () => {
+    if (onClear) {
+      onClear();
+      return;
+    }
+    onChange({});
+  };
 
   return (
     <NestedGroupsExpansionProvider value={expansion}>
@@ -150,16 +111,16 @@ const LibraryFilters = ({
             <NeedAuthorization roles={['admin', 'editor', 'collaborator']}>
               <FacetCard title={<Translate>Status</Translate>}>
                 <FacetRow
-                  checked={status.includes('restricted')}
-                  onToggle={() => setFilter('status', toggleValue(status, 'restricted'))}
+                  checked={selection.status.includes('restricted')}
+                  onToggle={() => setFilter('status', toggleValue(selection.status, 'restricted'))}
                   label={<Translate>Restricted</Translate>}
                   icon={<LockClosedIcon className="h-3.5 w-3.5 shrink-0 text-ink-tertiary" />}
                   count={restrictedCount}
                   bold
                 />
                 <FacetRow
-                  checked={status.includes('published')}
-                  onToggle={() => setFilter('status', toggleValue(status, 'published'))}
+                  checked={selection.status.includes('published')}
+                  onToggle={() => setFilter('status', toggleValue(selection.status, 'published'))}
                   label={<Translate>Published</Translate>}
                   icon={<GlobeAltIcon className="h-3.5 w-3.5 shrink-0 text-ink-tertiary" />}
                   count={publishedCount}
@@ -169,7 +130,11 @@ const LibraryFilters = ({
             </NeedAuthorization>
           )}
 
-          <TypeFacet aggregations={aggregations} typeIds={typeIds} setFilter={setFilter} />
+          <TypeFacet
+            aggregations={aggregations}
+            typeIds={selection.typeIds}
+            setFilter={setFilter}
+          />
 
           {propertyFacets.map(property => (
             <PropertyFacet
@@ -180,7 +145,7 @@ const LibraryFilters = ({
               filters={filters}
               setFilter={setFilter}
               locale={locale}
-              typeIds={typeIds}
+              typeIds={selection.typeIds}
               andFilters={andFilters}
               onAndFiltersChange={onAndFiltersChange}
               permissionFilters={permissionFilters}
@@ -188,7 +153,6 @@ const LibraryFilters = ({
               applyPermissions={applyPermissions}
             />
           ))}
-
           {applyPermissions && (
             <PermissionsFacet
               read={aggregations.permissions?.read ?? []}
@@ -198,7 +162,7 @@ const LibraryFilters = ({
               onToggle={(level, refId) =>
                 onPermissionFiltersChange(togglePermissionPick(permissionFilters, level, refId))
               }
-              onModeChange={next => onPermissionsAndChange(next === 'and')}
+              onModeChange={mode => onPermissionsAndChange(mode === 'and')}
               onClear={() => onPermissionFiltersChange([])}
             />
           )}
@@ -213,7 +177,11 @@ const LibraryFilters = ({
           <LibraryFooterButton onClick={expandAll}>
             <Translate>Expand all</Translate>
           </LibraryFooterButton>
-          <LibraryFooterButton className="ms-auto" onClick={clearAll} disabled={activeCount === 0}>
+          <LibraryFooterButton
+            className="ms-auto"
+            onClick={clearAll}
+            disabled={activeFilterCount(filters) + permissionFilters.length === 0}
+          >
             <Translate>Clear</Translate>
           </LibraryFooterButton>
         </div>

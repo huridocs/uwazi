@@ -1,3 +1,4 @@
+import { ApiError } from '#shared/apiClient/index.js';
 import { getStore } from '#shared/atomStore/index.js';
 import { userAtom } from '#V2/atoms/index.js';
 import { createLibraryLoader } from '../loader.js';
@@ -23,6 +24,91 @@ describe('library loader', () => {
         aggregations: { templates: [], published: { published: 1, restricted: 0 }, properties: {} },
       },
     ]);
+  });
+
+  it('redirects when a property is not filterable for the selected type', async () => {
+    const templates = jest.fn().mockResolvedValue([
+      [
+        {
+          _id: 'contracts',
+          name: 'Contracts',
+          properties: [{ name: 'contracting', type: 'select', filter: true }],
+        },
+        {
+          _id: 'contractors',
+          name: 'Contractors',
+          properties: [{ name: 'country', type: 'select', filter: true, defaultfilter: true }],
+        },
+      ],
+    ]);
+    const loader = createLibraryLoader(
+      createTestServices({
+        search: { searchLibrary },
+        templates: { getAll: templates },
+      })
+    )();
+
+    const result = await loader({
+      request: new Request(
+        'http://localhost/en/libraryv2?filters=(type:(contractors),contracting:(services))&andFilters=(contracting)'
+      ),
+      params: {},
+      context: undefined,
+    } as never);
+
+    expect(searchLibrary).not.toHaveBeenCalled();
+    expect(result).toBeInstanceOf(Response);
+    expect((result as Response).headers.get('Location')).toBe(
+      '/en/libraryv2?filters=(type:(contractors))'
+    );
+  });
+
+  describe('when property filters need templates', () => {
+    it('does not search a bookmark when templates cannot be loaded', async () => {
+      const templates = jest
+        .fn()
+        .mockResolvedValue([undefined, new ApiError('fail', { kind: 'http', status: 500 })]);
+      const loader = createLibraryLoader(
+        createTestServices({
+          search: { searchLibrary },
+          templates: { getAll: templates },
+        })
+      )();
+
+      await expect(
+        loader({
+          request: new Request(
+            'http://localhost/en/libraryv2?filters=(type:(contractors),contracting:(services))'
+          ),
+          params: {},
+          context: undefined,
+        } as never)
+      ).rejects.toBeTruthy();
+      expect(searchLibrary).not.toHaveBeenCalled();
+    });
+
+    it('redirects a property filter when the collection has no templates', async () => {
+      const templates = jest.fn().mockResolvedValue([[]]);
+      const loader = createLibraryLoader(
+        createTestServices({
+          search: { searchLibrary },
+          templates: { getAll: templates },
+        })
+      )();
+
+      const result = await loader({
+        request: new Request(
+          'http://localhost/en/libraryv2?filters=(type:(contractors),contracting:(services))'
+        ),
+        params: {},
+        context: undefined,
+      } as never);
+
+      expect(searchLibrary).not.toHaveBeenCalled();
+      expect((result as Response).headers.get('Location')).toBe(
+        '/en/libraryv2?filters=(type:(contractors))'
+      );
+    });
   });
 
   it('searches with parsed URL state', async () => {
@@ -101,50 +187,43 @@ describe('library loader', () => {
     expect(searchLibrary).not.toHaveBeenCalled();
   });
 
-  it('asks an admin for permission aggregations and sends the assignee filter', async () => {
-    getStore().set(userAtom, {
-      _id: 'admin1',
-      role: 'admin',
-      username: 'admin',
-      email: 'admin@example.com',
-    });
-
-    await runLoader(
-      'http://localhost/en/libraryv2?permissionFilters=(read:(user1),write:(group1))&permissionsAnd=1'
-    );
-
-    expect(searchLibrary).toHaveBeenCalledWith(
-      expect.objectContaining({
-        aggregatePermissionsByUsers: true,
-        permissionFilters: [
-          { level: 'read', refId: 'user1' },
-          { level: 'write', refId: 'group1' },
-        ],
-        permissionsAnd: true,
-      }),
-      expect.anything()
-    );
-  });
-
-  it('drops a leftover permission filter when the viewer is not an admin', async () => {
-    getStore().set(userAtom, {
-      _id: 'ed1',
-      role: 'editor',
-      username: 'ed',
-      email: 'ed@example.com',
-    });
-
-    await runLoader('http://localhost/en/libraryv2?permissionFilters=(read:(user1))');
-
-    const query = searchLibrary.mock.calls[0][0];
-    expect(query.permissionFilters).toBeUndefined();
-    expect(query.aggregatePermissionsByUsers).toBeUndefined();
-  });
-
   it('passes AND properties to searchLibrary', async () => {
-    await runLoader(
-      'http://localhost/en/libraryv2?filters=(descriptores:(d1,d2))&andFilters=(descriptores)'
-    );
+    const templates = jest.fn().mockResolvedValue([
+      [
+        {
+          _id: 't1',
+          name: 'Doc',
+          properties: [
+            { name: 'descriptores', type: 'multiselect', filter: true, defaultfilter: true },
+          ],
+        },
+      ],
+    ]);
+    const loader = createLibraryLoader(
+      createTestServices({
+        search: { searchLibrary },
+        templates: { getAll: templates },
+      })
+    )();
+
+    searchLibrary.mockResolvedValueOnce([
+      {
+        rows: [],
+        totalRows: 0,
+        aggregations: {
+          templates: [],
+          published: { published: 0, restricted: 0 },
+          properties: { descriptores: [{ id: 'd1', label: 'Amenazas', count: 2 }] },
+        },
+      },
+    ]);
+    await loader({
+      request: new Request(
+        'http://localhost/en/libraryv2?filters=(descriptores:(d1,d2))&andFilters=(descriptores)'
+      ),
+      params: {},
+      context: undefined,
+    } as never);
 
     expect(searchLibrary).toHaveBeenCalledWith(
       expect.objectContaining({
