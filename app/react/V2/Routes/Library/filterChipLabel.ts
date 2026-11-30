@@ -198,7 +198,24 @@ const propertyChip = (key: string, value: string, sources: ChipSources): ChipPar
   return thesaurusFallbackChip(property, key, { value, thesauri: sources.thesauri ?? [] });
 };
 
+const permissionChip = (
+  key: string,
+  value: string,
+  aggregations?: LibraryAggregations
+): ChipParts => {
+  const level = key === 'permissions.write' ? 'write' : 'read';
+  const bucket = aggregations?.permissions?.[level]?.find(item => item.id === value);
+  return {
+    propertyLabel: level === 'write' ? 'Can edit' : 'Can view',
+    valueLabel: bucket?.label || value,
+    translateValue: false,
+  };
+};
+
 const resolveFilterChipParts = (key: string, value: string, sources: ChipSources): ChipParts => {
+  if (key === 'permissions.read' || key === 'permissions.write') {
+    return permissionChip(key, value, sources.aggregations);
+  }
   if (key === 'status') {
     return statusChip(value);
   }
