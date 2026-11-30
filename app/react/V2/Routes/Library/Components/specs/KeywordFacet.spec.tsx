@@ -6,6 +6,7 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { TestAtomStoreProvider } from '#V2/testing/TestAtomStoreProvider.js';
 import { localeAtom, translationsAtom } from '#V2/atoms/index.js';
+import type { ClientTranslationSchema } from '#app/istore.js';
 import { translations } from '#app/stories/fixtures/referencesFixtures.js';
 import type { LibraryFacetBucket } from '#shared/types/librarySearch.js';
 import type { FacetLookup } from '../../lookupAggregation.js';
@@ -28,20 +29,28 @@ const renderFacet = ({
   mode,
   lookup,
   alwaysSearch,
+  valueContext,
+  locale = 'en',
+  localeTranslations = translations,
+  defaultExpanded,
 }: {
   buckets?: LibraryFacetBucket[];
   selected?: string[];
   mode?: FacetMode;
   lookup?: FacetLookup;
   alwaysSearch?: boolean;
+  valueContext?: string;
+  locale?: string;
+  localeTranslations?: ClientTranslationSchema[];
+  defaultExpanded?: boolean;
 } = {}) => {
   const onToggle = jest.fn();
   const onModeChange = jest.fn();
   render(
     <TestAtomStoreProvider
       initialValues={[
-        [localeAtom, 'en'],
-        [translationsAtom, translations],
+        [localeAtom, locale],
+        [translationsAtom, localeTranslations],
       ]}
     >
       <KeywordFacet
@@ -53,6 +62,8 @@ const renderFacet = ({
         mode={mode}
         lookup={lookup}
         alwaysSearch={alwaysSearch}
+        valueContext={valueContext}
+        defaultExpanded={defaultExpanded}
       />
     </TestAtomStoreProvider>
   );
@@ -105,6 +116,149 @@ describe('KeywordFacet', () => {
       ],
     });
     expect(screen.getByTestId('fa-icon')).toHaveTextContent('star');
+  });
+
+  it('shows the thesaurus value in the current language', () => {
+    const spanish: ClientTranslationSchema[] = [
+      {
+        locale: 'es',
+        contexts: [
+          {
+            id: 'th-countries',
+            label: 'Countries',
+            values: { Spain: 'España', Europe: 'Europa' },
+          },
+        ],
+      },
+    ];
+    renderFacet({
+      locale: 'es',
+      localeTranslations: spanish,
+      valueContext: 'th-countries',
+      defaultExpanded: true,
+      buckets: [
+        {
+          id: 'eu',
+          label: 'Europe',
+          count: 2,
+          values: [{ id: 'ES', label: 'Spain', count: 1 }],
+        },
+      ],
+    });
+    expect(screen.getByText('Europa')).toBeInTheDocument();
+    expect(screen.getByText('España')).toBeInTheDocument();
+  });
+
+  it('translates a missing bucket with the System No Label string', async () => {
+    const user = userEvent.setup();
+    const spanish: ClientTranslationSchema[] = [
+      {
+        locale: 'es',
+        contexts: [
+          {
+            id: 'System',
+            label: 'System',
+            values: { 'No Label': 'Sin etiqueta' },
+          },
+          {
+            id: 'th-countries',
+            label: 'Countries',
+            values: { 'No label': 'Etiqueta de tesauro', 'No Label': 'No debe usarse' },
+          },
+        ],
+      },
+    ];
+    const { onToggle } = renderFacet({
+      locale: 'es',
+      localeTranslations: spanish,
+      valueContext: 'th-countries',
+      defaultExpanded: true,
+      buckets: [
+        { id: 'missing', label: 'No label', count: 2 },
+        {
+          id: 'eu',
+          label: 'Europe',
+          count: 1,
+          values: [{ id: 'missing', label: 'No label', count: 1 }],
+        },
+      ],
+    });
+
+    expect(screen.getAllByText('Sin etiqueta')).toHaveLength(2);
+    expect(screen.queryByText('No label')).not.toBeInTheDocument();
+    await user.click(screen.getAllByRole('checkbox')[0]);
+    expect(onToggle).toHaveBeenCalledWith('missing');
+  });
+
+  it('uses the System No Label key for the active locale', () => {
+    renderFacet({
+      locale: 'fr',
+      localeTranslations: [
+        {
+          locale: 'fr',
+          contexts: [
+            {
+              id: 'System',
+              label: 'System',
+              values: { 'No Label': 'Sans libellé' },
+            },
+          ],
+        },
+      ],
+      buckets: [{ id: 'missing', label: 'No label', count: 2 }],
+    });
+
+    expect(screen.getByText('Sans libellé')).toBeInTheDocument();
+    expect(screen.queryByText('No label')).not.toBeInTheDocument();
+  });
+
+  it('finds a missing bucket by its translated System label', async () => {
+    const user = userEvent.setup();
+    renderFacet({
+      alwaysSearch: true,
+      locale: 'es',
+      localeTranslations: [
+        {
+          locale: 'es',
+          contexts: [
+            {
+              id: 'System',
+              label: 'System',
+              values: { 'No Label': 'Sin etiqueta' },
+            },
+          ],
+        },
+      ],
+      buckets: [
+        { id: 'missing', label: 'No label', count: 2 },
+        { id: 'eu', label: 'Europe', count: 1 },
+      ],
+    });
+
+    await user.type(screen.getByRole('searchbox'), 'Sin etiqueta');
+    expect(screen.getByText('Sin etiqueta')).toBeInTheDocument();
+    expect(screen.queryByText('Europe')).not.toBeInTheDocument();
+  });
+
+  it('shows the related record title', () => {
+    const spanish: ClientTranslationSchema[] = [
+      {
+        locale: 'es',
+        contexts: [
+          {
+            id: 'System',
+            label: 'System',
+            values: { 'Supreme Court': 'Corte Suprema' },
+          },
+        ],
+      },
+    ];
+    renderFacet({
+      locale: 'es',
+      localeTranslations: spanish,
+      buckets: [{ id: 'org-1', label: 'Supreme Court', count: 1 }],
+    });
+    expect(screen.getByText('Supreme Court')).toBeInTheDocument();
   });
 
   it('queries a lookup instead of filtering locally', async () => {

@@ -1,25 +1,114 @@
+import { ApiError } from '#shared/apiClient/index.js';
+import { getStore } from '#shared/atomStore/index.js';
+import { localeAtom } from '#V2/atoms/index.js';
 import { createLibraryLoader } from '../loader.js';
 import { createTestServices } from '#V2/testing/createTestServices.js';
 
 const searchLibrary = jest.fn();
 
-const runLoader = (url: string) =>
-  createLibraryLoader(createTestServices({ search: { searchLibrary } }))()({
+const runLoader = (url: string, headers?: { 'content-language': string }) =>
+  createLibraryLoader(createTestServices({ search: { searchLibrary } }))(headers)({
     request: new Request(url),
     params: {},
     context: undefined,
   } as never);
 
+beforeEach(() => {
+  getStore().set(localeAtom, '');
+  searchLibrary.mockReset();
+  searchLibrary.mockResolvedValue([
+    {
+      rows: [{ title: 'Entity 1', sharedId: 'abc', template: 't1' }],
+      totalRows: 1,
+      aggregations: { templates: [], published: { published: 1, restricted: 0 }, properties: {} },
+    },
+  ]);
+});
+
 describe('library loader', () => {
-  beforeEach(() => {
-    searchLibrary.mockReset();
-    searchLibrary.mockResolvedValue([
-      {
-        rows: [{ title: 'Entity 1', sharedId: 'abc', template: 't1' }],
-        totalRows: 1,
-        aggregations: { templates: [], published: { published: 1, restricted: 0 }, properties: {} },
-      },
+  it('redirects when a property is not filterable for the selected type', async () => {
+    const templates = jest.fn().mockResolvedValue([
+      [
+        {
+          _id: 'contracts',
+          name: 'Contracts',
+          properties: [{ name: 'contracting', type: 'select', filter: true }],
+        },
+        {
+          _id: 'contractors',
+          name: 'Contractors',
+          properties: [{ name: 'country', type: 'select', filter: true, defaultfilter: true }],
+        },
+      ],
     ]);
+    const loader = createLibraryLoader(
+      createTestServices({
+        search: { searchLibrary },
+        templates: { getAll: templates },
+      })
+    )();
+
+    const result = await loader({
+      request: new Request(
+        'http://localhost/en/libraryv2?filters=(type:(contractors),contracting:(services))&andFilters=(contracting)'
+      ),
+      params: {},
+      context: undefined,
+    } as never);
+
+    expect(searchLibrary).not.toHaveBeenCalled();
+    expect(result).toBeInstanceOf(Response);
+    expect((result as Response).headers.get('Location')).toBe(
+      '/en/libraryv2?filters=(type:(contractors))'
+    );
+  });
+
+  describe('when property filters need templates', () => {
+    it('does not search a bookmark when templates cannot be loaded', async () => {
+      const templates = jest
+        .fn()
+        .mockResolvedValue([undefined, new ApiError('fail', { kind: 'http', status: 500 })]);
+      const loader = createLibraryLoader(
+        createTestServices({
+          search: { searchLibrary },
+          templates: { getAll: templates },
+        })
+      )();
+
+      await expect(
+        loader({
+          request: new Request(
+            'http://localhost/en/libraryv2?filters=(type:(contractors),contracting:(services))'
+          ),
+          params: {},
+          context: undefined,
+        } as never)
+      ).rejects.toBeTruthy();
+      expect(searchLibrary).not.toHaveBeenCalled();
+    });
+
+    it('redirects a property filter when the collection has no templates', async () => {
+      const templates = jest.fn().mockResolvedValue([[]]);
+      const loader = createLibraryLoader(
+        createTestServices({
+          search: { searchLibrary },
+          templates: { getAll: templates },
+        })
+      )();
+
+      const result = await loader({
+        request: new Request(
+          'http://localhost/en/libraryv2?filters=(type:(contractors),contracting:(services))'
+        ),
+        params: {},
+        context: undefined,
+      } as never);
+
+      expect(searchLibrary).not.toHaveBeenCalled();
+      expect((result as Response).headers.get('Location')).toBe(
+        '/en/libraryv2?filters=(type:(contractors))'
+      );
+    });
   });
 
   it('searches with parsed URL state', async () => {
@@ -99,9 +188,42 @@ describe('library loader', () => {
   });
 
   it('passes AND properties to searchLibrary', async () => {
-    await runLoader(
-      'http://localhost/en/libraryv2?filters=(descriptores:(d1,d2))&andFilters=(descriptores)'
-    );
+    const templates = jest.fn().mockResolvedValue([
+      [
+        {
+          _id: 't1',
+          name: 'Doc',
+          properties: [
+            { name: 'descriptores', type: 'multiselect', filter: true, defaultfilter: true },
+          ],
+        },
+      ],
+    ]);
+    const loader = createLibraryLoader(
+      createTestServices({
+        search: { searchLibrary },
+        templates: { getAll: templates },
+      })
+    )();
+
+    searchLibrary.mockResolvedValueOnce([
+      {
+        rows: [],
+        totalRows: 0,
+        aggregations: {
+          templates: [],
+          published: { published: 0, restricted: 0 },
+          properties: { descriptores: [{ id: 'd1', label: 'Amenazas', count: 2 }] },
+        },
+      },
+    ]);
+    await loader({
+      request: new Request(
+        'http://localhost/en/libraryv2?filters=(descriptores:(d1,d2))&andFilters=(descriptores)'
+      ),
+      params: {},
+      context: undefined,
+    } as never);
 
     expect(searchLibrary).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -150,5 +272,29 @@ describe('library loader', () => {
       aggregations: listResult.aggregations,
       urlState: expect.objectContaining({ view: 'map', search: 'batman' }),
     });
+  });
+});
+
+describe('library search language', () => {
+  const en = { 'content-language': 'en' };
+  const expectLanguage = (language: string, headers?: typeof en) => {
+    searchLibrary.mock.calls.forEach(([, options]) => {
+      expect(options).toEqual(expect.objectContaining({ language, headers }));
+    });
+  };
+  it('requests search results in the header UI language', async () => {
+    getStore().set(localeAtom, 'es');
+    await runLoader('http://localhost/en/libraryv2?search=batman');
+    expectLanguage('es');
+  });
+  it('keeps the header UI language for map results when content-language differs', async () => {
+    getStore().set(localeAtom, 'es');
+    await runLoader('http://localhost/en/libraryv2?view=map', en);
+    expect(searchLibrary).toHaveBeenCalledTimes(2);
+    expectLanguage('es', en);
+  });
+  it('uses content-language when the header UI language is unset', async () => {
+    await runLoader('http://localhost/en/libraryv2?search=batman', en);
+    expectLanguage('en', en);
   });
 });

@@ -1,4 +1,4 @@
-import contact from './contact.js';
+import { SendContactMessageFactory } from './SendContactMessageFactory.js';
 import { captchaMiddleware } from '../core/infrastructure/express/captcha/CaptchaMiddleware.js';
 import { validation } from '../utils/index.js';
 
@@ -22,7 +22,7 @@ export default app => {
     }),
     async (req, res, next) => {
       try {
-        await contact.sendMessage(req.body);
+        await SendContactMessageFactory.default().execute(req.body);
         res.json('ok');
       } catch (err) {
         next(err);

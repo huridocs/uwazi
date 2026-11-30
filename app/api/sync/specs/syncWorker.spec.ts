@@ -29,7 +29,6 @@ import { appContext } from '#api/utils/AppContext.js';
 import { appContextMiddleware } from '#api/utils/appContextMiddleware.js';
 import { elasticTesting } from '#api/utils/elastic_testing.js';
 import errorHandlingMiddleware from '#api/utils/error_handling_middleware.js';
-import mailer from '#api/utils/mailer.js';
 import db, { DBFixture } from '#api/utils/testing_db.js';
 import { advancedSort } from '#app/utils/advancedSort.js';
 import { RelationshipTypesDataSourceFactory } from '#api/core/infrastructure/factories/RelationshipTypesDataSourceFactory.js';
@@ -144,7 +143,6 @@ describe('syncWorker', () => {
   beforeAll(async () => {
     const app = express();
     await db.connect({ defaultTenant: false });
-    jest.spyOn(mailer, 'send').mockResolvedValue(undefined);
     jest.spyOn(utils, 'randomSleep').mockResolvedValue(undefined);
 
     tenants.add({
