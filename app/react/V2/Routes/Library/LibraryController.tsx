@@ -1,8 +1,7 @@
-import React, { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { useLoaderData, useRevalidator } from 'react-router';
 import { useAtomValue } from 'jotai';
-import { ClientThesaurus, Template } from '#app/apiResponseTypes.js';
-import { Translate } from '#app/I18N/index.js';
+import { Template } from '#app/apiResponseTypes.js';
 import {
   getEntityViewerV2BasePath,
   isEntityViewerV2Enabled,
@@ -11,10 +10,10 @@ import { LibraryAggregations } from '#shared/types/librarySearch.js';
 import { settingsAtom, templatesAtom, thesauriAtom } from '#V2/atoms/index.js';
 import { useDebouncedDraft } from '#V2/CustomHooks/useDebouncedDraft.js';
 import { LibraryView } from './Components/LibraryView.js';
-import type { Chip } from './Components/ActiveFiltersSheet.js';
-import { resolveFilterChipParts } from './filterChipLabel.js';
+import { useLibraryChips } from './libraryChips.js';
 import { DEFAULT_LIBRARY_URL_STATE, type LibraryFiltersState } from './libraryUrlState.js';
 import {
+  libraryFiltersPatch,
   pruneLibraryFilters,
   pruneUnavailableFilters,
   sameLibraryFilterCriteria,
@@ -28,19 +27,6 @@ import {
   type CreatedLibraryRows,
 } from './Components/libraryCreatedRows.js';
 import type { LoaderResponse } from './types.js';
-
-const removeFilterValue = (
-  filters: LibraryFiltersState,
-  key: string,
-  value: string
-): LibraryFiltersState => {
-  const next = { ...filters };
-  next[key] = (next[key] ?? []).filter(item => item !== value);
-  if (!next[key]?.length) {
-    delete next[key];
-  }
-  return next;
-};
 
 const urlFilterPatch = (pruned: { filters: LibraryFiltersState; andFilters: string[] }) => ({
   filters: pruned.filters,
@@ -60,12 +46,6 @@ const prunedFilterPatch = (
       typeIds: filters.type ?? [],
     })
   );
-
-const libraryFiltersPatch = (
-  filters: LibraryFiltersState,
-  andFilters: string[],
-  templates: Template[]
-) => ({ ...prunedFilterPatch(filters, andFilters, templates), page: null });
 
 const appliedFilterPatch = (input: {
   filters: LibraryFiltersState;
@@ -108,34 +88,6 @@ const useAppliedLibraryFilters = (
     }
     updateUrl(patch);
   }, [patch, updateUrl, urlState]);
-};
-
-const translatedText = (text: string, context?: string) =>
-  context ? <Translate context={context}>{text}</Translate> : <Translate>{text}</Translate>;
-
-const chipLabel = (chip: {
-  key: string;
-  value: string;
-  templates: Template[];
-  aggregations: LibraryAggregations;
-  thesauri: ClientThesaurus[];
-  typeIds?: string[];
-}): ReactNode => {
-  const parts = resolveFilterChipParts(chip.key, chip.value, {
-    templates: chip.templates,
-    aggregations: chip.aggregations,
-    thesauri: chip.thesauri,
-    typeIds: chip.typeIds,
-  });
-  return (
-    <>
-      {translatedText(parts.propertyLabel, parts.propertyContext)}
-      {': '}
-      {parts.translateValue
-        ? translatedText(parts.valueLabel, parts.valueContext)
-        : parts.valueLabel}
-    </>
-  );
 };
 
 /** Owns library search state (URL + selection) and the workspace chrome.
@@ -198,36 +150,13 @@ const LibraryController = () => {
 
   useAppliedLibraryFilters({ urlState, templates, aggregations: data.aggregations }, updateUrl);
 
-  const chips = useMemo((): Chip[] => {
-    const items: Chip[] = [];
-    Object.entries(urlState.filters).forEach(([key, values]) => {
-      values.forEach(value => {
-        items.push({
-          key: `${key}:${value}`,
-          label: chipLabel({
-            key,
-            value,
-            templates,
-            aggregations: data.aggregations,
-            thesauri,
-            typeIds: urlState.filters.type,
-          }),
-          color:
-            key === 'type' ? templates.find(template => template._id === value)?.color : undefined,
-          onRemove: () => {
-            updateUrl(
-              libraryFiltersPatch(
-                removeFilterValue(urlState.filters, key, value),
-                urlState.andFilters,
-                templates
-              )
-            );
-          },
-        });
-      });
-    });
-    return items;
-  }, [data.aggregations, templates, thesauri, updateUrl, urlState.andFilters, urlState.filters]);
+  const chips = useLibraryChips({
+    urlState,
+    aggregations: data.aggregations,
+    templates,
+    thesauri,
+    updateUrl,
+  });
 
   return (
     <LibraryView
@@ -253,6 +182,26 @@ const LibraryController = () => {
       }}
       filters={urlState.filters}
       andFilters={urlState.andFilters}
+      permissionFilters={urlState.permissionFilters}
+      permissionsAnd={urlState.permissionsAnd}
+      onPermissionFiltersChange={permissionFilters => {
+        updateUrl({
+          permissionFilters: permissionFilters.length ? permissionFilters : null,
+          page: null,
+        });
+      }}
+      onPermissionsAndChange={and => {
+        updateUrl({ permissionsAnd: and ? true : null, page: null });
+      }}
+      onClearFilters={() => {
+        updateUrl({
+          filters: null,
+          andFilters: null,
+          permissionFilters: null,
+          permissionsAnd: null,
+          page: null,
+        });
+      }}
       onFiltersChange={filters => {
         updateUrl(libraryFiltersPatch(filters, urlState.andFilters, templates));
       }}
