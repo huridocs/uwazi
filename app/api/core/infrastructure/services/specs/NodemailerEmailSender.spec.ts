@@ -2,7 +2,7 @@ import Mail from 'nodemailer/lib/mailer';
 import nodemailer, { SentMessageInfo } from 'nodemailer';
 import { SettingsDataSource } from '#api/core/application/contracts/SettingsDataSource.js';
 import { EmailMessage } from '#api/core/application/contracts/EmailSender.js';
-import { NodemailerEmailSender } from '../NodemailerEmailSender.js';
+import { NodemailerEmailSender, resolveMailerConfig } from '../NodemailerEmailSender.js';
 
 const message: EmailMessage = {
   to: 'target@domain.test',
@@ -62,6 +62,29 @@ describe('NodemailerEmailSender', () => {
     await sender.send(message);
 
     expect(Mail.prototype.sendMail).toHaveBeenCalled();
+  });
+
+  it('should use the env mailer URL transport when no tenant config is set', async () => {
+    jest.spyOn(Mail.prototype, 'sendMail').mockImplementation(mockedSendMail as any);
+    const createTransportSpy = jest.spyOn(nodemailer, 'createTransport');
+    const sender = new NodemailerEmailSender(fakeSettingsDS(), 'smtp://env.example.com');
+
+    await sender.send(message);
+
+    expect(createTransportSpy).toHaveBeenCalledWith('smtp://env.example.com');
+  });
+
+  it('should prefer tenant mailerConfig over the env mailer URL', async () => {
+    jest.spyOn(Mail.prototype, 'sendMail').mockImplementation(mockedSendMail as any);
+    const createTransportSpy = jest.spyOn(nodemailer, 'createTransport');
+    const sender = new NodemailerEmailSender(
+      fakeSettingsDS({ mailerConfig: 'smtp://tenant.example.com' }),
+      'smtp://env.example.com'
+    );
+
+    await sender.send(message);
+
+    expect(createTransportSpy).toHaveBeenCalledWith('smtp://tenant.example.com');
   });
 
   it('should compose from using senderEmail/site_name when set', async () => {
@@ -138,5 +161,38 @@ describe('NodemailerEmailSender', () => {
     const sender = new NodemailerEmailSender(fakeSettingsDS());
 
     await expect(sender.send(message)).rejects.toThrow('smtp exploded');
+  });
+});
+
+describe('resolveMailerConfig', () => {
+  it('returns the tenant config when set', () => {
+    expect(resolveMailerConfig('smtp://tenant.example.com', 'smtp://env.example.com')).toBe(
+      'smtp://tenant.example.com'
+    );
+  });
+
+  it('returns the env config when tenant config is unset', () => {
+    expect(resolveMailerConfig(undefined, 'smtp://env.example.com')).toBe('smtp://env.example.com');
+  });
+
+  it('returns the default sendmail transport when neither is set', () => {
+    expect(resolveMailerConfig(undefined, undefined)).toEqual({
+      newline: 'unix',
+      path: '/usr/sbin/sendmail',
+      secure: false,
+      sendmail: true,
+      tls: { rejectUnauthorized: false },
+    });
+  });
+
+  it('treats empty strings as unset', () => {
+    expect(resolveMailerConfig('', 'smtp://env.example.com')).toBe('smtp://env.example.com');
+    expect(resolveMailerConfig('', '')).toEqual({
+      newline: 'unix',
+      path: '/usr/sbin/sendmail',
+      secure: false,
+      sendmail: true,
+      tls: { rejectUnauthorized: false },
+    });
   });
 });

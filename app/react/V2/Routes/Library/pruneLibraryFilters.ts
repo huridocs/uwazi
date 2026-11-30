@@ -71,4 +71,27 @@ const sameLibraryFilterCriteria = (
     serializeCompactFilters(normalizeFilters(next.filters)) &&
   serializeAndFilters(current.andFilters) === serializeAndFilters(next.andFilters ?? []);
 
-export { pruneLibraryFilters, pruneUnavailableFilters, sameLibraryFilterCriteria };
+const libraryFiltersPatch = (
+  filters: LibraryFiltersState,
+  andFilters: string[],
+  templates: FilterableTemplate[]
+) => {
+  const pruned = pruneLibraryFilters({
+    filters,
+    andFilters,
+    templates,
+    typeIds: filters.type ?? [],
+  });
+  return {
+    filters: pruned.filters,
+    andFilters: pruned.andFilters.length ? pruned.andFilters : null,
+    page: null,
+  };
+};
+
+export {
+  libraryFiltersPatch,
+  pruneLibraryFilters,
+  pruneUnavailableFilters,
+  sameLibraryFilterCriteria,
+};
