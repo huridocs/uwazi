@@ -3,6 +3,8 @@ import middleware from '../error_handling_middleware.js';
 import { legacyLogger } from '../../log.js';
 import { LoggerFactory } from '#api/core/infrastructure/factories/LoggerFactory.js';
 import { ClientAbortedRequestError } from '#api/common.v2/errors/ClientAbortedRequestError.js';
+import { ApplicationError, ExternalServiceError } from '#errors';
+import { HttpErrorStatus } from '#api/core/infrastructure/express/errors/HttpErrorStatus.js';
 
 describe('Error handling middleware', () => {
   let next;
@@ -188,6 +190,76 @@ describe('Error handling middleware', () => {
       expect(res.status).toHaveBeenCalled();
       expect(res.json).toHaveBeenCalled();
       expect(next).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('when the error belongs to the error contract', () => {
+    class LastAdmin extends ApplicationError {
+      constructor() {
+        super({ code: 'user.last_admin', template: 'Cannot remove the last remaining admin' });
+      }
+    }
+
+    beforeEach(() => {
+      res.set = jest.fn();
+      req.originalUrl = '/api/users';
+      legacyLogger.error.mockClear();
+    });
+
+    it('should answer with its status and problem details, keeping the legacy fields', () => {
+      middleware(new LastAdmin(), req, res, next);
+
+      expect(res.status).toHaveBeenCalledWith(400);
+      expect(res.set).toHaveBeenCalledWith({});
+      expect(res.json).toHaveBeenCalledWith({
+        error: 'Cannot remove the last remaining admin',
+        prettyMessage: 'Cannot remove the last remaining admin',
+        requestId: contextRequestId,
+        type: 'user.last_admin',
+        status: 400,
+        detail: 'Cannot remove the last remaining admin',
+        template: 'Cannot remove the last remaining admin',
+        params: {},
+      });
+      expect(next).not.toHaveBeenCalled();
+    });
+
+    it('should answer the status the endpoint assigned', () => {
+      const error = new LastAdmin();
+      HttpErrorStatus.assign(error, 409);
+
+      middleware(error, req, res, next);
+
+      expect(res.status).toHaveBeenCalledWith(409);
+    });
+
+    it('should log it at its level, never as an error', () => {
+      middleware(new LastAdmin(), req, res, next);
+
+      expect(mockLogger.debug).toHaveBeenCalledWith(
+        'LastAdmin: Cannot remove the last remaining admin',
+        expect.objectContaining({ requestId: contextRequestId, url: '/api/users', status: 400 })
+      );
+      expect(mockLogger.error).not.toHaveBeenCalled();
+      expect(legacyLogger.error).not.toHaveBeenCalled();
+    });
+
+    it('should log a dependency failure as a warning, with the service and the cause', () => {
+      const cause = new Error('ECONNREFUSED');
+
+      middleware(
+        new ExternalServiceError('segmentation', { cause, retryAfterMs: 1000 }),
+        req,
+        res,
+        next
+      );
+
+      expect(res.status).toHaveBeenCalledWith(503);
+      expect(res.set).toHaveBeenCalledWith({ 'Retry-After': '1' });
+      expect(mockLogger.warning).toHaveBeenCalledWith(
+        'ExternalServiceError: External service "segmentation" is unavailable',
+        expect.objectContaining({ cause: expect.stringContaining('ECONNREFUSED') })
+      );
     });
   });
 });
