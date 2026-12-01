@@ -5,7 +5,7 @@ import { LibraryMultiSelectFooter } from './LibraryMultiSelectFooter.js';
 import { LibraryResultsFooter } from './LibraryResultsFooter.js';
 import { LibraryToolbar } from './LibraryToolbar.js';
 import { DEFAULT_LIBRARY_URL_STATE } from '../libraryUrlState.js';
-import type { LibraryViewProps } from './libraryViewProps.js';
+import { libraryPaneMode, resultsRegionClass, type LibraryViewProps } from './libraryViewProps.js';
 import { uploadChosenLibraryPdfs } from './libraryUploadPdf.js';
 import { LibraryViewerHost } from './Viewers/index.js';
 import { librarySidePanes } from './LibrarySidePanes.js';
@@ -14,12 +14,6 @@ import { useLibraryPaneRequest } from './useLibraryMobilePane.js';
 import { useLibraryResultsChrome } from './useLibraryResultsChrome.js';
 import { useLibraryCreateActions, useLibrarySelectionChrome } from './useLibraryViewChrome.js';
 import { useLibraryResultSelection } from './useLibraryResultSelection.js';
-
-const libraryPaneMode = (creating: boolean, selectedCount: number) => {
-  if (creating) return 'create';
-  if (selectedCount > 0) return 'entity';
-  return 'filters';
-};
 
 const LibraryView = ({
   rows,
@@ -38,6 +32,11 @@ const LibraryView = ({
   onFiltersChange,
   andFilters,
   onAndFiltersChange,
+  permissionFilters = [],
+  permissionsAnd = false,
+  onPermissionFiltersChange = () => undefined,
+  onPermissionsAndChange = () => undefined,
+  onClearFilters,
   chips,
   selectedIds = [],
   onSelectedIdsChange,
@@ -165,11 +164,7 @@ const LibraryView = ({
               onTableDensityChange={onTableDensityChange}
             />
             <div
-              className={
-                view === 'map'
-                  ? 'relative min-h-0 flex-1 overflow-hidden bg-warm'
-                  : 'min-h-0 flex-1 overflow-auto bg-warm p-3'
-              }
+              className={resultsRegionClass(view)}
               role="region"
               aria-label={t('System', 'Library results', null, false)}
             >
@@ -258,6 +253,11 @@ const LibraryView = ({
           aggregations,
           filters,
           andFilters,
+          permissionFilters,
+          permissionsAnd,
+          onPermissionFiltersChange,
+          onPermissionsAndChange,
+          onClearFilters,
           chips,
           onFiltersChange,
           onAndFiltersChange,

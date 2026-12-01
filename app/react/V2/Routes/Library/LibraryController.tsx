@@ -1,8 +1,7 @@
-import React, { useCallback, useMemo, useState, type ReactNode } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { useLoaderData, useRevalidator } from 'react-router';
 import { useAtomValue } from 'jotai';
-import { ClientThesaurus, Template } from '#app/apiResponseTypes.js';
-import { Translate } from '#app/I18N/index.js';
+import { Template } from '#app/apiResponseTypes.js';
 import {
   getEntityViewerV2BasePath,
   isEntityViewerV2Enabled,
@@ -11,9 +10,14 @@ import { LibraryAggregations } from '#shared/types/librarySearch.js';
 import { settingsAtom, templatesAtom, thesauriAtom } from '#V2/atoms/index.js';
 import { useDebouncedDraft } from '#V2/CustomHooks/useDebouncedDraft.js';
 import { LibraryView } from './Components/LibraryView.js';
-import type { Chip } from './Components/ActiveFiltersSheet.js';
-import { resolveFilterChipParts } from './filterChipLabel.js';
+import { useLibraryChips } from './libraryChips.js';
 import { DEFAULT_LIBRARY_URL_STATE, type LibraryFiltersState } from './libraryUrlState.js';
+import {
+  libraryFiltersPatch,
+  pruneLibraryFilters,
+  pruneUnavailableFilters,
+  sameLibraryFilterCriteria,
+} from './pruneLibraryFilters.js';
 import { useLibraryUrlState } from './useLibraryUrlState.js';
 import type { LibrarySearchHit } from '#shared/types/librarySearch.js';
 import {
@@ -24,45 +28,66 @@ import {
 } from './Components/libraryCreatedRows.js';
 import type { LoaderResponse } from './types.js';
 
-const removeFilterValue = (
+const urlFilterPatch = (pruned: { filters: LibraryFiltersState; andFilters: string[] }) => ({
+  filters: pruned.filters,
+  andFilters: pruned.andFilters.length ? pruned.andFilters : null,
+});
+
+const prunedFilterPatch = (
   filters: LibraryFiltersState,
-  key: string,
-  value: string
-): LibraryFiltersState => {
-  const next = { ...filters };
-  next[key] = (next[key] ?? []).filter(item => item !== value);
-  if (!next[key]?.length) {
-    delete next[key];
-  }
-  return next;
-};
+  andFilters: string[],
+  templates: Template[]
+) =>
+  urlFilterPatch(
+    pruneLibraryFilters({
+      filters,
+      andFilters,
+      templates,
+      typeIds: filters.type ?? [],
+    })
+  );
 
-const translatedText = (text: string, context?: string) =>
-  context ? <Translate context={context}>{text}</Translate> : <Translate>{text}</Translate>;
-
-const chipLabel = (chip: {
-  key: string;
-  value: string;
+const appliedFilterPatch = (input: {
+  filters: LibraryFiltersState;
+  andFilters: string[];
   templates: Template[];
   aggregations: LibraryAggregations;
-  thesauri: ClientThesaurus[];
-}): ReactNode => {
-  const parts = resolveFilterChipParts(
-    chip.key,
-    chip.value,
-    chip.templates,
-    chip.aggregations,
-    chip.thesauri
+}) => {
+  const scoped = prunedFilterPatch(input.filters, input.andFilters, input.templates);
+  return urlFilterPatch(
+    pruneUnavailableFilters({
+      filters: scoped.filters,
+      andFilters: scoped.andFilters ?? [],
+      templates: input.templates,
+      aggregations: input.aggregations,
+    })
   );
-  return (
-    <>
-      {translatedText(parts.propertyLabel, parts.propertyContext)}
-      {': '}
-      {parts.translateValue
-        ? translatedText(parts.valueLabel, parts.valueContext)
-        : parts.valueLabel}
-    </>
-  );
+};
+
+const useAppliedLibraryFilters = (
+  source: {
+    urlState: { filters: LibraryFiltersState; andFilters: string[] };
+    templates: Template[];
+    aggregations: LibraryAggregations;
+  },
+  updateUrl: (patch: { filters: LibraryFiltersState; andFilters: string[] | null }) => void
+) => {
+  const { urlState, templates, aggregations } = source;
+  const patch = templates.length
+    ? appliedFilterPatch({
+        filters: urlState.filters,
+        andFilters: urlState.andFilters,
+        templates,
+        aggregations,
+      })
+    : undefined;
+
+  useEffect(() => {
+    if (!patch || sameLibraryFilterCriteria(urlState, patch)) {
+      return;
+    }
+    updateUrl(patch);
+  }, [patch, updateUrl, urlState]);
 };
 
 /** Owns library search state (URL + selection) and the workspace chrome.
@@ -123,34 +148,15 @@ const LibraryController = () => {
     commitNow: commitSearchNow,
   } = useLibrarySearchInput(urlState.search, updateUrl);
 
-  const entityBasePath = getEntityViewerV2BasePath(isEntityViewerV2Enabled(settings.features));
+  useAppliedLibraryFilters({ urlState, templates, aggregations: data.aggregations }, updateUrl);
 
-  const chips = useMemo((): Chip[] => {
-    const items: Chip[] = [];
-    Object.entries(urlState.filters).forEach(([key, values]) => {
-      values.forEach(value => {
-        items.push({
-          key: `${key}:${value}`,
-          label: chipLabel({
-            key,
-            value,
-            templates,
-            aggregations: data.aggregations,
-            thesauri,
-          }),
-          color:
-            key === 'type' ? templates.find(template => template._id === value)?.color : undefined,
-          onRemove: () => {
-            updateUrl({
-              filters: removeFilterValue(urlState.filters, key, value),
-              page: null,
-            });
-          },
-        });
-      });
-    });
-    return items;
-  }, [data.aggregations, templates, thesauri, updateUrl, urlState.filters]);
+  const chips = useLibraryChips({
+    urlState,
+    aggregations: data.aggregations,
+    templates,
+    thesauri,
+    updateUrl,
+  });
 
   return (
     <LibraryView
@@ -176,21 +182,41 @@ const LibraryController = () => {
       }}
       filters={urlState.filters}
       andFilters={urlState.andFilters}
-      onFiltersChange={filters => {
+      permissionFilters={urlState.permissionFilters}
+      permissionsAnd={urlState.permissionsAnd}
+      onPermissionFiltersChange={permissionFilters => {
         updateUrl({
-          filters,
-          ...(Object.keys(filters).length === 0 ? { andFilters: null } : {}),
+          permissionFilters: permissionFilters.length ? permissionFilters : null,
           page: null,
         });
       }}
+      onPermissionsAndChange={and => {
+        updateUrl({ permissionsAnd: and ? true : null, page: null });
+      }}
+      onClearFilters={() => {
+        updateUrl({
+          filters: null,
+          andFilters: null,
+          permissionFilters: null,
+          permissionsAnd: null,
+          page: null,
+        });
+      }}
+      onFiltersChange={filters => {
+        updateUrl(libraryFiltersPatch(filters, urlState.andFilters, templates));
+      }}
       onAndFiltersChange={andFilters => {
-        updateUrl({ andFilters: andFilters.length ? andFilters : null, page: null });
+        updateUrl(
+          templates.length
+            ? libraryFiltersPatch(urlState.filters, andFilters, templates)
+            : { andFilters: andFilters.length ? andFilters : null, page: null }
+        );
       }}
       chips={chips}
       selectedIds={selectedIds}
       onSelectedIdsChange={setSelectedIds}
       onClosePreview={onClosePreview}
-      entityBasePath={entityBasePath}
+      entityBasePath={getEntityViewerV2BasePath(isEntityViewerV2Enabled(settings.features))}
       page={urlState.page}
       limit={urlState.limit}
       onPageChange={page => {

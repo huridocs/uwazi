@@ -237,6 +237,7 @@ Click to fill,Click para completar
 Click to select an image,Click para seleccionar una imagen
 Click to select audio or video,Click para seleccionar audio o video
 Click to select files,Click para seleccionar archivos
+Click underlined text to translate it.,Haz clic en el texto subrayado para traducirlo.
 Close,Cerrar
 Close filters,Cerrar filtros
 Close modal,Cerrar ventana
@@ -789,6 +790,7 @@ List renders as a table. Use the options below to filter empty or zero values.,L
 Live (always up to date),En vivo (siempre actualizado)
 Live preview,Vista previa en directo
 Live translate,Traducción en vivo
+Live translate is on.,La traducción en vivo está activada.
 Load,Cargar
 Load example,Cargar ejemplo
 Load more,Ver más
@@ -1249,6 +1251,7 @@ Resize panels,Cambiar el tamaño de los paneles
 Restore,Restaurar
 Restore previous version,Restaurar la versión anterior
 Restricted,Restringido
+Restricted: only people it is shared with can see it,Restringido: solo las personas con las que se ha compartido pueden verlo
 Results,Resultados
 Results layout,Disposición de resultados
 Results show the passages behind each hit.,Los resultados muestran los pasajes de cada coincidencia.
@@ -1634,6 +1637,7 @@ Translations saved,Traducciones guardadas
 Tree,Árbol
 Try a different search or clear filters.,Prueba a realizar otra búsqueda o borra los filtros.
 Turn off inline translation,Desactivar la traducción en línea
+Turn off live translate,Desactivar la traducción en vivo
 "Two categorical dimensions enable stacked bar charts (e.g. country with sex
               breakdown).","Dos dimensiones categóricas permiten crear gráficos de barras apiladas (por ejemplo, por país y
 desglose por sexo)."
@@ -1796,3 +1800,5 @@ Zoom in,Aumentar zoom
 Zoom in library view,Aumentar zoom en la colección
 Zoom out,Reducir zoom
 Zoom out library view,Reducir zoom en la colección
+Always,Siempre
+Anyone can view a published entity,Cualquiera puede ver una entidad publicada

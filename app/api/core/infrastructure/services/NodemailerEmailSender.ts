@@ -13,14 +13,32 @@ const DEFAULT_TRANSPORTER_OPTIONS = {
   },
 };
 
+type TransporterConfig = string | typeof DEFAULT_TRANSPORTER_OPTIONS;
+
+function resolveMailerConfig(
+  tenantConfig: string | undefined,
+  envConfig: string | undefined
+): TransporterConfig {
+  if (tenantConfig) {
+    return tenantConfig;
+  }
+  if (envConfig) {
+    return envConfig;
+  }
+  return DEFAULT_TRANSPORTER_OPTIONS;
+}
+
 class NodemailerEmailSender implements EmailSender {
   private static transporter: Transporter | null = null;
 
   private static configFingerprint: string | null = null;
 
-  constructor(private settingsDS: SettingsDataSource) {}
+  constructor(
+    private settingsDS: SettingsDataSource,
+    private envMailerConfig: string | undefined = config.mail.mailerConfig
+  ) {}
 
-  static createTransporter(cfg = DEFAULT_TRANSPORTER_OPTIONS) {
+  static createTransporter(cfg: TransporterConfig = DEFAULT_TRANSPORTER_OPTIONS) {
     const configFingerprint = JSON.stringify(cfg);
 
     if (
@@ -37,7 +55,9 @@ class NodemailerEmailSender implements EmailSender {
   async send(message: EmailMessage): Promise<void> {
     const settings = await this.settingsDS.get();
 
-    const transporter = NodemailerEmailSender.createTransporter(settings.mailerConfig as any);
+    const transporter = NodemailerEmailSender.createTransporter(
+      resolveMailerConfig(settings.mailerConfig, this.envMailerConfig)
+    );
 
     const senderEmail = settings.senderEmail || config.mail.defaultSenderEmail;
     const siteName = settings.site_name || config.mail.defaultSiteName;
@@ -55,4 +75,4 @@ class NodemailerEmailSender implements EmailSender {
   }
 }
 
-export { NodemailerEmailSender };
+export { NodemailerEmailSender, resolveMailerConfig };

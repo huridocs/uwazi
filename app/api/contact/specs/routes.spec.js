@@ -2,7 +2,7 @@ import request from 'supertest';
 import { setUpApp } from '#api/utils/testingRoutes.js';
 import { testingEnvironment } from '#api/utils/testingEnvironment.js';
 import contactRoutes from '../routes.js';
-import contact from '../contact.js';
+import { SendContactMessageFactory } from '../SendContactMessageFactory.js';
 
 jest.mock('../../utils/languageMiddleware.ts', () => (_req, _res, next) => {
   next();
@@ -33,14 +33,17 @@ describe('contact', () => {
     });
 
     it('should send an email', async () => {
-      jest.spyOn(contact, 'sendMessage').mockImplementation(async () => Promise.resolve());
+      const execute = jest.fn().mockResolvedValue(undefined);
+      jest.spyOn(SendContactMessageFactory, 'default').mockReturnValue({ execute });
       const response = await request(app).post('/api/contact').send(body);
       expect(response.text).toContain('ok');
-      expect(contact.sendMessage).toHaveBeenCalledWith(body);
+      expect(execute).toHaveBeenCalledWith(body);
     });
 
     it('should next with error if sending email failed', async () => {
-      jest.spyOn(contact, 'sendMessage').mockImplementation(async () => Promise.reject());
+      jest.spyOn(SendContactMessageFactory, 'default').mockReturnValue({
+        execute: jest.fn().mockRejectedValue(new Error('sending failed')),
+      });
       const response = await request(app).post('/api/contact').send(body);
       expect(response.status).not.toBe(200);
     });
