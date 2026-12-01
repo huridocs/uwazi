@@ -1,0 +1,151 @@
+import { ApplicationError, ExternalServiceError, ValidationError } from '#errors';
+import { ErrorResponse } from '../ErrorResponse.js';
+import { HttpErrorStatus } from '../HttpErrorStatus.js';
+
+class UsernameExists extends ApplicationError<{ username: string }> {
+  constructor(username: string) {
+    super({
+      code: 'user.duplicated_user',
+      template: 'The username "{username}" already exists',
+      params: { username },
+    });
+  }
+}
+
+const requestId = 'abc123';
+
+describe('ErrorResponse', () => {
+  describe('ApplicationError', () => {
+    it('should answer 400 with the legacy fields and the problem details', () => {
+      const response = ErrorResponse.for(new UsernameExists('joao'), requestId);
+
+      expect(response).toEqual({
+        status: 400,
+        headers: {},
+        logLevel: 'debug',
+        body: {
+          error: 'The username "joao" already exists',
+          prettyMessage: 'The username "joao" already exists',
+          requestId,
+          type: 'user.duplicated_user',
+          status: 400,
+          detail: 'The username "joao" already exists',
+          template: 'The username "{username}" already exists',
+          params: { username: 'joao' },
+        },
+      });
+    });
+
+    it('should answer the status the endpoint assigned', () => {
+      const error = new UsernameExists('joao');
+      HttpErrorStatus.assign(error, 409);
+
+      const response = ErrorResponse.for(error, requestId);
+
+      expect(response?.status).toBe(409);
+      expect(response?.body.status).toBe(409);
+    });
+  });
+
+  describe('ValidationError', () => {
+    const error = new ValidationError([
+      {
+        pointer: '/body/date',
+        code: 'invalid_date',
+        template: 'must be a date ({format})',
+        params: { format: 'YYYY-MM-DD' },
+      },
+      { pointer: '', code: 'required', template: "must have required property 'title'" },
+    ]);
+
+    it('should answer 422 with every field in the legacy and the new shape', () => {
+      const response = ErrorResponse.for(error, requestId);
+
+      expect(response).toEqual({
+        status: 422,
+        headers: {},
+        logLevel: 'debug',
+        body: {
+          error: 'validation failed',
+          prettyMessage:
+            "validation failed\n/body/date: must be a date (YYYY-MM-DD)\nmust have required property 'title'",
+          validations: [
+            {
+              instancePath: '/body/date',
+              message: 'must be a date (YYYY-MM-DD)',
+              keyword: 'invalid_date',
+            },
+            {
+              instancePath: '',
+              message: "must have required property 'title'",
+              keyword: 'required',
+            },
+          ],
+          requestId,
+          type: 'validation_error',
+          status: 422,
+          detail: 'validation failed',
+          errors: [
+            {
+              pointer: '/body/date',
+              code: 'invalid_date',
+              template: 'must be a date ({format})',
+              params: { format: 'YYYY-MM-DD' },
+              message: 'must be a date (YYYY-MM-DD)',
+            },
+            {
+              pointer: '',
+              code: 'required',
+              template: "must have required property 'title'",
+              message: "must have required property 'title'",
+            },
+          ],
+        },
+      });
+    });
+  });
+
+  describe('ExternalServiceError', () => {
+    it('should answer 503 without naming the service, logged as a warning', () => {
+      const response = ErrorResponse.for(
+        new ExternalServiceError('segmentation', { cause: new Error('ECONNREFUSED') }),
+        requestId
+      );
+
+      expect(response).toEqual({
+        status: 503,
+        headers: {},
+        logLevel: 'warning',
+        body: {
+          error: 'A dependent service is unavailable',
+          prettyMessage: 'A dependent service is unavailable',
+          requestId,
+          type: 'service_unavailable',
+          status: 503,
+          detail: 'A dependent service is unavailable',
+          retryable: true,
+        },
+      });
+    });
+
+    it('should tell the client when to retry, in whole seconds', () => {
+      const response = ErrorResponse.for(
+        new ExternalServiceError('s3', { cause: new Error('SlowDown'), retryAfterMs: 1500 }),
+        requestId
+      );
+
+      expect(response?.headers).toEqual({ 'Retry-After': '2' });
+    });
+  });
+
+  it('should leave any other error to the legacy handler', () => {
+    expect(ErrorResponse.for(new Error('boom'), requestId)).toBeUndefined();
+    expect(ErrorResponse.for({ message: 'legacy', code: 404 }, requestId)).toBeUndefined();
+  });
+
+  it('should omit the request id when there is none', () => {
+    const response = ErrorResponse.for(new UsernameExists('joao'));
+
+    expect(response?.body).not.toHaveProperty('requestId');
+  });
+});
