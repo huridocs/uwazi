@@ -1,4 +1,3 @@
-import 'isomorphic-fetch';
 import request from 'supertest';
 
 import routes from '#api/entities/routes.js';

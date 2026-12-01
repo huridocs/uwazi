@@ -1,5 +1,5 @@
 /**
- * @jest-environment jsdom
+ * @jest-environment ./jestJsdomWithFetchEnvironment.cjs
  */
 import type { LoaderFunctionArgs } from 'react-router';
 import * as files from '#V2/api/files/index.js';

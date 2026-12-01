@@ -1,5 +1,5 @@
 /**
- * @jest-environment jsdom
+ * @jest-environment ./jestJsdomWithFetchEnvironment.cjs
  */
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import * as reactRouter from 'react-router';

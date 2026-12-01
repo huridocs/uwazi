@@ -1,4 +1,4 @@
-/** @jest-environment jsdom */
+/** @jest-environment ./jestJsdomWithFetchEnvironment.cjs */
 import React from 'react';
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import type { EntityFileRow, FileKind } from '../types.js';

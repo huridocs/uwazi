@@ -1,4 +1,3 @@
-import 'isomorphic-fetch';
 import type { Request } from 'express';
 import request from 'supertest';
 

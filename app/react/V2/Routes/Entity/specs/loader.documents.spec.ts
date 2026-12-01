@@ -1,5 +1,5 @@
 /**
- * @jest-environment jsdom
+ * @jest-environment ./jestJsdomWithFetchEnvironment.cjs
  */
 import type { LoaderFunctionArgs } from 'react-router';
 import { ApiError } from '#shared/apiClient/index.js';

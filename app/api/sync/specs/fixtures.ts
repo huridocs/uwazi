@@ -832,7 +832,7 @@ const host1Fixtures: DBFixture = {
       languages: [{ key: 'en', default: true, label: 'en' }],
       sync: [
         {
-          url: 'http://localhost:6667',
+          url: 'http://localhost:6670',
           name: 'target1',
           active: true,
           username: 'user',
@@ -852,7 +852,7 @@ const host1Fixtures: DBFixture = {
           },
         },
         {
-          url: 'http://localhost:6668',
+          url: 'http://localhost:6671',
           name: 'target2',
           active: true,
           username: 'user2',
@@ -894,7 +894,7 @@ const host2Fixtures: DBFixture = {
       languages: [{ key: 'es', default: true, label: 'es' }],
       sync: [
         {
-          url: 'http://localhost:6668',
+          url: 'http://localhost:6671',
           name: 'target2',
           active: true,
           username: 'user2',
@@ -933,7 +933,7 @@ const orderedHostFixtures: DBFixture = {
       languages: [{ key: 'en' as 'en', default: true, label: 'en' }],
       sync: [
         {
-          url: 'http://localhost:6667',
+          url: 'http://localhost:6670',
           name: 'target1',
           active: true,
           username: 'user',

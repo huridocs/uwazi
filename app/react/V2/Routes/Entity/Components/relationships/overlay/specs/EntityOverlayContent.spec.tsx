@@ -1,4 +1,4 @@
-/** @jest-environment jsdom */
+/** @jest-environment ./jestJsdomWithFetchEnvironment.cjs */
 /* eslint-disable react/no-multi-comp, class-methods-use-this */
 import React from 'react';
 import { render, screen } from '@testing-library/react';
