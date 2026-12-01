@@ -11,6 +11,10 @@ type ProblemFieldError = {
   params?: ProblemParams;
   /** `template` with `params` filled in; the fallback when there is no translation. */
   message: string;
+  /** @deprecated legacy name of `pointer`, kept while API clients migrate. */
+  instancePath?: string;
+  /** @deprecated legacy name of `code`, kept while API clients migrate. */
+  keyword?: string;
 };
 
 /**

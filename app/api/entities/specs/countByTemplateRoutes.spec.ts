@@ -27,7 +27,12 @@ describe('GET /api/entities/count_by_template', () => {
       .query({ templateId: 'x' });
 
     expect(response.status).toBe(400);
-    expect(response.body).toEqual(expect.objectContaining({ prettyMessage: 'validation failed' }));
+    expect(response.body).toEqual(
+      expect.objectContaining({
+        error: 'validation failed',
+        prettyMessage: expect.stringMatching(/^validation failed\n.+/),
+      })
+    );
   });
 
   it('returns 0 when the template id is well formed and unknown', async () => {

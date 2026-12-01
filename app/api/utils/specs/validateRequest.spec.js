@@ -1,3 +1,5 @@
+import { ValidationError } from '#errors';
+import { HttpErrorStatus } from '#api/core/infrastructure/express/errors/HttpErrorStatus.js';
 import middleware from '../validateRequest.js';
 
 describe('validateRequest', () => {
@@ -61,14 +63,31 @@ describe('validateRequest', () => {
 
     req.body = { prop1: 55, prop2: 'must be number' };
     await middleware(schema)(req, res, next);
-    const expected = expect.objectContaining({
-      message: 'validation failed',
-      errors: [
-        expect.objectContaining({ message: 'must be string' }),
-        expect.objectContaining({ message: 'must be number' }),
-      ],
-      code: 400,
-    });
-    expect(next.mock.calls[0]).toEqual([expected]);
+    const [error] = next.mock.calls[0];
+
+    expect(error).toBeInstanceOf(ValidationError);
+    expect(error.errors).toEqual([
+      {
+        pointer: '/body/prop1',
+        code: 'type',
+        template: 'must be string',
+        message: 'must be string',
+      },
+      {
+        pointer: '/body/prop2',
+        code: 'type',
+        template: 'must be number',
+        message: 'must be number',
+      },
+    ]);
+  });
+
+  it('should keep answering a malformed request with 400', async () => {
+    const schema = { type: 'object', required: ['body'] };
+
+    await middleware(schema)({}, res, next);
+    const [error] = next.mock.calls[0];
+
+    expect(HttpErrorStatus.of(error)).toBe(400);
   });
 });

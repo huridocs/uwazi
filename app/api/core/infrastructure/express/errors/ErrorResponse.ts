@@ -75,7 +75,11 @@ class ErrorResponse {
         type: 'validation_error',
         status,
         detail: error.message,
-        errors: error.errors,
+        errors: error.errors.map(fieldError => ({
+          ...fieldError,
+          instancePath: fieldError.pointer,
+          keyword: fieldError.code,
+        })),
       },
       headers: {},
       logLevel: 'debug',

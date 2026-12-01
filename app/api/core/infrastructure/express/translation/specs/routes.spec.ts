@@ -118,7 +118,10 @@ describe('core translations by-item routes', () => {
           .send({ invalidKey: 'value' });
         expect(response.status).toBe(400);
         expect(response.body).toEqual(
-          expect.objectContaining({ prettyMessage: 'validation failed' })
+          expect.objectContaining({
+            error: 'validation failed',
+            prettyMessage: expect.stringMatching(/^validation failed\n.+/),
+          })
         );
       });
     });

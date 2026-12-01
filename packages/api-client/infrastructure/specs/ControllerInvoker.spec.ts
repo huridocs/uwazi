@@ -13,6 +13,7 @@ import { UserRole } from '#shared/types/userSchema.js';
 import { ServerApiError } from '../../application/ServerApiError.js';
 import { ControllerInvoker } from '../ControllerInvoker.js';
 import { UnsupportedInSsrClientError } from '../UnsupportedInSsrClientError.js';
+import { ValidationError as RequestValidationError } from '#errors';
 
 const fixedDate = new Date('2026-01-02T03:04:05.000Z');
 const fixedId = new ObjectId();
@@ -219,7 +220,7 @@ describe('ControllerInvoker', () => {
     );
 
     expect(error).not.toBeInstanceOf(ServerApiError);
-    expect(error).toMatchObject({ code: 400 });
+    expect(error).toBeInstanceOf(RequestValidationError);
   });
 
   it('should let a thrown domain validation error propagate as the controller threw it', async () => {
