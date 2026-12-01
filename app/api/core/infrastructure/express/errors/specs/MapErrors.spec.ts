@@ -52,12 +52,12 @@ const routes = (app: Application) => {
   );
 };
 
+const app = setUpApp(routes);
+
 const throwing = async (error: Error) => {
   errorToThrow = error;
   return request(app).get('/decorated');
 };
-
-const app = setUpApp(routes);
 
 describe('mapping contract errors to statuses at the endpoint', () => {
   beforeAll(async () => {
