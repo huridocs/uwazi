@@ -30,6 +30,7 @@
     "#usage": "./packages/usage/index.js",
     "#usage/composition": "./packages/usage/composition.js",
     "#templates": "./packages/templates/index.js",
+    "#errors": "./packages/errors/index.js",
     "#api-client": "./packages/api-client/index.js",
     "#api-client/server": {
       "browser": "./packages/api-client/server.browser.js",

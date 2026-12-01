@@ -1,0 +1,40 @@
+import { ValidationError } from '#errors';
+
+describe('ValidationError', () => {
+  it('should build each field error message from its template and params', () => {
+    const error = new ValidationError([
+      {
+        pointer: '/metadata/date',
+        code: 'invalid_date',
+        template: 'must be a date ({format})',
+        params: { format: 'YYYY-MM-DD' },
+      },
+      { pointer: '/title', code: 'required', template: 'is required' },
+    ]);
+
+    expect(error.errors).toEqual([
+      {
+        pointer: '/metadata/date',
+        code: 'invalid_date',
+        template: 'must be a date ({format})',
+        params: { format: 'YYYY-MM-DD' },
+        message: 'must be a date (YYYY-MM-DD)',
+      },
+      { pointer: '/title', code: 'required', template: 'is required', message: 'is required' },
+    ]);
+  });
+
+  it('should keep the message the legacy request validation used', () => {
+    const error = new ValidationError([]);
+
+    expect(error.message).toBe('validation failed');
+    expect(error.name).toBe('ValidationError');
+    expect(error).toBeInstanceOf(ValidationError);
+  });
+
+  it('should keep the cause', () => {
+    const cause = new Error('ajv');
+
+    expect(new ValidationError([], { cause }).cause).toBe(cause);
+  });
+});
