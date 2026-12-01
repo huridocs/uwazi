@@ -115,15 +115,7 @@ class RemotePdfSegmenter implements PdfSegmenter {
     if (!response.body) {
       throw new MalformedSegmentationResult('the xml response has no body');
     }
-    return RemotePdfSegmenter.asReadable(response.body);
-  }
-
-  /**
-   * Processes run with `--no-experimental-fetch`, so `fetch` is a polyfill whose body is already a
-   * Node stream; native fetch hands out a web stream instead.
-   */
-  private static asReadable(body: unknown): Readable {
-    return body instanceof Readable ? body : Readable.fromWeb(body as ReadableStream);
+    return Readable.fromWeb(response.body as ReadableStream);
   }
 }
 

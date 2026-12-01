@@ -1,4 +1,4 @@
-/** @jest-environment jsdom */
+/** @jest-environment ./jestJsdomWithFetchEnvironment.cjs */
 /* eslint-disable max-lines, max-statements */
 import React from 'react';
 import { render, screen, fireEvent, waitFor, within } from '@testing-library/react';

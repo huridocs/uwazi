@@ -27,7 +27,7 @@ in the module's own page:
 | Development (repo root)   | `yarn uwazi <group> <command> …`              | Runs the TypeScript source through `tsx` (~1.5 s)  |
 | Production (from `prod/`) | `./apps/cli/bin/uwazi.js <group> <command> …` | Compiled JS, no yarn: the fast path for automation |
 
-The binary is executable and starts with `#!/usr/bin/env -S node --no-experimental-fetch`, so
+The binary is executable and starts with `#!/usr/bin/env node`, so
 it runs without typing `node`. That only works on the build: in the source tree it imports
 TypeScript, which plain `node` cannot load — use `yarn uwazi` there.
 

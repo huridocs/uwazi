@@ -1,4 +1,4 @@
-/** @jest-environment jsdom */
+/** @jest-environment ./jestJsdomWithFetchEnvironment.cjs */
 import { act, fireEvent, screen, waitFor } from '@testing-library/react';
 import { ApiError } from '#shared/apiClient/index.js';
 import type { Entity } from '#V2/api/entities/types.js';

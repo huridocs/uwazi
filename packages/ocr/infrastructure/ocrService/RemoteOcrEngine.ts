@@ -74,7 +74,7 @@ class RemoteOcrEngine implements OcrEngine {
       throw new MalformedOcrResult('the result response has no body');
     }
     return {
-      pdf: RemoteOcrEngine.asReadable(response.body),
+      pdf: Readable.fromWeb(response.body as ReadableStream),
       mimetype: response.headers.get('Content-Type') ?? 'application/pdf',
     };
   }
@@ -110,14 +110,6 @@ class RemoteOcrEngine implements OcrEngine {
       throw new MalformedOcrResult('an outcome handle this engine did not produce');
     }
     return parsed.data;
-  }
-
-  /**
-   * Processes run with `--no-experimental-fetch`, so `fetch` is a polyfill whose body is already a
-   * Node stream; native fetch hands out a web stream instead.
-   */
-  private static asReadable(body: unknown): Readable {
-    return body instanceof Readable ? body : Readable.fromWeb(body as ReadableStream);
   }
 }
 

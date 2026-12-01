@@ -1,4 +1,4 @@
-/** @jest-environment jsdom */
+/** @jest-environment ./jestJsdomWithFetchEnvironment.cjs */
 import React, { useEffect } from 'react';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import type { Entity } from '#V2/api/entities/types.js';

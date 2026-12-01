@@ -1,4 +1,4 @@
-/** @jest-environment jsdom */
+/** @jest-environment ./jestJsdomWithFetchEnvironment.cjs */
 /* eslint-disable max-statements */
 import { act, fireEvent, screen, waitFor } from '@testing-library/react';
 import { ApiError } from '#shared/apiClient/index.js';

@@ -1,4 +1,4 @@
-/** @jest-environment jsdom */
+/** @jest-environment ./jestJsdomWithFetchEnvironment.cjs */
 import type { EntityFileRow } from '../../../Components/Files/types.js';
 import { downloadRows, downloadRowsAsZip, fileDownloadUrl } from '../FileDownloadButton.js';
 

@@ -1,5 +1,5 @@
 /**
- * @jest-environment jsdom
+ * @jest-environment ./jestJsdomWithFetchEnvironment.cjs
  */
 import { screen, waitFor } from '@testing-library/react';
 import { templatesAtom } from '#V2/atoms/index.js';

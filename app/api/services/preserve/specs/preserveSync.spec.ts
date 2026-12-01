@@ -24,6 +24,9 @@ import { preserveSync } from '../preserveSync.js';
 import { preserveSyncModel } from '../preserveSyncModel.js';
 import { anotherTemplateId, fixtures, templateId, thesauri1Id, user } from './fixtures.js';
 
+// fetch-mock defaults to node-fetch responses; the runtime fetch is native, with web-stream bodies.
+backend.config.Response = Response;
+
 const getEntitiesWithFiles = async () => {
   const entities = await testingEnvironment.db.getAllFrom('entities');
   const files = await testingEnvironment.db.getAllFrom('files');

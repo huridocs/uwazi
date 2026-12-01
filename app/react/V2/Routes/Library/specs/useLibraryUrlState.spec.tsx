@@ -1,8 +1,7 @@
 /**
- * @jest-environment jsdom
+ * @jest-environment ./jestJsdomWithFetchEnvironment.cjs
  */
 import React from 'react';
-import 'isomorphic-fetch';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { createBrowserRouter, RouterProvider } from 'react-router';
 import { NuqsAdapter } from 'nuqs/adapters/react-router/v7';

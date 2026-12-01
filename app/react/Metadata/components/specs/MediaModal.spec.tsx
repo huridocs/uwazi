@@ -1,5 +1,5 @@
 /**
- * @jest-environment jsdom
+ * @jest-environment ./jestJsdomWithFetchEnvironment.cjs
  */
 import { ReactWrapper } from 'enzyme';
 import ReactModal from 'react-modal';
