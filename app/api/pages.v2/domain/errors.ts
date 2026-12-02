@@ -1,57 +1,84 @@
-import { DomainError } from '#api/core/domain/error/DomainError.js';
+import { ApplicationError } from '#errors';
 
-export class PageNotFoundError extends DomainError {
+export class PageNotFoundError extends ApplicationError<{ sharedId: string }> {
   constructor(sharedId: string) {
-    super(`Page with sharedId "${sharedId}" was not found`, 'page.page_not_found');
+    super({
+      code: 'page.page_not_found',
+      template: 'Page with sharedId "{sharedId}" was not found',
+      params: { sharedId },
+    });
   }
 }
 
-export class PageReleaseNotFoundError extends DomainError {
+export class PageReleaseNotFoundError extends ApplicationError<{
+  version: number;
+  pageId: string;
+}> {
   constructor(pageId: string, version: number) {
-    super(
-      `Release version ${version} for page "${pageId}" was not found`,
-      'page.release_not_found'
-    );
+    super({
+      code: 'page.release_not_found',
+      template: 'Release version {version} for page "{pageId}" was not found',
+      params: { version, pageId },
+    });
   }
 }
 
-export class InvalidPageReleaseError extends DomainError {
-  constructor(message: string) {
-    super(message, 'page.invalid_release');
+export class InvalidPageReleaseError extends ApplicationError {
+  constructor({ template }: { template: string }) {
+    super({ code: 'page.invalid_release', template });
+  }
+
+  static withoutMessage() {
+    return new InvalidPageReleaseError({ template: 'Release message is required' });
+  }
+
+  static withoutSharedId() {
+    return new InvalidPageReleaseError({ template: 'Page must have a sharedId to publish' });
   }
 }
 
-export class PageLocaleNotFoundError extends DomainError {
+export class PageLocaleNotFoundError extends ApplicationError<{ language: string }> {
   constructor(language: string) {
-    super(`Locale "${language}" was not found on this page`, 'page.locale_not_found');
+    super({
+      code: 'page.locale_not_found',
+      template: 'Locale "{language}" was not found on this page',
+      params: { language },
+    });
   }
 }
 
-export class CannotRemoveLastLocaleError extends DomainError {
+export class CannotRemoveLastLocaleError extends ApplicationError {
   constructor() {
-    super('Cannot remove the last locale from a page', 'page.cannot_remove_last_locale');
+    super({
+      code: 'page.cannot_remove_last_locale',
+      template: 'Cannot remove the last locale from a page',
+    });
   }
 }
 
-export class UnknownPageLanguageKeysError extends DomainError {
+export class UnknownPageLanguageKeysError extends ApplicationError<{ keys: string }> {
   constructor(keys: string[]) {
-    super(`Unknown language keys: ${keys.join(', ')}`, 'page.unknown_language_keys');
+    super({
+      code: 'page.unknown_language_keys',
+      template: 'Unknown language keys: {keys}',
+      params: { keys: keys.join(', ') },
+    });
   }
 }
 
-export class PageUnauthorizedError extends DomainError {
+export class PageUnauthorizedError extends ApplicationError {
   constructor() {
-    super('Unauthorized', 'page.unauthorized');
+    super({ code: 'page.unauthorized', template: 'Unauthorized' });
   }
 }
 
-export class PageInUseByTemplatesError extends DomainError {
+export class PageInUseByTemplatesError extends ApplicationError<{ templateNames: string }> {
   constructor(templateNames: string[]) {
-    super(
-      `This page is in use by the following templates: ${templateNames.join(
-        ', '
-      )}. Remove the page from the templates before trying again.`,
-      'page.in_use_by_templates'
-    );
+    super({
+      code: 'page.in_use_by_templates',
+      template:
+        'This page is in use by the following templates: {templateNames}. Remove the page from the templates before trying again.',
+      params: { templateNames: templateNames.join(', ') },
+    });
   }
 }

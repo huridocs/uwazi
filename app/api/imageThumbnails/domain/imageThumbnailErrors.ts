@@ -1,15 +1,23 @@
 /* eslint-disable max-classes-per-file */
-import { DomainError } from '#api/core/domain/error/DomainError.js';
+import { ApplicationError } from '#errors';
 
-class ImageThumbnailRejected extends DomainError {
+class ImageThumbnailRejected extends ApplicationError {
   constructor(cause: Error) {
-    super('Cannot create an image thumbnail.', 'file.image_thumbnail_rejected', cause);
+    super({
+      code: 'file.image_thumbnail_rejected',
+      template: 'Cannot create an image thumbnail.',
+      cause,
+    });
   }
 }
 
-class ImageThumbnailUnavailable extends DomainError {
+class ImageThumbnailUnavailable extends ApplicationError {
   constructor(cause: Error) {
-    super('Image thumbnail library is not available.', 'file.image_thumbnail_unavailable', cause);
+    super({
+      code: 'file.image_thumbnail_unavailable',
+      template: 'Image thumbnail library is not available.',
+      cause,
+    });
   }
 }
 

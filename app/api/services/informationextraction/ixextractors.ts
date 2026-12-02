@@ -1,3 +1,4 @@
+import { ApplicationError } from '#errors';
 import { ObjectId } from 'mongodb';
 
 import { Suggestions } from '#api/suggestions/suggestions.js';
@@ -10,7 +11,6 @@ import {
 } from '#api/suggestions/blankSuggestions.js';
 import { Subset } from '#shared/tsUtils.js';
 import { ObjectIdSchema, PropertyTypeSchema } from '#shared/types/commonTypes.js';
-import { DomainError } from '#api/core/domain/error/DomainError.js';
 import { IXExtractorsDAOFactory } from './infrastructure/IXExtractorsDAOFactory.js';
 import { IXErrorCode, IXValidationError } from './IXValidationError.js';
 import { ExtractorNotFound, ModelNotReadyError } from './errors.js';
@@ -156,9 +156,9 @@ const handleTemplateUpdate = async (
   }
 };
 
-class MissingExtractorError extends DomainError {
+class MissingExtractorError extends ApplicationError {
   constructor() {
-    super('Missing extractor.', 'MissingExtractorError');
+    super({ code: 'MissingExtractorError', template: 'Missing extractor.' });
   }
 }
 
