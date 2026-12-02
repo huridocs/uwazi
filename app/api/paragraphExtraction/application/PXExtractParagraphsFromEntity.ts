@@ -21,6 +21,7 @@ import { PXExtractionKey } from '../domain/PXExtractionKey.js';
 import { PXExtractionService } from '../domain/PXExtractionService.js';
 import { PXExtractorsDataSource } from '../domain/PXExtractorDataSource.js';
 import { PXErrorCode, PXValidationError } from '../domain/PXValidationError.js';
+import { PXMaterialsNotReady } from '../domain/PXMaterialsNotReady.js';
 
 type PXExtractParagraphsFromEntityInput = {
   userId: string;
@@ -207,11 +208,10 @@ export class PXExtractParagraphsFromEntity extends AbstractUseCase<
     );
 
     if (!uniqueByLanguage.length) {
-      throw new PXValidationError({
-        code: PXErrorCode.DOCUMENTS_NOT_FOUND,
-        template: 'There is no valid Documents for the Entity {title}',
-        params: { title: entity.getTitle(defaultLanguage) },
-      });
+      throw new PXMaterialsNotReady(
+        PXErrorCode.DOCUMENTS_NOT_FOUND,
+        `There is no valid Documents for the Entity ${entity.getTitle(defaultLanguage)}`
+      );
     }
 
     return uniqueByLanguage;
@@ -227,11 +227,10 @@ export class PXExtractParagraphsFromEntity extends AbstractUseCase<
     );
 
     if (segmentations.length !== documents.length) {
-      throw new PXValidationError({
-        code: PXErrorCode.SEGMENTATIONS_UNAVAILABLE,
-        template: 'There are some Documents without Segmentations for the Entity "{title}"',
-        params: { title: entity.getTitle(defaultLanguage!) },
-      });
+      throw new PXMaterialsNotReady(
+        PXErrorCode.SEGMENTATIONS_UNAVAILABLE,
+        `There are some Documents without Segmentations for the Entity "${entity.getTitle(defaultLanguage!)}"`
+      );
     }
 
     return segmentations;

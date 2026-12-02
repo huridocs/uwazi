@@ -1,4 +1,5 @@
 /* eslint-disable max-statements */
+import { ApplicationError } from '#errors';
 import { NonRetryableJobError } from '#api/core/libs/queue/infrastructure/errors.js';
 import { ObjectId } from 'mongodb';
 
@@ -450,6 +451,7 @@ describe('PXExtractParagraphsFromEntity', () => {
       });
 
       await expect(promise).rejects.not.toBeInstanceOf(NonRetryableJobError);
+      await expect(promise).rejects.not.toBeInstanceOf(ApplicationError);
       await expect(promise).rejects.toMatchObject({
         code: PXErrorCode.SEGMENTATIONS_UNAVAILABLE,
       });
@@ -473,6 +475,7 @@ describe('PXExtractParagraphsFromEntity', () => {
       });
 
       await expect(promise).rejects.not.toBeInstanceOf(NonRetryableJobError);
+      await expect(promise).rejects.not.toBeInstanceOf(ApplicationError);
       await expect(promise).rejects.toMatchObject({
         code: PXErrorCode.DOCUMENTS_NOT_FOUND,
       });
