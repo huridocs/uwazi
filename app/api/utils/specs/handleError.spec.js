@@ -8,6 +8,7 @@ import { config } from '#api/config.js';
 import { legacyLogger } from '#api/log/index.js';
 import { createError } from '#api/utils/index.js';
 import { OperationalError } from '#api/common.v2/errors/OperationalError.js';
+import { FileNotFound } from '#api/files/FileNotFound.js';
 import { S3Error } from '#api/files/S3Storage.js';
 import { ExecutionContext } from '#api/core/libs/ExecutionContext.js';
 import { NonRetryableJobError } from '#api/core/libs/queue/infrastructure/errors.js';
@@ -319,6 +320,17 @@ describe('handleError', () => {
         requestId: contextRequestId,
       });
       expect(legacyLogger.debug.mock.calls[0][0]).toContain('Thing a is missing');
+      expect(captureException).not.toHaveBeenCalled();
+    });
+
+    it('should report a file missing from storage at debug level', () => {
+      const result = handleError(new FileNotFound('a.pdf', 'local'));
+
+      expect(result).toMatchObject({
+        logLevel: 'debug',
+        message: 'File a.pdf not found in local storage',
+        prettyMessage: 'File a.pdf not found in local storage',
+      });
       expect(captureException).not.toHaveBeenCalled();
     });
 
