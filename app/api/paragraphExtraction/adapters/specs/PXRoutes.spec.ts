@@ -195,18 +195,20 @@ describe('PX Routes (Paragraph extraction flow, tests must be run in sequence)',
       {
         reason: 'the source template has an extractor already',
         body: validBody,
+        type: 'EXTRACTOR_ALREADY_EXISTS',
         message: `Cannot create an Extractor with a source template that already has an Extractor. sourceTemplateId: ${validBody.sourceTemplateId}`,
       },
       {
         reason: 'the target template does not exist',
         body: { ...validBody, targetTemplateId: missingId },
+        type: 'TARGET_TEMPLATE_NOT_FOUND',
         message: `Target template with id ${missingId} was not found`,
       },
-    ])('should respond 422 when $reason', async ({ body, message }) => {
+    ])('should respond 422 when $reason', async ({ body, type, message }) => {
       const response = await request(app).post('/api/paragraphExtraction/extractor').send(body);
 
       expect(response.statusCode).toBe(422);
-      expect(response.body.error).toContain(message);
+      expect(response.body).toMatchObject({ error: message, type });
     });
   });
 
@@ -394,9 +396,11 @@ describe('PX Routes (Paragraph extraction flow, tests must be run in sequence)',
         .query({ id });
 
       expect(response.statusCode).toBe(422);
-      expect(response.body.error).toContain(
-        `Cannot delete an Extractor that does not exist. Id: ${id}`
-      );
+      expect(response.body).toMatchObject({
+        error: `Cannot delete an Extractor that does not exist. Id: ${id}`,
+        type: 'CANNOT_DELETE_EXTRACTOR_THAT_DOES_NOT_EXIST',
+        params: { id },
+      });
     });
 
     it('should delete the extractor', async () => {

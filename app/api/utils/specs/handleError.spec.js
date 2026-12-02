@@ -10,7 +10,6 @@ import { createError } from '#api/utils/index.js';
 import { OperationalError } from '#api/common.v2/errors/OperationalError.js';
 import { S3Error } from '#api/files/S3Storage.js';
 import { IXValidationError } from '#api/services/informationextraction/IXValidationError.js';
-import { PXValidationError } from '#api/paragraphExtraction/domain/PXValidationError.js';
 import { ExecutionContext } from '#api/core/libs/ExecutionContext.js';
 import { NonRetryableJobError } from '#api/core/libs/queue/infrastructure/errors.js';
 import { ModelNotReadyError } from '#api/services/informationextraction/errors.js';
@@ -69,14 +68,6 @@ describe('handleError', () => {
       });
     });
 
-    describe('and is instance of PXValidationError', () => {
-      it('should be a 422 debug logLevel', () => {
-        const errorInstance = new PXValidationError('code', 'segmentation files not found');
-        const error = handleError(errorInstance);
-        expect(error).toMatchObject({ code: 422, logLevel: 'debug' });
-        expect(legacyLogger.debug.mock.calls[0][0]).toContain('segmentation files not found');
-      });
-    });
     describe('and is instance of ModelNotReadyError', () => {
       it('should be a 409 debug logLevel with the plain message, not a stack trace', () => {
         const errorInstance = new ModelNotReadyError('extractor1');

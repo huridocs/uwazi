@@ -9,6 +9,7 @@ import { DBFixture } from '#api/utils/testing_db.js';
 import { getFixturesFactory } from '#api/utils/fixturesFactory.js';
 
 import { EntityStatus } from '#api/paragraphExtraction/domain/PXEntityStatusModel.js';
+import { PXEntityStatusNotFound } from '#api/paragraphExtraction/domain/PXEntityStatusNotFound.js';
 import { PXValidationError } from '#api/paragraphExtraction/domain/PXValidationError.js';
 import { mongoPXEntitiesStatusCollection } from '#api/paragraphExtraction/infrastructure/MongoPXEntitiesStatusDataSource.js';
 import { PXEntitiesStatusDataSourceFactory } from '#api/paragraphExtraction/infrastructure/PXEntityStatusDataSourceFactory.js';
@@ -187,7 +188,9 @@ describe('PXEntitiesStatusDataSource', () => {
       it('should throw when marking a missing EntityStatus as processing', async () => {
         const { sut } = createSut();
 
-        await expect(sut.markAsProcessing(new ObjectId().toString())).rejects.toThrow();
+        await expect(sut.markAsProcessing(new ObjectId().toString())).rejects.toBeInstanceOf(
+          PXEntityStatusNotFound
+        );
       });
     });
 

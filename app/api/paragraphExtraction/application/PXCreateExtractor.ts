@@ -8,7 +8,7 @@ import { CreateParagraphExtractionEntityStatusesJob } from '../jobs/CreateParagr
 
 import { PXExtractor } from '../domain/PXExtractor.js';
 import { PXExtractorsDataSource } from '../domain/PXExtractorDataSource.js';
-import { PXErrorCode, PXValidationError } from '../domain/PXValidationError.js';
+import { PXValidationError } from '../domain/PXValidationError.js';
 
 type Input = {
   targetTemplateId: string;
@@ -43,31 +43,19 @@ class PXCreateExtractor implements UseCase<Input, Output> {
       ]);
 
     if (!sourceRelationshipType) {
-      throw new PXValidationError(
-        PXErrorCode.SOURCE_RELATIONSHIP_TYPE_DOES_NOT_EXIST,
-        'Cannot create an Extractor with a Source relationship type that does not exist'
-      );
+      throw PXValidationError.sourceRelationshipTypeNotFound();
     }
 
     if (!targetRelationshipType) {
-      throw new PXValidationError(
-        PXErrorCode.TARGET_RELATIONSHIP_TYPE_DOES_NOT_EXIST,
-        'Cannot create an Extractor with a Target relationship type that does not exist'
-      );
+      throw PXValidationError.targetRelationshipTypeNotFound();
     }
 
     if (targetTemplate.isError()) {
-      throw new PXValidationError(
-        PXErrorCode.TARGET_TEMPLATE_NOT_FOUND,
-        `Target template with id ${input.targetTemplateId} was not found`
-      );
+      throw PXValidationError.targetTemplateNotFound(input.targetTemplateId);
     }
 
     if (sourceTemplate.isError()) {
-      throw new PXValidationError(
-        PXErrorCode.SOURCE_TEMPLATE_NOT_FOUND,
-        `Source template with id ${input.sourceTemplateId} was not found`
-      );
+      throw PXValidationError.sourceTemplateNotFound(input.sourceTemplateId);
     }
 
     return {
@@ -87,17 +75,11 @@ class PXCreateExtractor implements UseCase<Input, Output> {
     });
 
     if (sourceRelationshipTypeId === targetRelationshipTypeId) {
-      throw new PXValidationError(
-        PXErrorCode.SAME_SOURCE_TARGET_RELATIONTYPE,
-        `Canon create an Extractor with the same source and target relationship type: ${sourceRelationshipTypeId}`
-      );
+      throw PXValidationError.sameRelationshipTypes(sourceRelationshipTypeId);
     }
 
     if (extractorWithSameSourceTemplateExists) {
-      throw new PXValidationError(
-        PXErrorCode.EXTRACTOR_ALREADY_EXISTS,
-        `Cannot create an Extractor with a source template that already has an Extractor. sourceTemplateId: ${input.sourceTemplateId}`
-      );
+      throw PXValidationError.extractorAlreadyExists(input.sourceTemplateId);
     }
 
     const extractor = new PXExtractor({

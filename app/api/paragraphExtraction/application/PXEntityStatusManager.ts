@@ -11,7 +11,7 @@ import { PDFDocument } from '#api/core/domain/files/PDFDocument.js';
 import { PXEntitiesStatusDataSource } from '../domain/PXEntitiesStatusDataSource.js';
 import { EntityStatus } from '../domain/PXEntityStatusModel.js';
 import { PXExtractorsDataSource } from '../domain/PXExtractorDataSource.js';
-import { PXValidationError } from '../domain/PXValidationError.js';
+import { PXErrorCode, PXValidationError } from '../domain/PXValidationError.js';
 
 type Dependencies = {
   entitiesStatusDS: PXEntitiesStatusDataSource;
@@ -40,24 +40,28 @@ export class PXEntityStatusManager {
   // eslint-disable-next-line max-statements
   async execute({ after, before }: PXEntityStatusManagerInput) {
     if (after.type !== 'document') {
-      throw new PXValidationError(
-        PXValidationError.codes.INVALID_FILE_TYPE,
-        `File with id of ${after.entity} is not of the type Document`
-      );
+      throw new PXValidationError({
+        code: PXErrorCode.INVALID_FILE_TYPE,
+        template: 'File with id of {sharedId} is not of the type Document',
+        params: { sharedId: after.entity },
+      });
     }
 
     if (after.status !== 'ready') {
-      throw new PXValidationError(
-        PXValidationError.codes.DOCUMENT_IS_NOT_READY_TO_BE_USED,
-        `Document with id of ${after.entity}, cannot be used to create a EntityStatus while is not processed`
-      );
+      throw new PXValidationError({
+        code: PXErrorCode.DOCUMENT_IS_NOT_READY_TO_BE_USED,
+        template:
+          'Document with id of {sharedId}, cannot be used to create a EntityStatus while is not processed',
+        params: { sharedId: after.entity },
+      });
     }
 
     if (before.language === after.language) {
-      throw new PXValidationError(
-        PXValidationError.codes.DOCUMENT_DO_NOT_HAVE_CHANGE_CRITERIA,
-        `Document with id of ${after.entity} does not have a relevant change for EntityStatus`
-      );
+      throw new PXValidationError({
+        code: PXErrorCode.DOCUMENT_DO_NOT_HAVE_CHANGE_CRITERIA,
+        template: 'Document with id of {sharedId} does not have a relevant change for EntityStatus',
+        params: { sharedId: after.entity },
+      });
     }
 
     const installedLanguages = (await this.dependencies.settingsDS.getInstalledLanguages()).map(
@@ -65,30 +69,33 @@ export class PXEntityStatusManager {
     );
 
     if (!installedLanguages.includes(after.language!)) {
-      throw new PXValidationError(
-        PXValidationError.codes.DOCUMENT_DO_NOT_MEET_ENTITY_STATUS_CRITERIA,
-        `Cannot manage EntityStatus for a Document language that does not belongs to UI Languages. sharedId: ${after.entity}`
-      );
+      throw new PXValidationError({
+        code: PXErrorCode.DOCUMENT_DO_NOT_MEET_ENTITY_STATUS_CRITERIA,
+        template:
+          'Cannot manage EntityStatus for a Document language that does not belongs to UI Languages. sharedId: {sharedId}',
+        params: { sharedId: after.entity },
+      });
     }
 
     const entities = await this.dependencies.entitiesDS.getEntitiesBySharedIds([after.entity]);
     const [entity] = await entities.all();
 
     if (!entity) {
-      throw new PXValidationError(
-        PXValidationError.codes.CANNOT_MANAGE_ENTITY_STATUS_FOR_SOURCE_TEMPLATE_NOT_EXISTING,
-        `Cannot manage EntityStatus for a source Entity that does not exist. sharedId: ${after.entity}`
-      );
+      throw new PXValidationError({
+        code: PXErrorCode.CANNOT_MANAGE_ENTITY_STATUS_FOR_SOURCE_TEMPLATE_NOT_EXISTING,
+        template:
+          'Cannot manage EntityStatus for a source Entity that does not exist. sharedId: {sharedId}',
+        params: { sharedId: after.entity },
+      });
     }
 
     const extractor = await this.dependencies.extractorsDS.getBySourceTemplate(entity.template.id);
 
     if (!extractor) {
-      throw new PXValidationError(
-        PXValidationError.codes
-          .CANNOT_MANAGE_ENTITY_STATUS_FOR_SOURCE_TEMPLATE_NOT_MATCHING_CRITERIA,
-        'Cannot manage EntityStatus for a source Entity that does not match Extractor'
-      );
+      throw new PXValidationError({
+        code: PXErrorCode.CANNOT_MANAGE_ENTITY_STATUS_FOR_SOURCE_TEMPLATE_NOT_MATCHING_CRITERIA,
+        template: 'Cannot manage EntityStatus for a source Entity that does not match Extractor',
+      });
     }
 
     const entityStatus = await this.dependencies.entitiesStatusDS.getExisting({

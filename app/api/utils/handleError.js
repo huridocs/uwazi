@@ -11,7 +11,6 @@ import { config } from '#api/config.js';
 import { FileNotFound } from '#api/files/FileNotFound.js';
 import { S3Error } from '#api/files/S3Storage.js';
 import { legacyLogger } from '#api/log/index.js';
-import { PXValidationError } from '#api/paragraphExtraction/domain/PXValidationError.js';
 import { IXValidationError } from '#api/services/informationextraction/IXValidationError.js';
 import { ModelNotReadyError } from '#api/services/informationextraction/errors.js';
 import { SuggestionAcceptanceError } from '#api/suggestions/errors.js';
@@ -91,11 +90,7 @@ const prettifyError = (error, { req = {}, uncaught = false } = {}) => {
     result = { code: 400, message: util.inspect(error), logLevel: 'debug' };
   }
 
-  if (
-    error instanceof PXValidationError ||
-    error instanceof IXValidationError ||
-    error instanceof NonRetryableJobError
-  ) {
+  if (error instanceof IXValidationError || error instanceof NonRetryableJobError) {
     result = { code: 422, message: util.inspect(error), logLevel: 'debug' };
   }
 
