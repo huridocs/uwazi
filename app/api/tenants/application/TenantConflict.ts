@@ -1,5 +1,6 @@
 import { ApplicationError } from '#errors';
 
+/** CLI only. @untranslated */
 class TenantConflict extends ApplicationError<{ name: string }> {
   constructor(name: string) {
     super({

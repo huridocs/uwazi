@@ -3,6 +3,7 @@ import { ApplicationError } from '#errors';
 import type { Params } from '#errors';
 import { PDFDocument } from './PDFDocument.js';
 
+/** Job only. @untranslated */
 export class ProcessingFileNotFound extends ApplicationError<{ fileId: string }> {
   constructor(fileId: string) {
     super({
@@ -13,6 +14,7 @@ export class ProcessingFileNotFound extends ApplicationError<{ fileId: string }>
   }
 }
 
+/** Job only. @untranslated */
 export class ProcessingFileFailed extends ApplicationError<{ fileId: string }> {
   readonly file: PDFDocument;
 
@@ -56,6 +58,7 @@ export class FileNotFound extends ApplicationError<Params> {
   }
 }
 
+/** Job only. @untranslated */
 export class CannotTransformFileToAttachment extends ApplicationError<{
   id: string;
   type: string;

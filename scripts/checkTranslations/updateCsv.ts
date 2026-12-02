@@ -11,7 +11,7 @@ import {
 } from './translationContext.js';
 import { applyCsvKeyUpdates, loadEnglishTranslations } from './translations.js';
 import type { Finding } from './types.js';
-import { listSourceFiles } from './walkFiles.js';
+import { listSourceFilesIn } from './walkFiles.js';
 
 type UpdateCsvOptions = {
   dir: string;
@@ -79,7 +79,7 @@ const applyPathFlag = ({ options, arg, argv, index, consumed }: PathFlagInput): 
 
 const parseUpdateCsvArgs = (argv: string[]): UpdateCsvOptions => {
   const options: UpdateCsvOptions = {
-    dir: './app',
+    dir: './app,./packages',
     translationsDir: 'contents/ui-translations',
     contextFile: 'contents/translation-context.csv',
     dry: false,
@@ -111,11 +111,11 @@ Also appends translator-brief stubs to contents/translation-context.csv.
   --prune               Also delete CSV keys that are never looked up and never
                         found as UI copy. Opt-in: the new unused pass is stricter
                         than the old string-scan and can drop dynamically used keys.
-  --dir                 Source root to scan (default: ./app)
+  --dir                 Source roots to scan, comma-separated (default: ./app,./packages)
   --translations-dir    Locale CSV directory (default: contents/ui-translations)
   --context-file        Translator brief CSV (default: contents/translation-context.csv)
 
-Adds: t()/Translate keys missing from the CSV, plus unwrapped JSX text,
+Adds: t()/Translate keys and #errors templates missing from the CSV, plus unwrapped JSX text,
 native attributes and notify() messages. Does not add option-label maps or
 composed interpolations. Locale values start as the English key — fill them
 with yarn check-untranslated-csv --only-new after completing the context stubs.
@@ -182,7 +182,7 @@ const resolveContextAdds = async (
 
 const collectCsvScan = async (options: UpdateCsvOptions, cwd: string) => {
   const translationsDir = path.resolve(cwd, options.translationsDir);
-  const usages = await collectUsages(await listSourceFiles(path.resolve(cwd, options.dir)));
+  const usages = await collectUsages(await listSourceFilesIn(cwd, options.dir));
   const findings = classifyUsages(usages, await loadEnglishTranslations(translationsDir), {
     includeUnused: true,
   });

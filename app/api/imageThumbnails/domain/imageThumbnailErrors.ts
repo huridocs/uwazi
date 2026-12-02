@@ -1,6 +1,7 @@
 /* eslint-disable max-classes-per-file */
 import { ApplicationError } from '#errors';
 
+/** Job only. @untranslated */
 class ImageThumbnailRejected extends ApplicationError {
   constructor(cause: Error) {
     super({
@@ -11,6 +12,7 @@ class ImageThumbnailRejected extends ApplicationError {
   }
 }
 
+/** Job only. @untranslated */
 class ImageThumbnailUnavailable extends ApplicationError {
   constructor(cause: Error) {
     super({

@@ -1,5 +1,6 @@
 import { ApplicationError } from '#errors';
 
+/** Job only. @untranslated */
 class InvalidDocumentLayout extends ApplicationError<{ reason: string }> {
   constructor(reason: string) {
     super({

@@ -1,7 +1,11 @@
 import { ApplicationError } from '#errors';
 import type { Params } from '#errors';
 
-/** The import stream is empty or its manifest line cannot be parsed. */
+/**
+ * The import stream is empty or its manifest line cannot be parsed.
+ *
+ * CLI only. @untranslated
+ */
 export class MalformedManifestError extends ApplicationError<Params> {
   constructor({ template, params = {} }: { template: string; params?: Params }) {
     super({ code: 'tenant_backup.malformed_manifest', template, params });

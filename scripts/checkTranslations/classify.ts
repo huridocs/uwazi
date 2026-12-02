@@ -7,6 +7,7 @@ const USAGE_TO_FINDING: Record<
 > = {
   't-call': undefined,
   'translate-jsx': undefined,
+  'error-template': undefined,
   'jsx-text': { kind: 'unwrapped-jsx-text', severity: 'error' },
   attribute: { kind: 'untranslated-attribute', severity: 'warning' },
   'component-prop': { kind: 'untranslated-label', severity: 'warning' },
@@ -63,7 +64,7 @@ const classifyTranslated = (item: ExtractedUsage, csvKeys: Set<string>): Finding
       key: item.key,
       loc: item.loc,
       fixable: true,
-      reason: 'Looked up via t()/Translate but missing from locale CSV',
+      reason: 'Looked up via t()/Translate, or the text of an error, but missing from locale CSV',
     },
   ];
 };

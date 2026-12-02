@@ -1,6 +1,10 @@
 import { ApplicationError } from '#errors';
 
-/** The backup was exported from a newer schema than this code's migrations reach: no downgrades. */
+/**
+ * The backup was exported from a newer schema than this code's migrations reach: no downgrades.
+ *
+ * CLI only. @untranslated
+ */
 export class BackupNewerThanSchemaError extends ApplicationError<{
   backup: number;
   latest: number;

@@ -13,6 +13,7 @@ import { LanguageUtils } from '#shared/language/index.js';
 import { inspect } from 'util';
 import { FileContentsIO } from '../files/FileContentIO.js';
 
+/** Job only. @untranslated */
 class FileIsNotAPDF extends ApplicationError<{ filePath: string }> {
   constructor(file: DiskFile, cause?: Error) {
     super({

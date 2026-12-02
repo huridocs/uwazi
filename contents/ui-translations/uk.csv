@@ -1,8 +1,12 @@
 Key,Ukrainian
+"""{label}"" links to a different template than the property with the same name in ""{existingTemplateName}"". Properties with the same name must use the same relationship type and related template. Rename this property to save the template.","""{label}"" links to a different template than the property with the same name in ""{existingTemplateName}"". Properties with the same name must use the same relationship type and related template. Rename this property to save the template."
+"""{label}"" links to a different template than the property with the same name in another template. Properties with the same name must use the same relationship type and related template. Rename this property to save the template.","""{label}"" links to a different template than the property with the same name in another template. Properties with the same name must use the same relationship type and related template. Rename this property to save the template."
+"""{label}"" uses a different relationship type than the property with the same name in ""{existingTemplateName}"". Properties with the same name must use the same relationship type and related template. Rename this property to save the template.","""{label}"" uses a different relationship type than the property with the same name in ""{existingTemplateName}"". Properties with the same name must use the same relationship type and related template. Rename this property to save the template."
+"""{label}"" uses a different relationship type than the property with the same name in another template. Properties with the same name must use the same relationship type and related template. Rename this property to save the template.","""{label}"" uses a different relationship type than the property with the same name in another template. Properties with the same name must use the same relationship type and related template. Rename this property to save the template."
 """Costa Rica""","""Коста-Ріка"""
 """the status""~5","""правовий статус""~5"
-*please keep this key secret and don't share it.,"*будь ласка, зберігайте цей ключ у таємниці та не передавайте його нікому."
 *land,*ландія
+*please keep this key secret and don't share it.,"*будь ласка, зберігайте цей ключ у таємниці та не передавайте його нікому."
 + Add data source,+ Додати джерело даних
 + Add filter,+ Додати фільтр
 + click to select multiple cards.,"(+) натисніть, щоб вибрати декілька карток"
@@ -10,16 +14,19 @@ Key,Ukrainian
 2FA Enabled,2FA Увімкнено
 A → Z,А → Я
 A default template cannot be deleted.,Шаблон за замовчуванням не можна видалити.
+"A default template is required, but none is configured in the system.","A default template is required, but none is configured in the system."
 A friendly hand for serious work — I'll act in the context shown above.,Допомога у серйозній роботі — я діятиму відповідно до наведеного вище контексту.
 A generated ID will be the default title.,Згенерований ідентифікатор буде призначено заголовком за замовчуванням
 A source template must,Вихідний шаблон повинен
 A target template needs to have the following properties,Цільовий шаблон повинен мати такі властивості
+"A thesaurus with name ""{name}"" already exists","A thesaurus with name ""{name}"" already exists"
 A valid email is required,Потрібна дійсна електронна адреса
 About Uwazi,Про Uwazi
 Accept,Прийняти
 Accept all,Прийняти все
 Accepted suggestion on entity,Прийнято пропозицію щодо організації
 Accepting suggestions,Прийняття пропозицій
+Access grants must be unique per refId,Access grants must be unique per refId
 Accessibility checks need attention,Перевіркам доступності слід приділити увагу
 Account,Акаунт
 Account locked,Обліковий запис заблоковано
@@ -112,6 +119,7 @@ Allow public embedding without login,Дозволити публічне вбу�
 Already exists,Вже існує
 already exists. Save selects it.,already exists. Save selects it.
 Already the same value.,Вже те саме значення.
+Always,Завжди
 Amount,Сума
 An admin needs to add relationship types before you can create a relationship.,"Перш ніж ви зможете створити зв’язок, адміністратор повинен додати типи зв’язків."
 An error has occured while deleting a language:,Під час видалення мови сталася помилка:
@@ -128,6 +136,7 @@ Any,Будь-який
 Any entity,Будь-який суб'єкт
 Any type,Будь-який тип
 Anyone can see this entity,Цей об’єкт може побачити будь-хто
+Anyone can view a published entity,Опублікований запис може бачити будь-хто
 Appearance,Порядок появи
 Apply,Подати заявку
 Are you sure you want to continue?,"Ви впевнені, що хочете продовжувати?"
@@ -146,6 +155,7 @@ Are you sure?,Ти впевнений?
 Ask Bert,Запитай Bert
 "Ask Bert anything, or describe a task…",Запитайте Берта що завгодно або опишіть завдання…
 Attachment,Вкладення
+Attachment at index '{index}' was not found. {available},Attachment at index '{index}' was not found. {available}
 Attachment deleted,Вкладення видалено
 Attachment renamed,Вкладення перейменовано
 Attachment uploaded,Завантажено вкладення
@@ -178,16 +188,30 @@ Browse files to upload,Перегляньте файли для завантаж
 "by ids, methods, keywords, etc.","за ідентифікаторами, методами, ключовими словами тощо."
 By logging in you accept the essential session cookie required to stay signed in.,"Увійшовши в систему, ви погоджуєтеся на використання сесійного файлу cookie, необхідного для збереження авторизації."
 Can edit,Може редагувати
+Can only compare with another {expectedType},Can only compare with another {expectedType}
 Can see,Може бачити
 Can view,Може переглядати
+Can't change property types.,Can't change property types.
 Cancel,Скасування
 cancel csv import,Скасуйте процес імпорту. Це зупинить створення нових об’єктів. На вже створені об’єкти це не вплине
 Canceling,Скасування
 Canceling...,Скасування...
 Cancelled,Скасовано
+Cannot change own role,Cannot change own role
+Cannot change the type of property {propertyName} from {currentType} to {newType},Cannot change the type of property {propertyName} from {currentType} to {newType}
 Cannot connect to server,Не вдається підключитися до сервера
+Cannot create entity from non-PDF file.,Cannot create entity from non-PDF file.
+Cannot delete a template that has existing entities. Please remove the related entities first.,Cannot delete a template that has existing entities. Please remove the related entities first.
+Cannot delete last remaining user,Cannot delete last remaining user
+Cannot delete system users,Cannot delete system users
+Cannot delete the default language.,Cannot delete the default language.
+Cannot delete thesaurus with {templateCount} associated templates. Please remove the related templates first.,Cannot delete thesaurus with {templateCount} associated templates. Please remove the related templates first.
 Cannot find extractor,Не вдається знайти екстрактор
+Cannot modify system user,Cannot modify system user
+Cannot remove the last locale from a page,Cannot remove the last locale from a page
+Cannot remove the last remaining admin,Cannot remove the last remaining admin
 Captcha,Капча
+"Captcha ""{id}"" not found","Captcha ""{id}"" not found"
 Captcha bypass,"Увімкнувши цю опцію, ви можете дозволити користувачам надсилати заявки до ваших шаблонів з білого списку без необхідності заповнювати CAPTCHA.
 Форма все одно показуватиме капчу кінцевим користувачам, але кінцевий пункт API дозволить надсилати заявки без перевірки CAPTCHA, якщо буде надіслано заголовок
 заголовок ""Bypass-Captcha: true"". Ця опція є небезпечною і може бути використана для заповнення вашого екземпляра спамом або шкідливим контентом.
@@ -407,6 +431,7 @@ Default file,Файл за замовчуванням
 Default filter,Фільтр за замовчуванням
 Default language,Мова за замовчуванням
 Default language change success,Зміна мови за замовчуванням пройшла успішно
+Default language needs to be defined.,Default language needs to be defined.
 Default template,Мова за замовчуванням
 Default template set successfully.,Шаблон за замовчуванням встановлено успішно.
 Default View,Вигляд за замовчуванням
@@ -476,6 +501,7 @@ Draft restored from release.,"Чернетка відновлена з верс�
 Drag and drop file in this window to upload,"Перетягніть й опустіть файл у вікно, щоб завантажити"
 Drag row,Перетягування рядка
 Drop your files here to upload or,"Опустіть свої файли сюди, щоб завантажити або"
+Duplicate member ids: {memberIds},Duplicate member ids: {memberIds}
 Duplicate values not allowed.,Повторювані значення не допускаються.
 Duplicated email,Продубльована адреса електронної пошти
 Duplicated name,Дубльоване ім'я
@@ -530,6 +556,7 @@ entities,Об'єкти
 entities · generated,об’єктів · згенеровано
 Entities across all languages,Сутності всіма мовами
 Entities created,Створені об’єкти
+Entities reference non-existent templates: {templateIds},Entities reference non-existent templates: {templateIds}
 Entities updated,Оновлені об’єкти
 Entity,Об'єкт
 Entity creation stage completed.,Етап створення об’єкта завершено.
@@ -543,6 +570,9 @@ Entity type (template),Тип сутності (шаблон)
 Entity types,Типи об'єктів
 Entity updated,Сутність оновлено
 Entity view,Перегляд об'єкта
+Entity with shared ID '{sharedId}' does not exist.,Entity with shared ID '{sharedId}' does not exist.
+EntityAccessPolicy for sharedId '{sharedId}' does not exist.,EntityAccessPolicy for sharedId '{sharedId}' does not exist.
+entitySharedId and language are required,entitySharedId and language are required
 Error,Помилка
 Error adding thesauri.,Помилка додавання тезаурусів.
 Error loading your image,Помилка завантаження зображення
@@ -586,9 +616,12 @@ File details,Відомості про файл
 File extraction completed successfully.,Витягнення файлів завершено успішно.
 File language,Мова файлу
 File name,Ім'я файлу
+file not found,file not found
 File preview unavailable,Попередній перегляд файлу недоступний
 File updated,Файл оновлено
 File usage,File usage
+file with id: {id} not found,file with id: {id} not found
+file: {filename} not found,file: {filename} not found
 Files,Файли
 files,файли
 Files and database usage,Використання файлів і баз даних
@@ -726,11 +759,14 @@ Installing languages,Встановлення мов
 "Instructions on how to achieve this will vary according to the app used, please refer to the app's documentation.","Інструкції про те, як цього досягти, залежать від програми, яку ви використовуєте, будь ласка, зверніться до документації програми."
 Instructions to reset password,"Якщо вказана адреса електронної пошти правильна, ми надішлемо інструкції щодо зміни пароля."
 Instructions to reset the password were sent to the user,Користувачеві надіслано інструкцію зі скидання пароля
+Insufficient permissions to change the published status of this entity,Insufficient permissions to change the published status of this entity
 Invalid captcha,Невірна captcha
 Invalid csv: all the values for a row must be either nested or non-nested,"Неправильний csv: всі значення рядка повинні бути або вкладеними, або невкладеними"
 Invalid csv: nested value need to be under a non-nested value,Неправильний csv: вкладені значення мають бути під невкладеними значеннями
 Invalid form,"Запис є обов'язковим або має невірне значення. Будь ласка, виправте і спробуйте ще раз."
 Invalid URL,Неправильна URL-адреса
+Invalid username or password,Invalid username or password
+Invalid username or unlock code,Invalid username or unlock code
 It could also very easily break the app. Only write code here if you know exactly what you are doing.,"Це також ненароком може порушити роботу додатка. Введіть код лише у випадку, якщо ви точно знаєте, що робите."
 it has been logged with request id #,його було зареєстровано з ідентифікатором запиту #
 Item,Пункт
@@ -754,8 +790,10 @@ Landing page description,"Цільова сторінка - це перша ст
 Важливо: Ви повинні використовувати відносні URL-адреси. Вони починаються з прямої похилої риски і не містять доменного імені. Наприклад: В адресі *https://yoursite.com/landingpage* відносною URL-адресою буде /landingpage"
 Landscape,Альбомна
 Language,Мова
+"Language ""{language}"" is not installed.","Language ""{language}"" is not installed."
 Language Code,Код мови
 Language deleted,Мову видалено
+Language not found: {key},Language not found: {key}
 Language reset success,Успішне перезавантаження мови
 Language uninstalled successfully,Мова успішно видалена
 Language:,Мова:
@@ -797,6 +835,7 @@ Load example,Завантажити приклад
 Load more,Завантажити ще
 Loading,Завантаження
 Local time,Місцевий час
+"Locale ""{language}"" was not found on this page","Locale ""{language}"" was not found on this page"
 Log in,Увійти
 Logging in…,Вхід…
 Login,Увійти
@@ -872,6 +911,7 @@ Minutes,Хвилини
 Mismatch,Невідповідність
 mismatched passwords,Паролі не збігаються
 mismatching,невідповідність
+Missing extractor.,Missing extractor.
 Mixed access,Доступ змішаного типу
 ML TOC,Зміст для машинного навчання
 Modified,Змінено
@@ -936,6 +976,7 @@ No context,Без контексту
 No CSVs yet,CSV-файлів поки що немає
 No data,Даних немає
 NO DATA AVAILABLE,НЕМАЄ ДАНИХ
+no document without toc found,no document without toc found
 No entities found,Об’єктів не знайдено
 NO EXTRACTORS,ЖОДНИХ ЕКСПРАКТОРІВ
 No files available,Файлів немає
@@ -1009,6 +1050,7 @@ OCR description tip 1,"Це активує функцію оптичного р�
 OCR description tip 2,під час активації це дозволить користувачам-адміністраторам і користувачам-редакторам надсилати документи PDF до служби оптичного розпізнавання символів.
 OCR error,Помилка оптичного розпізнавання символів
 OCR error tip,модуль оптичного розпізнавання символів не зміг прочитати документ через неправильно сформований формат. Останнє оновлення
+OCR is not enabled,OCR is not enabled
 OCR PDF,Оптичне розпізнавання символів PDF
 of,з
 og:description,og:description
@@ -1016,6 +1058,7 @@ og:image,og:image
 og:title,og:title
 Ok,Гаразд
 OK,ГАРАЗД.
+"On document text, * matches the stem and leaves out common words without quotes. A quoted word still matches variants.",У тексті документа * порівнюється з основою і відкидає звичайні слова без лапок. Слово в лапках знаходить варіанти.
 On this entity,На цьому об’єкті
 on this page,на цій сторінці
 one character,один символ
@@ -1058,9 +1101,11 @@ p.,с.
 Page,Сторінка
 Page embed code,Код вбудовування на сторінку
 Page language,Мова сторінки
+Page must have a sharedId to publish,Page must have a sharedId to publish
 Page not found,Сторінку не знайдено
 Page published successfully.,Сторінка успішно опублікована.
 Page title,Заголовок сторінки
+"Page with sharedId ""{sharedId}"" was not found","Page with sharedId ""{sharedId}"" was not found"
 Pages,Сторінки
 Pagination,Пагінація
 Paragrap number extraction property (numeric),Властивість вилучення номера абзацу (числова)
@@ -1136,10 +1181,14 @@ Processed rows,Оброблені рядки
 Processing,Обробка
 Progress,Прогрес
 Properties,Властивості
+Properties can not be deleted because are being inherited: [properties={properties}],Properties can not be deleted because are being inherited: [properties={properties}]
 Properties from other templates in the collection using the same label,"Властивості з інших шаблонів у колекціях, які використовують цю ж мітку"
 Properties from other templates in the collection using the same label.,"Властивості з інших шаблонів у колекції, що використовують ту саму мітку."
 "Properties marked as priority sorting will be used as default sorting criteria. If more than one property is marked as priority sorting the system will try to pick-up the best fit. When listing mixed template types, the system will pick-up the best combined priority sorting.","Властивості, позначені як пріоритетні, будуть використані як критерії сортування за замовчуванням. Якщо більше однієї властивості позначено як пріоритетне сортування, система спробує підібрати найкращий варіант. При перерахуванні змішаних типів шаблонів система підбере найкращий комбінований варіант сортування за пріоритетами."
 Property,Власність
+"Property ""{property}"" is not translatable; send it with the target language values, not under ""{language}"".","Property ""{property}"" is not translatable; send it with the target language values, not under ""{language}""."
+"Property ""{property}"" is required and cannot be empty in translation ""{language}"".","Property ""{property}"" is required and cannot be empty in translation ""{language}""."
+Property {propertyName} does not exist in entity metadata,Property {propertyName} does not exist in entity metadata
 Property as filter description,"Ця властивість буде використовуватися для фільтрації результатів бібліотеки. Якщо властивості збігаються за назвою та типом поля з іншими типами сутностей, вони будуть об'єднані для фільтрації."
 property date,Дата
 property daterange,Діапазон дат
@@ -1158,6 +1207,12 @@ property relationship,Відносини
 property select,Виберіть
 property text,Текст
 Property type,Тип нерухомості
+Property with name {propertyName} not found in template {templateInfo},Property with name {propertyName} not found in template {templateInfo}
+"Property with the name ""{existingName}"" has a thesaurus mismatch. It must be linked to {existingContent} thesaurus, but a link to {attemptedContent} thesaurus was provided.","Property with the name ""{existingName}"" has a thesaurus mismatch. It must be linked to {existingContent} thesaurus, but a link to {attemptedContent} thesaurus was provided."
+"Property with the name ""{existingName}"" must have type ""{existingType}"", but type ""{attemptedType}"" was provided.","Property with the name ""{existingName}"" must have type ""{existingType}"", but type ""{attemptedType}"" was provided."
+"Property with the name ""{name}"" has an inheritance mismatch. It must inherit the property ""{existingType}"", but a configuration to inherit the property ""{attemptedType}"" was provided.","Property with the name ""{name}"" has an inheritance mismatch. It must inherit the property ""{existingType}"", but a configuration to inherit the property ""{attemptedType}"" was provided."
+"Property with the name ""{name}"" has an inheritance mismatch. It must inherit the property ""{existingType}"", but a configuration to not inherit any property was provided.","Property with the name ""{name}"" has an inheritance mismatch. It must inherit the property ""{existingType}"", but a configuration to not inherit any property was provided."
+"Property with the name ""{name}"" has an inheritance mismatch. It must not inherit any property, but a configuration to inherit the property ""{attemptedType}"" was provided.","Property with the name ""{name}"" has an inheritance mismatch. It must not inherit any property, but a configuration to inherit the property ""{attemptedType}"" was provided."
 Protection,Захист
 ProTip!,Професійна підказка!
 "Provide chart-ready data as JSON. Each series needs id, label, and a points array with
@@ -1188,6 +1243,7 @@ Ready,Готово
 Receiving email,Електронна пошта одержувача
 Receiving email description,"Якщо у вас є контактна форма, це адреса електронної пошти, на яку ви будете отримувати відповіді."
 Recommended,Рекомендовано
+Recovery key not found,Recovery key not found
 Reference,Посилання
 References,Посилання
 references,посилання
@@ -1202,6 +1258,8 @@ Related entities created,Створено пов’язані об’єкти
 Relation type,Тип відношення
 Relationship,Взаємозв'язок
 Relationship created,Створено зв’язок
+"Relationship property ""{propertyName}"" expects template {expectedContent}, got: {wrongTemplate}","Relationship property ""{propertyName}"" expects template {expectedContent}, got: {wrongTemplate}"
+"Relationship property ""{propertyName}"" references non-existent entities: {missing}","Relationship property ""{propertyName}"" references non-existent entities: {missing}"
 Relationship Type,Тип взаємозв'язків
 Relationship type,Тип зв'язку
 Relationship type created successfully.,Тип зв'язку створено успішно.
@@ -1214,6 +1272,8 @@ Relationships saved,Відносини збережені
 relationships? This action cannot be undone.,зв’язки? Цю дію неможливо скасувати.
 RelationType saved,Тип взаємозв'язку збережено
 Release message,Повідомлення про випуск
+Release message is required,Release message is required
+"Release version {version} for page ""{pageId}"" was not found","Release version {version} for page ""{pageId}"" was not found"
 Relevance,Актуальність
 remaining,решта
 remaining files,решта файлів
@@ -1363,6 +1423,7 @@ selected of,вибраний із
 Selected or suggested,Вибрані або запропоновані
 Selected templates,Вибрані шаблони
 Selection,Вибір
+selectionRectangles should not be empty,selectionRectangles should not be empty
 Send,Відправити
 Send message,Надіслати повідомлення
 Send recovery email,Відправити лист для відновлення на електронну пошту
@@ -1493,6 +1554,7 @@ Target:,Ціль:
 Target's role in the relationship Source-Target.,Роль мішені у відносинах Джерело-Ціль.
 Tasks,Завдання
 Template,Шаблон
+Template (ID: {templateId}) is already the default.,Template (ID: {templateId}) is already the default.
 Template changes are being applied to all related entities.,Зміни шаблону застосовуються до всіх пов'язаних сутностей.
 Template color,Колір шаблону
 Template colors,Кольори шаблону
@@ -1500,6 +1562,9 @@ Template colors,Кольори шаблону
               type. Otherwise the chart palette is used as fallback.","Кольори шаблону застосовуються під час порівняння джерел даних або якщо вимір має тип ""об’єкт"".
 В інших випадках як запасний варіант використовується палітра діаграми."
 Template conflict,Конфлікт шаблонів
+Template contains duplicate property name: [name={name}].,Template contains duplicate property name: [name={name}].
+"Template contains duplicate property name: [name={name}]. Conflicts: ""{conflictingLabel}"" ({conflictingType}) and ""{label}"" ({type}).","Template contains duplicate property name: [name={name}]. Conflicts: ""{conflictingLabel}"" ({conflictingType}) and ""{label}"" ({type})."
+Template has the missing Property. Type = {type},Template has the missing Property. Type = {type}
 Template name,Назва шаблону
 Template name already exists,Ім'я шаблону вже існує
 Template processing completed.,Обробка шаблону завершена.
@@ -1513,13 +1578,46 @@ Templates:,Шаблони:
 Tertiary text,Третинний текст
 Text,Текст
 Text references limit warning,Кількість текстових посилань тимчасово обмежена до 300. Наразі ми працюємо над виправленням цієї проблеми.
+"The content of the file ""{filename}"" is not in storage","The content of the file ""{filename}"" is not in storage"
+"The CSV Import with Id ""{importId}"" does not have a failed rows CSV report.","The CSV Import with Id ""{importId}"" does not have a failed rows CSV report."
+"The CSV Import with Id ""{importId}"" was not found.","The CSV Import with Id ""{importId}"" was not found."
+The default template cannot be deleted. Please set a different template as the default before deleting this one.,The default template cannot be deleted. Please set a different template as the default before deleting this one.
+"The email ""{email}"" already exists","The email ""{email}"" already exists"
+"The file ""{filename}"" already has an OCR task","The file ""{filename}"" already has an OCR task"
+"The file ""{filename}"" is not a document","The file ""{filename}"" is not a document"
+The file type is not supported for creation,The file type is not supported for creation
+The following field is required. Field = {fieldName},The following field is required. Field = {fieldName}
+The following Property was not found. PropertyName = {propertyName},The following Property was not found. PropertyName = {propertyName}
+The following PropertyName is not valid for CreationDateProperty. PropertyName = {name},The following PropertyName is not valid for CreationDateProperty. PropertyName = {name}
+The following PropertyName is not valid for TitleProperty. PropertyName = {name},The following PropertyName is not valid for TitleProperty. PropertyName = {name}
+The following style type is not valid for Image Property. Type = {type},The following style type is not valid for Image Property. Type = {type}
+The following Template has a used Name on the system. Name = {templateName},The following Template has a used Name on the system. Name = {templateName}
+The following Thesaurus does not exist. Thesaurus Id = {thesaurusId},The following Thesaurus does not exist. Thesaurus Id = {thesaurusId}
+The following type is incorrect for {serviceName}. Type = {actualType},The following type is incorrect for {serviceName}. Type = {actualType}
+The following type is not valid for {propertyName}. Type = {type},The following type is not valid for {propertyName}. Type = {type}
+The following type is not valid for CreationDateProperty. Type = {type},The following type is not valid for CreationDateProperty. Type = {type}
+The following type is not valid for ModifiedDateProperty. Type = {type},The following type is not valid for ModifiedDateProperty. Type = {type}
+The following type was not handled. Type = {type},The following type was not handled. Type = {type}
+"The group name ""{name}"" already exists","The group name ""{name}"" already exists"
+The nested Property type is not available for your organization {props},The nested Property type is not available for your organization {props}
+The OCR feature has no service url configured,The OCR feature has no service url configured
+"The OCR service does not support the language ""{language}""","The OCR service does not support the language ""{language}"""
+The OCR service is unavailable,The OCR service is unavailable
 "The process of extracting the paragraphs has successfully started. Check the Status
               column for updates on the process.","Процес вилучення абзаців успішно розпочато. Перевірте стовпчик Статус
               для отримання інформації про хід процесу."
+"The provided Target Property type ""{providedType}"" does not match with the Target Template type ""{existingType}""","The provided Target Property type ""{providedType}"" does not match with the Target Template type ""{existingType}"""
+"The provided Target Property with id ""{propertyId}"" was not found on Template with id ""{templateId}""","The provided Target Property with id ""{propertyId}"" was not found on Template with id ""{templateId}"""
+The provided template (ID: {templateId}) is not the current default.,The provided template (ID: {templateId}) is not the current default.
+"The Relationship Type with Id ""{relationType}"" was not found.","The Relationship Type with Id ""{relationType}"" was not found."
 The request could not be processed.,Запит не вдалося обробити.
 The source of this template is a sync.,Джерелом цього шаблону є синхронізація.
+"The Template with Id ""{templateId}"" was not found.","The Template with Id ""{templateId}"" was not found."
+"The Thesaurus with Id ""{thesaurusId}"" was not found","The Thesaurus with Id ""{thesaurusId}"" was not found"
 The token does not validate against the secret key,Токен не перевіряється за допомогою секретного ключа
 The token does not validate against the secret key!,Токен не перевіряється за допомогою секретного ключа!
+"The username ""{username}"" already exists","The username ""{username}"" already exists"
+"The value ""{value}"" does not exist in the referenced Thesaurus ""{thesaurusName}""","The value ""{value}"" does not exist in the referenced Thesaurus ""{thesaurusName}"""
 the words within 5 of each other,"слова, що знаходяться на відстані не більше 5 один від одного"
 Theme and branding,Тема та брендинг
 Theme colors,Кольори теми
@@ -1575,6 +1673,7 @@ This import is waiting in queue.,Цей імпорт перебуває в че�
 This label already exists in this template,Ця мітка вже існує в цьому шаблоні
 This link no longer works,Це посилання більше не працює
 This page does not need Markdown,Ця сторінка не потребує форматування Markdown
+This page is in use by the following templates: {templateNames}. Remove the page from the templates before trying again.,This page is in use by the following templates: {templateNames}. Remove the page from the templates before trying again.
 "This page uses HTML only (Markdown is not processed). You can embed maps, charts, entity
           lists, and other components.","На цій сторінці використовується лише HTML (Markdown не обробляється). Ви можете вбудовувати карти, діаграми,
 списки об’єктів та інші компоненти."
@@ -1630,14 +1729,23 @@ Training sample,Навчальна вибірка
 Translate,Перекласти
 Translating,Translating
 Translation,Переклад
+"Translation ""{language}"" is missing the translatable property ""{property}"".","Translation ""{language}"" is missing the translatable property ""{property}""."
+Translation for language '{language}' does not exist. {availableLanguages},Translation for language '{language}' does not exist. {availableLanguages}
+"Translation language ""{language}"" is not installed.","Translation language ""{language}"" is not installed."
+Translation service did not return translated_text,Translation service did not return translated_text
 Translation service is unavailable,Translation service is unavailable
+Translation service request failed,Translation service request failed
+Translation service request failed: {reason},Translation service request failed: {reason}
 Translations,Переклади
+"Translations are missing the installed language ""{language}"".","Translations are missing the installed language ""{language}""."
 Translations are still pending,Переклади ще виконуються
+"Translations cannot include ""{language}"": it is the target language of the request.","Translations cannot include ""{language}"": it is the target language of the request."
 Translations imported.,Переклади імпортовані.
 Translations reset successfully,Переклади успішно скинуто
 Translations saved,Переклади збережено
 Tree,Дерево
 Try a different search or clear filters.,Спробуйте ввести інший запит або скинути фільтри.
+Trying to compare different properties.,Trying to compare different properties.
 Turn off inline translation,Вимкнути вбудований переклад
 Turn off live translate,Вимкнути прямий переклад
 "Two categorical dimensions enable stacked bar charts (e.g. country with sex
@@ -1646,6 +1754,7 @@ Turn off live translate,Вимкнути прямий переклад
 Two-Factor Authentication,Двофакторна автентифікація
 Two-factor authentication enabled,Увімкнено двофакторну автентифікацію
 Two-factor authentication failed.,Двофакторна автентифікація не пройшла.
+Two-factor authentication is already enabled,Two-factor authentication is already enabled
 Two-factor authentication secret,Секрет двофакторної автентифікації
 Two-factor verification failed,Двохетапна перевірка не вдалася.
 Two-factor verification failed. Check the code and try again.,Двоетапну перевірку не пройдено. Перевірте код і спробуйте ще раз.
@@ -1661,6 +1770,7 @@ Uninstall,Видалити
 Uninstall language,Видалити мову
 Uninstalling language,Видалення мови
 Unknown entity,Невідомий об’єкт
+Unknown language keys: {keys},Unknown language keys: {keys}
 Unknown template,Невідомий шаблон
 Unlink,Роз'єднати зв'язок.
 Unlock account,Розблокувати обліковий запис
@@ -1710,7 +1820,9 @@ Used in {n} refs — cannot delete,Використовується в {n} по�
 Used in templates — cannot delete,Використовується в шаблонах — видалити не можна
 Used in templates and {n} refs — cannot delete,Використовується в шаблонах та {n} посиланнях — видалити не можна
 User,Користувач
+User {id} not found,User {id} not found
 User Action,Дія користувача
+"User group ""{id}"" not found","User group ""{id}"" not found"
 User Role,Роль користувача
 User updated,Користувача оновлено
 Username,Ім’я користувача
@@ -1721,6 +1833,7 @@ Username is too short,Ім'я користувача занадто коротк
 Usernames cannot have spaces,В іменах користувачів не може бути пробілів
 Users,Користувачі
 Users & Groups,Користувачі та групи
+Users cannot delete themselves,Users cannot delete themselves
 Using Authenticator,Використання автентифікатора
 Using URLs,Використання URL-адрес
 Uwazi,Uwazi
@@ -1775,6 +1888,8 @@ With great power comes great responsibility!,З великою силою при
 With your Uwazi username.,З іменем користувача Uwazi.
 "words that end with these letters, such as England and Finland","слова, що закінчуються на ландія, наприклад Фінляндія та Ірландія"
 words that start with these letters,"слова, що починаються на ці літери"
+"words that start with these letters, such as jurisdiction and jurists","слова, що починаються на ці літери, наприклад юрисдикція та юрисдикційний"
+"words together and in that order, unlike without quotes","слова разом і в цьому порядку, інакше ніж без лапок"
 x,x
 x less,менше
 x more,більше
@@ -1786,6 +1901,7 @@ You can create metadata templates in,Ви можете створювати ша
 "You can delete at most 10,000 entities at once.",За один раз можна видалити не більше 10 000 об’єктів.
 "You can embed advanced components like maps, charts and entity lists in your page.","Ви можете вбудовувати на свою сторінку складні компоненти, такі як карти, діаграми та списки об’єктів."
 You do not have write permission on all entities,У вас немає прав на запис для всіх об’єктів
+You have tried to create a CommonProperty with wrong properties. isCommonProperty = false,You have tried to create a CommonProperty with wrong properties. isCommonProperty = false
 You have unsaved changes. Discard them? This action cannot be undone.,У вас є незбережені зміни. Видалити їх? Цю дію неможливо скасувати.
 You have unsaved changes. Do you want to continue?,У вас є незбережені зміни. Ви хочете продовжити?
 You should activate this feature for enhanced account security,Ви маєте активувати цю функцію для посилення безпеки облікового запису
@@ -1801,8 +1917,3 @@ Zoom in,Збільшити масштаб
 Zoom in library view,Збільшити масштаб перегляду бібліотеки
 Zoom out,Зменшити масштаб
 Zoom out library view,Зменшити масштаб перегляду бібліотеки
-Always,Завжди
-Anyone can view a published entity,Опублікований запис може бачити будь-хто
-"On document text, * matches the stem and leaves out common words without quotes. A quoted word still matches variants.",У тексті документа * порівнюється з основою і відкидає звичайні слова без лапок. Слово в лапках знаходить варіанти.
-"words that start with these letters, such as jurisdiction and jurists","слова, що починаються на ці літери, наприклад юрисдикція та юрисдикційний"
-"words together and in that order, unlike without quotes","слова разом і в цьому порядку, інакше ніж без лапок"

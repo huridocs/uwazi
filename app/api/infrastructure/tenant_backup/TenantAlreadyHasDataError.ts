@@ -1,6 +1,10 @@
 import { ApplicationError } from '#errors';
 
-/** The destination tenant still holds rows; a restore must target an empty tenant (or clean first). */
+/**
+ * The destination tenant still holds rows; a restore must target an empty tenant (or clean first).
+ *
+ * CLI only. @untranslated
+ */
 export class TenantAlreadyHasDataError extends ApplicationError<{ tenant: string }> {
   constructor(tenant: string) {
     super({

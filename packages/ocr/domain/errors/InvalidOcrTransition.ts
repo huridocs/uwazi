@@ -1,6 +1,7 @@
 import { ApplicationError } from '#errors';
 import { OcrStatus } from '../OcrStatus.js';
 
+/** Job only. @untranslated */
 class InvalidOcrTransition extends ApplicationError<{
   recordId: string;
   action: string;

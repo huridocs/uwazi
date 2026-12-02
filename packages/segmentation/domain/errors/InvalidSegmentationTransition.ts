@@ -1,6 +1,7 @@
 import { ApplicationError } from '#errors';
 import { SegmentationStatus } from '../SegmentationStatus.js';
 
+/** Job only. @untranslated */
 class InvalidSegmentationTransition extends ApplicationError<{
   segmentationId: string;
   action: string;

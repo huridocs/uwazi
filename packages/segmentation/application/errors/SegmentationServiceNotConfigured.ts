@@ -1,5 +1,6 @@
 import { ApplicationError } from '#errors';
 
+/** Job only. @untranslated */
 class SegmentationServiceNotConfigured extends ApplicationError {
   constructor() {
     super({

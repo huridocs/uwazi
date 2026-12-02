@@ -1,5 +1,6 @@
 import { ApplicationError } from '#errors';
 
+/** Job only. @untranslated */
 class InvalidIdempotencyKey extends ApplicationError<{ raw: string }> {
   constructor(raw: string) {
     super({

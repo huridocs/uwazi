@@ -1,6 +1,10 @@
 import { ApplicationError } from '#errors';
 
-/** The export stream was produced by a different Postgres schema than this database has. */
+/**
+ * The export stream was produced by a different Postgres schema than this database has.
+ *
+ * CLI only. @untranslated
+ */
 export class SchemaVersionMismatchError extends ApplicationError<{
   exported: number;
   current: number;

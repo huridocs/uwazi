@@ -1,6 +1,10 @@
 import { ApplicationError } from '#errors';
 
-/** The import stream names a table that is not tenant data (or not known here). */
+/**
+ * The import stream names a table that is not tenant data (or not known here).
+ *
+ * CLI only. @untranslated
+ */
 export class UnknownTableInManifestError extends ApplicationError<{ table: string }> {
   constructor(table: string) {
     super({
