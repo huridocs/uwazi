@@ -36,26 +36,31 @@ const clearPhrases = () => {
   });
 };
 
+const expectStaticTips = () => {
+  expect(
+    screen.getByText('words that start with these letters, such as jurisdiction and jurists')
+  ).toBeInTheDocument();
+  expect(
+    screen.getByText('words that end with these letters, such as England and Finland')
+  ).toBeInTheDocument();
+  expect(
+    screen.getByText('words together and in that order, unlike without quotes')
+  ).toBeInTheDocument();
+};
+
 describe('SearchTipsContent', () => {
   beforeEach(clearPhrases);
 
   it('refreshes the document-text note when translations change', () => {
     phrases[NOTE_KEY] = 'NOTE-A';
     const view = render(<SearchTipsContent onInsert={jest.fn()} />);
-    expect(
-      screen.getByText('words that start with these letters, such as jurisdiction and jurists')
-    ).toBeInTheDocument();
-    expect(
-      screen.getByText('words that end with these letters, such as England and Finland')
-    ).toBeInTheDocument();
-    expect(
-      screen.getByText('words together and in that order, unlike without quotes')
-    ).toBeInTheDocument();
+    expectStaticTips();
     expect(screen.getByText('NOTE-A')).toBeInTheDocument();
     expect(screen.getByText('*land').closest('span')).not.toHaveAttribute('dir', 'ltr');
 
     phrases[NOTE_KEY] = 'NOTE-B';
     view.rerender(<SearchTipsContent onInsert={jest.fn()} />);
-    expect(screen.getByText('NOTE-B')).toBeInTheDocument();
+    expect(screen.queryByText('NOTE-A')).not.toBeInTheDocument();
+    expect(screen.getAllByText('NOTE-B')).toHaveLength(1);
   });
 });

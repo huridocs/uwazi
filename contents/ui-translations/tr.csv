@@ -1804,4 +1804,4 @@ Always,Her zaman
 Anyone can view a published entity,Yayımlanmış bir varlığı herkes görüntüleyebilir
 "On document text, * matches the stem and leaves out common words without quotes. A quoted word still matches variants.",Belge metninde * kökle karşılaştırılır ve tırnaksız yaygın kelimeler çıkarılır. Tırnak içindeki bir kelime varyantlarıyla eşleşir.
 "words that start with these letters, such as jurisdiction and jurists","bu harflerle başlayan kelimeler, hukuk ve hukuki gibi"
-"words together and in that order, unlike without quotes","kelimeler bir arada ve bu sırayla, tırnaksızdan farklı"
+"words together and in that order, unlike without quotes","kelimeler bir arada ve bu sırayla, tırnak olmadan yazılandan farklı"
