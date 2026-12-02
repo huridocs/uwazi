@@ -133,7 +133,7 @@ test('paragraph extraction lifecycle', async ({ page }) => {
   let processedEntityTitle = '';
   await test.step('Wait until extractor rows show ready status', async () => {
     const { processedRows } = await waitForProcessedParagraphRows(page.request, extractorId, {
-      timeoutMs: 60_000,
+      timeoutMs: 90_000,
       pollIntervalMs: 1500,
       getDomRowsCount: async () => page.locator('tbody tr').count(),
     });

@@ -38,6 +38,23 @@ describe('libraryUrlState', () => {
       expect(parseCompactFilters('(country:ES)')).toBeNull();
     });
 
+    it('round-trips property names that keep accents and other characters from the label', () => {
+      expect(parseCompactFilters('(país:(ES),año:(2020))')).toEqual({
+        país: ['ES'],
+        año: ['2020'],
+      });
+      expect(serializeCompactFilters({ país: ['ES'], año: ['2020'] })).toBe(
+        '(país:(ES),año:(2020))'
+      );
+      expect(parseCompactFilters("('my_foreïgn$próp':(a))")).toEqual({
+        my_foreïgn$próp: ['a'],
+      });
+      expect(serializeCompactFilters({ my_foreïgn$próp: ['a'] })).toBe("('my_foreïgn$próp':(a))");
+      expect(parseAndFilters('(país,año)')).toEqual(['país', 'año']);
+      expect(parseAndFilters("('my_foreïgn$próp',país)")).toEqual(['my_foreïgn$próp', 'país']);
+      expect(serializeAndFilters(['país', 'my_foreïgn$próp'])).toBe("(país,'my_foreïgn$próp')");
+    });
+
     it('drops status when both published and restricted are selected', () => {
       expect(normalizeFilters({ status: ['published', 'restricted'], type: ['a'] })).toEqual({
         type: ['a'],

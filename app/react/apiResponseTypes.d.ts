@@ -82,6 +82,8 @@ export interface ClientSettings extends Omit<
     [k: string]: unknown | undefined;
   };
   themeCustomization?: boolean;
+  /** Tenant opt-out. Effective theme and shell flags are resolved per request. */
+  frontendv1?: boolean;
 }
 
 export interface ClientThesaurus extends Omit<ThesaurusSchema, '_id' | 'name' | 'values'> {

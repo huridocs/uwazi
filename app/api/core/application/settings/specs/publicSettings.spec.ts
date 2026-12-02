@@ -4,7 +4,7 @@ import { getPublicSettingsPayload, shapeSettingsForSSR } from '../publicSettings
 
 jest.mock('#api/tenants/index.js', () => ({
   tenants: {
-    current: () => ({ featureFlags: { themeCustomization: true } }),
+    current: () => ({ featureFlags: { frontendv1: true } }),
   },
 }));
 
@@ -29,13 +29,14 @@ describe('publicSettings', () => {
   } as unknown as Settings;
 
   describe('getPublicSettingsPayload', () => {
-    it('should keep only whitelisted fields and the tenant themeCustomization flag', () => {
+    it('should keep only whitelisted fields and the tenant frontendv1 flag', () => {
       const result = getPublicSettingsPayload(fullSettings);
       expect(result.site_name).toBe('Uwazi');
       expect(result.customCSS).toBe('body { color: red; }');
       expect(result.allowcustomJS).toBe(true);
       expect(result.seo).toEqual(fullSettings.seo);
-      expect(result.themeCustomization).toBe(true);
+      expect(result.frontendv1).toBe(true);
+      expect(result).not.toHaveProperty('themeCustomization');
       expect((result as Settings).mailerConfig).toBeUndefined();
       expect((result as Settings).contactEmail).toBeUndefined();
       expect((result as Settings).features).toBeUndefined();

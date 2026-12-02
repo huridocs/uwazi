@@ -4,14 +4,20 @@ type LibraryFiltersState = Record<string, string[]>;
 type Cursor = { inner: string; i: number };
 
 const SIMPLE_VALUE = /^[A-Za-z0-9._-]+$/;
-const IDENT = /[A-Za-z0-9._-]/;
+const SIMPLE_KEY = /^[\p{L}\p{M}\p{N}._-]+$/u;
+const IDENT = /[\p{L}\p{M}\p{N}._-]/u;
+
+const quoteToken = (value: string): string =>
+  `'${value.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`;
 
 const serializeFilterValue = (value: string): string => {
   if (SIMPLE_VALUE.test(value)) {
     return value;
   }
-  return `'${value.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`;
+  return quoteToken(value);
 };
+
+const serializeKey = (key: string): string => (SIMPLE_KEY.test(key) ? key : quoteToken(key));
 
 const unwrap = (raw: string): string | null => {
   const input = raw.trim();
@@ -117,9 +123,18 @@ const closeList = (cursor: Cursor, values: string[] | null): values is string[] 
   return true;
 };
 
+const readKey = (cursor: Cursor): string | null => {
+  if (cursor.inner[cursor.i] === "'") {
+    const quoted = readQuoted(cursor);
+    return quoted ? quoted : null;
+  }
+  const ident = readIdent(cursor);
+  return ident || null;
+};
+
 const readEntry = (cursor: Cursor): { key: string; values: string[] } | null => {
-  const key = readIdent(cursor);
-  if (!openList(cursor, key)) {
+  const key = readKey(cursor);
+  if (!key || !openList(cursor, key)) {
     return null;
   }
   const values = readValues(cursor);
@@ -156,7 +171,7 @@ const parseCompactFilters = (raw: string): LibraryFiltersState | null => {
 const serializeCompactFilters = (filters: LibraryFiltersState): string => {
   const parts = Object.entries(filters)
     .filter(([, values]) => values.length > 0)
-    .map(([key, values]) => `${key}:(${values.map(serializeFilterValue).join(',')})`);
+    .map(([key, values]) => `${serializeKey(key)}:(${values.map(serializeFilterValue).join(',')})`);
   return parts.length ? `(${parts.join(',')})` : '';
 };
 
@@ -207,13 +222,21 @@ const advanceIdent = (inner: string, index: number): number => {
   return i;
 };
 
-const readName = (inner: string, index: number): { name: string; i: number } | null => {
-  const i = advanceIdent(inner, index);
-  const name = inner.slice(index, i);
-  if (!name || (inner[i] && inner[i] !== ',')) {
+const finishName = (inner: string, index: number, name: string) => {
+  if (!name || (inner[index] && inner[index] !== ',')) {
     return null;
   }
-  return { name, i: inner[i] === ',' ? i + 1 : i };
+  return { name, i: inner[index] === ',' ? index + 1 : index };
+};
+
+const readName = (inner: string, index: number): { name: string; i: number } | null => {
+  if (inner[index] === "'") {
+    const cursor = { inner, i: index };
+    const quoted = readQuoted(cursor);
+    return quoted ? finishName(inner, cursor.i, quoted) : null;
+  }
+  const end = advanceIdent(inner, index);
+  return finishName(inner, end, inner.slice(index, end));
 };
 
 const collectNames = (inner: string): string[] | null => {
@@ -241,7 +264,7 @@ const parseAndFilters = (raw: string): string[] | null => {
 
 const serializeAndFilters = (names: string[]): string => {
   const unique = [...new Set(names.filter(Boolean))];
-  return unique.length ? `(${unique.join(',')})` : '';
+  return unique.length ? `(${unique.map(serializeKey).join(',')})` : '';
 };
 
 export {

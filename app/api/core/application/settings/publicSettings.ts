@@ -62,7 +62,7 @@ const pickAdminFields = pickFields(ADMIN_ALLOWED_FIELDS);
 
 const getPublicSettingsPayload = (settingsData: Settings) => ({
   ...pickPublicFields(settingsData),
-  themeCustomization: tenants.current().featureFlags?.themeCustomization ?? false,
+  frontendv1: tenants.current().featureFlags?.frontendv1 ?? false,
 });
 
 /**
