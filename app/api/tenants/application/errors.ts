@@ -1,8 +1,8 @@
-import { NotFoundError } from '#api/core/domain/error/NotFoundError.js';
+import { ApplicationError } from '#errors';
 
-class TenantNotFound extends NotFoundError {
+class TenantNotFound extends ApplicationError<{ name: string }> {
   constructor(name: string) {
-    super(`Tenant "${name}" not found`, 'tenant.not_found');
+    super({ code: 'tenant.not_found', template: 'Tenant "{name}" not found', params: { name } });
   }
 }
 

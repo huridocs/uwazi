@@ -1,10 +1,12 @@
-import { DomainError } from '#api/core/domain/error/DomainError.js';
+import { ApplicationError } from '#errors';
 
 /** The import stream ended before the current table's COPY section was complete. */
-export class PrematureEndOfStreamError extends DomainError {
-  static readonly category = 'validation' as const;
-
+export class PrematureEndOfStreamError extends ApplicationError<{ table: string }> {
   constructor(table: string) {
-    super(`Import stream ended before table '${table}' finished.`, 'tenant_backup.premature_end');
+    super({
+      code: 'tenant_backup.premature_end',
+      template: "Import stream ended before table '{table}' finished.",
+      params: { table },
+    });
   }
 }

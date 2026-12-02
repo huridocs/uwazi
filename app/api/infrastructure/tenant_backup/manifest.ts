@@ -47,16 +47,14 @@ export function parseManifest(line: string): ExportManifest {
   try {
     raw = JSON.parse(line);
   } catch {
-    throw new MalformedManifestError('The first line of the import stream is not JSON.');
+    throw MalformedManifestError.notJson();
   }
 
   const parsed = ManifestSchema.safeParse(raw);
   if (!parsed.success) {
     const [first] = parsed.error.issues;
     const path = first ? first.path.join('.') : '';
-    throw new MalformedManifestError(
-      `Invalid manifest${path ? ` at ${path}` : ''}: ${first?.message ?? 'unknown'}`
-    );
+    throw MalformedManifestError.invalid(first?.message ?? 'unknown', path);
   }
 
   return parsed.data;
