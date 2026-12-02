@@ -1,3 +1,4 @@
+import { JobFailure } from '#api/core/libs/queue/infrastructure/JobFailure.js';
 import { ObjectId } from 'mongodb';
 
 import { FilesDataSource } from '#api/core/application/contracts/FilesDataSource.js';
@@ -6,7 +7,6 @@ import { IdGenerator } from '#api/core/application/contracts/IdGenerator.js';
 import { SettingsDataSource } from '#api/core/application/contracts/SettingsDataSource.js';
 import type { SegmentationDirectory, SegmentationReadModel } from '#segmentation';
 import { Logger } from '#api/core/libs/logger/contracts/Logger.js';
-import { NonRetryableJobError } from '#api/core/libs/queue/infrastructure/errors.js';
 import { AbstractUseCase } from '#api/core/libs/UseCase.js';
 import { LanguageISO6391, LanguagesListSchema } from '#shared/types/commonTypes.js';
 
@@ -21,6 +21,7 @@ import { PXExtractionKey } from '../domain/PXExtractionKey.js';
 import { PXExtractionService } from '../domain/PXExtractionService.js';
 import { PXExtractorsDataSource } from '../domain/PXExtractorDataSource.js';
 import { PXErrorCode, PXValidationError } from '../domain/PXValidationError.js';
+import { PXMaterialsNotReady } from '../domain/PXMaterialsNotReady.js';
 
 type PXExtractParagraphsFromEntityInput = {
   userId: string;
@@ -99,7 +100,7 @@ export class PXExtractParagraphsFromEntity extends AbstractUseCase<
         })}`
       );
     } catch (e) {
-      if (!isRetriable) {
+      if (!isRetriable || JobFailure.isPermanent(e)) {
         await this.deps.entitiesStatusDS.markAsError(input.entityStatusId);
       }
 
@@ -126,34 +127,27 @@ export class PXExtractParagraphsFromEntity extends AbstractUseCase<
     const defaultLanguage = installedLanguages.find(language => !!language.default)?.key!;
 
     if (!extractor) {
-      throw new NonRetryableJobError(
-        new PXValidationError({
-          code: PXErrorCode.EXTRACTOR_NOT_FOUND,
-          template: 'Extractor with id "{extractorId}" was not found',
-          params: { extractorId: input.extractorId },
-        })
-      );
+      throw new PXValidationError({
+        code: PXErrorCode.EXTRACTOR_NOT_FOUND,
+        template: 'Extractor with id "{extractorId}" was not found',
+        params: { extractorId: input.extractorId },
+      });
     }
 
     if (!entity) {
-      throw new NonRetryableJobError(
-        new PXValidationError({
-          code: PXErrorCode.ENTITY_NOT_FOUND,
-          template: 'Entity with id "{extractorId}" was not found',
-          params: { extractorId: input.extractorId },
-        })
-      );
+      throw new PXValidationError({
+        code: PXErrorCode.ENTITY_NOT_FOUND,
+        template: 'Entity with id "{extractorId}" was not found',
+        params: { extractorId: input.extractorId },
+      });
     }
 
     if (!extractor.canExtract(entity)) {
-      throw new NonRetryableJobError(
-        new PXValidationError({
-          code: PXErrorCode.ENTITY_INVALID,
-          template:
-            'The Entity "{title}" does not have valid template configured by this Extractor',
-          params: { title: entity.getTitle(defaultLanguage) },
-        })
-      );
+      throw new PXValidationError({
+        code: PXErrorCode.ENTITY_INVALID,
+        template: 'The Entity "{title}" does not have valid template configured by this Extractor',
+        params: { title: entity.getTitle(defaultLanguage) },
+      });
     }
 
     return { extractor, entity, installedLanguages, defaultLanguage };
@@ -207,11 +201,10 @@ export class PXExtractParagraphsFromEntity extends AbstractUseCase<
     );
 
     if (!uniqueByLanguage.length) {
-      throw new PXValidationError({
-        code: PXErrorCode.DOCUMENTS_NOT_FOUND,
-        template: 'There is no valid Documents for the Entity {title}',
-        params: { title: entity.getTitle(defaultLanguage) },
-      });
+      throw new PXMaterialsNotReady(
+        PXErrorCode.DOCUMENTS_NOT_FOUND,
+        `There is no valid Documents for the Entity ${entity.getTitle(defaultLanguage)}`
+      );
     }
 
     return uniqueByLanguage;
@@ -227,11 +220,10 @@ export class PXExtractParagraphsFromEntity extends AbstractUseCase<
     );
 
     if (segmentations.length !== documents.length) {
-      throw new PXValidationError({
-        code: PXErrorCode.SEGMENTATIONS_UNAVAILABLE,
-        template: 'There are some Documents without Segmentations for the Entity "{title}"',
-        params: { title: entity.getTitle(defaultLanguage!) },
-      });
+      throw new PXMaterialsNotReady(
+        PXErrorCode.SEGMENTATIONS_UNAVAILABLE,
+        `There are some Documents without Segmentations for the Entity "${entity.getTitle(defaultLanguage!)}"`
+      );
     }
 
     return segmentations;

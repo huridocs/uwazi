@@ -743,9 +743,9 @@ describe('PXCreateParagraphs', () => {
 
     const promise = createParagraphs.execute(input);
 
-    await expect(promise).rejects.toBeInstanceOf(NonRetryableJobError);
+    await expect(promise).rejects.toBeInstanceOf(PXValidationError);
     await expect(promise).rejects.toMatchObject({
-      cause: { code: PXValidationError.codes.SOURCE_ENTITY_DOES_NOT_EXIST_ANYMORE },
+      code: PXValidationError.codes.SOURCE_ENTITY_DOES_NOT_EXIST_ANYMORE,
     });
   });
 
@@ -765,9 +765,9 @@ describe('PXCreateParagraphs', () => {
 
     const promise = createParagraphs.execute(input);
 
-    await expect(promise).rejects.toBeInstanceOf(NonRetryableJobError);
+    await expect(promise).rejects.toBeInstanceOf(PXValidationError);
     await expect(promise).rejects.toMatchObject({
-      cause: { code: PXValidationError.codes.EXTRACTOR_NOT_FOUND },
+      code: PXValidationError.codes.EXTRACTOR_NOT_FOUND,
     });
   });
 

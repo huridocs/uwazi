@@ -1,7 +1,7 @@
 /* eslint-disable max-lines */
 import { TransactionManager } from '#api/core/application/contracts/TransactionManager.js';
 import { JobsDispatcher } from '#api/core/libs/queue/application/contracts/JobsDispatcher.js';
-import { NonRetryableJobError } from '#api/core/libs/queue/infrastructure/errors.js';
+import { JobFailure } from '#api/core/libs/queue/infrastructure/JobFailure.js';
 import { ThesauriDataSource } from '#api/core/application/contracts/ThesauriDataSource.js';
 import { ThesauriService } from '#api/core/application/ThesauriService.js';
 import { CsvImportsDataSource } from '../../application/contracts/CsvImportsDataSource.js';
@@ -197,13 +197,13 @@ class CsvCreateThesauriValuesJob extends CsvCleanupAwareJob<Input, void, Deps> {
     await this.transactionManager.run(async () => {
       const withFailure = CsvImportDomain.withFailure(csvImport, {
         message: error.message,
-        retryable: !(error instanceof NonRetryableJobError),
+        retryable: !JobFailure.isPermanent(error),
         at: Date.now(),
         stage: 'preflight:thesauri:create',
       });
       const withStatus = CsvImportDomain.withStatus(
         withFailure,
-        error instanceof NonRetryableJobError ? CsvImportStatus.Failed : CsvImportStatus.Retrying
+        JobFailure.isPermanent(error) ? CsvImportStatus.Failed : CsvImportStatus.Retrying
       );
       const withCleanup = this.withCleanupPendingIfFailed(withStatus, withStatus.status);
       await this.deps.csvImportsDS.update(withCleanup);

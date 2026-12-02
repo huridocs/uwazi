@@ -16,6 +16,7 @@ A → Z,A → Z
 "A dataviz named ""{name}"" already exists","A dataviz named ""{name}"" already exists"
 A default template cannot be deleted.,ไม่สามารถลบแม่แบบเริ่มต้นได้
 "A default template is required, but none is configured in the system.","A default template is required, but none is configured in the system."
+A dependent service is unavailable,A dependent service is unavailable
 A friendly hand for serious work — I'll act in the context shown above.,มือที่อบอุ่นสำหรับงานที่จริงจัง — ฉันจะดำเนินการตามบริบทที่แสดงไว้ข้างต้น
 A generated ID will be the default title.,ID ที่สร้างขึ้นจะเป็นชื่อเริ่มต้น
 A source template must,แม่แบบต้นแบบต้อง
@@ -1676,6 +1677,7 @@ The source of this template is a sync.,แหล่งที่มาของ�
 "The Thesaurus with Id ""{thesaurusId}"" was not found","The Thesaurus with Id ""{thesaurusId}"" was not found"
 The token does not validate against the secret key,โทเคนนี้ไม่ผ่านการตรวจสอบความถูกต้องกับกุญแจลับ
 The token does not validate against the secret key!,โทเคนนี้ไม่ผ่านการตรวจสอบความถูกต้องกับกุญแจลับ!
+The translation service is unavailable,The translation service is unavailable
 "The username ""{username}"" already exists","The username ""{username}"" already exists"
 "The value ""{value}"" does not exist in the referenced Thesaurus ""{thesaurusName}""","The value ""{value}"" does not exist in the referenced Thesaurus ""{thesaurusName}"""
 the words within 5 of each other,คำที่อยู่ห่างกันไม่เกิน 5 คำ
@@ -1795,7 +1797,6 @@ Translation for language '{language}' does not exist. {availableLanguages},Trans
 Translation service did not return translated_text,Translation service did not return translated_text
 Translation service is unavailable,Translation service is unavailable
 Translation service request failed,Translation service request failed
-Translation service request failed: {reason},Translation service request failed: {reason}
 Translations,การแปล
 "Translations are missing the installed language ""{language}"".","Translations are missing the installed language ""{language}""."
 Translations are still pending,การแปลยังไม่เสร็จ

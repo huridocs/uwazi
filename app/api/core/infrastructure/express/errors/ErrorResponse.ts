@@ -115,6 +115,7 @@ class ErrorResponse {
     withRequestId: { requestId?: string }
   ) {
     const status = HttpErrorStatus.of(error) ?? 503;
+    const text = error.template ?? SERVICE_UNAVAILABLE;
     const headers: Record<string, string> =
       error.retryAfterMs === undefined
         ? {}
@@ -123,12 +124,14 @@ class ErrorResponse {
     return new ErrorResponse({
       status,
       body: {
-        error: SERVICE_UNAVAILABLE,
-        prettyMessage: SERVICE_UNAVAILABLE,
+        error: text,
+        prettyMessage: text,
         ...withRequestId,
         type: 'service_unavailable',
         status,
-        detail: SERVICE_UNAVAILABLE,
+        detail: text,
+        template: text,
+        params: {},
         retryable: true,
       },
       headers,

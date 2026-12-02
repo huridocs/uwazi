@@ -16,6 +16,7 @@ A → Z,A → Z
 "A dataviz named ""{name}"" already exists","A dataviz named ""{name}"" already exists"
 A default template cannot be deleted.,မူလပုံစံကို ဖျက်၍ မရပါ။
 "A default template is required, but none is configured in the system.","A default template is required, but none is configured in the system."
+A dependent service is unavailable,A dependent service is unavailable
 A friendly hand for serious work — I'll act in the context shown above.,အရေးကြီးသော အလုပ်များအတွက် မိတ်ဆွေတစ်ဦးလို ကူညီပေးမည့်သူ — အထက်တွင် ပြထားသည့် အကြောင်းအရာအရ ကျွန်ုပ် လုပ်ဆောင်ပါမည်။
 A generated ID will be the default title.,ထုတ်ပေးသည့် ID သည် ပုံသေမူလ ခေါင်းစဉ် ဖြစ်ပါမည်။
 A source template must,အရင်းအမြစ်ပုံစံသည်
@@ -1655,6 +1656,7 @@ The source of this template is a sync.,ဤပုံစံ၏ မူလအရင�
 "The Thesaurus with Id ""{thesaurusId}"" was not found","The Thesaurus with Id ""{thesaurusId}"" was not found"
 The token does not validate against the secret key,Token သည် လျှို့ဝှက်သော့ဖြင့် မအတည်ပြုနိုင်ပါ။
 The token does not validate against the secret key!,Token သည် လျှို့ဝှက်သော့ဖြင့် မအတည်ပြုနိုင်ပါ။
+The translation service is unavailable,The translation service is unavailable
 "The username ""{username}"" already exists","The username ""{username}"" already exists"
 "The value ""{value}"" does not exist in the referenced Thesaurus ""{thesaurusName}""","The value ""{value}"" does not exist in the referenced Thesaurus ""{thesaurusName}"""
 the words within 5 of each other,စကားလုံးများသည် တစ်ခုနှင့်တစ်ခု ၅ အတွင်းရှိသည်။
@@ -1768,7 +1770,6 @@ Translation for language '{language}' does not exist. {availableLanguages},Trans
 Translation service did not return translated_text,Translation service did not return translated_text
 Translation service is unavailable,Translation service is unavailable
 Translation service request failed,Translation service request failed
-Translation service request failed: {reason},Translation service request failed: {reason}
 Translations,ဘာသာပြန်ဆိုချက်များ
 "Translations are missing the installed language ""{language}"".","Translations are missing the installed language ""{language}""."
 Translations are still pending,ဘာသာပြန်များ မပြီးသေးပါ

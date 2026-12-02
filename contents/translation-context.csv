@@ -1764,7 +1764,6 @@ entitySharedId and language are required,Toast notification,Entity view,Searchin
 selectionRectangles should not be empty,Toast notification,Entity view,Saving a text reference failed because the selected text has no position in the document. selectionRectangles is a technical name; keep it.,false
 Missing extractor.,Toast notification,Settings > Metadata extraction,The metadata extractor being changed no longer exists.,false
 Translation service did not return translated_text,Toast notification,Entity view,Automatic translation failed because the service answered without a text. translated_text is a technical name; keep it.,false
-Translation service request failed: {reason},Toast notification,Entity view,"Automatic translation failed. {reason} is the technical message of the failure, in English.",false
 Translation service request failed,Toast notification,Entity view,Automatic translation failed without further detail.,false
 "The file ""{filename}"" is not a document",Toast notification,Entity view,Text recognition (OCR) was asked for a file that is not a main document.,false
 "The file ""{filename}"" already has an OCR task",Toast notification,Entity view,Text recognition (OCR) was asked for a document that is being processed or already was.,false
@@ -1835,3 +1834,5 @@ Some of the accepted values do not exist in the suggestion: {values}. Cannot acc
 Some of the removed values exist in the suggestion: {values}. Cannot remove values that are suggested.,Toast notification,Settings > Metadata extraction,Removing values while accepting a suggestion failed. {values} is the list of values that are suggested.,false
 The following sharedIds do not exist in the database: {sharedIds}.,Toast notification,Settings > Metadata extraction,Accepting a relationship suggestion failed because the suggested entities are gone. {sharedIds} is the list of their ids.,false
 The following sharedIds do not match the content template in the relationship property: {sharedIds}.,Toast notification,Settings > Metadata extraction,Accepting a relationship suggestion failed because the suggested entities have another template. {sharedIds} is the list of their ids.,false
+A dependent service is unavailable,Toast notification,Any view,An action failed because a service the application depends on (such as file storage or search) cannot be reached; trying again later may work.,false
+The translation service is unavailable,Toast notification,Entity view,Automatic translation failed because its service cannot be reached; trying again later may work.,false

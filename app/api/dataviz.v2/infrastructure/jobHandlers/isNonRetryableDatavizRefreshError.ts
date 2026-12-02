@@ -6,7 +6,7 @@ const NON_RETRYABLE_DATAVIZ_REFRESH_CODES = new Set([
   'DATAVIZ_LIVE_NOT_ALLOWED',
 ]);
 
-const isNonRetryableDatavizRefreshError = (error: unknown): error is DatavizError =>
+const isNonRetryableDatavizRefreshError = (error: unknown): boolean =>
   error instanceof DatavizError && NON_RETRYABLE_DATAVIZ_REFRESH_CODES.has(error.code);
 
 export { isNonRetryableDatavizRefreshError, NON_RETRYABLE_DATAVIZ_REFRESH_CODES };

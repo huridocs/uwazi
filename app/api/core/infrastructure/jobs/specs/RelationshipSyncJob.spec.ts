@@ -5,7 +5,6 @@ import { testingEnvironment } from '#api/utils/testingEnvironment.js';
 
 import relationships from '#api/relationships/relationships.js';
 import { permissionsContext } from '#api/permissions/permissionsContext.js';
-import { NonRetryableJobError } from '#api/core/libs/queue/infrastructure/errors.js';
 import { EntityNotFoundError } from '#api/core/domain/entity/errors.js';
 import { RelationshipSyncJob } from '../RelationshipSyncJob.js';
 
@@ -83,7 +82,7 @@ describe('RelationshipSyncJob', () => {
     expect(saveEntityBasedReferencesSpy).toHaveBeenCalledWith(entity, 'en', template);
   });
 
-  it('should throw a NonRetryableJobError when entity does not exist', async () => {
+  it('should fail for good when entity does not exist', async () => {
     jest.clearAllMocks();
     const { sut, saveEntityBasedReferencesSpy } = createSut();
     const templateId = factory.id('Document');
@@ -97,7 +96,7 @@ describe('RelationshipSyncJob', () => {
           userId: permissionsContext.getUserInContext()!._id?.toString()!,
         })
       )
-    ).rejects.toThrow(new NonRetryableJobError(new EntityNotFoundError('non_existent_entity')));
+    ).rejects.toThrow(new EntityNotFoundError('non_existent_entity'));
 
     expect(saveEntityBasedReferencesSpy).not.toHaveBeenCalled();
   });

@@ -153,8 +153,34 @@ describe('ErrorResponse', () => {
           type: 'service_unavailable',
           status: 503,
           detail: 'A dependent service is unavailable',
+          template: 'A dependent service is unavailable',
+          params: {},
           retryable: true,
         },
+      });
+    });
+
+    it('should answer the text of the error when it has one', () => {
+      const text = 'The OCR service is unavailable';
+      const response = ErrorResponse.for(
+        new ExternalServiceError('ocr', {
+          cause: new Error('ECONNREFUSED'),
+          code: 'ocr.service_unavailable',
+          template: text,
+        }),
+        requestId
+      );
+
+      expect(response?.body).toEqual({
+        error: text,
+        prettyMessage: text,
+        requestId,
+        type: 'service_unavailable',
+        status: 503,
+        detail: text,
+        template: text,
+        params: {},
+        retryable: true,
       });
     });
 

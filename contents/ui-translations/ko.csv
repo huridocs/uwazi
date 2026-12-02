@@ -16,6 +16,7 @@ A → Z,A → Z
 "A dataviz named ""{name}"" already exists","A dataviz named ""{name}"" already exists"
 A default template cannot be deleted.,기본 템플릿은 삭제할 수 없습니다.
 "A default template is required, but none is configured in the system.","A default template is required, but none is configured in the system."
+A dependent service is unavailable,A dependent service is unavailable
 A friendly hand for serious work — I'll act in the context shown above.,진지한 작업을 위한 친절한 도움 — 위에서 제시된 맥락에 따라 행동하겠습니다.
 A generated ID will be the default title.,생성된 아이디가 기본값으로 설정됩니다.
 A source template must,소스 템플릿은 반드시
@@ -1668,6 +1669,7 @@ The source of this template is a sync.,이 템플릿의 출처는 동기화입�
 "The Thesaurus with Id ""{thesaurusId}"" was not found","The Thesaurus with Id ""{thesaurusId}"" was not found"
 The token does not validate against the secret key,이 토큰은 비밀 키와 일치하지 않습니다.
 The token does not validate against the secret key!,이 토큰이 비밀 키와 일치하지 않습니다!
+The translation service is unavailable,The translation service is unavailable
 "The username ""{username}"" already exists","The username ""{username}"" already exists"
 "The value ""{value}"" does not exist in the referenced Thesaurus ""{thesaurusName}""","The value ""{value}"" does not exist in the referenced Thesaurus ""{thesaurusName}"""
 the words within 5 of each other,서로 5 이내의 단어들
@@ -1787,7 +1789,6 @@ Translation for language '{language}' does not exist. {availableLanguages},Trans
 Translation service did not return translated_text,Translation service did not return translated_text
 Translation service is unavailable,Translation service is unavailable
 Translation service request failed,Translation service request failed
-Translation service request failed: {reason},Translation service request failed: {reason}
 Translations,번역
 "Translations are missing the installed language ""{language}"".","Translations are missing the installed language ""{language}""."
 Translations are still pending,번역이 아직 진행 중입니다

@@ -1,5 +1,5 @@
 import { ZodError } from 'zod';
-import { ApplicationError, ValidationError } from '#errors';
+import { ApplicationError, ExternalServiceError, ValidationError } from '#errors';
 import type { Params } from '#errors';
 import { ErrorPayload, ErrorPayloadCategory } from '../contracts/ErrorPayload.js';
 import { ConfigMissing } from '../runtime/ConfigMissing.js';
@@ -58,6 +58,11 @@ class ErrorMapper {
     return error instanceof ApplicationError;
   }
 
+  /** A service the command is about is down, unlike an outage of our own infrastructure. */
+  private static isNamedOutage(error: unknown): error is ExternalServiceError {
+    return error instanceof ExternalServiceError && error.template !== undefined;
+  }
+
   private static categoryOf(error: unknown, errors: ErrorCategoryMappings): ErrorPayloadCategory {
     const match = errors.find(([errorClass]) => error instanceof errorClass);
     if (match) return match[1];
@@ -69,7 +74,9 @@ class ErrorMapper {
     ) {
       return 'validation';
     }
-    if (error instanceof ApplicationError) return 'rule_violation';
+    if (error instanceof ApplicationError || ErrorMapper.isNamedOutage(error)) {
+      return 'rule_violation';
+    }
     return 'unexpected';
   }
 
@@ -111,7 +118,7 @@ class ErrorMapper {
     error: unknown,
     errors: ErrorCategoryMappings
   ): ErrorPayload['error'] {
-    if (ErrorMapper.isRefusal(error)) {
+    if (ErrorMapper.isRefusal(error) || ErrorMapper.isNamedOutage(error)) {
       return {
         code: error.code,
         category: ErrorMapper.categoryOf(error, errors),

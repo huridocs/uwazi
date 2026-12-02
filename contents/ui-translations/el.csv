@@ -16,6 +16,7 @@ A → Z,Α → Ω
 "A dataviz named ""{name}"" already exists","A dataviz named ""{name}"" already exists"
 A default template cannot be deleted.,Ένα προεπιλεγμένο πρότυπο δεν μπορεί να διαγραφεί.
 "A default template is required, but none is configured in the system.","A default template is required, but none is configured in the system."
+A dependent service is unavailable,A dependent service is unavailable
 A friendly hand for serious work — I'll act in the context shown above.,Ένα φιλικό χέρι για σοβαρή δουλειά — Θα ενεργήσω σύμφωνα με το πλαίσιο που παρουσιάζεται παραπάνω.
 A generated ID will be the default title.,Ως προεπιλεγμένος τίτλος θα χρησιμοποιηθεί ένα αυτόματα παραγόμενο αναγνωριστικό.
 A source template must,Ένα πρότυπο προέλευσης πρέπει
@@ -1675,6 +1676,7 @@ The source of this template is a sync.,Η πηγή αυτού του προτύ�
 "The Thesaurus with Id ""{thesaurusId}"" was not found","The Thesaurus with Id ""{thesaurusId}"" was not found"
 The token does not validate against the secret key,Το token δεν επικυρώνεται με το μυστικό κλειδί
 The token does not validate against the secret key!,Το token δεν επικυρώνεται με το μυστικό κλειδί!
+The translation service is unavailable,The translation service is unavailable
 "The username ""{username}"" already exists","The username ""{username}"" already exists"
 "The value ""{value}"" does not exist in the referenced Thesaurus ""{thesaurusName}""","The value ""{value}"" does not exist in the referenced Thesaurus ""{thesaurusName}"""
 the words within 5 of each other,οι λέξεις που απέχουν μεταξύ τους έως 5
@@ -1794,7 +1796,6 @@ Translation for language '{language}' does not exist. {availableLanguages},Trans
 Translation service did not return translated_text,Translation service did not return translated_text
 Translation service is unavailable,Translation service is unavailable
 Translation service request failed,Translation service request failed
-Translation service request failed: {reason},Translation service request failed: {reason}
 Translations,Μεταφράσεις
 "Translations are missing the installed language ""{language}"".","Translations are missing the installed language ""{language}""."
 Translations are still pending,Οι μεταφράσεις εκκρεμούν ακόμη

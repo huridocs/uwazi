@@ -1,3 +1,4 @@
+import { ExternalCall } from '#errors';
 import { WithId } from '#api/odm/index.js';
 import { SettingsDataSourceFactory } from '#api/core/infrastructure/factories/SettingsDataSourceFactory.js';
 import { SaveSettingsUseCaseFactory } from '#api/core/infrastructure/factories/SaveSettingsUseCaseFactory.js';
@@ -61,7 +62,9 @@ export const Preserve = {
   },
 
   async requestToken(host: string, headers: { [key: string]: string }) {
-    const resp = await request.post(`${host}/api/tokens`, {}, headers);
+    const resp = await ExternalCall.to('preserve', async () =>
+      request.post(`${host}/api/tokens`, {}, headers)
+    );
     return resp.json.data.token;
   },
 

@@ -13,6 +13,10 @@ const currentRequestId = () => {
   }
 };
 
+/** An unexpected error says nothing about itself, so its problem details are always the same. */
+const internalErrorProblem = (status, { prettyMessage }) =>
+  status === 500 ? { type: 'internal_error', status, detail: prettyMessage } : {};
+
 const respondToContractError = (error, req, res) => {
   const response = ErrorResponse.for(error, currentRequestId());
   if (!response) return false;
@@ -67,5 +71,5 @@ export default (error, req, res, next) => {
 
   const { message, code, ...rest } = handleError(error, { req });
   res.status(code);
-  res.json({ error: message, ...rest });
+  res.json({ error: message, ...rest, ...internalErrorProblem(code, rest) });
 };

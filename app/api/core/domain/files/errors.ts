@@ -14,17 +14,13 @@ export class ProcessingFileNotFound extends ApplicationError<{ fileId: string }>
   }
 }
 
-/** Job only. @untranslated */
-export class ProcessingFileFailed extends ApplicationError<{ fileId: string }> {
+/** Native, whatever its cause: the queue retries it, and the last attempt marks the file as failed. */
+export class ProcessingFileFailed extends Error {
   readonly file: PDFDocument;
 
   constructor(file: PDFDocument, cause: Error) {
-    super({
-      code: 'file.post_process_failed',
-      template: 'Failed PostProcess for file with Id "{fileId}"',
-      params: { fileId: file.id },
-      cause,
-    });
+    super(`Failed PostProcess for file with Id "${file.id}"`, { cause });
+    this.name = 'ProcessingFileFailed';
     this.file = file;
   }
 }

@@ -2,6 +2,7 @@
 import { TemplatesDataSource } from '#api/core/application/contracts/TemplatesDataSource.js';
 import { SettingsDataSource } from '#api/core/application/contracts/SettingsDataSource.js';
 import { NonRetryableJobError } from '#api/core/libs/queue/infrastructure/errors.js';
+import { JobFailure } from '#api/core/libs/queue/infrastructure/JobFailure.js';
 import { ThesauriDataSource } from '#api/core/application/contracts/ThesauriDataSource.js';
 import { Template } from '#api/core/domain/template/Template.js';
 import { JobsDispatcher } from '#api/core/libs/queue/application/contracts/JobsDispatcher.js';
@@ -259,13 +260,13 @@ export class CsvPreflightJob extends CsvCleanupAwareJob<Input, Output, Deps> {
     await this.transactionManager.run(async () => {
       const withFailure = CsvImportDomain.withFailure(csvImport, {
         message: error.message,
-        retryable: !(error instanceof NonRetryableJobError),
+        retryable: !JobFailure.isPermanent(error),
         at: Date.now(),
         stage: 'preflight:scan',
       });
       const withStatus = CsvImportDomain.withStatus(
         withFailure,
-        error instanceof NonRetryableJobError ? CsvImportStatus.Failed : CsvImportStatus.Retrying
+        JobFailure.isPermanent(error) ? CsvImportStatus.Failed : CsvImportStatus.Retrying
       );
       const withCleanup = this.withCleanupPendingIfFailed(withStatus, withStatus.status);
       await this.deps.csvImportsDS.update(withCleanup);

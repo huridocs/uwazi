@@ -46,6 +46,29 @@ describe('Error handling middleware', () => {
     expect(next).not.toHaveBeenCalled();
   });
 
+  it('should answer an unexpected error as an opaque problem, next to the legacy fields', () => {
+    middleware(new Error('secret detail'), req, res, next);
+
+    expect(res.status).toHaveBeenCalledWith(500);
+    expect(res.json).toHaveBeenCalledWith(
+      expect.objectContaining({
+        error: 'A server side error has occurred',
+        prettyMessage: 'A server side error has occurred',
+        requestId: contextRequestId,
+        type: 'internal_error',
+        status: 500,
+        detail: 'A server side error has occurred',
+      })
+    );
+  });
+
+  it('should not call a legacy error below 500 an internal one', () => {
+    middleware(new URIError('bad uri'), req, res, next);
+
+    expect(res.status).toHaveBeenCalledWith(404);
+    expect(res.json.mock.calls[0][0]).not.toHaveProperty('type');
+  });
+
   it('should log the url', () => {
     const error = { message: 'error', code: 500 };
     req.originalUrl = 'url';

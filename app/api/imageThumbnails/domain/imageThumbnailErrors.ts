@@ -1,5 +1,5 @@
 /* eslint-disable max-classes-per-file */
-import { ApplicationError } from '#errors';
+import { ApplicationError, ExternalServiceError } from '#errors';
 
 /** Job only. @untranslated */
 class ImageThumbnailRejected extends ApplicationError {
@@ -12,14 +12,10 @@ class ImageThumbnailRejected extends ApplicationError {
   }
 }
 
-/** Job only. @untranslated */
-class ImageThumbnailUnavailable extends ApplicationError {
+/** The renderer could not be reached or loaded. Worth retrying. */
+class ImageThumbnailUnavailable extends ExternalServiceError {
   constructor(cause: Error) {
-    super({
-      code: 'file.image_thumbnail_unavailable',
-      template: 'Image thumbnail library is not available.',
-      cause,
-    });
+    super('image-thumbnails', { code: 'file.image_thumbnail_unavailable', cause });
   }
 }
 
