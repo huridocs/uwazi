@@ -81,6 +81,17 @@ describe('core translations by-item routes', () => {
       iosocket.emit.mockReset();
     });
 
+    describe('/api/translations/populate', () => {
+      it('should respond 422 when there are no predefined translations for the locale', async () => {
+        const response = await request(app)
+          .post('/api/translations/populate')
+          .send({ locale: 'zz' });
+
+        expect(response.status).toBe(422);
+        expect(response.body.error).toBe('Predefined translation for locale zz is not available');
+      });
+    });
+
     describe('/api/v2/translations', () => {
       it('should update the translations and emit translationKeysChange event', async () => {
         const response = await request(app)

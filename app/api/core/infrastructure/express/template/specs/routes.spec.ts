@@ -220,6 +220,23 @@ describe('templates routes', () => {
     });
   });
 
+  describe('entity view page', () => {
+    it('should respond 422 when the selected page does not exist', async () => {
+      const response = await request(app)
+        .post('/api/templates')
+        .send({ ...templateToSave, name: 'with missing page', entityViewPage: 'missing' });
+
+      expect(response).toHaveStatus(422);
+      expect(response.body.validations).toMatchObject([
+        {
+          keyword: 'entityViewPageExists',
+          instancePath: '.templates',
+          message: 'The selected page does not exist',
+        },
+      ]);
+    });
+  });
+
   describe('mappings', () => {
     it('should throw an error if the elasticsearch mappings is in conflict with the updated template', async () => {
       const { body: updatedTemplate } = await request(app)

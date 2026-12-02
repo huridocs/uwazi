@@ -111,6 +111,18 @@ describe('thesauri routes', () => {
       );
     });
 
+    it('should respond 400 when the imported csv starts with a nested value', async () => {
+      const response = await request(app)
+        .post('/api/thesauris')
+        .field('thesauri', JSON.stringify({ name: 'imported', values: [] }))
+        .attach('file', Buffer.from('English\n- nested'), 'thesaurus.csv');
+
+      expect(response.status).toBe(400);
+      expect(response.body.error).toBe(
+        'Invalid csv: nested value need to be under a non-nested value'
+      );
+    });
+
     it('should respond 422 when the name is taken', async () => {
       const response = await request(app)
         .post('/api/thesauris')

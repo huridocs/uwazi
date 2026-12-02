@@ -180,6 +180,36 @@ describe('PX Routes (Paragraph extraction flow, tests must be run in sequence)',
     });
   });
 
+  describe('POST /api/paragraphExtraction/extractor (rejected)', () => {
+    const validBody: PXCreateExtractorRequest = {
+      sourceTemplateId: templateFixtures.sourceTemplate._id.toString(),
+      targetTemplateId: templateFixtures.targetTemplate._id.toString(),
+      paragraphPropertyId: paragraphProperty._id!.toString(),
+      paragraphNumberPropertyId: paragraphNumberProperty._id!.toString(),
+      sourceRelationshipTypeId: relationshipTypesFixtures.sourceRelationshipType._id.toString(),
+      targetRelationshipTypeId: relationshipTypesFixtures.targetRelationshipType._id.toString(),
+    };
+    const missingId = new ObjectId().toString();
+
+    it.each([
+      {
+        reason: 'the source template has an extractor already',
+        body: validBody,
+        message: `Cannot create an Extractor with a source template that already has an Extractor. sourceTemplateId: ${validBody.sourceTemplateId}`,
+      },
+      {
+        reason: 'the target template does not exist',
+        body: { ...validBody, targetTemplateId: missingId },
+        message: `Target template with id ${missingId} was not found`,
+      },
+    ])('should respond 422 when $reason', async ({ body, message }) => {
+      const response = await request(app).post('/api/paragraphExtraction/extractor').send(body);
+
+      expect(response.statusCode).toBe(422);
+      expect(response.body.error).toContain(message);
+    });
+  });
+
   describe('POST /api/paragraphExtraction/extract', () => {
     it('should require the feature flag enabled', async () => {
       await checkFlagEnabledForRoute(app, 'post', '/api/paragraphExtraction/extract');
@@ -354,6 +384,19 @@ describe('PX Routes (Paragraph extraction flow, tests must be run in sequence)',
 
     it('should validate the input', async () => {
       await checkValidationForRoute(app, 'delete', '/api/paragraphExtraction/extractor');
+    });
+
+    it('should respond 422 when the extractor does not exist', async () => {
+      const id = new ObjectId().toString();
+
+      const response = await request(app)
+        .delete('/api/paragraphExtraction/extractor')
+        .query({ id });
+
+      expect(response.statusCode).toBe(422);
+      expect(response.body.error).toContain(
+        `Cannot delete an Extractor that does not exist. Id: ${id}`
+      );
     });
 
     it('should delete the extractor', async () => {

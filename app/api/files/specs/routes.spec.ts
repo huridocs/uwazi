@@ -168,6 +168,7 @@ describe('files routes', () => {
           });
 
           expect(response.status).toBe(404);
+          expect(response.body.error).toBe('file not found');
         });
 
         it('should not have permissions to post files that are of type custom', async () => {

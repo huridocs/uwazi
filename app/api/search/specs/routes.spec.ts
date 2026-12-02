@@ -66,6 +66,14 @@ describe('Search routes', () => {
     });
   });
 
+  describe('GET /api/search (rejected)', () => {
+    it('should respond 400 when elasticsearch rejects the query', async () => {
+      const response = await request(deprecatedApp).get('/api/search').query({ from: 1000000 });
+
+      expect(response.status).toBe(400);
+    });
+  });
+
   describe('GET /search/lookup', () => {
     it('should return a list of entity options', async () => {
       const res: SuperTestResponse = await request(app)
@@ -186,6 +194,7 @@ describe('Search routes', () => {
         .query({ query: 'undefined', searchTerm: 'Bat', property: 'relationship' });
 
       expect(res.status).toBe(400);
+      expect(res.body.error).toContain('Invalid Query');
     });
 
     it('should respond 400 when property does not exists', async () => {
@@ -194,6 +203,20 @@ describe('Search routes', () => {
         .query({ query: JSON.stringify({}), searchTerm: 'Bat', property: 'nonExistant' });
 
       expect(res.status).toBe(400);
+      expect(res.body.error).toContain('Property nonExistant not found');
+    });
+
+    it('should respond 422 when the order is not asc nor desc', async () => {
+      const res = await request(app)
+        .get('/api/search/lookupaggregation')
+        .query({
+          query: JSON.stringify({ sort: 'title', order: 'sideways' }),
+          searchTerm: 'Bat',
+          property: 'relationship',
+        });
+
+      expect(res.status).toBe(422);
+      expect(res.body.validations).toMatchObject([{ message: 'order must be "asc" or "desc"' }]);
     });
 
     it('should not throw error when searchTerm is not present', async () => {

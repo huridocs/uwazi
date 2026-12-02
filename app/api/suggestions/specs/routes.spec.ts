@@ -147,6 +147,19 @@ describe('POST /api/suggestions/train', () => {
   });
 });
 
+describe('POST /api/suggestions/process', () => {
+  it('should answer 409 when the model is not ready', async () => {
+    const extractorId = factory.id('non_existing_extractor').toString();
+
+    const response = await request(app)
+      .post('/api/suggestions/process')
+      .send({ extractorId, mode: 'process_extractor' });
+
+    expect(response.status).toBe(409);
+    expect(response.body.error).toBe(`Model for extractor with ID ${extractorId} is not ready.`);
+  });
+});
+
 describe('POST /api/suggestions/accept', () => {
   const expectEntityReindexed = (sharedId: string) => {
     expect(search.indexEntities).toHaveBeenCalledWith(
