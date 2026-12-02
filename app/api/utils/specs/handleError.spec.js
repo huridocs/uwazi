@@ -6,7 +6,6 @@ import { errors as elasticErrors } from '@elastic/elasticsearch';
 import { ApplicationError, ExternalServiceError, ValidationError } from '#errors';
 import { config } from '#api/config.js';
 import { legacyLogger } from '#api/log/index.js';
-import { createError } from '#api/utils/index.js';
 import { FileNotFound } from '#api/files/FileNotFound.js';
 import { S3Error } from '#api/files/S3Storage.js';
 import { ExecutionContext } from '#api/core/libs/ExecutionContext.js';
@@ -134,17 +133,17 @@ describe('handleError', () => {
       });
     });
 
-    describe('when error is created with createError', () => {
+    describe('when error is a plain object or a string', () => {
       it('should return the error', () => {
-        const error = handleError(createError('test error', 400));
+        const error = handleError({ message: 'test error', code: 400, logLevel: 'debug' });
         expect(error).toMatchSnapshot();
       });
 
       it('should not log the error when code is not 500', () => {
-        handleError(createError('test error', 400));
+        handleError({ message: 'test error', code: 400, logLevel: 'debug' });
         expect(legacyLogger.error).not.toHaveBeenCalled();
 
-        handleError(createError('test error'));
+        handleError('test error');
         expect(legacyLogger.error).toHaveBeenCalledWith(
           `requestId: ${contextRequestId} \ntest error`,
           {}
@@ -209,32 +208,19 @@ describe('handleError', () => {
 
   describe('when error is 400', () => {
     it('should log it using debugLog', () => {
-      handleError(createError('test error', 400));
+      handleError({ message: 'test error', code: 400, logLevel: 'debug' });
       expect(legacyLogger.debug.mock.calls[0][0]).toContain('test error');
-    });
-
-    describe('and is instance of Error', () => {
-      it('should include the original error', () => {
-        const error = new Error('test error');
-        error.name = 'Original error';
-        handleError(createError(error, 400));
-        expect(legacyLogger.debug.mock.calls[0][0]).toContain('Original error');
-      });
-
-      it('should preserve the stack trace of the original error', () => {
-        const error = new Error('test error');
-        error.stack = 'Error: test error\n    at someFile.js:42:10';
-        handleError(createError(error, 400));
-        expect(legacyLogger.debug.mock.calls[0][0]).toContain('someFile.js:42:10');
-      });
     });
   });
 
   describe('when the body contains the user and password', () => {
     it('should not show them in the log', () => {
-      handleError(createError('test error', 400), {
-        req: { body: { username: 'admin', password: '1234' } },
-      });
+      handleError(
+        { message: 'test error', code: 400, logLevel: 'debug' },
+        {
+          req: { body: { username: 'admin', password: '1234' } },
+        }
+      );
       expect(legacyLogger.debug.mock.calls).toMatchSnapshot();
     });
   });

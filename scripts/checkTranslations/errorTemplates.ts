@@ -17,6 +17,19 @@ const isErrorsImport = (path: NodePath, node: Node | null | undefined): boolean 
   return declaration?.type === 'ImportDeclaration' && declaration.source.value === ERRORS_PACKAGE;
 };
 
+/** Directly, or through a parent class declared in the same file. */
+const extendsErrorsClass = (path: NodePath<Class>): boolean => {
+  const { superClass } = path.node;
+  if (isErrorsImport(path, superClass)) {
+    return true;
+  }
+  const parent =
+    superClass?.type === 'Identifier' ? path.scope.getBinding(superClass.name)?.path : undefined;
+  return Boolean(
+    parent?.isClass() && parent.node !== path.node && extendsErrorsClass(parent as NodePath<Class>)
+  );
+};
+
 const isTaggedUntranslated = (path: NodePath<Class>): boolean =>
   [path.node, path.parent]
     .flatMap(node => node.leadingComments ?? [])
@@ -24,11 +37,7 @@ const isTaggedUntranslated = (path: NodePath<Class>): boolean =>
 
 const isInErrorClass = (path: NodePath): boolean => {
   const errorClass = path.findParent(parent => parent.isClass()) as NodePath<Class> | null;
-  return Boolean(
-    errorClass &&
-    isErrorsImport(errorClass, errorClass.node.superClass) &&
-    !isTaggedUntranslated(errorClass)
-  );
+  return Boolean(errorClass && extendsErrorsClass(errorClass) && !isTaggedUntranslated(errorClass));
 };
 
 const isInNewError = (path: NodePath): boolean =>

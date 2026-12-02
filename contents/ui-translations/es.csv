@@ -13,6 +13,7 @@ Key,Spanish
 2FA,Autenticación de dos factores (2FA)
 2FA Enabled,Autenticación de dos factores activada
 A → Z,A → Z
+"A dataviz named ""{name}"" already exists","A dataviz named ""{name}"" already exists"
 A default template cannot be deleted.,No se puede eliminar una plantilla predeterminada.
 "A default template is required, but none is configured in the system.","A default template is required, but none is configured in the system."
 A friendly hand for serious work — I'll act in the context shown above.,Una mano amiga para un trabajo serio: actuaré según el contexto que se muestra más arriba.
@@ -114,6 +115,7 @@ All data,Todos los datos
 All editing options will be disabled.,Se desactivarán todas las opciones de edición.
 All of the paragraphs will be deleted,Se eliminarán todos los párrafos
 All of the previously created paragraphs will be deleted and recreated after the process.,Todos los párrafos creados anteriormente se eliminarán y se volverán a crear una vez finalizado el proceso.
+All suggestions must come from the same extractor,All suggestions must come from the same extractor
 Allow captcha bypass,Permitir la omisión de captcha
 Allow public embedding without login,Permitir la incrustación pública sin necesidad de iniciar sesión
 Already exists,Ya existe
@@ -129,6 +131,8 @@ An error has occurred during data export,Se ha producido un error durante la exp
 An error has occurred while installing languages:,Se ha producido un error al instalar los idiomas:
 An error has occurred while uninstalling a language:,Se ha producido un error al desinstalar un idioma:
 An error occurred,Se ha producido un error
+an extractor must target at least one template,an extractor must target at least one template
+an extractor source must be either a pdf or a property,an extractor source must be either a pdf or a property
 Analytics,Análisis
 Analytics description,"Si quieres dar seguimiento a las analíticas relacionadas con las visitas a tu colección, Uwazi soporta analíticas tanto de Google como de Matomo"
 AND OR NOT,AND OR NOT
@@ -154,6 +158,9 @@ Are you sure you want to delete this visualization? This action cannot be undone
 Are you sure?,Estás seguro?
 Ask Bert,Pregúntale a Bert
 "Ask Bert anything, or describe a task…",Pregúntale lo que quieras a Bert o describe una tarea…
+At least one data source is required,At least one data source is required
+At least one dimension is required for this measure,At least one dimension is required for this measure
+At least one measure is required,At least one measure is required
 Attachment,Archivo
 Attachment at index '{index}' was not found. {available},Attachment at index '{index}' was not found. {available}
 Attachment deleted,Archivo adjunto eliminado
@@ -198,18 +205,28 @@ Canceling,Cancelando
 Canceling...,Cancelando
 Cancelled,Cancelado
 Cannot change own role,Cannot change own role
+Cannot change status to '{status}' of a EntityStatus that does not exist. entityStatusId: {entityStatusId},Cannot change status to '{status}' of a EntityStatus that does not exist. entityStatusId: {entityStatusId}
 Cannot change the type of property {propertyName} from {currentType} to {newType},Cannot change the type of property {propertyName} from {currentType} to {newType}
 Cannot connect to server,No se puede conectar con el servidor
+Cannot create an Extractor with a Source relationship type that does not exist,Cannot create an Extractor with a Source relationship type that does not exist
+Cannot create an Extractor with a source template that already has an Extractor. sourceTemplateId: {sourceTemplateId},Cannot create an Extractor with a source template that already has an Extractor. sourceTemplateId: {sourceTemplateId}
+Cannot create an Extractor with a Target relationship type that does not exist,Cannot create an Extractor with a Target relationship type that does not exist
+Cannot create an Extractor with the same source and target relationship type: {id},Cannot create an Extractor with the same source and target relationship type: {id}
 Cannot create entity from non-PDF file.,Cannot create entity from non-PDF file.
 Cannot delete a template that has existing entities. Please remove the related entities first.,Cannot delete a template that has existing entities. Please remove the related entities first.
+Cannot delete an Extractor that does not exist. Id: {id},Cannot delete an Extractor that does not exist. Id: {id}
 Cannot delete last remaining user,Cannot delete last remaining user
 Cannot delete system users,Cannot delete system users
 Cannot delete the default language.,Cannot delete the default language.
 Cannot delete thesaurus with {templateCount} associated templates. Please remove the related templates first.,Cannot delete thesaurus with {templateCount} associated templates. Please remove the related templates first.
+Cannot delete type being used in relationship queries,Cannot delete type being used in relationship queries
+Cannot delete type being used in relationships,Cannot delete type being used in relationships
+Cannot delete type being used in templates: {templates},Cannot delete type being used in templates: {templates}
 Cannot find extractor,No se puede encontrar el extractor
 Cannot modify system user,Cannot modify system user
 Cannot remove the last locale from a page,Cannot remove the last locale from a page
 Cannot remove the last remaining admin,Cannot remove the last remaining admin
+Cannot update denormalized property of a relationship property. The following properties try to do so: {properties},Cannot update denormalized property of a relationship property. The following properties try to do so: {properties}
 Captcha,Captcha
 "Captcha ""{id}"" not found","Captcha ""{id}"" not found"
 Captcha bypass,"Al estar activo, puede permitir que los usuarios envíen sus plantillas incluidas en la lista blanca sin tener que ingresar un CAPTCHA.
@@ -406,7 +423,11 @@ Data sources,Fuentes de datos
 Data visualizations,Visualizaciones de datos
 Data was updated recently. You can refresh again in a few seconds.,Los datos se han actualizado recientemente. Puedes volver a actualizar en unos segundos.
 Dataviz editor,Editor de visualización
+Dataviz name is required,Dataviz name is required
+Dataviz not found: {datavizId},Dataviz not found: {datavizId}
 Dataviz preview,Vista previa de visualización
+Dataviz query timed out,Dataviz query timed out
+Dataviz snapshot is being refreshed: {datavizId},Dataviz snapshot is being refreshed: {datavizId}
 Date,Fecha
 Date added,Fecha de creación
 Date interval,Intervalo de fechas
@@ -478,6 +499,7 @@ Do you want to delete the following items?,¿Quieres eliminar los siguientes ele
 Document,Documento
 Document contents,Contenidos del documento
 Document deleted,Documento eliminado
+document does not exists,document does not exists
 Document OCR trigger,Desencadenador de OCR de documento
 Document Title,Título del documento
 Document updated,Documento actualizado
@@ -712,7 +734,9 @@ Hybrid,Híbrido
 Icon,Icono
 Icons,Iconos
 ID,ID
+Id is invalid: {id} ({thesaurus}).,Id is invalid: {id} ({thesaurus}).
 ID:,ID:
+Ids are invalid: {ids} ({thesaurus}).,Ids are invalid: {ids} ({thesaurus}).
 "If an account exists with the email you provide, you will receive an email with your username and a link to reset your password.","Si existe una cuenta con el correo que indicas, recibirás un correo con tu nombre de usuario y un enlace para restablecer tu contraseña."
 "If an account exists with the email you provided, you will receive an email
                         with instructions to reset your password.","Si ya existe una cuenta con la dirección de correo electrónico que has facilitado, recibirás un correo electrónico
@@ -762,6 +786,8 @@ Invalid captcha,Captcha no válido
 Invalid csv: all the values for a row must be either nested or non-nested,CSV no válido: o todos o ninguno de los valores para una fila deben estar anidados
 Invalid csv: nested value need to be under a non-nested value,CSV no válido: los valores anidados necesitan estar bajo un valor no anidado
 Invalid form,Es necesario introducir un valor o el valor introducido no es válido. Corrígelo e inténtalo de nuevo.
+Invalid Query,Invalid Query
+Invalid search query,Invalid search query
 Invalid URL,URL no válida
 Invalid username or password,Invalid username or password
 Invalid username or unlock code,Invalid username or unlock code
@@ -826,6 +852,7 @@ List,Lista
 List renders as a table. Use the options below to filter empty or zero values.,La lista se muestra en forma de tabla. Utiliza las opciones que aparecen a continuación para filtrar los valores vacíos o iguales a cero.
 Live (always up to date),En vivo (siempre actualizado)
 Live preview,Vista previa en directo
+Live refresh is not allowed for this configuration,Live refresh is not allowed for this configuration
 Live translate,Traducción en vivo
 Live translate is on.,La traducción en vivo está activada.
 Load,Cargar
@@ -853,6 +880,7 @@ Manage site settings and configuration,Administrar la configuración del sitio
 Manage types,Administrar tipos
 Manual,Manual
 Manual data,Datos manuales
+Manual data visualizations cannot be refreshed,Manual data visualizations cannot be refreshed
 Manually set a color,Establecer un color manualmente
 Map,Mapa
 Map api key,Clave del API de Mapas
@@ -863,6 +891,7 @@ Map layers description,Descripción de las capas del mapa
 Map Provider,Proveedor de mapas
 Map view,Vista de mapa
 Mapbox,Mapbox
+mapping conflict,mapping conflict
 Mapping conflict error,"Es necesaria una reindexación de su colección. El motivo puede variar
          -- de ciertos cambios hechos a la propiedad de una plantilla a nuevos campos
          que deben completarse en todas las entidades.
@@ -912,6 +941,7 @@ mismatching,desajuste
 Missing extractor.,Missing extractor.
 Mixed access,Acceso mixto
 ML TOC,ML TdC
+Model for extractor with ID {extractorId} is not ready.,Model for extractor with ID {extractorId} is not ready.
 Modified,Modificado
 Month,Mes
 Monthly,Mensual
@@ -1008,6 +1038,7 @@ No relationships to graph,No hay relaciones que representar en el gráfico
 No releases yet,Aún no hay versiones publicadas
 No results for the selected match types.,No hay resultados para los tipos de coincidencia seleccionados.
 No results found,No se encontraron resultados
+No snapshot available for public embed: {datavizId},No snapshot available for public embed: {datavizId}
 No supporting files yet. Add a file to get started.,Sin archivos de soporte. Añade un archivo para empezar.
 No table of contents,Sin Tabla de Contenidos
 No Table of contents,Sin Tabla de Contenidos
@@ -1087,6 +1118,7 @@ or drag and drop PDF files here,o arrastre y suelte archivos PDF aquí
 or drop your files here.,o deposita tus archivos aquí
 Or paste a URL,O pega una URL
 Order,Orden
+"order must be ""asc"" or ""desc""","order must be ""asc"" or ""desc"""
 Other,Otro
 other,Otro
 Other users will be affected by this action!,Otros usuarios pueden resultar afectados por ésta acción!
@@ -1096,6 +1128,7 @@ Outgoing,Saliente
 Overview,Resumen
 p.,p.
 Page,Página
+page does not exists,page does not exists
 Page embed code,Código de inserción en página
 Page language,Idioma de la página
 Page must have a sharedId to publish,Page must have a sharedId to publish
@@ -1113,6 +1146,7 @@ Paragraph extractor wizard,Asistente de extracción de párrafos
 Paragraph text extraction property (rich text),Propiedad de extracción de texto de párrafos (texto con formato)
 Paragraphs,Párrafos
 Paragraphs deleted,Párrafos eliminados
+Partial acceptance is only allowed for multiselects or relationships.,Partial acceptance is only allowed for multiselects or relationships.
 parties,partes
 Passages,Pasajes
 Password,Contraseña
@@ -1146,10 +1180,12 @@ Please type in,Por favor digite
 Please type in letters and numbers from the image to start the export.,"Por favor, teclea los caracteres de la imagen para iniciar la exportación."
 Portrait,Vertical
 Pre-filled from your selection. Edit as needed.,Precargado desde la selección. Edita según sea necesario.
+Predefined translation for locale {locale} is not available,Predefined translation for locale {locale} is not available
 Preflight scan completed.,Se ha completado el análisis previo a la importación.
 Preparing required relationships.,Preparando las relaciones necesarias.
 Preparing required thesauri values.,Preparando los valores necesarios del tesauro.
 Preserve,Preservar
+Preserve configuration not found,Preserve configuration not found
 Preserve Extension,Extensión Preservar
 Preserve Setup Description,"Si conoces el URL y TOKEN de Uwazi, haz click en el enlace a continuación y completa la información requerida."
 Press enter to add,Pulsa ENTER para añadir
@@ -1179,12 +1215,15 @@ Processing,Procesando
 Progress,Progreso
 Properties,Propiedades
 Properties can not be deleted because are being inherited: [properties={properties}],Properties can not be deleted because are being inherited: [properties={properties}]
+Properties cannot swap names,Properties cannot swap names
 Properties from other templates in the collection using the same label,Propiedades de otras plantillas de la colección que utilizan la misma etiqueta.
 Properties from other templates in the collection using the same label.,Propiedades de otras plantillas de la colección que utilizan la misma etiqueta.
 "Properties marked as priority sorting will be used as default sorting criteria. If more than one property is marked as priority sorting the system will try to pick-up the best fit. When listing mixed template types, the system will pick-up the best combined priority sorting.","Las propiedades marcadas como ""ordenación prioritaria"" se utilizarán como criterios de ordenación por defecto. Si hay más de una propiedad marcada como ""ordenación prioritaria"", el sistema intentará seleccionar la que mejor se adapte. Al mostrar una lista con tipos de plantillas mixtos, el sistema seleccionará la mejor combinación de ordenación prioritaria."
 Property,Propiedad
+"property ""{property}"" does not exist in template ""{templateId}""","property ""{property}"" does not exist in template ""{templateId}"""
 "Property ""{property}"" is not translatable; send it with the target language values, not under ""{language}"".","Property ""{property}"" is not translatable; send it with the target language values, not under ""{language}""."
 "Property ""{property}"" is required and cannot be empty in translation ""{language}"".","Property ""{property}"" is required and cannot be empty in translation ""{language}""."
+Property {property} not found,Property {property} not found
 Property {propertyName} does not exist in entity metadata,Property {propertyName} does not exist in entity metadata
 Property as filter description,"Esta propiedad se utilizará para filtrar los resultados de la colección. Cuando las propiedades coincidan en el mismo nombre y tipo de campo con otros tipos de entidades, se combinarán para el filtrado."
 property date,Fecha
@@ -1204,6 +1243,9 @@ property relationship,Relación
 property select,Selección
 property text,Texto
 Property type,Tipo de propiedad
+"property type ""{type}"" is not allowed","property type ""{type}"" is not allowed"
+Property type which store Paragraph is not of the rich text type,Property type which store Paragraph is not of the rich text type
+Property type which store Paragraph number is not of the number type,Property type which store Paragraph number is not of the number type
 Property with name {propertyName} not found in template {templateInfo},Property with name {propertyName} not found in template {templateInfo}
 "Property with the name ""{existingName}"" has a thesaurus mismatch. It must be linked to {existingContent} thesaurus, but a link to {attemptedContent} thesaurus was provided.","Property with the name ""{existingName}"" has a thesaurus mismatch. It must be linked to {existingContent} thesaurus, but a link to {attemptedContent} thesaurus was provided."
 "Property with the name ""{existingName}"" must have type ""{existingType}"", but type ""{attemptedType}"" was provided.","Property with the name ""{existingName}"" must have type ""{existingType}"", but type ""{attemptedType}"" was provided."
@@ -1254,6 +1296,7 @@ Related entities created,Entidades relacionadas creadas
 Relation type,Tipo de relación
 Relationship,Relación
 Relationship created,Relación creada
+Relationship joins are not supported yet,Relationship joins are not supported yet
 "Relationship property ""{propertyName}"" expects template {expectedContent}, got: {wrongTemplate}","Relationship property ""{propertyName}"" expects template {expectedContent}, got: {wrongTemplate}"
 "Relationship property ""{propertyName}"" references non-existent entities: {missing}","Relationship property ""{propertyName}"" references non-existent entities: {missing}"
 Relationship Type,Tipo de relación
@@ -1275,6 +1318,7 @@ remaining,restante
 remaining files,archivos restantes
 Remember me,Recordarme
 Remember username,Recordar el nombre de usuario
+Remote public form destination not configured,Remote public form destination not configured
 Remote Server Unreachable,No se puede acceder al servidor remoto
 Remove,Eliminar
 Remove data source,Quitar fuente de datos
@@ -1436,6 +1480,7 @@ SEO page title description,Un título claro y descriptivo para el sitio web. Se 
 Series,Serie
 Server disconnected,Servidor desconectado
 Services,Servicios
+Session not found,Session not found
 Set a new password,Define una contraseña nueva
 Set as default,Establecer como predeterminado
 Set default language,Establecer idioma predeterminado
@@ -1485,6 +1530,9 @@ Size,Tamaño
 Skip to main content,Ir al contenido principal
 Snapshot (manual),Instantánea (manual)
 Snapshot (scheduled),Instantánea (programada)
+Some of the accepted values do not exist in the suggestion: {values}. Cannot accept values that are not suggested.,Some of the accepted values do not exist in the suggestion: {values}. Cannot accept values that are not suggested.
+Some of the removed values exist in the suggestion: {values}. Cannot remove values that are suggested.,Some of the removed values exist in the suggestion: {values}. Cannot remove values that are suggested.
+Some Suggestions have an error.,Some Suggestions have an error.
 Some tasks may take a while. Bert will reply when it's done.,Algunas tareas pueden tardar un rato. Bert te responderá cuando haya terminado.
 "Some translations are still pending, saving would stop the translation process.","Algunas traducciones siguen pendientes, guardar detendría el proceso de traducción."
 Something went wrong,Algo salió mal
@@ -1496,9 +1544,11 @@ sorted by,ordenado por
 Source,Fuente
 Source entity,Entidad de origen
 Source page,Página de origen
+"source property ""{property}"" does not exist in template ""{templateId}""","source property ""{property}"" does not exist in template ""{templateId}"""
 Source relationship type,Tipo de relación de origen
 Source template,Plantilla de origen
 Source Template,Plantilla de origen
+Source template with id {id} was not found,Source template with id {id} was not found
 Source's role in the relationship Source-Target.,"El papel de la fuente en la relación ""fuente-destino""."
 Stage,Etapa
 stat*,juris*
@@ -1520,6 +1570,7 @@ Success messages,Mensajes de éxito
 "Success, Upload another?","Exito, cargar otro?"
 Suggestion,Sugerencia
 Suggestion:,Sugerencia:
+Suggestion(s) not found.,Suggestion(s) not found.
 Suggestions,Sugerencias
 suggestions,sugerencias
 Suggestions sent,Sugerencias enviadas
@@ -1541,15 +1592,19 @@ Table of Contents,Tabla de Contenidos
 Table of contents,Tabla de Contenidos
 Table of contents saved successfully,El índice se ha guardado correctamente
 Table view,Vista de Tabla
+Target and Source template cannot be the same,Target and Source template cannot be the same
 Target entity,Entidad de destino
 Target entity type,Tipo de entidad de destino
 Target relationship type,Tipo de relación de destino
 Target Template,Plantilla de destino
 Target template,Plantilla de destino
+Target Template does not have a Property with the id {id},Target Template does not have a Property with the id {id}
+Target template with id {id} was not found,Target template with id {id} was not found
 Target:,Destino:
 Target's role in the relationship Source-Target.,"El papel del destino en la relación ""fuente-destino""."
 Tasks,Tareas
 Template,Plantilla
+"template ""{id}"" does not exists","template ""{id}"" does not exists"
 Template (ID: {templateId}) is already the default.,Template (ID: {templateId}) is already the default.
 Template changes are being applied to all related entities.,Se están aplicando los cambios de la plantilla a todas las entidades relacionadas.
 Template color,Color de la plantilla
@@ -1561,6 +1616,7 @@ Template conflict,Conflicto de plantilla
 Template contains duplicate property name: [name={name}].,Template contains duplicate property name: [name={name}].
 "Template contains duplicate property name: [name={name}]. Conflicts: ""{conflictingLabel}"" ({conflictingType}) and ""{label}"" ({type}).","Template contains duplicate property name: [name={name}]. Conflicts: ""{conflictingLabel}"" ({conflictingType}) and ""{label}"" ({type})."
 Template has the missing Property. Type = {type},Template has the missing Property. Type = {type}
+template is being processed you can not update it yet,template is being processed you can not update it yet
 Template name,Nombre de plantilla
 Template name already exists,El nombre de la plantilla ya existe
 Template processing completed.,El procesamiento de la plantilla ha finalizado.
@@ -1585,6 +1641,8 @@ The following field is required. Field = {fieldName},The following field is requ
 The following Property was not found. PropertyName = {propertyName},The following Property was not found. PropertyName = {propertyName}
 The following PropertyName is not valid for CreationDateProperty. PropertyName = {name},The following PropertyName is not valid for CreationDateProperty. PropertyName = {name}
 The following PropertyName is not valid for TitleProperty. PropertyName = {name},The following PropertyName is not valid for TitleProperty. PropertyName = {name}
+The following sharedIds do not exist in the database: {sharedIds}.,The following sharedIds do not exist in the database: {sharedIds}.
+The following sharedIds do not match the content template in the relationship property: {sharedIds}.,The following sharedIds do not match the content template in the relationship property: {sharedIds}.
 The following style type is not valid for Image Property. Type = {type},The following style type is not valid for Image Property. Type = {type}
 The following Template has a used Name on the system. Name = {templateName},The following Template has a used Name on the system. Name = {templateName}
 The following Thesaurus does not exist. Thesaurus Id = {thesaurusId},The following Thesaurus does not exist. Thesaurus Id = {thesaurusId}
@@ -1605,6 +1663,8 @@ The OCR service is unavailable,The OCR service is unavailable
 The provided template (ID: {templateId}) is not the current default.,The provided template (ID: {templateId}) is not the current default.
 "The Relationship Type with Id ""{relationType}"" was not found.","The Relationship Type with Id ""{relationType}"" was not found."
 The request could not be processed.,La petición no pudo ser procesada.
+The selected page does not exist,The selected page does not exist
+The selected page is not enabled for entity view,The selected page is not enabled for entity view
 The source of this template is a sync.,El origen de esta plantilla es una sincronización.
 "The Template with Id ""{templateId}"" was not found.","The Template with Id ""{templateId}"" was not found."
 "The Thesaurus with Id ""{thesaurusId}"" was not found","The Thesaurus with Id ""{thesaurusId}"" was not found"
@@ -1759,6 +1819,8 @@ Type to filter…,Escriba para filtrar…
 U,U
 "Unable to save, failed response","No se pudo guardar, respuesta fallida"
 Unauthorized,No autorizado
+Unauthorized _id property,Unauthorized _id property
+Unauthorized public template,Unauthorized public template
 Unexpected error,Error inesperado
 Uninstall,Desinstalar
 Uninstall language,Desinstalar idioma
@@ -1819,6 +1881,7 @@ User Action,Acción del usuario
 "User group ""{id}"" not found","User group ""{id}"" not found"
 User Role,Rol de usuario
 User updated,Usuario actualizado
+User username not found,User username not found
 Username,Nombre de usuario
 Username is required,Se requiere nombre de usuario
 Username is too long,El nombre de usuario es demasiado largo

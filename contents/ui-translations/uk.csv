@@ -13,6 +13,7 @@ Key,Ukrainian
 2FA,2FA
 2FA Enabled,2FA Увімкнено
 A → Z,А → Я
+"A dataviz named ""{name}"" already exists","A dataviz named ""{name}"" already exists"
 A default template cannot be deleted.,Шаблон за замовчуванням не можна видалити.
 "A default template is required, but none is configured in the system.","A default template is required, but none is configured in the system."
 A friendly hand for serious work — I'll act in the context shown above.,Допомога у серйозній роботі — я діятиму відповідно до наведеного вище контексту.
@@ -114,6 +115,7 @@ All data,Всі дані
 All editing options will be disabled.,Всі опції редагування будуть вимкнені.
 All of the paragraphs will be deleted,Всі абзаци будуть видалені
 All of the previously created paragraphs will be deleted and recreated after the process.,Всі раніше створені абзаци будуть видалені і створені заново після завершення процесу.
+All suggestions must come from the same extractor,All suggestions must come from the same extractor
 Allow captcha bypass,Дозволити обхід капчі
 Allow public embedding without login,Дозволити публічне вбудовування без входу в систему
 Already exists,Вже існує
@@ -129,6 +131,8 @@ An error has occurred during data export,Під час експорту дани
 An error has occurred while installing languages:,Під час встановлення мов сталася помилка:
 An error has occurred while uninstalling a language:,Під час видалення мови сталася помилка:
 An error occurred,Виникла помилка
+an extractor must target at least one template,an extractor must target at least one template
+an extractor source must be either a pdf or a property,an extractor source must be either a pdf or a property
 Analytics,Аналітика
 Analytics description,"Якщо ви хочете відстежувати аналітику, пов'язану з відвідуваннями вашої колекції, Uwazi підтримує як Google Analytics, так і Matomo."
 AND OR NOT,AND OR NOT
@@ -154,6 +158,9 @@ Are you sure you want to delete this visualization? This action cannot be undone
 Are you sure?,Ти впевнений?
 Ask Bert,Запитай Bert
 "Ask Bert anything, or describe a task…",Запитайте Берта що завгодно або опишіть завдання…
+At least one data source is required,At least one data source is required
+At least one dimension is required for this measure,At least one dimension is required for this measure
+At least one measure is required,At least one measure is required
 Attachment,Вкладення
 Attachment at index '{index}' was not found. {available},Attachment at index '{index}' was not found. {available}
 Attachment deleted,Вкладення видалено
@@ -198,18 +205,28 @@ Canceling,Скасування
 Canceling...,Скасування...
 Cancelled,Скасовано
 Cannot change own role,Cannot change own role
+Cannot change status to '{status}' of a EntityStatus that does not exist. entityStatusId: {entityStatusId},Cannot change status to '{status}' of a EntityStatus that does not exist. entityStatusId: {entityStatusId}
 Cannot change the type of property {propertyName} from {currentType} to {newType},Cannot change the type of property {propertyName} from {currentType} to {newType}
 Cannot connect to server,Не вдається підключитися до сервера
+Cannot create an Extractor with a Source relationship type that does not exist,Cannot create an Extractor with a Source relationship type that does not exist
+Cannot create an Extractor with a source template that already has an Extractor. sourceTemplateId: {sourceTemplateId},Cannot create an Extractor with a source template that already has an Extractor. sourceTemplateId: {sourceTemplateId}
+Cannot create an Extractor with a Target relationship type that does not exist,Cannot create an Extractor with a Target relationship type that does not exist
+Cannot create an Extractor with the same source and target relationship type: {id},Cannot create an Extractor with the same source and target relationship type: {id}
 Cannot create entity from non-PDF file.,Cannot create entity from non-PDF file.
 Cannot delete a template that has existing entities. Please remove the related entities first.,Cannot delete a template that has existing entities. Please remove the related entities first.
+Cannot delete an Extractor that does not exist. Id: {id},Cannot delete an Extractor that does not exist. Id: {id}
 Cannot delete last remaining user,Cannot delete last remaining user
 Cannot delete system users,Cannot delete system users
 Cannot delete the default language.,Cannot delete the default language.
 Cannot delete thesaurus with {templateCount} associated templates. Please remove the related templates first.,Cannot delete thesaurus with {templateCount} associated templates. Please remove the related templates first.
+Cannot delete type being used in relationship queries,Cannot delete type being used in relationship queries
+Cannot delete type being used in relationships,Cannot delete type being used in relationships
+Cannot delete type being used in templates: {templates},Cannot delete type being used in templates: {templates}
 Cannot find extractor,Не вдається знайти екстрактор
 Cannot modify system user,Cannot modify system user
 Cannot remove the last locale from a page,Cannot remove the last locale from a page
 Cannot remove the last remaining admin,Cannot remove the last remaining admin
+Cannot update denormalized property of a relationship property. The following properties try to do so: {properties},Cannot update denormalized property of a relationship property. The following properties try to do so: {properties}
 Captcha,Капча
 "Captcha ""{id}"" not found","Captcha ""{id}"" not found"
 Captcha bypass,"Увімкнувши цю опцію, ви можете дозволити користувачам надсилати заявки до ваших шаблонів з білого списку без необхідності заповнювати CAPTCHA.
@@ -408,7 +425,11 @@ Data sources,Джерела даних
 Data visualizations,Візуалізації даних
 Data was updated recently. You can refresh again in a few seconds.,Дані було нещодавно оновлено. Ви можете спробувати оновити сторінку ще раз через кілька секунд.
 Dataviz editor,Редактор візуалізації
+Dataviz name is required,Dataviz name is required
+Dataviz not found: {datavizId},Dataviz not found: {datavizId}
 Dataviz preview,Попередній перегляд візуалізації
+Dataviz query timed out,Dataviz query timed out
+Dataviz snapshot is being refreshed: {datavizId},Dataviz snapshot is being refreshed: {datavizId}
 Date,Дата
 Date added,Дата додавання
 Date interval,Інтервал дат
@@ -480,6 +501,7 @@ Do you want to delete the following items?,Ви хочете видалити н
 Document,Документ
 Document contents,Зміст документа
 Document deleted,Документ видалено
+document does not exists,document does not exists
 Document OCR trigger,Тригер розпізнавання документів
 Document Title,Назва документа
 Document updated,Документ оновлено
@@ -714,7 +736,9 @@ Hybrid,Гібридний
 Icon,Символ
 Icons,Піктограми
 ID,ІДЕНТИФІКАТОР
+Id is invalid: {id} ({thesaurus}).,Id is invalid: {id} ({thesaurus}).
 ID:,ПОСВІДЧЕННЯ ОСОБИ:
+Ids are invalid: {ids} ({thesaurus}).,Ids are invalid: {ids} ({thesaurus}).
 "If an account exists with the email you provide, you will receive an email with your username and a link to reset your password.","Якщо акаунт із вказаною поштою існує, ви отримаєте лист з іменем користувача та посиланням для скидання пароля."
 "If an account exists with the email you provided, you will receive an email
                         with instructions to reset your password.","Якщо за вказаною вами електронною адресою вже існує обліковий запис, ви отримаєте листа
@@ -764,6 +788,8 @@ Invalid captcha,Невірна captcha
 Invalid csv: all the values for a row must be either nested or non-nested,"Неправильний csv: всі значення рядка повинні бути або вкладеними, або невкладеними"
 Invalid csv: nested value need to be under a non-nested value,Неправильний csv: вкладені значення мають бути під невкладеними значеннями
 Invalid form,"Запис є обов'язковим або має невірне значення. Будь ласка, виправте і спробуйте ще раз."
+Invalid Query,Invalid Query
+Invalid search query,Invalid search query
 Invalid URL,Неправильна URL-адреса
 Invalid username or password,Invalid username or password
 Invalid username or unlock code,Invalid username or unlock code
@@ -828,6 +854,7 @@ List,Список
 List renders as a table. Use the options below to filter empty or zero values.,"Список відображається у вигляді таблиці. Скористайтеся наведеними нижче параметрами, щоб відфільтрувати порожні або нульові значення."
 Live (always up to date),Наживо (завжди актуально)
 Live preview,Попередній перегляд у реальному часі
+Live refresh is not allowed for this configuration,Live refresh is not allowed for this configuration
 Live translate,Прямий переклад
 Live translate is on.,Прямий переклад увімкнено.
 Load,Завантажити
@@ -855,6 +882,7 @@ Manage site settings and configuration,Керування сайтом і кон
 Manage types,Управління типами
 Manual,Вручну
 Manual data,Дані введено вручну
+Manual data visualizations cannot be refreshed,Manual data visualizations cannot be refreshed
 Manually set a color,Встановити колір вручну
 Map,Карта
 Map api key,Ключ API карти
@@ -865,6 +893,7 @@ Map layers description,Опис шарів карти
 Map Provider,Постачальник карт
 Map view,Перегляд карти
 Mapbox,Mapbox
+mapping conflict,mapping conflict
 Mapping conflict error,"Необхідно провести реіндексацію вашої колекції. Причина може бути різною
         -- від певних змін у властивостях шаблону до нових полів
         які потрібно заповнити в різних сутностях.
@@ -914,6 +943,7 @@ mismatching,невідповідність
 Missing extractor.,Missing extractor.
 Mixed access,Доступ змішаного типу
 ML TOC,Зміст для машинного навчання
+Model for extractor with ID {extractorId} is not ready.,Model for extractor with ID {extractorId} is not ready.
 Modified,Змінено
 Month,Місяць
 Monthly,Щомісяця
@@ -1010,6 +1040,7 @@ No relationships to graph,Немає зв’язків для відображе
 No releases yet,Поки що немає версій
 No results for the selected match types.,Немає результатів для вибраних типів збігів.
 No results found,Результатів не знайдено
+No snapshot available for public embed: {datavizId},No snapshot available for public embed: {datavizId}
 No supporting files yet. Add a file to get started.,"Поки що немає супровідних файлів. Додайте файл, щоб розпочати роботу."
 No table of contents,Немає змісту
 No Table of contents,Зміст відсутній
@@ -1090,6 +1121,7 @@ or drag and drop PDF files here,або перетягніть файли PDF с�
 or drop your files here.,або опустіть свої файли сюди.
 Or paste a URL,Або вставте URL-адресу
 Order,Порядок
+"order must be ""asc"" or ""desc""","order must be ""asc"" or ""desc"""
 Other,Інший
 other,Інший
 Other users will be affected by this action!,Ця дія вплине на інших користувачів!
@@ -1099,6 +1131,7 @@ Outgoing,Вихідні
 Overview,Огляд
 p.,с.
 Page,Сторінка
+page does not exists,page does not exists
 Page embed code,Код вбудовування на сторінку
 Page language,Мова сторінки
 Page must have a sharedId to publish,Page must have a sharedId to publish
@@ -1116,6 +1149,7 @@ Paragraph extractor wizard,Майстер витягування абзаців
 Paragraph text extraction property (rich text),Властивість вилучення тексту абзацу (розширений текст)
 Paragraphs,Абзаци
 Paragraphs deleted,Абзаци вилучено
+Partial acceptance is only allowed for multiselects or relationships.,Partial acceptance is only allowed for multiselects or relationships.
 parties,сторони
 Passages,Фрагменти
 Password,Пароль
@@ -1149,10 +1183,12 @@ Please type in,"Будь ласка, введіть"
 Please type in letters and numbers from the image to start the export.,"Будь ласка, введіть літери та цифри з зображення, щоб розпочати експорт."
 Portrait,Книжкова
 Pre-filled from your selection. Edit as needed.,Попередньо заповнено відповідно до вашого вибору. Відредагуйте за потреби.
+Predefined translation for locale {locale} is not available,Predefined translation for locale {locale} is not available
 Preflight scan completed.,Попереднє сканування завершено.
 Preparing required relationships.,Підготовка необхідних зв’язків.
 Preparing required thesauri values.,Підготовка необхідних значень тезаурусу.
 Preserve,Заповідник
+Preserve configuration not found,Preserve configuration not found
 Preserve Extension,Зберегти розширення
 Preserve Setup Description,"Якщо ви знаєте свій Uwazi URL і TOKEN, перейдіть за посиланням нижче і заповніть необхідну інформацію."
 Press enter to add,"Натисніть Enter, щоб додати"
@@ -1182,12 +1218,15 @@ Processing,Обробка
 Progress,Прогрес
 Properties,Властивості
 Properties can not be deleted because are being inherited: [properties={properties}],Properties can not be deleted because are being inherited: [properties={properties}]
+Properties cannot swap names,Properties cannot swap names
 Properties from other templates in the collection using the same label,"Властивості з інших шаблонів у колекціях, які використовують цю ж мітку"
 Properties from other templates in the collection using the same label.,"Властивості з інших шаблонів у колекції, що використовують ту саму мітку."
 "Properties marked as priority sorting will be used as default sorting criteria. If more than one property is marked as priority sorting the system will try to pick-up the best fit. When listing mixed template types, the system will pick-up the best combined priority sorting.","Властивості, позначені як пріоритетні, будуть використані як критерії сортування за замовчуванням. Якщо більше однієї властивості позначено як пріоритетне сортування, система спробує підібрати найкращий варіант. При перерахуванні змішаних типів шаблонів система підбере найкращий комбінований варіант сортування за пріоритетами."
 Property,Власність
+"property ""{property}"" does not exist in template ""{templateId}""","property ""{property}"" does not exist in template ""{templateId}"""
 "Property ""{property}"" is not translatable; send it with the target language values, not under ""{language}"".","Property ""{property}"" is not translatable; send it with the target language values, not under ""{language}""."
 "Property ""{property}"" is required and cannot be empty in translation ""{language}"".","Property ""{property}"" is required and cannot be empty in translation ""{language}""."
+Property {property} not found,Property {property} not found
 Property {propertyName} does not exist in entity metadata,Property {propertyName} does not exist in entity metadata
 Property as filter description,"Ця властивість буде використовуватися для фільтрації результатів бібліотеки. Якщо властивості збігаються за назвою та типом поля з іншими типами сутностей, вони будуть об'єднані для фільтрації."
 property date,Дата
@@ -1207,6 +1246,9 @@ property relationship,Відносини
 property select,Виберіть
 property text,Текст
 Property type,Тип нерухомості
+"property type ""{type}"" is not allowed","property type ""{type}"" is not allowed"
+Property type which store Paragraph is not of the rich text type,Property type which store Paragraph is not of the rich text type
+Property type which store Paragraph number is not of the number type,Property type which store Paragraph number is not of the number type
 Property with name {propertyName} not found in template {templateInfo},Property with name {propertyName} not found in template {templateInfo}
 "Property with the name ""{existingName}"" has a thesaurus mismatch. It must be linked to {existingContent} thesaurus, but a link to {attemptedContent} thesaurus was provided.","Property with the name ""{existingName}"" has a thesaurus mismatch. It must be linked to {existingContent} thesaurus, but a link to {attemptedContent} thesaurus was provided."
 "Property with the name ""{existingName}"" must have type ""{existingType}"", but type ""{attemptedType}"" was provided.","Property with the name ""{existingName}"" must have type ""{existingType}"", but type ""{attemptedType}"" was provided."
@@ -1258,6 +1300,7 @@ Related entities created,Створено пов’язані об’єкти
 Relation type,Тип відношення
 Relationship,Взаємозв'язок
 Relationship created,Створено зв’язок
+Relationship joins are not supported yet,Relationship joins are not supported yet
 "Relationship property ""{propertyName}"" expects template {expectedContent}, got: {wrongTemplate}","Relationship property ""{propertyName}"" expects template {expectedContent}, got: {wrongTemplate}"
 "Relationship property ""{propertyName}"" references non-existent entities: {missing}","Relationship property ""{propertyName}"" references non-existent entities: {missing}"
 Relationship Type,Тип взаємозв'язків
@@ -1279,6 +1322,7 @@ remaining,решта
 remaining files,решта файлів
 Remember me,Запам’ятати мене
 Remember username,Запам’ятати ім’я користувача
+Remote public form destination not configured,Remote public form destination not configured
 Remote Server Unreachable,Віддалений сервер недоступний
 Remove,Видалити
 Remove data source,Видалити джерело даних
@@ -1440,6 +1484,7 @@ SEO page title description,Зрозумілий і описовий заголо
 Series,Серія
 Server disconnected,Сервер відключено
 Services,Послуги
+Session not found,Session not found
 Set a new password,Задати новий пароль
 Set as default,Встановити за замовчуванням
 Set default language,Встановити мову за замовчуванням
@@ -1489,6 +1534,9 @@ Size,Розмір
 Skip to main content,Перейти до основного змісту
 Snapshot (manual),Знімок (вручну)
 Snapshot (scheduled),Знімок (за розкладом)
+Some of the accepted values do not exist in the suggestion: {values}. Cannot accept values that are not suggested.,Some of the accepted values do not exist in the suggestion: {values}. Cannot accept values that are not suggested.
+Some of the removed values exist in the suggestion: {values}. Cannot remove values that are suggested.,Some of the removed values exist in the suggestion: {values}. Cannot remove values that are suggested.
+Some Suggestions have an error.,Some Suggestions have an error.
 Some tasks may take a while. Bert will reply when it's done.,"Деякі завдання можуть зайняти деякий час. Bert відповість, коли все буде готово."
 "Some translations are still pending, saving would stop the translation process.","Деякі переклади ще виконуються, збереження зупинить процес перекладу."
 Something went wrong,Щось пішло не так
@@ -1500,9 +1548,11 @@ sorted by,відсортовано за
 Source,Джерело
 Source entity,Об’єкт-джерело
 Source page,Сторінка-джерело
+"source property ""{property}"" does not exist in template ""{templateId}""","source property ""{property}"" does not exist in template ""{templateId}"""
 Source relationship type,Тип вихідного відношення
 Source template,Вихідний шаблон
 Source Template,Вихідний шаблон
+Source template with id {id} was not found,Source template with id {id} was not found
 Source's role in the relationship Source-Target.,Роль джерела у відносинах Джерело-Ціль.
 Stage,Етап
 stat*,юрис*
@@ -1524,6 +1574,7 @@ Success messages,Повідомлення про успіх
 "Success, Upload another?","Успішно, завантажити ще?"
 Suggestion,Пропозиція
 Suggestion:,Пропозиція:
+Suggestion(s) not found.,Suggestion(s) not found.
 Suggestions,Запропоновані варіанти
 suggestions,пропозиції
 Suggestions sent,Пропозиції надіслані
@@ -1545,15 +1596,19 @@ Table of Contents,Зміст
 Table of contents,Зміст
 Table of contents saved successfully,Зміст збережено успішно
 Table view,Табличний вигляд
+Target and Source template cannot be the same,Target and Source template cannot be the same
 Target entity,Цільовий об’єкт
 Target entity type,Тип цільового об’єкта
 Target relationship type,Тип цільового зв'язку
 Target Template,Шаблон цілі
 Target template,Шаблон цілі
+Target Template does not have a Property with the id {id},Target Template does not have a Property with the id {id}
+Target template with id {id} was not found,Target template with id {id} was not found
 Target:,Ціль:
 Target's role in the relationship Source-Target.,Роль мішені у відносинах Джерело-Ціль.
 Tasks,Завдання
 Template,Шаблон
+"template ""{id}"" does not exists","template ""{id}"" does not exists"
 Template (ID: {templateId}) is already the default.,Template (ID: {templateId}) is already the default.
 Template changes are being applied to all related entities.,Зміни шаблону застосовуються до всіх пов'язаних сутностей.
 Template color,Колір шаблону
@@ -1565,6 +1620,7 @@ Template conflict,Конфлікт шаблонів
 Template contains duplicate property name: [name={name}].,Template contains duplicate property name: [name={name}].
 "Template contains duplicate property name: [name={name}]. Conflicts: ""{conflictingLabel}"" ({conflictingType}) and ""{label}"" ({type}).","Template contains duplicate property name: [name={name}]. Conflicts: ""{conflictingLabel}"" ({conflictingType}) and ""{label}"" ({type})."
 Template has the missing Property. Type = {type},Template has the missing Property. Type = {type}
+template is being processed you can not update it yet,template is being processed you can not update it yet
 Template name,Назва шаблону
 Template name already exists,Ім'я шаблону вже існує
 Template processing completed.,Обробка шаблону завершена.
@@ -1590,6 +1646,8 @@ The following field is required. Field = {fieldName},The following field is requ
 The following Property was not found. PropertyName = {propertyName},The following Property was not found. PropertyName = {propertyName}
 The following PropertyName is not valid for CreationDateProperty. PropertyName = {name},The following PropertyName is not valid for CreationDateProperty. PropertyName = {name}
 The following PropertyName is not valid for TitleProperty. PropertyName = {name},The following PropertyName is not valid for TitleProperty. PropertyName = {name}
+The following sharedIds do not exist in the database: {sharedIds}.,The following sharedIds do not exist in the database: {sharedIds}.
+The following sharedIds do not match the content template in the relationship property: {sharedIds}.,The following sharedIds do not match the content template in the relationship property: {sharedIds}.
 The following style type is not valid for Image Property. Type = {type},The following style type is not valid for Image Property. Type = {type}
 The following Template has a used Name on the system. Name = {templateName},The following Template has a used Name on the system. Name = {templateName}
 The following Thesaurus does not exist. Thesaurus Id = {thesaurusId},The following Thesaurus does not exist. Thesaurus Id = {thesaurusId}
@@ -1611,6 +1669,8 @@ The OCR service is unavailable,The OCR service is unavailable
 The provided template (ID: {templateId}) is not the current default.,The provided template (ID: {templateId}) is not the current default.
 "The Relationship Type with Id ""{relationType}"" was not found.","The Relationship Type with Id ""{relationType}"" was not found."
 The request could not be processed.,Запит не вдалося обробити.
+The selected page does not exist,The selected page does not exist
+The selected page is not enabled for entity view,The selected page is not enabled for entity view
 The source of this template is a sync.,Джерелом цього шаблону є синхронізація.
 "The Template with Id ""{templateId}"" was not found.","The Template with Id ""{templateId}"" was not found."
 "The Thesaurus with Id ""{thesaurusId}"" was not found","The Thesaurus with Id ""{thesaurusId}"" was not found"
@@ -1765,6 +1825,8 @@ Type to filter…,Введіть для фільтрації…
 U,U
 "Unable to save, failed response","Не вдалося врятувати, не вдалося відповісти"
 Unauthorized,Несанкціонований
+Unauthorized _id property,Unauthorized _id property
+Unauthorized public template,Unauthorized public template
 Unexpected error,Неочікувана помилка
 Uninstall,Видалити
 Uninstall language,Видалити мову
@@ -1825,6 +1887,7 @@ User Action,Дія користувача
 "User group ""{id}"" not found","User group ""{id}"" not found"
 User Role,Роль користувача
 User updated,Користувача оновлено
+User username not found,User username not found
 Username,Ім’я користувача
 Username is required,Потрібне ім'я користувача
 Username is too long,Ім'я користувача занадто довге

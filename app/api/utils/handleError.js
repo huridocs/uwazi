@@ -10,7 +10,6 @@ import { config } from '#api/config.js';
 import { S3Error } from '#api/files/S3Storage.js';
 import { legacyLogger } from '#api/log/index.js';
 import { ExecutionContext } from '#api/core/libs/ExecutionContext.js';
-import { createError } from '#api/utils/index.js';
 import { ContractErrorReport } from './ContractErrorReport.js';
 import { NonRetryableJobError } from '#api/core/libs/queue/infrastructure/errors.js';
 
@@ -161,13 +160,12 @@ const prettifyError = (error, { req = {}, uncaught = false } = {}) => {
 };
 
 const getErrorMessage = (data, error) => {
-  const originalError = data.original || error;
   const prettyMessage = data.requestId
     ? `requestId: ${data.requestId} ${data.prettyMessage}`
     : data.prettyMessage;
 
-  if (originalError instanceof Error) {
-    const extendedError = appendOriginalError(prettyMessage, originalError);
+  if (error instanceof Error) {
+    const extendedError = appendOriginalError(prettyMessage, error);
     return data.tenantError
       ? `${extendedError}\n[Tenant error] ${data.tenantError.message}`
       : extendedError;
@@ -197,7 +195,6 @@ function setRequestId(result) {
 
 const simplifyError = (result, original) => {
   const processedError = { ...result };
-  delete processedError.original;
 
   if (original instanceof Error && processedError.code === 500 && original.name !== 'MongoError') {
     processedError.prettyMessage = original.message;
@@ -211,7 +208,8 @@ const simplifyError = (result, original) => {
 };
 
 const handleError = (_error, { req = {}, uncaught = false, useContext = true } = {}) => {
-  const errorData = typeof _error === 'string' ? createError(_error, 500) : _error;
+  const errorData =
+    typeof _error === 'string' ? { message: _error, code: 500, logLevel: 'error' } : _error;
 
   const error = errorData || new Error('Unexpected error has occurred');
   let result = prettifyError(error, { req, uncaught });

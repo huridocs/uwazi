@@ -80,12 +80,6 @@ class SuggestionAcceptanceError extends ApplicationError<Params> {
       params: { sharedIds: sharedIds.join(', ') },
     });
   }
-
-  static titleNotHandled() {
-    return new SuggestionAcceptanceError({
-      template: 'Title should not be handled here.',
-    });
-  }
 }
 
 export { SuggestionAcceptanceError };

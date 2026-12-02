@@ -49,6 +49,19 @@ describe('error templates', () => {
     ).toEqual(['The name is taken', 'must be a date']);
   });
 
+  it('extracts the template of a class that reaches #errors through a parent in the same file', () => {
+    expect(
+      keys(`import { ApplicationError } from '#errors';
+        abstract class ThingError extends ApplicationError {}
+        class ThingBroken extends ThingError {
+          constructor() { super({ code: 'thing.broken', template: 'The thing is broken' }); }
+        }
+        class Unrelated extends Error {
+          constructor() { super({ template: 'Not ours' }); }
+        }`)
+    ).toEqual(['The thing is broken']);
+  });
+
   it('skips a class tagged @untranslated, exported or not', () => {
     expect(
       keys(`import { ApplicationError } from '#errors';
