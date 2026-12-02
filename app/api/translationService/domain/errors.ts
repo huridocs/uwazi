@@ -1,5 +1,4 @@
 import { ApplicationError } from '#errors';
-import type { Params } from '#errors';
 
 export class InvalidTranslationResponseError extends ApplicationError {
   constructor() {
@@ -10,18 +9,12 @@ export class InvalidTranslationResponseError extends ApplicationError {
   }
 }
 
-export class TranslationServiceRequestError extends ApplicationError<Params> {
+export class TranslationServiceRequestError extends ApplicationError {
   constructor(cause?: Error) {
-    const code = 'translationService.request_failed';
-    super(
-      cause?.message
-        ? {
-            code,
-            template: 'Translation service request failed: {reason}',
-            params: { reason: cause.message },
-            cause,
-          }
-        : { code, template: 'Translation service request failed', params: {}, cause }
-    );
+    super({
+      code: 'translationService.request_failed',
+      template: 'Translation service request failed',
+      cause,
+    });
   }
 }

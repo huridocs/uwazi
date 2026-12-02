@@ -1677,6 +1677,7 @@ The source of this template is a sync.,Джерелом цього шаблон�
 "The Thesaurus with Id ""{thesaurusId}"" was not found","The Thesaurus with Id ""{thesaurusId}"" was not found"
 The token does not validate against the secret key,Токен не перевіряється за допомогою секретного ключа
 The token does not validate against the secret key!,Токен не перевіряється за допомогою секретного ключа!
+The translation service is unavailable,The translation service is unavailable
 "The username ""{username}"" already exists","The username ""{username}"" already exists"
 "The value ""{value}"" does not exist in the referenced Thesaurus ""{thesaurusName}""","The value ""{value}"" does not exist in the referenced Thesaurus ""{thesaurusName}"""
 the words within 5 of each other,"слова, що знаходяться на відстані не більше 5 один від одного"
@@ -1796,7 +1797,6 @@ Translation for language '{language}' does not exist. {availableLanguages},Trans
 Translation service did not return translated_text,Translation service did not return translated_text
 Translation service is unavailable,Translation service is unavailable
 Translation service request failed,Translation service request failed
-Translation service request failed: {reason},Translation service request failed: {reason}
 Translations,Переклади
 "Translations are missing the installed language ""{language}"".","Translations are missing the installed language ""{language}""."
 Translations are still pending,Переклади ще виконуються

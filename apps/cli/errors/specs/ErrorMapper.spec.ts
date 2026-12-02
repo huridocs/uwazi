@@ -1,6 +1,6 @@
 /* eslint-disable max-classes-per-file */
 import { z } from 'zod';
-import { ApplicationError, ValidationError } from '#errors';
+import { ApplicationError, ExternalServiceError, ValidationError } from '#errors';
 import { ErrorPayloadSchema } from '../../contracts/ErrorPayload.js';
 import { ConfigMissing } from '../../runtime/ConfigMissing.js';
 import { ErrorMapper } from '../ErrorMapper.js';
@@ -58,6 +58,16 @@ const invalidThing = new ValidationError(
   { code: 'thing.invalid' }
 );
 
+const cause = new Error('ECONNREFUSED');
+
+const serviceDown = new ExternalServiceError('thing', {
+  cause,
+  code: 'thing.service_unavailable',
+  template: 'The thing service is unavailable',
+});
+
+const storageDown = new ExternalServiceError('s3', { cause });
+
 const errors: ErrorCategoryMappings = [
   [Missing, 'not_found'],
   [Duplicated, 'conflict'],
@@ -86,6 +96,8 @@ describe('ErrorMapper', () => {
       [new ThingMissing('a'), ExitCode.NotFound],
       [new SpecialThingMissing('a'), ExitCode.Conflict],
       [invalidThing, ExitCode.Validation],
+      [serviceDown, ExitCode.RuleViolation],
+      [storageDown, ExitCode.Unexpected],
       [new UsageError('Unknown argument: foo'), ExitCode.Validation],
       [new ConfigMissing(['MONGO_URI']), ExitCode.Unexpected],
       [new Error('boom'), ExitCode.Unexpected],
@@ -139,6 +151,8 @@ describe('ErrorMapper', () => {
       [new Missing(), 'user.not_found', 'not_found'],
       [new Duplicated(), 'user.duplicated_user', 'conflict'],
       [new RuleBroken(), 'user.last_user', 'rule_violation'],
+      [serviceDown, 'thing.service_unavailable', 'rule_violation'],
+      [storageDown, 'unexpected', 'unexpected'],
     ])('should keep code, category and message of %s', (error, code, category) => {
       expect(ErrorMapper.toPayload(error, { fieldMap, errors }).error).toEqual({
         code,
