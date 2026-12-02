@@ -130,7 +130,7 @@ describe('UpdateFile', () => {
       ).rejects.toBeInstanceOf(FileNotFound);
     });
 
-    it('throws a 404 error when the actor lacks write permission', async () => {
+    it('throws a file not found error when the actor lacks write permission', async () => {
       const noPermissions = TestUtils.mockClass<EntityPermissionChecker>({
         checkWritePermission: jest.fn().mockResolvedValue(false),
       });
@@ -140,7 +140,7 @@ describe('UpdateFile', () => {
           fileId: f.idString('attach4'),
           originalname: 'hacked.pdf',
         })
-      ).rejects.toMatchObject({ code: 404 });
+      ).rejects.toMatchObject({ code: 'file.not_found' });
     });
 
     describe('FileAttachment', () => {
