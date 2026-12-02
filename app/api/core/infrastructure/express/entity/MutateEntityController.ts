@@ -1,5 +1,4 @@
-import { ValidationError as AJVValidationError } from 'ajv';
-import { ZodError } from 'zod';
+import { ValidationError } from '#errors';
 import { AbstractController } from '#api/common.v2/infrastructure/AbstractController.js';
 import { ExecutionContext } from '#api/core/libs/ExecutionContext.js';
 import { ATConflictSolver } from '#api/externalIntegrations.v2/automaticTranslation/utils/ATConflictSolver.js';
@@ -39,12 +38,7 @@ type ParsedBody = {
 
 class MutateEntityController extends AbstractController<Request> {
   protected async handle(): Promise<void> {
-    try {
-      await this.mutate(this.parseBody());
-    } catch (error) {
-      if (error instanceof ZodError) throw MutateEntityController.withSlashPaths(error);
-      throw error;
-    }
+    await this.mutate(this.parseBody());
   }
 
   private async mutate(body: ParsedBody) {
@@ -59,18 +53,6 @@ class MutateEntityController extends AbstractController<Request> {
     }
 
     return this.create(body);
-  }
-
-  // Same format as the translation errors (`/translations/<lang>/<property>`).
-  private static withSlashPaths(error: ZodError) {
-    const converted = new AJVValidationError(
-      error.errors.map(issue => ({
-        instancePath: `/${issue.path.join('/')}`,
-        message: issue.message,
-      }))
-    );
-    converted.message = error.message;
-    return converted;
   }
 
   private parseBody(): ParsedBody {
@@ -92,7 +74,7 @@ class MutateEntityController extends AbstractController<Request> {
     const targetLanguage = this.resolveTargetLanguage(parsed);
     const useCase = CreateEntityUseCaseFactory.default({ targetLanguage });
 
-    const entity = await MutateEntityController.withValidationPaths(async () =>
+    const entity = await MutateEntityController.withRequestPointers(async () =>
       useCase.execute(
         ExpressEntityMapper.toEntityCreateInput({
           dto: parsed,
@@ -127,7 +109,7 @@ class MutateEntityController extends AbstractController<Request> {
     const targetLanguage = this.resolveTargetLanguage(parsed);
     const useCase = CreateEntityUseCaseFactory.default({ targetLanguage });
 
-    const entity = await MutateEntityController.withValidationPaths(async () =>
+    const entity = await MutateEntityController.withRequestPointers(async () =>
       useCase.execute({
         ...ExpressEntityMapper.toEntityCreateInput({
           dto: parsed,
@@ -150,7 +132,7 @@ class MutateEntityController extends AbstractController<Request> {
       sentTranslations
     );
 
-    const entity = await MutateEntityController.withValidationPaths(async () =>
+    const entity = await MutateEntityController.withRequestPointers(async () =>
       useCase.execute({
         ...ExpressEntityMapper.toEntityUpdateInput({
           dto: parsed,
@@ -168,20 +150,22 @@ class MutateEntityController extends AbstractController<Request> {
     this.request.emitToSessionSocket('documentProcessed', entity.sharedId);
   }
 
-  private static async withValidationPaths<T>(execute: () => Promise<T>): Promise<T> {
+  private static async withRequestPointers<T>(execute: () => Promise<T>): Promise<T> {
     try {
       return await execute();
     } catch (error) {
-      const instancePath = MutateEntityController.validationPath(error);
-      if (!instancePath) throw error;
+      const pointer = MutateEntityController.requestPointer(error);
+      if (!pointer || !(error instanceof ValidationError)) throw error;
 
-      throw new AJVValidationError([
-        { ...(error as PropertyNotTranslatableError).asAJV(), instancePath },
-      ]);
+      throw new ValidationError(
+        error.errors.map(fieldError => ({ ...fieldError, pointer })),
+        { code: error.code, cause: error }
+      );
     }
   }
 
-  private static validationPath(error: unknown) {
+  /** Where in the request the offending value is, which the domain does not know. */
+  private static requestPointer(error: unknown) {
     if (
       error instanceof PropertyNotTranslatableError ||
       error instanceof MissingTranslatedPropertyError ||

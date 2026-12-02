@@ -1,8 +1,8 @@
 /* eslint-disable max-classes-per-file */
+import { ValidationError } from '#errors';
 import { LanguageISO6391 } from '#shared/types/commonTypes.js';
 import { InputFile } from '#api/core/infrastructure/files/InputFile.js';
 import { DomainError } from '../error/DomainError.js';
-import { AJVObject, ValidationError } from '../error/ValidationError.js';
 
 export class EntityTranslationDoesNotExistError extends DomainError {
   constructor(language: LanguageISO6391, availableLanguages: LanguageISO6391[]) {
@@ -95,13 +95,17 @@ export class PropertyNotTranslatableError extends ValidationError {
     readonly property: string
   ) {
     super(
-      `Property "${property}" is not translatable; send it with the target language values, not under "${language}".`,
-      'entity.entity.property_not_translatable_error'
+      [
+        {
+          pointer: '',
+          code: 'propertyNotTranslatable',
+          template:
+            'Property "{property}" is not translatable; send it with the target language values, not under "{language}".',
+          params: { language, property },
+        },
+      ],
+      { code: 'entity.entity.property_not_translatable_error' }
     );
-  }
-
-  asAJV(): AJVObject {
-    return { message: this.message, keyword: 'propertyNotTranslatable' };
   }
 }
 
@@ -111,13 +115,16 @@ export class MissingTranslatedPropertyError extends ValidationError {
     readonly property: string
   ) {
     super(
-      `Translation "${language}" is missing the translatable property "${property}".`,
-      'entity.entity.missing_translated_property_error'
+      [
+        {
+          pointer: '',
+          code: 'missingTranslatedProperty',
+          template: 'Translation "{language}" is missing the translatable property "{property}".',
+          params: { language, property },
+        },
+      ],
+      { code: 'entity.entity.missing_translated_property_error' }
     );
-  }
-
-  asAJV(): AJVObject {
-    return { message: this.message, keyword: 'missingTranslatedProperty' };
   }
 }
 
@@ -127,12 +134,16 @@ export class RequiredTranslatedPropertyError extends ValidationError {
     readonly property: string
   ) {
     super(
-      `Property "${property}" is required and cannot be empty in translation "${language}".`,
-      'entity.entity.required_translated_property_error'
+      [
+        {
+          pointer: '',
+          code: 'requiredTranslatedProperty',
+          template:
+            'Property "{property}" is required and cannot be empty in translation "{language}".',
+          params: { language, property },
+        },
+      ],
+      { code: 'entity.entity.required_translated_property_error' }
     );
-  }
-
-  asAJV(): AJVObject {
-    return { message: this.message, keyword: 'requiredTranslatedProperty' };
   }
 }

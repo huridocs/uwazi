@@ -52,7 +52,9 @@ describe('EntityPermissionsController', () => {
     it('should throw when ids is empty', async () => {
       const { sut } = createSut({ requestDto: { ids: [], permissions: [] } });
 
-      await expect(sut.handleAsync()).rejects.toThrow('At least one entity id is required');
+      await expect(sut.handleAsync()).rejects.toMatchObject({
+        errors: [{ message: 'At least one entity id is required' }],
+      });
     });
 
     it('should throw when a single entity request contains a mixed level', async () => {
@@ -63,9 +65,9 @@ describe('EntityPermissionsController', () => {
         },
       });
 
-      await expect(sut.handleAsync()).rejects.toThrow(
-        'Mixed level is not allowed for single entity permissions'
-      );
+      await expect(sut.handleAsync()).rejects.toMatchObject({
+        errors: [{ message: 'Mixed level is not allowed for single entity permissions' }],
+      });
     });
   });
 

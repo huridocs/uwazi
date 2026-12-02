@@ -521,7 +521,7 @@ describe('files routes', () => {
           .query({ _id: { test: 'test' } });
 
         expect(response.status).toBe(422);
-        expect(response.body.error).toContain('Expected string, received object');
+        expect(response.body.prettyMessage).toContain('Expected string, received object');
       });
 
       describe('api/files/tocReviewed', () => {

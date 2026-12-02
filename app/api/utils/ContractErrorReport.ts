@@ -1,3 +1,4 @@
+import { ValidationError } from '#errors';
 import { ErrorResponse } from '#api/core/infrastructure/express/errors/ErrorResponse.js';
 
 /**
@@ -12,7 +13,7 @@ class ContractErrorReport {
     const { status, logLevel, body } = response;
     return {
       code: status,
-      message: body.error,
+      message: error instanceof ValidationError ? error.message : body.error,
       prettyMessage: body.prettyMessage,
       logLevel,
       ...(body.validations ? { validations: body.validations } : {}),

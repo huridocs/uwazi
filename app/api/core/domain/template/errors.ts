@@ -1,10 +1,10 @@
 /* eslint-disable max-lines */
 // eslint-disable-next-line max-classes-per-file
+import { ValidationError } from '#errors';
 import { Property } from '#api/core/domain/template/Property.js';
 import { Template } from '#api/core/domain/template/Template.js';
 import { V1RelationshipProperty } from '#api/core/domain/template/V1RelationshipProperty.js';
 import { DomainError } from '../error/DomainError.js';
-import { AJVObject, ValidationError } from '../error/ValidationError.js';
 import { AbstractSelectProperty } from './select/AbstractSelectProperty.js';
 import { NestedPropertyProps } from './NestedProperty.js';
 
@@ -91,37 +91,47 @@ export class InvalidStyleTypeError extends DomainError {
 
 export class TemplateWithDuplicatedPropertyError extends ValidationError {
   constructor(property: Property, conflictingProperty?: Property) {
-    const conflictDetails = conflictingProperty
-      ? ` Conflicts: "${conflictingProperty.label}" (${conflictingProperty.type}) and "${property.label}" (${property.type}).`
-      : '';
-
+    const field = { pointer: '', code: 'uniquePropertyFields' };
     super(
-      `Template contains duplicate property name: [name=${property.name}].${conflictDetails}`,
-      'template.template.template_with_duplicated_property_error'
+      [
+        conflictingProperty
+          ? {
+              ...field,
+              template:
+                'Template contains duplicate property name: [name={name}]. Conflicts: "{conflictingLabel}" ({conflictingType}) and "{label}" ({type}).',
+              params: {
+                name: property.name,
+                conflictingLabel: conflictingProperty.label,
+                conflictingType: conflictingProperty.type,
+                label: property.label,
+                type: property.type,
+              },
+            }
+          : {
+              ...field,
+              template: 'Template contains duplicate property name: [name={name}].',
+              params: { name: property.name },
+            },
+      ],
+      { code: 'template.template.template_with_duplicated_property_error' }
     );
-  }
-
-  asAJV(): AJVObject {
-    return {
-      message: this.message,
-      keyword: 'uniquePropertyFields',
-    };
   }
 }
 
 export class InheritedPropertyCanNotBeDeleted extends ValidationError {
   constructor(properties: Property[]) {
     super(
-      `Properties can not be deleted because are being inherited: [properties=${properties.map(p => p.name).join(',')}]`,
-      'template.property.delete.being_inherited'
+      [
+        {
+          pointer: '',
+          code: 'noDeleteInheritedProperty',
+          template:
+            'Properties can not be deleted because are being inherited: [properties={properties}]',
+          params: { properties: properties.map(p => p.name).join(',') },
+        },
+      ],
+      { code: 'template.property.delete.being_inherited' }
     );
-  }
-
-  asAJV(): AJVObject {
-    return {
-      message: this.message,
-      keyword: 'noDeleteInheritedProperty',
-    };
   }
 }
 

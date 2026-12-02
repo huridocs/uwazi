@@ -109,6 +109,32 @@ describe('ErrorResponse', () => {
     });
   });
 
+  describe('ValidationError of a named rule', () => {
+    const nameTaken = () =>
+      new ValidationError([{ pointer: '', code: 'taken', template: 'The name is taken' }], {
+        code: 'thing.name_taken',
+      });
+
+    it('should keep the generic legacy error on a 422, as controllers always answered', () => {
+      expect(ErrorResponse.for(nameTaken(), requestId)?.body).toMatchObject({
+        error: 'validation failed',
+        prettyMessage: 'validation failed\nThe name is taken',
+        type: 'validation_error',
+        detail: 'The name is taken',
+      });
+    });
+
+    it('should keep its own text as the legacy error where a V1 route answers 400', () => {
+      const error = nameTaken();
+      HttpErrorStatus.assign(error, 400);
+
+      expect(ErrorResponse.for(error, requestId)?.body).toMatchObject({
+        error: 'The name is taken',
+        prettyMessage: 'validation failed\nThe name is taken',
+      });
+    });
+  });
+
   describe('ExternalServiceError', () => {
     it('should answer 503 without naming the service, logged as a warning', () => {
       const response = ErrorResponse.for(

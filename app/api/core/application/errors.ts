@@ -1,6 +1,6 @@
 /* eslint-disable max-classes-per-file */
+import { ValidationError } from '#errors';
 import { DomainError } from '#api/core/domain/error/DomainError.js';
-import { AJVObject, ValidationError } from '#api/core/domain/error/ValidationError.js';
 
 export class ThesaurusValueNotFoundError extends DomainError {
   constructor(value: string, thesaurusName: string) {
@@ -32,48 +32,64 @@ export class InsufficientPermissionsToPublishError extends DomainError {
 export class UnknownTranslationLanguageError extends ValidationError {
   constructor(readonly language: string) {
     super(
-      `Translation language "${language}" is not installed.`,
-      'entity.translations.unknown_language_error'
+      [
+        {
+          pointer: '',
+          code: 'unknownTranslationLanguage',
+          template: 'Translation language "{language}" is not installed.',
+          params: { language },
+        },
+      ],
+      { code: 'entity.translations.unknown_language_error' }
     );
-  }
-
-  asAJV(): AJVObject {
-    return { message: this.message, keyword: 'unknownTranslationLanguage' };
   }
 }
 
 export class UnknownTargetLanguageError extends ValidationError {
   constructor(readonly language: string) {
-    super(`Language "${language}" is not installed.`, 'entity.language.unknown_language_error');
-  }
-
-  asAJV(): AJVObject {
-    return { message: this.message, keyword: 'unknownTargetLanguage' };
+    super(
+      [
+        {
+          pointer: '',
+          code: 'unknownTargetLanguage',
+          template: 'Language "{language}" is not installed.',
+          params: { language },
+        },
+      ],
+      { code: 'entity.language.unknown_language_error' }
+    );
   }
 }
 
 export class TargetLanguageInTranslationsError extends ValidationError {
   constructor(readonly language: string) {
     super(
-      `Translations cannot include "${language}": it is the target language of the request.`,
-      'entity.translations.target_language_error'
+      [
+        {
+          pointer: '',
+          code: 'targetLanguageInTranslations',
+          template:
+            'Translations cannot include "{language}": it is the target language of the request.',
+          params: { language },
+        },
+      ],
+      { code: 'entity.translations.target_language_error' }
     );
-  }
-
-  asAJV(): AJVObject {
-    return { message: this.message, keyword: 'targetLanguageInTranslations' };
   }
 }
 
 export class MissingTranslationLanguageError extends ValidationError {
   constructor(readonly language: string) {
     super(
-      `Translations are missing the installed language "${language}".`,
-      'entity.translations.missing_language_error'
+      [
+        {
+          pointer: '',
+          code: 'missingTranslationLanguage',
+          template: 'Translations are missing the installed language "{language}".',
+          params: { language },
+        },
+      ],
+      { code: 'entity.translations.missing_language_error' }
     );
-  }
-
-  asAJV(): AJVObject {
-    return { message: this.message, keyword: 'missingTranslationLanguage' };
   }
 }

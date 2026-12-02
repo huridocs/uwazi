@@ -394,6 +394,16 @@ describe('handleError', () => {
       expect(captureException).not.toHaveBeenCalled();
     });
 
+    it('should report the text of a ValidationError of a named rule', () => {
+      const result = handleError(
+        new ValidationError([{ pointer: '', code: 'taken', template: 'The name is taken' }], {
+          code: 'thing.name_taken',
+        })
+      );
+
+      expect(result).toMatchObject({ code: 422, message: 'The name is taken' });
+    });
+
     it('should report an ExternalServiceError as a warning, without naming the service', () => {
       const result = handleError(
         new ExternalServiceError('secret-host', { cause: new Error('ECONNREFUSED') })

@@ -183,7 +183,7 @@ describe('entities routes', () => {
 
       expect(response).toHaveStatus(422);
       expect(response.body.validations).toEqual([
-        { instancePath: '/title', message: expect.any(String) },
+        { instancePath: '/title', message: expect.any(String), keyword: 'too_small' },
       ]);
     });
 
@@ -594,7 +594,7 @@ describe('entities routes', () => {
 
         expect(response).toHaveStatus(422);
         expect(response.body.validations).toEqual([
-          { instancePath: '/title', message: expect.any(String) },
+          { instancePath: '/title', message: expect.any(String), keyword: 'too_small' },
         ]);
       });
 
