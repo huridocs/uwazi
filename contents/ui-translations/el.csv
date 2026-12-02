@@ -1,11 +1,11 @@
 Key,Greek
 """Costa Rica""","""Κόστα Ρίκα"""
-"""the status""~5","""η κατάσταση""""~5"
+"""the status""~5","""η κατάσταση""~5"
 *please keep this key secret and don't share it.,*κρατήστε μυστικό αυτό το κλειδί και μην το μοιραστείτε με κανέναν.
+*land,*λανδία
 + Add data source,+ Προσθήκη πηγής δεδομένων
 + Add filter,+ Προσθήκη φίλτρου
 + click to select multiple cards.,+ κάντε κλικ για να επιλέξετε πολλαπλές κάρτες.
-198?,198?
 2FA,2FA
 2FA Enabled,Το 2FA ενεργοποιήθηκε
 A → Z,Α → Ω
@@ -126,7 +126,6 @@ Analytics description,"Αν θέλετε να παρακολουθείτε αν�
 AND OR NOT,AND OR NOT
 Any,Οποιοδήποτε
 Any entity,Οποιαδήποτε οντότητα
-any single character,οποιοσδήποτε χαρακτήρας
 Any type,Οποιοσδήποτε τύπος
 Anyone can see this entity,Οποιοσδήποτε μπορεί να δει αυτή την οντότητα
 Appearance,Εμφάνιση
@@ -847,7 +846,6 @@ Match,Αντιστοιχία
 match,αποτέλεσμα
 match verbatim,ακριβής αντιστοίχιση
 matches,αποτελέσματα
-"matches jurisdiction, jurists, jurisprudence","σχετίζεται με τη δικαιοδοσία, τους νομικούς, τη νομολογία"
 Matches show the passage and the page they are on.,Τα αποτελέσματα εμφανίζουν το απόσπασμα και τη σελίδα στην οποία βρίσκονται.
 Matching,Αντιστοίχιση
 matching,αντιστοίχιση
@@ -1310,11 +1308,10 @@ Search text description,Πληκτρολογήστε κάτι στο πλαίσ�
 Search this document,Αναζήτηση σε αυτό το έγγραφο
 Search Tips,Συμβουλές αναζήτησης
 Search tips,Συμβουλές αναζήτησης
-Search Tips: boolean,"AND, OR και NOT για αναζητήσεις boolean. Δηλαδή ""κατάσταση AND γυναίκες NOT Νικαράγουα"" θα αντιστοιχίσει οτιδήποτε περιέχει και τις δύο λέξεις κατάσταση και γυναίκες, και κατ' ανάγκη δεν περιέχει τη λέξη Νικαράγουα."
-Search Tips: exact term,"Ακριβής αντιστοιχία όρου περικλείοντας τη φράση αναζήτησης με εισαγωγικά. Δηλαδή ""Κόστα Ρίκα"" θα δώσει διαφορετικά αποτελέσματα σε σύγκριση με Κόστα Ρίκα χωρίς εισαγωγικά."
-Search Tips: one char wildcard,"? για μπαλαντέρ ενός χαρακτήρα. Δηλαδή: ""198?"" θα αντιστοιχίσει από το 1980 έως το 1989 και επίσης 198a, 198b, κ.λπ."
-Search Tips: proximity,"~ για αναζητήσεις εγγύτητας. Δηλαδή: ""η κατάσταση""~5 θα βρει οτιδήποτε έχει ""η"" και ""κατάσταση"" σε απόσταση 5 λέξεων, όπως ""η διαδικαστική κατάσταση"", ""η συγκεκριμένη νομική κατάσταση""."
-Search Tips: wildcard,"Χρησιμοποιήστε * για αναζήτηση με μπαλαντέρ. Δηλαδή: ""δικαιο*"" θα αντιστοιχίσει λέξεις όπως δικαιοδοσία, δικαιοδοτικό, δικαιολογητικό, δικαιολογία, κ.λπ."
+Search Tips: boolean words,"AND, OR και NOT για αναζητήσεις boolean. π.χ. ""κατάσταση AND γυναίκες NOT Νικαράγουα"" αντιστοιχεί σε ό,τι περιέχει κατάσταση και γυναίκες, και όχι Νικαράγουα."
+Search Tips: proximity words,"~ για αναζητήσεις εγγύτητας. π.χ. ""η κατάσταση""~5 βρίσκει ""η"" και ""κατάσταση"" σε απόσταση 5 λέξεων, όπως ""η διαδικαστική κατάσταση"" και ""η συγκεκριμένη νομική κατάσταση""."
+Search Tips: quoted words,"Τα εισαγωγικά βρίσκουν τις λέξεις μαζί και με αυτή τη σειρά. π.χ. η ""Κόστα Ρίκα"" δίνει διαφορετικά αποτελέσματα από την Κόστα Ρίκα χωρίς εισαγωγικά. Μία λέξη σε εισαγωγικά στο κείμενο του εγγράφου βρίσκει ακόμη παραλλαγές."
+Search Tips: wildcard position,"Χρησιμοποιήστε * για τους χαρακτήρες που λείπουν σε αυτή τη θέση. π.χ. το δικαιο* ταιριάζει με λέξεις όπως δικαιοσύνη, δικαιώματα και δικαίωμα, και το *λανδία με λέξεις που τελειώνουν σε λανδία, όπως η Φινλανδία και η Ιρλανδία. Στο κείμενο του εγγράφου, το * συγκρίνεται με το θέμα και οι συνηθισμένες λέξεις χωρίς εισαγωγικά αφαιρούνται."
 Search title & metadata,Αναζήτηση τίτλου και μεταδεδομένων
 Search to see where terms match,Αναζητήστε για να δείτε πού ταιριάζουν οι όροι
 Searching...,Αναζήτηση...
@@ -1446,7 +1443,7 @@ Source template,Πρότυπο πηγής
 Source Template,Πρότυπο πηγής
 Source's role in the relationship Source-Target.,Ο ρόλος της πηγής στη σχέση πηγή-στόχος.
 Stage,Στάδιο
-stat*,στατ*
+stat*,δικαιο*
 State,Πολιτεία
 Statistics,Στατιστικά στοιχεία
 Stats & Filters,Στατιστικά & φίλτρα
@@ -1522,7 +1519,6 @@ The request could not be processed.,Το αίτημα δεν μπόρεσε να
 The source of this template is a sync.,Η πηγή αυτού του προτύπου είναι συγχρονισμός.
 The token does not validate against the secret key,Το token δεν επικυρώνεται με το μυστικό κλειδί
 The token does not validate against the secret key!,Το token δεν επικυρώνεται με το μυστικό κλειδί!
-"the words together, in that order","τις λέξεις μαζί, με αυτή τη σειρά"
 the words within 5 of each other,οι λέξεις που απέχουν μεταξύ τους έως 5
 Theme and branding,Θέμα και εταιρική ταυτότητα
 Theme colors,Χρώματα θέματος
@@ -1770,15 +1766,14 @@ Welcome to Uwazi,Καλώς ήλθατε στο Uwazi
     Τα cookies ανάλυσης και προτίμησης γλώσσας αποκλείονται έως ότου γίνουν αποδεκτά."
 Whitelisted templates,Επιτρεπόμενα πρότυπα
 wildcard,χαρακτήρας μπαλαντέρ
-wildcard (many chars),χαρακτήρας μπαλαντέρ (πολλοί χαρακτήρες)
-wildcard (one char),χαρακτήρας μπαλαντέρ (ένας χαρακτήρας)
 "Will attempt to fill the container, using its entire width. In cards, cropping is likely to occur.","Θα επιχειρήσει να γεμίσει το περιέχον, χρησιμοποιώντας ολόκληρο το πλάτος του. Στις κάρτες, είναι πιθανό να προκύψει περικοπή."
 will be updated with the same value.,θα ενημερωθεί με την ίδια τιμή.
 Will show the entire media inside the container.,Θα εμφανίσει ολόκληρο το πολυμέσο μέσα στο περιέχον.
 with,με
 With great power comes great responsibility!,Με τη μεγάλη δύναμη έρχεται και η μεγάλη ευθύνη!
 With your Uwazi username.,Με το όνομα χρήστη σας στο Uwazi.
-wom?n,γυναίκ?ς
+"words that end with these letters, such as England and Finland","λέξεις που τελειώνουν σε λανδία, όπως η Φινλανδία και η Ιρλανδία"
+words that start with these letters,λέξεις που αρχίζουν με αυτά τα γράμματα
 x,x
 x less,λιγότερα
 x more,περισσότερα
@@ -1807,3 +1802,6 @@ Zoom out,Σμίκρυνση
 Zoom out library view,Σμίκρυνση προβολής βιβλιοθήκης
 Always,Πάντα
 Anyone can view a published entity,Οποιοσδήποτε μπορεί να δει μια δημοσιευμένη οντότητα
+"On document text, * matches the stem and leaves out common words without quotes. A quoted word still matches variants.","Στο κείμενο του εγγράφου, το * συγκρίνεται με το θέμα και αφαιρεί τις συνηθισμένες λέξεις χωρίς εισαγωγικά. Μία λέξη σε εισαγωγικά βρίσκει ακόμη παραλλαγές."
+"words that start with these letters, such as jurisdiction and jurists","λέξεις που αρχίζουν με αυτά τα γράμματα, όπως δικαιοσύνη και δικαιώματα"
+"words together and in that order, unlike without quotes","οι λέξεις μαζί και με αυτή τη σειρά, διαφορετικά από ό,τι χωρίς εισαγωγικά"

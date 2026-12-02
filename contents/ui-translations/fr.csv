@@ -2,10 +2,10 @@ Key,French
 """Costa Rica""","""Costa Rica"""
 """the status""~5","""le statut""~5"
 *please keep this key secret and don't share it.,*Veuillez garder cette clé secrète et ne la communiquez à personne.
+*land,*lande
 + Add data source,+ Ajouter une source de données
 + Add filter,+ Ajouter un filtre
 + click to select multiple cards.,+ Cliquez pour sélectionner plusieurs cartes.
-198?,198 ?
 2FA,Authentification à deux facteurs (2FA)
 2FA Enabled,Authentification à deux facteurs activée
 A → Z,A → Z
@@ -126,7 +126,6 @@ Analytics description,"Si vous souhaitez suivre les statistiques de visites de v
 AND OR NOT,ET OU NON
 Any,Peu importe
 Any entity,Toute entité
-any single character,n'importe quel caractère
 Any type,Tout type
 Anyone can see this entity,Tout le monde peut voir cette entité
 Appearance,Apparition
@@ -848,7 +847,6 @@ Match,Cohérence
 match,résultat
 match verbatim,correspondre mot pour mot
 matches,résultats
-"matches jurisdiction, jurists, jurisprudence","correspond à : juridiction, juristes, jurisprudence"
 Matches show the passage and the page they are on.,Les résultats indiquent le passage et la page où ils se trouvent.
 Matching,Correspondance
 matching,correspondant
@@ -1310,11 +1308,10 @@ Search text description,Saisissez quelque chose dans la zone de recherche pour o
 Search this document,Rechercher dans ce document
 Search Tips,Astuces de recherche
 Search tips,Conseils de recherche
-Search Tips: boolean,"AND, OR et NOT pour les recherches booléennes. Par exemple, ""statut AND femmes NOT Nicaragua"" correspondra à tout élément contenant à la fois les mots statut et femmes, et ne contenant pas le mot Nicaragua."
-Search Tips: exact term,"Correspondance exacte des termes en plaçant votre chaîne de recherche entre guillemets. Par exemple, ""Costa Rica"" donnera des résultats différents de Costa Rica sans guillemets."
-Search Tips: one char wildcard,"? pour un caractère générique unique. Par exemple : ""198 ?"" correspondra à 1980 à 1989, ainsi qu'à 198a, 198b, etc."
-Search Tips: proximity,"~ pour les recherches de proximité. Par exemple : ""le statut""~5 trouvera tout contenu ayant ""le"" et ""statut"" à une distance de 5 mots, comme ""le statut procédural"", ""le statut juridique spécifique""."
-Search Tips: wildcard,"Utilisez un * pour la recherche par caractère générique. Par exemple : ""juri*"" correspondra à des mots comme juridiction, juridique, juriste, jurisprudence, etc."
+Search Tips: boolean words,"AND, OR et NOT pour les recherches booléennes. p. ex. ""statut AND femmes NOT Nicaragua"" correspond à ce qui contient statut et femmes, et ne contient pas Nicaragua."
+Search Tips: proximity words,"~ pour les recherches de proximité. p. ex. ""le statut""~5 trouve ""le"" et ""statut"" à 5 mots ou moins, comme ""le statut procédural"" et ""le statut juridique spécifique""."
+Search Tips: quoted words,"Les guillemets trouvent les mots ensemble et dans cet ordre. p. ex. ""Costa Rica"" donne des résultats différents de Costa Rica sans guillemets. Un mot entre guillemets dans le texte du document trouve encore des variantes."
+Search Tips: wildcard position,"Utilisez * pour les caractères manquants à cet endroit. p. ex. juris* correspond à des mots comme juridiction, juridictionnel, juristes et jurisprudence, et *lande à des mots qui se terminent par lande, comme Finlande et Irlande. Dans le texte du document, * est comparé au radical et les mots courants sans guillemets sont ignorés."
 Search title & metadata,Rechercher dans le titre et les métadonnées
 Search to see where terms match,Recherchez pour voir où les termes correspondent
 Searching...,Recherche en cours...
@@ -1451,7 +1448,7 @@ State,État
 Statistics,Statistiques
 Stats & Filters,Statistiques et filtres
 Status,Statut
-status AND women NOT Nicaragua,statut ET femmes NON du Nicaragua
+status AND women NOT Nicaragua,statut AND femmes NOT Nicaragua
 Stop filling,Arrêtez de remplir
 Storage,Stockage
 Streets,Rues
@@ -1522,7 +1519,6 @@ The request could not be processed.,La demande n'a pas pu être traitée.
 The source of this template is a sync.,Ce modèle provient d'une synchronisation.
 The token does not validate against the secret key,Le jeton ne correspond pas à la clé secrète
 The token does not validate against the secret key!,Le jeton ne correspond pas à la clé secrète !
-"the words together, in that order","les mots ensemble, dans cet ordre"
 the words within 5 of each other,les mots situés à moins de 5 l'un de l'autre
 Theme and branding,Thème et image de marque
 Theme colors,Couleurs du thème
@@ -1770,15 +1766,14 @@ Welcome to Uwazi,Bienvenue à Uwazi
     Les cookies d'analyse et de préférence linguistique sont bloqués jusqu'à ce qu'ils soient acceptés."
 Whitelisted templates,Modèles figurant sur la liste blanche
 wildcard,caractère générique
-wildcard (many chars),caractère générique (plusieurs caractères)
-wildcard (one char),caractère générique (un caractère)
 "Will attempt to fill the container, using its entire width. In cards, cropping is likely to occur.","Le système tentera de remplir le conteneur en utilisant toute sa largeur. Dans le cas des cartes, un recadrage risque de se produire."
 will be updated with the same value.,sera mis à jour avec la même valeur.
 Will show the entire media inside the container.,Affichera l'intégralité du contenu multimédia se trouvant dans le conteneur.
 with,avec
 With great power comes great responsibility!,De grands pouvoirs impliquent de grandes responsabilités !
 With your Uwazi username.,Avec votre nom d'utilisateur Uwazi.
-wom?n,wom?n
+"words that end with these letters, such as England and Finland","mots qui se terminent par lande, comme Finlande et Irlande"
+words that start with these letters,mots qui commencent par ces lettres
 x,x
 x less,x en moins
 x more,x en plus
@@ -1807,3 +1802,6 @@ Zoom out,Zoom arrière
 Zoom out library view,Zoom arrière sur la vue de la bibliothèque
 Always,Toujours
 Anyone can view a published entity,Tout le monde peut voir une entité publiée
+"On document text, * matches the stem and leaves out common words without quotes. A quoted word still matches variants.","Dans le texte du document, * est comparé au radical et ignore les mots courants sans guillemets. Un mot entre guillemets trouve encore des variantes."
+"words that start with these letters, such as jurisdiction and jurists","mots qui commencent par ces lettres, comme juridiction et juristes"
+"words together and in that order, unlike without quotes","mots ensemble et dans cet ordre, différent de sans guillemets"
