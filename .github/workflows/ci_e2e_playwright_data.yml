@@ -111,6 +111,8 @@ jobs:
           INDEX_NAME: uwazi_e2e
           EXTERNAL_SERVICES: true
           SKIP_MIGRATION_CHECK: true
+          # These contracts still drive the v1 library and entity chrome.
+          FEATURE_FLAG_FRONTEND_V1: true
         run: |
           # Built by Dockerized CI (build_runtime_images); guaranteed present by
           # the `needs` dependency before this job starts.
@@ -124,6 +126,7 @@ jobs:
             -e INDEX_NAME="$INDEX_NAME" \
             -e EXTERNAL_SERVICES="$EXTERNAL_SERVICES" \
             -e SKIP_MIGRATION_CHECK="$SKIP_MIGRATION_CHECK" \
+            -e FEATURE_FLAG_FRONTEND_V1="$FEATURE_FLAG_FRONTEND_V1" \
             "$BACKEND_IMAGE"
 
           for i in {1..60}; do

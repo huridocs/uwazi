@@ -11,7 +11,7 @@ import { mergeClientSettings } from '#V2/atoms/mergeClientSettings.js';
 import { settingsAtom } from '#V2/atoms/settingsAtom.js';
 import { useRequestStatus } from '#V2/atoms/requestStatusAtom.js';
 import { Translate, t } from '#app/I18N/index.js';
-import { previewThemeCustomization } from '#app/utils/v2Preview.js';
+import { clientVersionCookie, previewThemeCustomization } from '#app/utils/v2Preview.js';
 import { isClient } from '#app/utils/index.js';
 import { getStore } from '#shared/atomStore/index.js';
 import { ClientSettings } from '#app/apiResponseTypes.js';
@@ -31,7 +31,10 @@ import { removeReplacedThemeAssets } from '../Collection/Theming/themeLogoUpload
 import { themeDraftChanged, useLiveThemeDraft } from './useLiveThemeDraft.js';
 import type { SavedTheme } from './useLiveThemeDraft.js';
 
-type SettingsWithThemeFlag = ClientSettings & { themeCustomization?: boolean };
+type SettingsWithVersionFlag = ClientSettings & {
+  themeCustomization?: boolean;
+  frontendv1?: boolean;
+};
 
 const modeTitle = {
   light: <Translate>Light Theme</Translate>,
@@ -44,21 +47,24 @@ const themingLoader =
   (headers?: IncomingHttpHeaders): LoaderFunction =>
   async ({ request }) => {
     const [raw] = await SettingsAPI.get(headers);
-    const { themeCustomization: themeCustomizationFlag, ...settings } = (raw ??
-      {}) as SettingsWithThemeFlag;
+    const {
+      themeCustomization: _themeFlag,
+      frontendv1: frontendV1Flag,
+      ...settings
+    } = (raw ?? {}) as SettingsWithVersionFlag;
     const headerCookie = typeof headers?.cookie === 'string' ? headers.cookie : undefined;
     const cookieHeader = headerCookie ?? request.headers.get('cookie') ?? undefined;
     const hydratedPreview =
-      isClient &&
-      !cookieHeader &&
-      !themeCustomizationFlag &&
-      Boolean(getStore().get(settingsAtom).themeCustomization)
-        ? 'uwazi_v2_preview=1'
+      isClient && !cookieHeader
+        ? clientVersionCookie(
+            Boolean(frontendV1Flag),
+            getStore().get(settingsAtom).themeCustomization
+          )
         : undefined;
     const customFilesRaw = await FilesAPI.getByType('custom', headers);
     return {
       settings,
-      themeCustomization: previewThemeCustomization(themeCustomizationFlag, {
+      themeCustomization: previewThemeCustomization(Boolean(frontendV1Flag), {
         search: new URL(request.url).search,
         cookieHeader: cookieHeader ?? hydratedPreview,
       }),
