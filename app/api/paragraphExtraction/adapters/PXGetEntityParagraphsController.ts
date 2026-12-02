@@ -7,6 +7,8 @@ import { Authorize } from '#api/core/infrastructure/express/decorators/Authorize
 import { RequireFeatureFlag } from '#api/core/infrastructure/express/decorators/RequireFeatureFlag.js';
 
 import { PXEntityParagraphsFactory } from '../infrastructure/PXEntityParagraphsFactory.js';
+import { MapErrors } from '#api/core/infrastructure/express/decorators/MapErrors.js';
+import { PXValidationError } from '../domain/PXValidationError.js';
 
 const RequestSchema = z.object({
   id: z.string({ message: 'You should provide the id (sharedId) of the entity' }),
@@ -28,6 +30,7 @@ class PXGetEntityParagraphsController extends AbstractController {
     super(dependencies);
   }
 
+  @MapErrors([[PXValidationError, 422]])
   @Authorize(['admin', 'editor'])
   @RequireFeatureFlag('paragraphExtraction')
   async handle(): Promise<void> {

@@ -1,6 +1,5 @@
 import { ObjectId } from 'mongodb';
 
-import createError from '#api/utils/Error.js';
 import { LanguageISO6391, PropertySchema } from '#shared/types/commonTypes.js';
 import { TemplateSchema } from '#shared/types/templateType.js';
 import { TemplateFacade } from '#api/core/infrastructure/facades/TemplateFacade.js';
@@ -104,7 +103,7 @@ export default {
   async getPropertyByName(propertyName: string): Promise<PropertySchema> {
     const property = await TemplatesDAOFactory.default().getPropertyByName(propertyName);
     if (!property) {
-      throw createError(`Properties not found: ${propertyName}`);
+      throw new Error(`Properties not found: ${propertyName}`);
     }
     return property;
   },

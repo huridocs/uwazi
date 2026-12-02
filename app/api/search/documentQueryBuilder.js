@@ -1,6 +1,6 @@
 /* eslint-disable camelcase, max-lines */
 
-import { ValidationError } from '#api/common.v2/validation/ValidationError.js';
+import { ValidationError } from '#errors';
 import { permissionsContext } from '#api/permissions/permissionsContext.js';
 import { preloadOptionsSearch } from '#shared/config.js';
 import { UserRole } from '#shared/types/userSchema.js';
@@ -289,7 +289,7 @@ export default function () {
     sort(property, order = 'desc', sortByLabel = false, sortField = '.sort') {
       if (!['desc', 'asc'].includes(order)) {
         throw new ValidationError([
-          { path: 'query.order', message: 'order must be "asc" or "desc"' },
+          { pointer: '/query/order', code: 'enum', template: 'order must be "asc" or "desc"' },
         ]);
       }
       if (property === '_score') {

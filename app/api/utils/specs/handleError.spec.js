@@ -6,14 +6,10 @@ import { errors as elasticErrors } from '@elastic/elasticsearch';
 import { ApplicationError, ExternalServiceError, ValidationError } from '#errors';
 import { config } from '#api/config.js';
 import { legacyLogger } from '#api/log/index.js';
-import { createError } from '#api/utils/index.js';
-import { OperationalError } from '#api/common.v2/errors/OperationalError.js';
+import { FileNotFound } from '#api/files/FileNotFound.js';
 import { S3Error } from '#api/files/S3Storage.js';
-import { IXValidationError } from '#api/services/informationextraction/IXValidationError.js';
-import { PXValidationError } from '#api/paragraphExtraction/domain/PXValidationError.js';
 import { ExecutionContext } from '#api/core/libs/ExecutionContext.js';
 import { NonRetryableJobError } from '#api/core/libs/queue/infrastructure/errors.js';
-import { ModelNotReadyError } from '#api/services/informationextraction/errors.js';
 import { handleError, prettifyError } from '../handleError.js';
 
 jest.mock('@sentry/node-core/light', () => ({ captureException: jest.fn() }));
@@ -41,52 +37,12 @@ describe('handleError', () => {
         expect(legacyLogger.debug.mock.calls[0][0]).toContain('parsing error');
       });
     });
-    describe('and is instance of OperationalError', () => {
-      it('should be a 422 debug logLevel', () => {
-        const errorInstance = new OperationalError('operational error');
-        const error = handleError(errorInstance);
-        expect(error).toMatchObject({ code: 400, logLevel: 'debug' });
-        expect(legacyLogger.debug.mock.calls[0][0]).toContain('operational error');
-      });
-    });
     describe('and is instance of NonRetryableJobError', () => {
       it('should be a 422 debug logLevel', () => {
         const errorInstance = new NonRetryableJobError(new Error('job error'));
         const error = handleError(errorInstance);
         expect(error).toMatchObject({ code: 422, logLevel: 'debug' });
         expect(legacyLogger.debug.mock.calls[0][0]).toContain('job error');
-      });
-    });
-    describe('and is instance of IXValidationError', () => {
-      it('should be a 422 debug logLevel', () => {
-        const errorInstance = new IXValidationError(
-          IXValidationError.codes.TEMPLATE_MISSING,
-          'template not found'
-        );
-        const error = handleError(errorInstance);
-        expect(error).toMatchObject({ code: 422, logLevel: 'debug' });
-        expect(legacyLogger.debug.mock.calls[0][0]).toContain('template not found');
-      });
-    });
-
-    describe('and is instance of PXValidationError', () => {
-      it('should be a 422 debug logLevel', () => {
-        const errorInstance = new PXValidationError('code', 'segmentation files not found');
-        const error = handleError(errorInstance);
-        expect(error).toMatchObject({ code: 422, logLevel: 'debug' });
-        expect(legacyLogger.debug.mock.calls[0][0]).toContain('segmentation files not found');
-      });
-    });
-    describe('and is instance of ModelNotReadyError', () => {
-      it('should be a 409 debug logLevel with the plain message, not a stack trace', () => {
-        const errorInstance = new ModelNotReadyError('extractor1');
-        const error = handleError(errorInstance);
-        expect(error).toMatchObject({
-          code: 409,
-          logLevel: 'debug',
-          prettyMessage: '\nModel for extractor with ID extractor1 is not ready.',
-        });
-        expect(error.originalError).toBeUndefined();
       });
     });
     describe('and is instance of S3Error', () => {
@@ -177,17 +133,17 @@ describe('handleError', () => {
       });
     });
 
-    describe('when error is created with createError', () => {
+    describe('when error is a plain object or a string', () => {
       it('should return the error', () => {
-        const error = handleError(createError('test error', 400));
+        const error = handleError({ message: 'test error', code: 400, logLevel: 'debug' });
         expect(error).toMatchSnapshot();
       });
 
       it('should not log the error when code is not 500', () => {
-        handleError(createError('test error', 400));
+        handleError({ message: 'test error', code: 400, logLevel: 'debug' });
         expect(legacyLogger.error).not.toHaveBeenCalled();
 
-        handleError(createError('test error'));
+        handleError('test error');
         expect(legacyLogger.error).toHaveBeenCalledWith(
           `requestId: ${contextRequestId} \ntest error`,
           {}
@@ -252,32 +208,19 @@ describe('handleError', () => {
 
   describe('when error is 400', () => {
     it('should log it using debugLog', () => {
-      handleError(createError('test error', 400));
+      handleError({ message: 'test error', code: 400, logLevel: 'debug' });
       expect(legacyLogger.debug.mock.calls[0][0]).toContain('test error');
-    });
-
-    describe('and is instance of Error', () => {
-      it('should include the original error', () => {
-        const error = new Error('test error');
-        error.name = 'Original error';
-        handleError(createError(error, 400));
-        expect(legacyLogger.debug.mock.calls[0][0]).toContain('Original error');
-      });
-
-      it('should preserve the stack trace of the original error', () => {
-        const error = new Error('test error');
-        error.stack = 'Error: test error\n    at someFile.js:42:10';
-        handleError(createError(error, 400));
-        expect(legacyLogger.debug.mock.calls[0][0]).toContain('someFile.js:42:10');
-      });
     });
   });
 
   describe('when the body contains the user and password', () => {
     it('should not show them in the log', () => {
-      handleError(createError('test error', 400), {
-        req: { body: { username: 'admin', password: '1234' } },
-      });
+      handleError(
+        { message: 'test error', code: 400, logLevel: 'debug' },
+        {
+          req: { body: { username: 'admin', password: '1234' } },
+        }
+      );
       expect(legacyLogger.debug.mock.calls).toMatchSnapshot();
     });
   });
@@ -354,6 +297,17 @@ describe('handleError', () => {
         requestId: contextRequestId,
       });
       expect(legacyLogger.debug.mock.calls[0][0]).toContain('Thing a is missing');
+      expect(captureException).not.toHaveBeenCalled();
+    });
+
+    it('should report a file missing from storage at debug level', () => {
+      const result = handleError(new FileNotFound('a.pdf', 'local'));
+
+      expect(result).toMatchObject({
+        logLevel: 'debug',
+        message: 'File a.pdf not found in local storage',
+        prettyMessage: 'File a.pdf not found in local storage',
+      });
       expect(captureException).not.toHaveBeenCalled();
     });
 

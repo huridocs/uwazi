@@ -78,7 +78,7 @@ describe('Preserve', () => {
           testingEnvironment.runWithContext(async () => Preserve.setup('en', { _id: 'someid' }))
         ).rejects.toMatchObject({
           message: 'Preserve configuration not found',
-          code: 402,
+          code: 'preserve.not_configured',
         });
       });
     });

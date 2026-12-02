@@ -3,7 +3,6 @@ import { wrapValidator } from '#shared/tsUtils.js';
 import addFormats from 'ajv-formats';
 import { ValidationError } from '#errors';
 import { HttpErrorStatus } from '#api/core/infrastructure/express/errors/HttpErrorStatus.js';
-import createError from './Error.js';
 
 const ajv = new Ajv({ allErrors: true });
 ajv.addVocabulary(['tsType']);
@@ -37,7 +36,7 @@ const validateWith = async (ajvInstance, schema, req) => {
     await validator(req);
   } catch (e) {
     if (e instanceof Ajv.ValidationError) throw toValidationError(e);
-    throw createError(e, 400);
+    throw e;
   }
 };
 

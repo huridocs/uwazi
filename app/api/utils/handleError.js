@@ -5,18 +5,11 @@ import { ZodError } from 'zod';
 import { errors as elasticErrors } from '@elastic/elasticsearch';
 import util, { inspect } from 'node:util';
 import { UnauthorizedError } from '#api/authorization.v2/errors/UnauthorizedError.js';
-import { OperationalError } from '#api/common.v2/errors/OperationalError.js';
 import { ValidationError } from '#api/common.v2/validation/ValidationError.js';
 import { config } from '#api/config.js';
-import { FileNotFound } from '#api/files/FileNotFound.js';
 import { S3Error } from '#api/files/S3Storage.js';
 import { legacyLogger } from '#api/log/index.js';
-import { PXValidationError } from '#api/paragraphExtraction/domain/PXValidationError.js';
-import { IXValidationError } from '#api/services/informationextraction/IXValidationError.js';
-import { ModelNotReadyError } from '#api/services/informationextraction/errors.js';
-import { SuggestionAcceptanceError } from '#api/suggestions/errors.js';
 import { ExecutionContext } from '#api/core/libs/ExecutionContext.js';
-import { createError } from '#api/utils/index.js';
 import { ContractErrorReport } from './ContractErrorReport.js';
 import { NonRetryableJobError } from '#api/core/libs/queue/infrastructure/errors.js';
 
@@ -87,15 +80,7 @@ const prettifyError = (error, { req = {}, uncaught = false } = {}) => {
     result = { code: 400, message: util.inspect(error), logLevel: 'debug' };
   }
 
-  if (error instanceof OperationalError) {
-    result = { code: 400, message: util.inspect(error), logLevel: 'debug' };
-  }
-
-  if (
-    error instanceof PXValidationError ||
-    error instanceof IXValidationError ||
-    error instanceof NonRetryableJobError
-  ) {
+  if (error instanceof NonRetryableJobError) {
     result = { code: 422, message: util.inspect(error), logLevel: 'debug' };
   }
 
@@ -139,24 +124,6 @@ const prettifyError = (error, { req = {}, uncaught = false } = {}) => {
     result = { code: 401, message: error.message, logLevel: 'debug' };
   }
 
-  if (error instanceof FileNotFound) {
-    result = { code: 404, message: error.message, logLevel: 'debug' };
-  }
-
-  // A concurrent process/train run is a user-caused conflict, not a server failure.
-  if (error instanceof ModelNotReadyError) {
-    result = { code: 409, message: error.message, logLevel: 'debug' };
-  }
-
-  // Accepting a suggestion fails on the request, not the server: unknown ids, a mixed batch, a
-  // suggestion carrying an extraction error, or a value the target property rejects. 422 keeps it
-  // out of Sentry and — the point of the mapping — out of the `code >= 500` branch below, which
-  // replaces the reason with 'A server side error has occurred'. The accept route answers 202 and
-  // reports over the websocket, so that generic text was all the user ever saw.
-  if (error instanceof SuggestionAcceptanceError) {
-    result = { code: 422, message: error.message, logLevel: 'debug' };
-  }
-
   if (error instanceof URIError) {
     result = { code: 404, message: error.message, logLevel: 'debug' };
   }
@@ -193,13 +160,12 @@ const prettifyError = (error, { req = {}, uncaught = false } = {}) => {
 };
 
 const getErrorMessage = (data, error) => {
-  const originalError = data.original || error;
   const prettyMessage = data.requestId
     ? `requestId: ${data.requestId} ${data.prettyMessage}`
     : data.prettyMessage;
 
-  if (originalError instanceof Error) {
-    const extendedError = appendOriginalError(prettyMessage, originalError);
+  if (error instanceof Error) {
+    const extendedError = appendOriginalError(prettyMessage, error);
     return data.tenantError
       ? `${extendedError}\n[Tenant error] ${data.tenantError.message}`
       : extendedError;
@@ -229,7 +195,6 @@ function setRequestId(result) {
 
 const simplifyError = (result, original) => {
   const processedError = { ...result };
-  delete processedError.original;
 
   if (original instanceof Error && processedError.code === 500 && original.name !== 'MongoError') {
     processedError.prettyMessage = original.message;
@@ -243,7 +208,8 @@ const simplifyError = (result, original) => {
 };
 
 const handleError = (_error, { req = {}, uncaught = false, useContext = true } = {}) => {
-  const errorData = typeof _error === 'string' ? createError(_error, 500) : _error;
+  const errorData =
+    typeof _error === 'string' ? { message: _error, code: 500, logLevel: 'error' } : _error;
 
   const error = errorData || new Error('Unexpected error has occurred');
   let result = prettifyError(error, { req, uncaught });

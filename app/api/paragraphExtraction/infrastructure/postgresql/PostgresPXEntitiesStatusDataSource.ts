@@ -5,7 +5,6 @@ import { PostgresResultSet } from '#api/core/infrastructure/postgresql/common/Po
 import { PostgresTransactionManager } from '#api/core/infrastructure/postgresql/common/PostgresTransactionManager.js';
 import { AccessContext } from '#api/core/domain/entityAccessPolicy/AccessContext.js';
 import { NonRetryableJobError } from '#api/core/libs/queue/infrastructure/errors.js';
-import { OperationalError } from '#api/common.v2/errors/OperationalError.js';
 import { ResultSet } from '#api/core/application/contracts/ResultSet.js';
 
 import {
@@ -14,7 +13,8 @@ import {
   PXEntitiesStatusDataSource,
 } from '../../domain/PXEntitiesStatusDataSource.js';
 import { EntityStatus, PXEntityStatusModel } from '../../domain/PXEntityStatusModel.js';
-import { PXValidationError } from '../../domain/PXValidationError.js';
+import { PXEntityStatusNotFound } from '../../domain/PXEntityStatusNotFound.js';
+import { PXErrorCode, PXValidationError } from '../../domain/PXValidationError.js';
 import { PXEntityStatusRow } from './PXEntityStatusRow.js';
 import { PostgresPXEntityStatusMapper } from './PostgresPXEntityStatusMapper.js';
 
@@ -50,10 +50,11 @@ export class PostgresPXEntitiesStatusDataSource
       await this.table.insert(row);
     } catch (e) {
       if ((e as { code?: string }).code === UNIQUE_VIOLATION) {
-        throw new PXValidationError(
-          PXValidationError.codes.CANNOT_CREATE_ENTITY_STATUS,
-          'Cannot create an EntityStatus with duplicated extractorId and entitySharedId in this collection'
-        );
+        throw new PXValidationError({
+          code: PXErrorCode.CANNOT_CREATE_ENTITY_STATUS,
+          template:
+            'Cannot create an EntityStatus with duplicated extractorId and entitySharedId in this collection',
+        });
       }
       throw e;
     }
@@ -114,9 +115,7 @@ export class PostgresPXEntitiesStatusDataSource
       .update({ status: EntityStatus.Processing });
 
     if (updatedIds.length === 0) {
-      throw new OperationalError(
-        `Cannot change status to '${EntityStatus.Processing}' of a EntityStatus that does not exist. entityStatusId: ${entityStatusId}`
-      );
+      throw new PXEntityStatusNotFound(EntityStatus.Processing, entityStatusId);
     }
   }
 

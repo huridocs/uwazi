@@ -6,7 +6,6 @@ import { ObjectId } from 'mongodb';
 import templatesAPI from '#api/core/v1_layer/templates/index.js';
 import { SettingsDataSourceFactory } from '#api/core/infrastructure/factories/SettingsDataSourceFactory.js';
 import entities from '#api/entities/entities.js';
-import { createError } from '#api/utils/index.js';
 import { TransactionManagerFactory } from '#api/core/infrastructure/factories/TransactionManagerFactory.js';
 import { RelationshipTypesDataSourceFactory } from '#api/core/infrastructure/factories/RelationshipTypesDataSourceFactory.js';
 
@@ -239,10 +238,10 @@ export default {
     const relationships = rels.map(_group => {
       let group = _group.filter(r => existingEntities.has(r.entity));
       if (group.length === 1 && !group[0].hub) {
-        throw createError('Single relationships must have a hub');
+        throw new Error('Single relationships must have a hub');
       }
       if (!(group.every(r => !r.hub) || group.every(r => !!r.hub))) {
-        throw createError('In a group, either all relationships must have a hub or none of them.');
+        throw new Error('In a group, either all relationships must have a hub or none of them.');
       }
       if (group.length && !group[0].hub) {
         const newHub = new ObjectId();
@@ -274,7 +273,7 @@ export default {
 
   async save(_relationships, language, updateEntities = true) {
     if (!language) {
-      throw createError('Language cant be undefined');
+      throw new Error('Language cant be undefined');
     }
 
     const relationships = await this.prepareRelationshipsToSave(_relationships, language);
@@ -345,7 +344,7 @@ export default {
 
   async delete(relationQuery, _language, updateMetdata = true) {
     if (!relationQuery) {
-      return Promise.reject(createError('Cant delete without a condition'));
+      return Promise.reject(new Error('Cant delete without a condition'));
     }
 
     const ds = getRelationshipsDS();

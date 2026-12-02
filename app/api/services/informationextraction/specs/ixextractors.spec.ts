@@ -669,6 +669,11 @@ describe('ixextractors', () => {
         })
       ).rejects.toMatchObject({
         code: IXValidationError.codes.PROPERTY_MISSING,
+        template: 'property "{property}" does not exist in template "{templateId}"',
+        params: {
+          property: 'invalid_property',
+          templateId: fixtureFactory.id('personTemplate').toString(),
+        },
       });
       const extractor = await ixTestAccess.readExtractorByName('invalid extractor');
       expect(extractor).toBe(undefined);

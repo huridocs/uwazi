@@ -1,5 +1,4 @@
 import { errors as elasticErrors } from '@elastic/elasticsearch';
-import { ValidationError } from '#api/common.v2/validation/ValidationError.js';
 import { EntitiesQueryServiceFactory } from '#api/core/infrastructure/factories/EntitiesQueryServiceFactory.js';
 import { elastic } from '#api/search/index.js';
 import { search } from '#api/search/search.js';
@@ -1082,9 +1081,9 @@ describe('search', () => {
   it('should throw a validation error if order is not asc or desc', async () => {
     await expect(async () =>
       searchEntities({ types: [], order: 'badOrder', sort: 'title' }, 'en')
-    ).rejects.toEqual(
-      new ValidationError([{ path: 'query.order', message: 'order must be "asc" or "desc"' }])
-    );
+    ).rejects.toMatchObject({
+      errors: [{ pointer: '/query/order', message: 'order must be "asc" or "desc"' }],
+    });
   });
 
   it('sort by select metadata values', async () => {
@@ -1555,6 +1554,16 @@ describe('search', () => {
         .mockImplementationOnce(async () => Promise.reject(rejection));
 
       await expect(searchEntities({ searchTerm: 'Batman' }, 'en')).rejects.toBe(rejection);
+    });
+
+    it('should not blame the query for any other failure', async () => {
+      const failure = new elasticErrors.ConnectionError('connect ECONNREFUSED');
+
+      mocks.elasticSearch = jest
+        .spyOn(elastic, 'search')
+        .mockImplementationOnce(async () => Promise.reject(failure));
+
+      await expect(searchEntities({ searchTerm: 'Batman' }, 'en')).rejects.toBe(failure);
     });
   });
 
