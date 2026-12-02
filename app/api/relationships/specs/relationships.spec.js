@@ -449,7 +449,7 @@ describe('relationships', () => {
             done.fail('Should throw an error');
           })
           .catch(error => {
-            expect(error.code).toBe(500);
+            expect(error).toEqual(new Error('Single relationships must have a hub'));
             done();
           });
       });
@@ -464,7 +464,9 @@ describe('relationships', () => {
           done.fail('Should throw an error');
         })
         .catch(error => {
-          expect(error.code).toBe(500);
+          expect(error).toEqual(
+            new Error('In a group, either all relationships must have a hub or none of them.')
+          );
           done();
         });
     });
@@ -585,7 +587,9 @@ describe('relationships', () => {
           );
           throw new Error('Should throw an error');
         } catch (error) {
-          expect(error.code).toBe(500);
+          expect(error.message).toBe(
+            'In a group, either all relationships must have a hub or none of them.'
+          );
         }
       });
 
@@ -605,7 +609,7 @@ describe('relationships', () => {
           );
           throw new Error('Should throw an error');
         } catch (error) {
-          expect(error.code).toBe(500);
+          expect(error.message).toBe('Single relationships must have a hub');
         }
       });
     });
@@ -861,7 +865,7 @@ describe('relationships', () => {
             done.fail('Should throw an error');
           })
           .catch(error => {
-            expect(error.code).toBe(500);
+            expect(error).toEqual(new Error('Cant delete without a condition'));
             done();
           });
       });

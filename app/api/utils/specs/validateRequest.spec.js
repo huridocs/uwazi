@@ -47,6 +47,15 @@ describe('validateRequest', () => {
     expect(next).toHaveBeenCalledWith();
   });
 
+  it('should call next with the native error when the schema does not compile', async () => {
+    await middleware({ type: 'not a type' })(req, res, next);
+    const [error] = next.mock.calls[0];
+
+    expect(error).toBeInstanceOf(Error);
+    expect(error).not.toBeInstanceOf(ValidationError);
+    expect(HttpErrorStatus.of(error)).toBeUndefined();
+  });
+
   it('should call next with the error', async () => {
     const schema = {
       type: 'object',

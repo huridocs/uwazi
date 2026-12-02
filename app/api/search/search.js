@@ -7,7 +7,6 @@ import { TranslationsQueryServiceFactory } from '#api/core/infrastructure/factor
 import { permissionsContext } from '#api/permissions/permissionsContext.js';
 import { UsersDirectoryFactory } from '#api/core/infrastructure/factories/UsersDirectoryFactory.js';
 import { UserGroupsDirectoryFactory } from '#api/core/infrastructure/factories/UserGroupsDirectoryFactory.js';
-import { createError } from '#api/utils/index.js';
 import date from '#api/utils/date.js';
 import { sequentialPromises } from '#shared/asyncUtils.js';
 import propertiesHelper from '#shared/commonProperties.js';
@@ -21,6 +20,7 @@ import templatesFacade from '../core/v1_layer/templates/index.js';
 import thesauri from '../core/v1_layer/thesauri/index.js';
 import documentQueryBuilder from './documentQueryBuilder.js';
 import { elastic } from './elastic.js';
+import { InvalidSearchQuery } from './InvalidSearchQuery.js';
 import { MetadataSearchTerm } from './metadataSearchTerm/MetadataSearchTerm.js';
 import { bulkIndex, indexEntities, updateMapping } from './entitiesIndex.js';
 import * as v2 from './v2_support.js';
@@ -891,10 +891,10 @@ const search = {
         return processed;
       })
       .catch(e => {
-        if (e instanceof elasticErrors.ResponseError && e.statusCode === 429) {
-          throw e;
+        if (e instanceof elasticErrors.ResponseError && e.statusCode === 400) {
+          throw new InvalidSearchQuery(e);
         }
-        throw createError(e, 400);
+        throw e;
       });
   },
 

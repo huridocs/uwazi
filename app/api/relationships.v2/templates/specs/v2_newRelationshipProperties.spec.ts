@@ -4,6 +4,7 @@ import { ValidationError } from '#api/common.v2/validation/ValidationError.js';
 import entities from '#api/entities/index.js';
 import { EntityRelationshipsUpdateService } from '#api/entities.v2/services/EntityRelationshipsUpdateService.js';
 import { TemplateSchema } from '#api/migrations/migrations/143-parse-numeric-fields/types.js';
+import { DenormalizedPropertyUpdateError } from '#api/relationships.v2/templates.v2/services/DenormalizedPropertyUpdateError.js';
 import * as setupSockets from '#api/socketio/setupSockets.js';
 import { elasticTesting } from '#api/utils/elastic_testing.js';
 import { getFixturesFactory } from '#api/utils/fixturesFactory.js';
@@ -438,6 +439,7 @@ describe.skip('template.save()', () => {
           await updateTemplate(updatedTemplate);
           throw new Error('should have thrown a validation error');
         } catch (e) {
+          expect(e).toBeInstanceOf(DenormalizedPropertyUpdateError);
           expect(e.message).toBe(
             'Cannot update denormalized property of a relationship property. The following properties try to do so: existing_relationship'
           );

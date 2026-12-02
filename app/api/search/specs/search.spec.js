@@ -1556,6 +1556,16 @@ describe('search', () => {
 
       await expect(searchEntities({ searchTerm: 'Batman' }, 'en')).rejects.toBe(rejection);
     });
+
+    it('should not blame the query for any other failure', async () => {
+      const failure = new elasticErrors.ConnectionError('connect ECONNREFUSED');
+
+      mocks.elasticSearch = jest
+        .spyOn(elastic, 'search')
+        .mockImplementationOnce(async () => Promise.reject(failure));
+
+      await expect(searchEntities({ searchTerm: 'Batman' }, 'en')).rejects.toBe(failure);
+    });
   });
 
   describe('relationship permissions (EntitiesQueryService)', () => {

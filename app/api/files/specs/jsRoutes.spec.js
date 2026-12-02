@@ -104,7 +104,10 @@ describe('upload routes', () => {
         .field('entity', JSON.stringify(baseReq.body.entity));
 
       expect(response.status).toBe(403);
-      expect(response.body.error).toContain('Unauthorized public template');
+      expect(response.body).toMatchObject({
+        error: 'Unauthorized public template',
+        type: 'public_entity.template_not_allowed',
+      });
 
       const res = await entities.get({ title: 'public submit' });
       expect(res.length).toBe(0);
@@ -122,7 +125,10 @@ describe('upload routes', () => {
         );
 
       expect(response.status).toBe(403);
-      expect(response.body.error).toContain('Unauthorized public template');
+      expect(response.body).toMatchObject({
+        error: 'Unauthorized public template',
+        type: 'public_entity.template_not_allowed',
+      });
 
       const res = await entities.get({ title: 'public submit' });
       expect(res.length).toBe(0);
@@ -141,7 +147,10 @@ describe('upload routes', () => {
         );
 
       expect(response.status).toBe(403);
-      expect(response.body.error).toContain('Unauthorized _id property');
+      expect(response.body).toMatchObject({
+        error: 'Unauthorized _id property',
+        type: 'public_entity.id_not_allowed',
+      });
     });
 
     it('should use authenticated user instead of Public user when user is logged in', async () => {
@@ -201,7 +210,10 @@ describe('upload routes', () => {
       const response = await request(app).post('/api/remotepublic').send({ title: 'Title' });
 
       expect(response.status).toBe(400);
-      expect(response.body.error).toContain('Remote public form destination not configured');
+      expect(response.body).toMatchObject({
+        error: 'Remote public form destination not configured',
+        type: 'public_form.destination_not_configured',
+      });
     });
   });
 

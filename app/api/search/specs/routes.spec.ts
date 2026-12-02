@@ -71,6 +71,10 @@ describe('Search routes', () => {
       const response = await request(deprecatedApp).get('/api/search').query({ from: 1000000 });
 
       expect(response.status).toBe(400);
+      expect(response.body).toMatchObject({
+        error: 'Invalid search query',
+        type: 'search.invalid_query',
+      });
     });
   });
 
