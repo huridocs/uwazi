@@ -115,7 +115,7 @@ The cutout is the extension list in Request rule. A stored mimetype of `applicat
 
 The extension is compared in lowercase. The stored filename, and the object key, keep the uploaded case.
 
-`.heic` / `.heif` and `.bmp` are in the list, so a thumbnail is expected for them. The sharp package does not decode them. Set `THUMBNAIL_GENERATOR_URL` and the job sends the file to thumbnail-generator. Without that URL, a file sharp cannot decode fails that job, writes `.skip`, and the route stops enqueueing.
+`.heic` / `.heif` and `.bmp` are in the list, so a thumbnail is expected for them. System libvips 8.18.7 or newer decodes them. The sharp package does not. When that libvips is missing or older, a file sharp cannot decode fails that job, writes `.skip`, and the route stops enqueueing.
 
 ### Feature flag
 
@@ -129,7 +129,7 @@ It is node-wide, not per tenant. Every tenant on that Node instance sees the sam
 
 A per-tenant flag is a different mechanism: stored on the tenant and merged over the default tenant, like `fileCacheHeaders` and the rest of `app/api/tenants/featureFlags.ts`. That would limit who enqueues (fewer tenants, fewer jobs at once). It does not come from the environment. A later option would compose with this one: node off means nobody enqueues; node on and tenant off means that tenant does not. Not built.
 
-The flag on means the job is enqueued. With no `THUMBNAIL_GENERATOR_URL`, sharp decodes JPEG, PNG, WebP, GIF, AVIF, and TIFF. HEIC and BMP need thumbnail-generator. A file the chosen renderer cannot decode fails that job only. It does not turn the flag off, and it does not stop other jobs. A missing sharp package, or a thumbnail service that cannot be reached, retries that job and does not crash the process.
+The flag on means the job is enqueued. System libvips 8.18.7 or newer decodes the eligible formats, including HEIC and BMP. When it is missing or older, sharp decodes JPEG, PNG, WebP, GIF, AVIF, and TIFF. A file the chosen renderer cannot decode fails that job only. It does not turn the flag off, and it does not stop other jobs. A missing sharp package retries that job and does not crash the process.
 
 ### Delete and sync
 
@@ -141,17 +141,21 @@ Sync should copy whichever of those two objects exists, with the parent, as part
 
 iPhone photos are HEIF with HEVC. The sharp package does not decode them, and it does not decode BMP. Safari often transcodes HEIC to JPEG in the file picker, so many browser uploads never arrive as HEIC. API clients, sync, and non-Safari uploads still do.
 
-Those files are decoded by [thumbnail-generator](https://github.com/huridocs/thumbnail-generator). Set `THUMBNAIL_GENERATOR_URL` (for example `http://localhost:6020`). The job then posts every thumbnail to that service. An empty URL keeps sharp.
+Those files are decoded by system libvips. The runtime image installs it. A standalone install needs the same libraries, listed under Requirements. Without them, sharp is the renderer and those files fail that job.
 
 ### Library
 
-sharp **0.35.5** is installed by `yarn install`. It decodes JPEG, PNG, WebP, GIF, AVIF, and TIFF. It rotates, flattens onto white, resizes inside 640 without enlarging, takes one page, and writes JPEG quality 60. A failed import is `ImageThumbnailUnavailable`. A decode failure is `ImageThumbnailRejected`.
+The renderer is chosen once per process. `vips --version` at 8.18.7 or newer selects `VipsImageThumbnailRenderer`. A missing binary, a version that cannot be read, or an older version selects `SharpImageThumbnailRenderer`.
 
-thumbnail-generator is the other renderer. `POST {THUMBNAIL_GENERATOR_URL}/thumbnails` sends the original bytes and returns the JPEG. `200` is stored. `422` is `ImageThumbnailRejected` and writes `.skip`. Any other status, or a connection failure, is `ImageThumbnailUnavailable`: the job retries and does not write `.skip`.
+System vips thumbnails to a PNG inside 640 without enlarging, reads the band count, flattens 2-band and 4-band images onto white, and writes JPEG quality 60. A `vips` or `vipsheader` failure is `ImageThumbnailRejected`.
+
+sharp **0.35.5** is installed by `yarn install`. It decodes JPEG, PNG, WebP, GIF, AVIF, and TIFF. It rotates, flattens onto white, resizes inside 640 without enlarging, takes one page, and writes JPEG quality 60. A failed import is `ImageThumbnailUnavailable`. A decode failure is `ImageThumbnailRejected`.
 
 ### Requirements
 
-`yarn install` provides sharp. JPEG, PNG, WebP, GIF, AVIF, and TIFF thumbnails need nothing else. HEIC and BMP need thumbnail-generator running, and `THUMBNAIL_GENERATOR_URL` set on the queue worker.
+HEIC and BMP need libvips 8.18.7 or newer. `vips` and `vipsheader` must be on `PATH`. libvips needs HEIF load and ImageMagick load, and libheif needs the libde265 plugin. The runtime image checks this at build time. A standalone install needs the same.
+
+`yarn install` provides sharp. JPEG, PNG, WebP, GIF, AVIF, and TIFF thumbnails need nothing else. Sharp is the renderer when libvips is missing or older.
 
 Poppler stays as it is. PDF thumbnails do not move onto this stack.
 
@@ -173,7 +177,7 @@ The creation job is `CreateImageThumbnailJobHandler`: `@PrivilegedJob()` because
 
 ### Render
 
-`CreateImageThumbnailFactory` uses `HttpImageThumbnailRenderer` when `config.thumbnailGeneratorUrl` is set, and `SharpImageThumbnailRenderer` otherwise.
+`CreateImageThumbnailFactory` uses `PreferSystemVipsRenderer`. That reads the system vips version once and keeps `VipsImageThumbnailRenderer` when it is 8.18.7 or newer, otherwise `SharpImageThumbnailRenderer`.
 
 ### Serve
 
