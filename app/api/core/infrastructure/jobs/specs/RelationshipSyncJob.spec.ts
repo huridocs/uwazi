@@ -83,7 +83,7 @@ describe('RelationshipSyncJob', () => {
     expect(saveEntityBasedReferencesSpy).toHaveBeenCalledWith(entity, 'en', template);
   });
 
-  it('should throw a NonRetryableJobError when entity does not exist', async () => {
+  it('should fail for good when entity does not exist', async () => {
     jest.clearAllMocks();
     const { sut, saveEntityBasedReferencesSpy } = createSut();
     const templateId = factory.id('Document');
@@ -97,7 +97,7 @@ describe('RelationshipSyncJob', () => {
           userId: permissionsContext.getUserInContext()!._id?.toString()!,
         })
       )
-    ).rejects.toThrow(new NonRetryableJobError(new EntityNotFoundError('non_existent_entity')));
+    ).rejects.toThrow(new EntityNotFoundError('non_existent_entity'));
 
     expect(saveEntityBasedReferencesSpy).not.toHaveBeenCalled();
   });

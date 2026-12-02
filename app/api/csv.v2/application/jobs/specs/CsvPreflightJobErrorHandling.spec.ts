@@ -1,4 +1,5 @@
 /* eslint-disable max-classes-per-file */
+import { EntityNotFoundError } from '#api/core/domain/entity/errors.js';
 import { Result } from '#api/core/libs/Result.js';
 import { CsvPreflightJobFactory } from '../../../infrastructure/factories/CsvPreflightJobFactory.js';
 import { CsvImportDomain, CsvImportStatus } from '../../../domain/CsvImport.js';
@@ -21,7 +22,10 @@ describe('CsvPreflightJob error handling', () => {
   });
 
   // eslint-disable-next-line max-statements
-  it('should persist failure and emit onError when an unexpected error occurs', async () => {
+  it.each([
+    ['that can be retried', new Error('rows explode'), CsvImportStatus.Retrying, true],
+    ['that is permanent', new EntityNotFoundError('entity'), CsvImportStatus.Failed, false],
+  ])('should persist a failure %s and emit onError', async (_case, failure, status, retryable) => {
     const transactionManager = createTransactionManager();
     const csvImport = CsvImportDomain.withStorage(
       CsvImportDomain.create({
@@ -44,7 +48,7 @@ describe('CsvPreflightJob error handling', () => {
     };
     const rowsDS = {
       countByImport: jest.fn().mockResolvedValue(10),
-      getByImport: jest.fn().mockRejectedValue(new Error('rows explode')),
+      getByImport: jest.fn().mockRejectedValue(failure),
     };
 
     const { useCase } = CsvPreflightJobFactory.build({
@@ -88,7 +92,7 @@ describe('CsvPreflightJob error handling', () => {
         userId: 'user',
         callbacks,
       })
-    ).rejects.toThrow('rows explode');
+    ).rejects.toBe(failure);
 
     expect(callbacks.onError).toHaveBeenCalledWith({
       importId: 'import',
@@ -97,12 +101,12 @@ describe('CsvPreflightJob error handling', () => {
 
     expect(csvImportsDS.update).toHaveBeenCalledTimes(2);
     const failureUpdate = csvImportsDS.update.mock.calls[1][0];
-    expect(failureUpdate.status).toBe(CsvImportStatus.Retrying);
+    expect(failureUpdate.status).toBe(status);
     expect(failureUpdate.failure).toEqual(
       expect.objectContaining({
-        message: 'rows explode',
+        message: failure.message,
         stage: 'preflight:scan',
-        retryable: true,
+        retryable,
       })
     );
   });

@@ -10,7 +10,10 @@ import { getConnection } from '#api/core/infrastructure/mongodb/common/getConnec
 import { MongoIdHandler } from '#api/core/infrastructure/mongodb/common/MongoIdGenerator.js';
 import { createMockLogger } from '#api/core/libs/logger/infrastructure/MockLogger.js';
 import { EntityStatus } from '#api/paragraphExtraction/domain/PXEntityStatusModel.js';
-import { PXErrorCode } from '#api/paragraphExtraction/domain/PXValidationError.js';
+import {
+  PXErrorCode,
+  PXValidationError,
+} from '#api/paragraphExtraction/domain/PXValidationError.js';
 import { mongoPXEntitiesStatusCollection } from '#api/paragraphExtraction/infrastructure/MongoPXEntitiesStatusDataSource.js';
 import { mongoPXExtractorsCollection } from '#api/paragraphExtraction/infrastructure/MongoPXExtractorsDataSource.js';
 import { PXEntitiesStatusDataSourceFactory } from '#api/paragraphExtraction/infrastructure/PXEntityStatusDataSourceFactory.js';
@@ -184,7 +187,33 @@ describe('PXExtractParagraphsFromEntity', () => {
       await testingEnvironment.setFixtures(createFixtures());
     });
 
+    const statuses = async () =>
+      toPlainStrings(await testingEnvironment.db.getAllFrom(mongoPXEntitiesStatusCollection));
+
     it('should change Extraction status to "error" on fail if use case is not going to be retried again', async () => {
+      const fixtures = createFixtures();
+      fixtures.files = [fileWithLanguageNotInstalled];
+      await testingEnvironment.setFixtures(fixtures);
+      const { extractParagraphs } = createSut();
+      const input = {
+        entitySharedId: entity1.sharedId!,
+        extractorId: extractor._id.toString(),
+        userId: userId.toString(),
+        entityStatusId: entityStatus1._id.toString(),
+      };
+
+      await expect(extractParagraphs.execute(input, true)).rejects.toThrow();
+      expect(await statuses()).toMatchObject([
+        { _id: entityStatus1._id.toString(), status: EntityStatus.Processing },
+      ]);
+
+      await expect(extractParagraphs.execute(input, false)).rejects.toThrow();
+      expect(await statuses()).toMatchObject([
+        { _id: entityStatus1._id.toString(), status: EntityStatus.Error },
+      ]);
+    });
+
+    it('should change Extraction status to "error" at once when the failure is permanent', async () => {
       const { extractParagraphs } = createSut();
 
       await expect(
@@ -199,38 +228,8 @@ describe('PXExtractParagraphsFromEntity', () => {
         )
       ).rejects.toThrow();
 
-      const entitiesStatus1 = toPlainStrings(
-        await testingEnvironment.db.getAllFrom(mongoPXEntitiesStatusCollection)
-      );
-
-      expect(entitiesStatus1).toMatchObject([
-        {
-          _id: entityStatus1._id.toString(),
-          status: EntityStatus.Processing,
-        },
-      ]);
-
-      await expect(
-        extractParagraphs.execute(
-          {
-            entitySharedId: 'entity_shared_id_that_does_not_exist',
-            extractorId: extractor._id.toString(),
-            userId: userId.toString(),
-            entityStatusId: entityStatus1._id.toString(),
-          },
-          false
-        )
-      ).rejects.toThrow();
-
-      const entitiesStatus2 = toPlainStrings(
-        await testingEnvironment.db.getAllFrom(mongoPXEntitiesStatusCollection)
-      );
-
-      expect(entitiesStatus2).toMatchObject([
-        {
-          _id: entityStatus1._id.toString(),
-          status: EntityStatus.Error,
-        },
+      expect(await statuses()).toMatchObject([
+        { _id: entityStatus1._id.toString(), status: EntityStatus.Error },
       ]);
     });
 
@@ -397,10 +396,8 @@ describe('PXExtractParagraphsFromEntity', () => {
         entityStatusId: entityStatus1._id.toString(),
       });
 
-      await expect(promise).rejects.toBeInstanceOf(NonRetryableJobError);
-      await expect(promise).rejects.toMatchObject({
-        cause: { code: PXErrorCode.EXTRACTOR_NOT_FOUND },
-      });
+      await expect(promise).rejects.toBeInstanceOf(PXValidationError);
+      await expect(promise).rejects.toMatchObject({ code: PXErrorCode.EXTRACTOR_NOT_FOUND });
     });
 
     it('should throw if Entity does not exist', async () => {
@@ -413,10 +410,8 @@ describe('PXExtractParagraphsFromEntity', () => {
         entityStatusId: entityStatus1._id.toString(),
       });
 
-      await expect(promise).rejects.toBeInstanceOf(NonRetryableJobError);
-      await expect(promise).rejects.toMatchObject({
-        cause: { code: PXErrorCode.ENTITY_NOT_FOUND },
-      });
+      await expect(promise).rejects.toBeInstanceOf(PXValidationError);
+      await expect(promise).rejects.toMatchObject({ code: PXErrorCode.ENTITY_NOT_FOUND });
     });
 
     it('should throw if Entity does not belong to the source template', async () => {
@@ -429,10 +424,8 @@ describe('PXExtractParagraphsFromEntity', () => {
         entityStatusId: entityStatus1._id.toString(),
       });
 
-      await expect(promise).rejects.toBeInstanceOf(NonRetryableJobError);
-      await expect(promise).rejects.toMatchObject({
-        cause: { code: PXErrorCode.ENTITY_INVALID },
-      });
+      await expect(promise).rejects.toBeInstanceOf(PXValidationError);
+      await expect(promise).rejects.toMatchObject({ code: PXErrorCode.ENTITY_INVALID });
     });
 
     it('should throw if any of the Documents do not have Segmentations', async () => {

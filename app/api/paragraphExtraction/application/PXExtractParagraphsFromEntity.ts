@@ -1,3 +1,4 @@
+import { JobFailure } from '#api/core/libs/queue/infrastructure/JobFailure.js';
 import { ObjectId } from 'mongodb';
 
 import { FilesDataSource } from '#api/core/application/contracts/FilesDataSource.js';
@@ -6,7 +7,6 @@ import { IdGenerator } from '#api/core/application/contracts/IdGenerator.js';
 import { SettingsDataSource } from '#api/core/application/contracts/SettingsDataSource.js';
 import type { SegmentationDirectory, SegmentationReadModel } from '#segmentation';
 import { Logger } from '#api/core/libs/logger/contracts/Logger.js';
-import { NonRetryableJobError } from '#api/core/libs/queue/infrastructure/errors.js';
 import { AbstractUseCase } from '#api/core/libs/UseCase.js';
 import { LanguageISO6391, LanguagesListSchema } from '#shared/types/commonTypes.js';
 
@@ -100,7 +100,7 @@ export class PXExtractParagraphsFromEntity extends AbstractUseCase<
         })}`
       );
     } catch (e) {
-      if (!isRetriable) {
+      if (!isRetriable || JobFailure.isPermanent(e)) {
         await this.deps.entitiesStatusDS.markAsError(input.entityStatusId);
       }
 
@@ -127,34 +127,27 @@ export class PXExtractParagraphsFromEntity extends AbstractUseCase<
     const defaultLanguage = installedLanguages.find(language => !!language.default)?.key!;
 
     if (!extractor) {
-      throw new NonRetryableJobError(
-        new PXValidationError({
-          code: PXErrorCode.EXTRACTOR_NOT_FOUND,
-          template: 'Extractor with id "{extractorId}" was not found',
-          params: { extractorId: input.extractorId },
-        })
-      );
+      throw new PXValidationError({
+        code: PXErrorCode.EXTRACTOR_NOT_FOUND,
+        template: 'Extractor with id "{extractorId}" was not found',
+        params: { extractorId: input.extractorId },
+      });
     }
 
     if (!entity) {
-      throw new NonRetryableJobError(
-        new PXValidationError({
-          code: PXErrorCode.ENTITY_NOT_FOUND,
-          template: 'Entity with id "{extractorId}" was not found',
-          params: { extractorId: input.extractorId },
-        })
-      );
+      throw new PXValidationError({
+        code: PXErrorCode.ENTITY_NOT_FOUND,
+        template: 'Entity with id "{extractorId}" was not found',
+        params: { extractorId: input.extractorId },
+      });
     }
 
     if (!extractor.canExtract(entity)) {
-      throw new NonRetryableJobError(
-        new PXValidationError({
-          code: PXErrorCode.ENTITY_INVALID,
-          template:
-            'The Entity "{title}" does not have valid template configured by this Extractor',
-          params: { title: entity.getTitle(defaultLanguage) },
-        })
-      );
+      throw new PXValidationError({
+        code: PXErrorCode.ENTITY_INVALID,
+        template: 'The Entity "{title}" does not have valid template configured by this Extractor',
+        params: { title: entity.getTitle(defaultLanguage) },
+      });
     }
 
     return { extractor, entity, installedLanguages, defaultLanguage };

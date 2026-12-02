@@ -73,23 +73,19 @@ export class PXCreateParagraphs implements UseCase<PXCreateParagraphsInput, Outp
     ]);
 
     if (!extractor) {
-      throw new NonRetryableJobError(
-        new PXValidationError({
-          code: PXErrorCode.EXTRACTOR_NOT_FOUND,
-          template: 'The Extractor with id {extractorId} does not exist anymore',
-          params: { extractorId: entityStatus.extractorId },
-        })
-      );
+      throw new PXValidationError({
+        code: PXErrorCode.EXTRACTOR_NOT_FOUND,
+        template: 'The Extractor with id {extractorId} does not exist anymore',
+        params: { extractorId: entityStatus.extractorId },
+      });
     }
 
     if (!sourceEntity) {
-      throw new NonRetryableJobError(
-        new PXValidationError({
-          code: PXErrorCode.SOURCE_ENTITY_DOES_NOT_EXIST_ANYMORE,
-          template: 'The source Entity for the Extractor {extractorId} does not exist anymore',
-          params: { extractorId: extractor?.id },
-        })
-      );
+      throw new PXValidationError({
+        code: PXErrorCode.SOURCE_ENTITY_DOES_NOT_EXIST_ANYMORE,
+        template: 'The source Entity for the Extractor {extractorId} does not exist anymore',
+        params: { extractorId: extractor?.id },
+      });
     }
 
     const batches = ArrayUtils.splitInChunks(paragraphs, this.batchSize);

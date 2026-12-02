@@ -307,9 +307,7 @@ describe('PDFPostProcessJob', () => {
 
       await expect(async () =>
         executeJob(job, f.idString('document_does_not_exist'))
-      ).rejects.toThrow(
-        new NonRetryableJobError(new ProcessingFileNotFound(f.idString('document_does_not_exist')))
-      );
+      ).rejects.toThrow(new ProcessingFileNotFound(f.idString('document_does_not_exist')));
     });
   });
 });
