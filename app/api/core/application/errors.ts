@@ -1,31 +1,38 @@
 /* eslint-disable max-classes-per-file */
-import { ValidationError } from '#errors';
-import { DomainError } from '#api/core/domain/error/DomainError.js';
+import { ApplicationError, ValidationError } from '#errors';
 
-export class ThesaurusValueNotFoundError extends DomainError {
+export class ThesaurusValueNotFoundError extends ApplicationError<{
+  value: string;
+  thesaurusName: string;
+}> {
   constructor(value: string, thesaurusName: string) {
-    super(
-      `The value "${value}" does not exist in the referenced Thesaurus "${thesaurusName}"`,
-      'application.property_assignment_creator.thesaurus_value_not_found_error'
-    );
+    super({
+      code: 'application.property_assignment_creator.thesaurus_value_not_found_error',
+      template: 'The value "{value}" does not exist in the referenced Thesaurus "{thesaurusName}"',
+      params: { value, thesaurusName },
+    });
   }
 }
 
-export class IncorrectPropertyTypeError extends DomainError {
+export class IncorrectPropertyTypeError extends ApplicationError<{
+  serviceName: string;
+  actualType: string;
+}> {
   constructor(actualType: string, serviceName: string) {
-    super(
-      `The following type is incorrect for ${serviceName}. Type = ${actualType}`,
-      'application.property_creator.incorrect_property_type_error'
-    );
+    super({
+      code: 'application.property_creator.incorrect_property_type_error',
+      template: 'The following type is incorrect for {serviceName}. Type = {actualType}',
+      params: { serviceName, actualType },
+    });
   }
 }
 
-export class InsufficientPermissionsToPublishError extends DomainError {
+export class InsufficientPermissionsToPublishError extends ApplicationError {
   constructor() {
-    super(
-      'Insufficient permissions to change the published status of this entity',
-      'entity_access_policy.insufficient_permissions_to_publish'
-    );
+    super({
+      code: 'entity_access_policy.insufficient_permissions_to_publish',
+      template: 'Insufficient permissions to change the published status of this entity',
+    });
   }
 }
 

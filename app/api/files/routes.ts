@@ -18,6 +18,7 @@ import { MutateFileController } from '#api/core/infrastructure/express/files/Mut
 import { FilesDAOFactory } from '#api/core/infrastructure/factories/FilesDAOFactory.js';
 import { FileNotFound } from '#api/core/domain/files/errors.js';
 import { mapErrors } from '#api/core/infrastructure/express/errors/mapErrors.js';
+import { EntityNotFoundError } from '#api/core/domain/entity/errors.js';
 
 const checkEntityPermission = async (
   file: FileType,
@@ -124,9 +125,15 @@ export default (app: Application) => {
         },
       },
     }),
-    mapErrors([[FileNotFound, 404]], async (req, res) => {
-      res.json(await files.tocReviewed(req.body.fileId));
-    })
+    mapErrors(
+      [
+        [FileNotFound, 404],
+        [EntityNotFoundError, 404],
+      ],
+      async (req, res) => {
+        res.json(await files.tocReviewed(req.body.fileId));
+      }
+    )
   );
 
   app.get('/files/thumbnails/:filename', DownloadThumbnailController.customHandler());

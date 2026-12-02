@@ -12,6 +12,7 @@ import {
   UpdateEntityWithTranslationsSchema,
 } from './Schemas.js';
 import {
+  EntityNotFoundError,
   MissingTranslatedPropertyError,
   PropertyNotTranslatableError,
   RequiredTranslatedPropertyError,
@@ -28,6 +29,7 @@ import { EntitiesDAOFactory } from '../../factories/EntitiesDAOFactory.js';
 import { EntitiesQueryServiceFactory } from '../../factories/EntitiesQueryServiceFactory.js';
 import { ExpressEntityMapper } from './ExpressEntityMapper.js';
 import { LanguageISO6391 } from '#shared/types/commonTypes.js';
+import { MapErrors } from '../decorators/MapErrors.js';
 
 type Request = Record<string, unknown> | { entity: string };
 
@@ -37,6 +39,7 @@ type ParsedBody = {
 };
 
 class MutateEntityController extends AbstractController<Request> {
+  @MapErrors([[EntityNotFoundError, 404]])
   protected async handle(): Promise<void> {
     await this.mutate(this.parseBody());
   }
