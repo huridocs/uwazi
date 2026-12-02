@@ -28,7 +28,7 @@ Before anything else you will need to install the application dependencies:
 - **[mongosh](https://www.mongodb.com/docs/mongodb-shell/)** The new mongosh dependency needs to be added.
 - **Yarn 4+** The project uses Yarn 4.13.0 (see `packageManager` in package.json). Run `corepack enable` before your first `yarn install` so Node uses the correct version. Alternatively, npm 10+ is supported if you prefer to switch.
 - **pdftotext (Poppler)** tested to work on version 22.12 but it's recommended to use the [latest available for your platform](https://poppler.freedesktop.org/). Make sure to **install libjpeg-dev** if you build from source.
-- **libvips 8.18.7 or newer**, for HEIC and BMP thumbnails. `vips` and `vipsheader` must be on `PATH`. libvips needs HEIF load and ImageMagick load, and libheif needs the libde265 plugin so iPhone photos decode. `yarn install` provides sharp, which is used when that libvips is missing or older. Sharp thumbnails JPEG, PNG, WebP, GIF, AVIF, and TIFF.
+- **libvips 8.18.7 or newer**, with HEIF load and ImageMagick load, and libheif with the libde265 plugin so iPhone photos decode for HEIC and BMP thumbnails. `vips` and `vipsheader` must be on `PATH`. If these are not found, Uwazi falls back to sharp, which is used when that libvips is missing or older. Sharp thumbnails JPEG, PNG, WebP, GIF, AVIF, and TIFF.
 
 # Production
 
