@@ -147,6 +147,7 @@ describe('files routes download', () => {
       app = setAppWithUser(uploadRoutes, collabUser);
       const response = await request(app).get(path.join(endpoint, file.filename));
       expect(response).toHaveStatus(404);
+      expect(response.body).toMatchObject({ error: 'file not found', type: 'file.not_found' });
     });
   });
 

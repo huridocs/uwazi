@@ -21,17 +21,17 @@ type Deps = {
 class DownloadFileSegmentation extends AbstractUseCase<Input, Segmentation, Deps> {
   async execute({ fileId }: Input): Promise<Segmentation> {
     if (!(await this.deps.settingsDS.readFeature('segmentation'))) {
-      throw FileNotFound.withSegmentation();
+      throw FileNotFound.undisclosed();
     }
 
     const file = await this.deps.filesDS.getById(fileId);
     if (file.isError() || file.getData().type !== 'document') {
-      throw FileNotFound.withSegmentation();
+      throw FileNotFound.undisclosed();
     }
 
     const segmentation = await this.deps.segmentationDS.getByFileId(fileId);
     if (segmentation?.status !== SegmentationStatus.READY || !segmentation.layout) {
-      throw FileNotFound.withSegmentation();
+      throw FileNotFound.undisclosed();
     }
     return segmentation;
   }

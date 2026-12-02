@@ -168,7 +168,10 @@ describe('files routes', () => {
           });
 
           expect(response.status).toBe(404);
-          expect(response.body.error).toBe('file not found');
+          expect(response.body).toMatchObject({
+            error: 'file not found',
+            type: 'file.not_found',
+          });
         });
 
         it('should not have permissions to post files that are of type custom', async () => {
@@ -444,6 +447,7 @@ describe('files routes', () => {
           .query({ _id: restrictedUploadId2.toString() });
 
         expect(response).toHaveStatus(404);
+        expect(response.body.type).toBe('file.not_found');
 
         mockCurrentUser(writerUser);
         response = await request(app)

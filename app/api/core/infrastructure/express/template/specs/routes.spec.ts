@@ -262,7 +262,10 @@ describe('templates routes', () => {
         });
 
       expect(response).toHaveStatus(409);
-      expect(response.body.error).toContain('conflict');
+      expect(response.body).toMatchObject({
+        error: 'mapping conflict',
+        type: 'template.mapping_conflict',
+      });
     });
 
     it('should throw an error if template is reusing a property name in same operation', async () => {

@@ -46,7 +46,8 @@ export class FileNotFound extends ApplicationError<Params> {
     return new FileNotFound({ template: 'no document without toc found' });
   }
 
-  static withSegmentation() {
+  /** Says nothing about the file: it is missing, or the user may not know it exists. */
+  static undisclosed() {
     return new FileNotFound({ template: 'file not found' });
   }
 

@@ -88,7 +88,11 @@ describe('core translations by-item routes', () => {
           .send({ locale: 'zz' });
 
         expect(response.status).toBe(422);
-        expect(response.body.error).toBe('Predefined translation for locale zz is not available');
+        expect(response.body).toMatchObject({
+          error: 'Predefined translation for locale zz is not available',
+          type: 'translation.predefined_not_available',
+          params: { locale: 'zz' },
+        });
       });
     });
 
