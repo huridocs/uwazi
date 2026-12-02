@@ -20,4 +20,28 @@ describe('ExternalServiceError', () => {
 
     expect(error.retryAfterMs).toBe(2000);
   });
+
+  it('should have a generic code and no text for the user by default', () => {
+    const error = new ExternalServiceError('s3', { cause: new Error('SlowDown') });
+
+    expect(error.code).toBe('service_unavailable');
+    expect(error.template).toBeUndefined();
+  });
+
+  it('should let a subclass give its own code and text', () => {
+    class OcrDown extends ExternalServiceError {
+      constructor(cause: Error) {
+        super('ocr', { cause, code: 'ocr.down', template: 'OCR is down' });
+      }
+    }
+    const error = new OcrDown(new Error('ECONNREFUSED'));
+
+    expect(error).toMatchObject({
+      name: 'OcrDown',
+      service: 'ocr',
+      code: 'ocr.down',
+      template: 'OCR is down',
+      message: 'OCR is down',
+    });
+  });
 });

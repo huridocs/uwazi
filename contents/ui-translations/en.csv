@@ -16,6 +16,7 @@ A → Z,A → Z
 "A dataviz named ""{name}"" already exists","A dataviz named ""{name}"" already exists"
 A default template cannot be deleted.,A default template cannot be deleted.
 "A default template is required, but none is configured in the system.","A default template is required, but none is configured in the system."
+A dependent service is unavailable,A dependent service is unavailable
 A friendly hand for serious work — I'll act in the context shown above.,A friendly hand for serious work — I'll act in the context shown above.
 A generated ID will be the default title.,A generated ID will be the default title.
 A source template must,A source template must

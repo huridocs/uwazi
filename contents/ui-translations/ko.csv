@@ -16,6 +16,7 @@ A → Z,A → Z
 "A dataviz named ""{name}"" already exists","A dataviz named ""{name}"" already exists"
 A default template cannot be deleted.,기본 템플릿은 삭제할 수 없습니다.
 "A default template is required, but none is configured in the system.","A default template is required, but none is configured in the system."
+A dependent service is unavailable,A dependent service is unavailable
 A friendly hand for serious work — I'll act in the context shown above.,진지한 작업을 위한 친절한 도움 — 위에서 제시된 맥락에 따라 행동하겠습니다.
 A generated ID will be the default title.,생성된 아이디가 기본값으로 설정됩니다.
 A source template must,소스 템플릿은 반드시

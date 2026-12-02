@@ -16,6 +16,7 @@ A → Z,أ → ي
 "A dataviz named ""{name}"" already exists","A dataviz named ""{name}"" already exists"
 A default template cannot be deleted.,لا يمكن حذف القالب الافتراضي.
 "A default template is required, but none is configured in the system.","A default template is required, but none is configured in the system."
+A dependent service is unavailable,A dependent service is unavailable
 A friendly hand for serious work — I'll act in the context shown above.,يد ودودة لعمل جاد — سأتصرف وفقاً للسياق الموضح أعلاه.
 A generated ID will be the default title.,سيكون معرف تم إنشاؤه العنوان.
 A source template must,يجب أن يستوفي القالب المصدر ما يلي:
