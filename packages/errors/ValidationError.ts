@@ -15,13 +15,22 @@ type FieldError = FieldErrorInit & {
   message: string;
 };
 
+type ValidationErrorOptions = {
+  /** Stable identifier of the rule that failed, for code that branches on it. */
+  code?: string;
+  cause?: unknown;
+};
+
 /** Input failed validation. Carries every offending field, not only the first. */
 class ValidationError extends Error {
+  readonly code?: string;
+
   readonly errors: FieldError[];
 
-  constructor(errors: FieldErrorInit[], options?: { cause?: unknown }) {
-    super('validation failed', options);
-    this.name = 'ValidationError';
+  constructor(errors: FieldErrorInit[], { code, cause }: ValidationErrorOptions = {}) {
+    super('validation failed', { cause });
+    this.name = new.target.name;
+    this.code = code;
     this.errors = errors.map(error => ({
       ...error,
       message: Template.interpolate(error.template, error.params),

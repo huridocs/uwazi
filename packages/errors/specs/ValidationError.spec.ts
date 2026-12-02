@@ -32,6 +32,17 @@ describe('ValidationError', () => {
     expect(error).toBeInstanceOf(ValidationError);
   });
 
+  it('should be named after its subclass', () => {
+    class InvalidThing extends ValidationError {}
+
+    expect(new InvalidThing([]).name).toBe('InvalidThing');
+  });
+
+  it('should keep the code a subclass gives it', () => {
+    expect(new ValidationError([], { code: 'thing.invalid' }).code).toBe('thing.invalid');
+    expect(new ValidationError([]).code).toBeUndefined();
+  });
+
   it('should keep the cause', () => {
     const cause = new Error('ajv');
 
