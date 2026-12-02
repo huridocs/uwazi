@@ -70,9 +70,7 @@ const SearchTipsContent = ({ onInsert }: SearchTipsContentProps) => (
                   : 'grid grid-cols-[7rem_1fr] items-baseline gap-x-3'
               }`}
             >
-              <span className={EXAMPLE_CLASS}>
-                {example}
-              </span>
+              <span className={EXAMPLE_CLASS}>{example}</span>
               <span className={PROSE_CLASS}>{tip.prose()}</span>
             </button>
           </li>
