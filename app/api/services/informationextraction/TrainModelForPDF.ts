@@ -3,7 +3,9 @@ import urljoin from 'url-join';
 import { UseCase } from '#api/core/libs/UseCase.js';
 import { emitToTenantAdminsAndEditors } from '#api/socketio/setupSockets.js';
 import { storage } from '#api/files/index.js';
+import { ExternalCall } from '#errors';
 import request from '#shared/JSONRequest.js';
+import { IX_SERVICE } from './serviceName.js';
 import { PropertySelectionSchema } from '#shared/types/commonTypes.js';
 import { EnforcedWithId } from '#api/odm/index.js';
 import { IXExtractorType } from '#shared/types/extractorType.js';
@@ -101,7 +103,7 @@ export class TrainModelForPDF implements UseCase<Input, Output> {
     const fileContent = await storage.fileContents(xmlName, 'segmentation');
     const endpoint = 'xml_to_train';
     const url = urljoin(this.props.serviceUrl, endpoint, this.props.tenantName, extractorId);
-    return request.uploadFile(url, xmlName, fileContent);
+    return ExternalCall.to(IX_SERVICE, async () => request.uploadFile(url, xmlName, fileContent));
   }
 
   private async sendMaterialsToService({
@@ -129,7 +131,9 @@ export class TrainModelForPDF implements UseCase<Input, Output> {
       data
     );
 
-    await request.post(urljoin(this.props.serviceUrl, 'labeled_data'), data);
+    await ExternalCall.to(IX_SERVICE, async () =>
+      request.post(urljoin(this.props.serviceUrl, 'labeled_data'), data)
+    );
   }
 
   // eslint-disable-next-line max-params, class-methods-use-this

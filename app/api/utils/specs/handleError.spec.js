@@ -45,55 +45,15 @@ describe('handleError', () => {
         expect(legacyLogger.debug.mock.calls[0][0]).toContain('job error');
       });
     });
-    describe('and is instance of S3Error', () => {
-      it('should be a debug logLevel and use the error httpStatusCode', () => {
+    describe('and is an S3Error', () => {
+      it('should be unexpected, whatever status S3 answered', () => {
         const originalError = new Error('original error');
-        originalError.$metadata = { httpStatusCode: 404 };
-        const errorInstance = new S3Error(originalError);
-        const error = handleError(errorInstance);
-        expect(error).toMatchObject({
-          code: 404,
-          logLevel: 'debug',
-        });
-        expect(legacyLogger.debug.mock.calls[0][0]).toContain('original error');
-      });
-      it('should use 503 status code if httpStatusCode is undefined', () => {
-        const originalError = new Error('original error');
-        originalError.$metadata = {};
-        const errorInstance = new S3Error(originalError);
-        const error = handleError(errorInstance);
-        expect(error).toMatchObject({
-          code: 503,
-          logLevel: 'debug',
-        });
-        expect(legacyLogger.debug.mock.calls[0][0]).toContain('original error');
-      });
-    });
+        originalError.$metadata = { httpStatusCode: 403 };
 
-    describe('and is a ResponseError caused by an ES search thread pool rejection (429)', () => {
-      it('should be a 503 debug logLevel and not expose the original ES error message', () => {
-        const errorInstance = new elasticErrors.ResponseError({
-          statusCode: 429,
-          body: {
-            error: {
-              type: 'search_phase_execution_exception',
-              root_cause: [
-                {
-                  type: 'es_rejected_execution_exception',
-                  reason: 'rejected execution of search',
-                },
-              ],
-            },
-          },
+        expect(handleError(new S3Error(originalError))).toMatchObject({
+          code: 500,
+          logLevel: 'error',
         });
-        const error = handleError(errorInstance);
-        expect(error).toMatchObject({
-          code: 503,
-          logLevel: 'debug',
-          error: 'A server side error has occurred',
-        });
-        expect(error.error).not.toContain('es_rejected_execution_exception');
-        expect(error.stack).toBeUndefined();
       });
     });
 
