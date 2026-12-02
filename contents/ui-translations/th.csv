@@ -2,10 +2,10 @@ Key,Thai
 """Costa Rica""","""คอสตาริกา"""
 """the status""~5","""สถานภาพ ทางกฎหมาย""~5"
 *please keep this key secret and don't share it.,*โปรดเก็บรหัสนี้ไว้เป็นความลับและอย่าเปิดเผยให้ใครทราบ
+*land,*แลนด์
 + Add data source,+ เพิ่มแหล่งข้อมูล
 + Add filter,+ เพิ่มตัวกรอง
 + click to select multiple cards.,+ คลิกเพื่อเลือกบัตรหลายใบ
-198?,198?
 2FA,2FA
 2FA Enabled,เปิดใช้งาน 2FA แล้ว
 A → Z,A → Z
@@ -126,7 +126,6 @@ Analytics description,หากท่านต้องการติดตา�
 AND OR NOT,AND OR NOT
 Any,ใดๆ
 Any entity,เอนทิตีใดก็ตาม
-any single character,ตัวอักษรใดก็ตาม
 Any type,ประเภทใดก็ตาม
 Anyone can see this entity,ใครก็ตามสามารถเห็นเอนทิตีนี้ได้
 Appearance,ลำดับการปรากฏ
@@ -848,7 +847,6 @@ Match,จับคู่
 match,ตรงกัน
 match verbatim,ตรงตามคำเดิม
 matches,ตรงกัน
-"matches jurisdiction, jurists, jurisprudence",ตรงกับคำว่า นิติศาสตร์ นิติกร นิติบุคคล
 Matches show the passage and the page they are on.,ผลการค้นหาจะแสดงข้อความและหน้าที่มีข้อความนั้นอยู่
 Matching,การจับคู่
 matching,การจับคู่
@@ -1311,11 +1309,10 @@ Search text description,พิมพ์คำค้นหาลงในช่�
 Search this document,ค้นหาในเอกสารนี้
 Search Tips,เคล็ดลับการค้นหา
 Search tips,เคล็ดลับการค้นหา
-Search Tips: boolean,"AND, OR และ NOT สำหรับการค้นหาแบบบูลีน เช่น ""สถานะ AND ผู้หญิง NOT นิการากัว"" จะจับคู่กับสิ่งที่มีทั้งคำว่าสถานะและผู้หญิง และต้องไม่มีคำว่านิการากัวอยู่ด้วย"
-Search Tips: exact term,"ค้นหาคำที่ตรงตัวโดยใส่เครื่องหมายคำพูดครอบข้อความค้นหา เช่น ""คอสตาริกา"" จะให้ผลลัพธ์ที่แตกต่างจากการค้นหาคอสตาริกาโดยไม่มีเครื่องหมายคำพูด"
-Search Tips: one char wildcard,"ใช้ ? แทนอักขระตัวเดียว เช่น ""198?"" จะจับคู่กับ 1980 ถึง 1989 รวมถึง 198a, 198b และอื่น ๆ"
-Search Tips: proximity,"ใช้ ~ สำหรับการค้นหาแบบใกล้เคียง เช่น ""สถานภาพ ทางกฎหมาย""~5 จะค้นหาข้อความที่มีคำว่า ""สถานภาพ"" และ ""ทางกฎหมาย"" อยู่ห่างกันไม่เกิน 5 คำ"
-Search Tips: wildcard,"ใช้ * สำหรับการค้นหาแบบไวลด์การ์ด เช่น ""นิติ*"" จะจับคู่กับคำต่าง ๆ เช่น นิติศาสตร์ นิติกร นิติบุคคล เป็นต้น"
+Search Tips: boolean words,"AND, OR และ NOT รวมหรือยกเว้นคำ เช่น ""สถานะ AND ผู้หญิง NOT นิการากัว"" ตรงกับสิ่งที่มีทั้ง สถานะ และ ผู้หญิง และไม่มี นิการากัว"
+Search Tips: proximity words,"~ สำหรับคำที่อยู่ใกล้กัน เช่น ""สถานภาพ ทางกฎหมาย""~5 หา ""สถานภาพ"" และ ""ทางกฎหมาย"" ภายใน 5 คำ เช่น ""สถานภาพ ทางกฎหมาย เฉพาะ"" และ ""สถานภาพ ทางกฎหมาย ที่กำหนด"""
+Search Tips: quoted words,"เครื่องหมายคำพูดพบคำรวมกันตามลำดับนั้น เช่น ""คอสตาริกา"" ให้ผลต่างจาก คอสตาริกา ที่ไม่มีเครื่องหมายคำพูด คำเดียวในเครื่องหมายคำพูดในเนื้อหาเอกสารยังตรงกับรูปแปร"
+Search Tips: wildcard position,* แทนตัวอักษรที่ขาดในตำแหน่งนั้น เช่น นิติ* ตรงกับคำอย่าง นิติศาสตร์ และนิติบุคคล และ *แลนด์ ตรงกับคำที่ลงท้ายด้วย แลนด์ เช่น ฟินแลนด์และไอซ์แลนด์ ในเนื้อหาเอกสาร * เทียบกับรากคำ และคำสามัญที่ไม่มีเครื่องหมายคำพูดจะถูกตัดออก
 Search title & metadata,ค้นหาชื่อและข้อมูลเมตา
 Search to see where terms match,ค้นหาเพื่อดูว่าคำตรงกับส่วนใด
 Searching...,กำลังค้นหา...
@@ -1447,7 +1444,7 @@ Source template,แม่แบบต้นฉบับ
 Source Template,แม่แบบต้นฉบับ
 Source's role in the relationship Source-Target.,บทบาทของ Source ในความสัมพันธ์ระหว่าง Source และ Target
 Stage,ขั้นตอน
-stat*,stat*
+stat*,นิติ*
 State,รัฐ
 Statistics,สถิติ
 Stats & Filters,สถิติและตัวกรอง
@@ -1523,7 +1520,6 @@ The request could not be processed.,ไม่สามารถดำเนิ�
 The source of this template is a sync.,แหล่งที่มาของแม่แบบนี้มาจากการซิงค์
 The token does not validate against the secret key,โทเคนนี้ไม่ผ่านการตรวจสอบความถูกต้องกับกุญแจลับ
 The token does not validate against the secret key!,โทเคนนี้ไม่ผ่านการตรวจสอบความถูกต้องกับกุญแจลับ!
-"the words together, in that order",คำเหล่านั้นรวมกัน ตามลำดับนั้น
 the words within 5 of each other,คำที่อยู่ห่างกันไม่เกิน 5 คำ
 Theme and branding,ธีมและภาพลักษณ์แบรนด์
 Theme colors,สีธีม
@@ -1771,15 +1767,14 @@ Welcome to Uwazi,ยินดีต้อนรับสู่ Uwazi
     คุกกี้สำหรับการวิเคราะห์ข้อมูลและตั้งค่าภาษาจะถูกบล็อกจนกว่าจะได้รับการยอมรับ"
 Whitelisted templates,แม่แบบที่อยู่ในรายชื่ออนุญาต
 wildcard,ไวลด์การ์ด
-wildcard (many chars),ไวลด์การ์ด (หลายตัวอักษร)
-wildcard (one char),ไวลด์การ์ด (หนึ่งตัวอักษร)
 "Will attempt to fill the container, using its entire width. In cards, cropping is likely to occur.",จะพยายามเติมให้เต็มพื้นที่ของคอนเทนเนอร์ โดยใช้ความกว้างทั้งหมดของมัน ในกรณีของภาพการ์ด อาจเกิดการตัดภาพได้
 will be updated with the same value.,จะถูกอัปเดทด้วยค่าเดียวกัน
 Will show the entire media inside the container.,จะแสดงสื่อทั้งหมดภายในคอนเทนเนอร์
 with,กับ
 With great power comes great responsibility!,พลังที่ยิ่งใหญ่มากับความรับผิดชอบที่ใหญ่ยิ่ง!
 With your Uwazi username.,ด้วยชื่อผู้ใช้ Uwazi
-wom?n,ผู้หญิง?
+"words that end with these letters, such as England and Finland",คำที่ลงท้ายด้วย แลนด์ เช่น ฟินแลนด์และไอซ์แลนด์
+words that start with these letters,คำที่ขึ้นต้นด้วยตัวอักษรเหล่านี้
 x,x
 x less,ลดขนาดลง
 x more,เพิ่มขนาดขึ้น
@@ -1808,3 +1803,6 @@ Zoom out,ขยายออก
 Zoom out library view,ขยายออกไปยังมุมมองไลบรารี
 Always,เสมอ
 Anyone can view a published entity,ทุกคนสามารถดูเอนทิตีที่เผยแพร่ได้
+"On document text, * matches the stem and leaves out common words without quotes. A quoted word still matches variants.",ในเนื้อหาเอกสาร * เทียบกับรากคำและตัดคำสามัญที่ไม่มีเครื่องหมายคำพูด คำในเครื่องหมายคำพูดยังตรงกับรูปแปร
+"words that start with these letters, such as jurisdiction and jurists",คำที่ขึ้นต้นด้วยตัวอักษรเหล่านี้ เช่น นิติศาสตร์และนิติบุคคล
+"words together and in that order, unlike without quotes",คำรวมกันตามลำดับนั้น ต่างจากเมื่อไม่มีเครื่องหมายคำพูด

@@ -1,11 +1,11 @@
 Key,Arabic
-"""Costa Rica""","""كوستاريكا"""
+"""Costa Rica""","""حقوق الإنسان"""
 """the status""~5","""الوضع القانوني""~5"
 *please keep this key secret and don't share it.,*يرجى الحفاظ على سرية هذا الرمز وعدم مشاركته مع أي شخص.
+*land,*ستان
 + Add data source,+ إضافة مصدر بيانات
 + Add filter,+ إضافة مرشح
 + click to select multiple cards.,+ انقر لتحديد عدة بطاقات.
-198?,198?
 2FA,التوثيق الثنائي (2FA)
 2FA Enabled,تم تمكين المصادقة الثنائية (2FA)
 A → Z,أ → ي
@@ -126,7 +126,6 @@ Analytics description,إذا كنت ترغب في تتبع الإحصاءات ا
 AND OR NOT,AND OR NOT
 Any,أي
 Any entity,أي كيان
-any single character,أي حرف واحد
 Any type,أي نوع
 Anyone can see this entity,يمكن لأي شخص رؤية هذا الكيان
 Appearance,الظهور
@@ -847,7 +846,6 @@ Match,مطابق
 match,نتيجة
 match verbatim,مطابقة حرفية
 matches,نتائج
-"matches jurisdiction, jurists, jurisprudence",يطابق: قانون، قانوني، قانونية
 Matches show the passage and the page they are on.,تُظهر النتائج المقطع والصفحة التي توجد فيها.
 Matching,المطابقة
 matching,المطابقة
@@ -1310,11 +1308,10 @@ Search text description,اكتب نص في خانة البحث لتظهر بعض
 Search this document,ابحث في هذا المستند
 Search Tips,نصائح البحث
 Search tips,نصائح للبحث
-Search Tips: boolean,"استخدم AND وOR وNOT لعمليات البحث المنطقي (Boolean). على سبيل المثال: ستطابق ""الحالة AND النساء NOT نيكاراغوا"" أي نص يحتوي على كلمتي ""الحالة"" و""النساء"" معًا، ولا يحتوي بالضرورة على كلمة ""نيكاراغوا""."
-Search Tips: exact term,"للحصول على تطابق حرفي للمصطلح، ضع نص البحث بين علامتَي اقتباس. على سبيل المثال: ستُعطي ""كوستاريكا"" نتائج مختلفة عن كوستاريكا بدون علامتَي اقتباس."
-Search Tips: one char wildcard,"استخدم ? للبحث عن حرف واحد بديل. على سبيل المثال: ستطابق ""198?"" الأرقام من 1980 إلى 1989، وكذلك 198a و198b وغيرها."
-Search Tips: proximity,"استخدم ~ لعمليات البحث بالقرب. على سبيل المثال: ستجد ""الوضع القانوني""~5 أي نص يحتوي على كلمتَي ""الوضع"" و""القانوني"" ضمن مسافة 5 كلمات، مثل ""الوضع القانوني الإجرائي"" أو ""الوضع القانوني والاجتماعي""."
-Search Tips: wildcard,"استخدم * للبحث بحرف بديل متعدد. على سبيل المثال: ستطابق ""قانون*"" كلمات مثل قانون، وقانوني، وقانونية، وغيرها."
+Search Tips: boolean words,"AND وOR وNOT للبحث المنطقي. مثال: ""الحالة AND النساء NOT نيكاراغوا"" يطابق ما يحتوي الحالة والنساء، ولا يحتوي نيكاراغوا."
+Search Tips: proximity words,"~ للبحث عن كلمات قريبة. مثال: ""الوضع القانوني""~5 يجد ""الوضع"" و""القانوني"" ضمن 5 كلمات، مثل ""الوضع القانوني الإجرائي"" و""الوضع القانوني والاجتماعي""."
+Search Tips: quoted words,"علامات التنصيص تجد الكلمات معًا وبهذا الترتيب. مثال: ""حقوق الإنسان"" تعطي نتائج مختلفة عن حقوق الإنسان بلا علامات تنصيص. الكلمة الواحدة بين علامتي تنصيص في نص الوثيقة ما زالت تطابق الصيغ المشابهة."
+Search Tips: wildcard position,استخدم * للأحرف الناقصة في هذا الموضع. مثال: قانون* يطابق كلمات مثل قانون وقانوني وقانونية، و*ستان يطابق الكلمات التي تنتهي بـ ستان، مثل باكستان وأفغانستان. في نص الوثيقة، * تُقارن بالجذر وتُسقَط الكلمات الشائعة بلا علامات تنصيص.
 Search title & metadata,البحث في العنوان والبيانات الوصفية
 Search to see where terms match,ابحث لترى أين تتطابق المصطلحات
 Searching...,جاري البحث...
@@ -1446,7 +1443,7 @@ Source template,قالب المصدر
 Source Template,قالب المصدر
 Source's role in the relationship Source-Target.,دور المصدر في العلاقة بين المصدر والهدف.
 Stage,المرحلة
-stat*,stat*
+stat*,قانون*
 State,الولاية
 Statistics,الإحصاءات
 Stats & Filters,الإحصائيات والمرشحات
@@ -1522,7 +1519,6 @@ The request could not be processed.,تعذر معالجة الطلب.
 The source of this template is a sync.,مصدر هذا القالب هو عملية مزامنة.
 The token does not validate against the secret key,لا يتم التحقق من صحة الرمز المميز مقابل المفتاح السري
 The token does not validate against the secret key!,الرمز المميز لا يتطابق مع المفتاح السري!
-"the words together, in that order",الكلمات معًا، بهذا الترتيب
 the words within 5 of each other,الكلمات التي تفصل بينها مسافة لا تزيد عن 5
 Theme and branding,الموضوع والعلامة التجارية
 Theme colors,ألوان السمة
@@ -1770,15 +1766,14 @@ Welcome to Uwazi,مرحباً بكم في أوازي
     يتم حظر ملفات تعريف الارتباط الخاصة بالتحليلات وتفضيلات اللغة إلى أن يتم قبولها."
 Whitelisted templates,القوالب المدرجة في القائمة البيضاء
 wildcard,حرف البدل
-wildcard (many chars),حرف البدل (أحرف متعددة)
-wildcard (one char),حرف البدل (حرف واحد)
 "Will attempt to fill the container, using its entire width. In cards, cropping is likely to occur.",ستتم محاولة ملء الحاوية باستخدام عرضها بالكامل. وفي حالة البطاقات، من المحتمل أن يتم اقتصاص الصورة.
 will be updated with the same value.,سيحدث بالقيمة نفسها
 Will show the entire media inside the container.,سيعرض جميع الملفات المتعددة الوسائط الموجودة داخل الحاوية.
 with,مع
 With great power comes great responsibility!,كلما ازدادت القوة، ازدادت معها المسؤولية!
 With your Uwazi username.,باسم مستخدم Uwazi.
-wom?n,wom?n
+"words that end with these letters, such as England and Finland",كلمات تنتهي بـ ستان، مثل باكستان وأفغانستان
+words that start with these letters,كلمات تبدأ بهذه الأحرف
 x,x
 x less,X أقل
 x more,X أكثر
@@ -1807,3 +1802,6 @@ Zoom out,تصغير
 Zoom out library view,تصغير في المعاينة المكتبية
 Always,دائمًا
 Anyone can view a published entity,يمكن لأي شخص عرض الكيان المنشور
+"On document text, * matches the stem and leaves out common words without quotes. A quoted word still matches variants.",في نص الوثيقة، * تُقارن بالجذر وتُسقط الكلمات الشائعة بلا علامات تنصيص. الكلمة بين علامتي تنصيص ما زالت تطابق الصيغ المشابهة.
+"words that start with these letters, such as jurisdiction and jurists",كلمات تبدأ بهذه الأحرف، مثل قانون وقانوني
+"words together and in that order, unlike without quotes",الكلمات معًا وبهذا الترتيب، بخلاف كتابتها بلا علامات تنصيص
