@@ -19,6 +19,7 @@ import { ModelNotReadyError } from '#api/services/informationextraction/errors.j
 import { SuggestionAcceptanceError } from '#api/suggestions/errors.js';
 import { ExecutionContext } from '#api/core/libs/ExecutionContext.js';
 import { createError } from '#api/utils/index.js';
+import { ContractErrorReport } from './ContractErrorReport.js';
 import { FileNotFound as FileNotFoundV2 } from '../core/domain/files/errors.js';
 import { NonRetryableJobError } from '#api/core/libs/queue/infrastructure/errors.js';
 import {
@@ -81,6 +82,9 @@ const obfuscateCredentials = req => {
 
 // eslint-disable-next-line max-statements
 const prettifyError = (error, { req = {}, uncaught = false } = {}) => {
+  // An uncaught contract error is a crash like any other.
+  const contractError = !uncaught && ContractErrorReport.for(error);
+  if (contractError) return contractError;
   let result = error;
 
   if (error instanceof Error) {

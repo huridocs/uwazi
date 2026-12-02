@@ -1,7 +1,10 @@
 /* eslint-disable max-statements */
 import util from 'node:util';
+import { captureException } from '@sentry/node-core/light';
 import { z } from 'zod';
 import { errors as elasticErrors } from '@elastic/elasticsearch';
+import { ApplicationError, ExternalServiceError, ValidationError } from '#errors';
+import { config } from '#api/config.js';
 import { legacyLogger } from '#api/log/index.js';
 import { createError } from '#api/utils/index.js';
 import { OperationalError } from '#api/common.v2/errors/OperationalError.js';
@@ -19,6 +22,8 @@ import {
 import { NonRetryableJobError } from '#api/core/libs/queue/infrastructure/errors.js';
 import { ModelNotReadyError } from '#api/services/informationextraction/errors.js';
 import { handleError, prettifyError } from '../handleError.js';
+
+jest.mock('@sentry/node-core/light', () => ({ captureException: jest.fn() }));
 
 const contextRequestId = '1234';
 
@@ -345,6 +350,75 @@ describe('handleError', () => {
       message: 'Test error',
       logLevel: 'debug',
       prettyMessage: '\nTest error',
+    });
+  });
+
+  describe('contract errors', () => {
+    class ThingMissing extends ApplicationError {
+      constructor(name) {
+        super({ code: 'thing.missing', template: 'Thing {name} is missing', params: { name } });
+      }
+    }
+
+    const { dsn } = config.sentry;
+
+    beforeEach(() => {
+      config.sentry.dsn = 'dsn';
+    });
+
+    afterEach(() => {
+      config.sentry.dsn = dsn;
+    });
+
+    it('should report an ApplicationError with its text, at debug level', () => {
+      const result = handleError(new ThingMissing('a'));
+
+      expect(result).toMatchObject({
+        code: 400,
+        logLevel: 'debug',
+        message: 'Thing a is missing',
+        prettyMessage: 'Thing a is missing',
+        requestId: contextRequestId,
+      });
+      expect(legacyLogger.debug.mock.calls[0][0]).toContain('Thing a is missing');
+      expect(captureException).not.toHaveBeenCalled();
+    });
+
+    it('should report a ValidationError with its fields, at debug level', () => {
+      const result = handleError(
+        new ValidationError([{ pointer: '/a', code: 'required', template: 'is required' }])
+      );
+
+      expect(result).toMatchObject({
+        code: 422,
+        logLevel: 'debug',
+        message: 'validation failed',
+        prettyMessage: 'validation failed\n/a: is required',
+        validations: [{ instancePath: '/a', message: 'is required', keyword: 'required' }],
+      });
+      expect(captureException).not.toHaveBeenCalled();
+    });
+
+    it('should report an ExternalServiceError as a warning, without naming the service', () => {
+      const result = handleError(
+        new ExternalServiceError('secret-host', { cause: new Error('ECONNREFUSED') })
+      );
+
+      expect(result).toMatchObject({
+        code: 503,
+        logLevel: 'warning',
+        message: 'A dependent service is unavailable',
+        error: 'A server side error has occurred',
+      });
+      expect(legacyLogger.error.mock.calls[0][0]).toContain('ECONNREFUSED');
+      expect(captureException).not.toHaveBeenCalled();
+    });
+
+    it('should still treat one nobody caught as a crash', () => {
+      const result = handleError(new ThingMissing('a'), { uncaught: true });
+
+      expect(result).toMatchObject({ code: 500, logLevel: 'error' });
+      expect(captureException).toHaveBeenCalled();
     });
   });
 
