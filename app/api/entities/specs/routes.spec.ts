@@ -598,6 +598,19 @@ describe('entities routes', () => {
         ]);
       });
 
+      it('should respond 404 when the updated entity does not exist', async () => {
+        const response: SuperTestResponse = await request(app).post('/api/entities').send({
+          _id: 'abc123',
+          sharedId: 'missing',
+          title: 'title',
+          language: 'en',
+          template: templateId.toString(),
+        });
+
+        expect(response).toHaveStatus(404);
+        expect(response.body.error).toBe("Entity with shared ID 'missing' does not exist.");
+      });
+
       it('should rollback the transaction when the update fails', async () => {
         new UserInContextMockFactory().mock(user);
 

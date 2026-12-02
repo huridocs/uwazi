@@ -110,5 +110,25 @@ describe('thesauri routes', () => {
         })
       );
     });
+
+    it('should respond 422 when the name is taken', async () => {
+      const response = await request(app)
+        .post('/api/thesauris')
+        .send({ name: 'dictionary', values: [] });
+
+      const message = 'A thesaurus with name "dictionary" already exists';
+      expect(response.status).toBe(422);
+      expect(response.body).toMatchObject({
+        error: 'validation failed',
+        prettyMessage: `validation failed\n${message}`,
+        validations: [
+          {
+            instancePath: '',
+            message,
+            keyword: 'thesaurus.thesaurus_with_name_duplicated_error',
+          },
+        ],
+      });
+    });
   });
 });

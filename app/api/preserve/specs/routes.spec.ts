@@ -44,5 +44,17 @@ describe('entities get searchString', () => {
       expect(body.token).toBe('sometoken');
       expect(body.user).toBe(userId1.toString());
     });
+
+    it('should respond 400 when the thesaurus it needs to create already exists', async () => {
+      await testingEnvironment.setUp({
+        ...fixtures,
+        dictionaries: [{ name: 'Preserve', values: [] }],
+      });
+
+      const { status, body } = await request(app).post('/api/preserve');
+
+      expect(status).toBe(400);
+      expect(body.error).toBe('A thesaurus with name "Preserve" already exists');
+    });
   });
 });

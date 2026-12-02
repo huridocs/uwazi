@@ -102,6 +102,34 @@ describe('files routes', () => {
       mockCurrentUser(collabUser);
     });
 
+    describe('when the file does not exist', () => {
+      const missingId = new ObjectId().toString();
+
+      beforeEach(() => {
+        mockCurrentUser(adminUser);
+      });
+
+      it.each([
+        {
+          endpoint: 'POST /api/files',
+          send: async () => request(app).post('/api/files').send({ _id: missingId }),
+        },
+        {
+          endpoint: 'DELETE /api/files',
+          send: async () => request(app).delete('/api/files').query({ _id: missingId }),
+        },
+        {
+          endpoint: 'POST /api/files/tocReviewed',
+          send: async () => request(app).post('/api/files/tocReviewed').send({ fileId: missingId }),
+        },
+      ])('should respond 404 on $endpoint', async ({ send }) => {
+        const response = await send();
+
+        expect(response.status).toBe(404);
+        expect(response.body.error).toContain('not found');
+      });
+    });
+
     describe('POST/files', () => {
       describe('editor user', () => {
         it('should not have permissions to post files that are of type custom', async () => {
