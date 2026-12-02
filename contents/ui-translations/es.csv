@@ -1,8 +1,8 @@
 Key,Spanish
 """Costa Rica""","""Costa Rica"""
 """the status""~5","""el estado""~5"
-*please keep this key secret and don't share it.,"*Por favor, mantén esta clave en secreto y no la compartas."
 *land,*landia
+*please keep this key secret and don't share it.,"*Por favor, mantén esta clave en secreto y no la compartas."
 + Add data source,+ Añadir fuente de datos
 + Add filter,+ Añadir filtro
 + click to select multiple cards.,+ para seleccionar múltiples tarjetas
@@ -12,6 +12,12 @@ A → Z,A → Z
 A default template cannot be deleted.,No se puede eliminar una plantilla predeterminada.
 A friendly hand for serious work — I'll act in the context shown above.,Una mano amiga para un trabajo serio: actuaré según el contexto que se muestra más arriba.
 A generated ID will be the default title.,El ID autogenerado será el título por defecto
+A label like this already exists in this template,A label like this already exists in this template
+A property with this name has a different type,A property with this name has a different type
+A property with this name inherits a different type,A property with this name inherits a different type
+A property with this name links to a different template,A property with this name links to a different template
+A property with this name uses a different relationship,A property with this name uses a different relationship
+A property with this name uses a different thesaurus,A property with this name uses a different thesaurus
 A source template must,Una plantilla de origen debe
 A target template needs to have the following properties,Una plantilla de destino debe tener las siguientes propiedades
 A valid email is required,La dirección de correo electrónico es obligatorio
@@ -112,6 +118,7 @@ Allow public embedding without login,Permitir la incrustación pública sin nece
 Already exists,Ya existe
 already exists. Save selects it.,ya existe. Guardar lo selecciona.
 Already the same value.,Ya es el mismo valor.
+Always,Siempre
 Amount,Cantidad
 An admin needs to add relationship types before you can create a relationship.,Un administrador necesita añadir tipos de relación para poder crear una relación.
 An error has occured while deleting a language:,Se ha producido un error al eliminar un idioma:
@@ -128,6 +135,7 @@ Any,Cualquiera
 Any entity,Cualquier entidad
 Any type,Cualquier tipo
 Anyone can see this entity,Cualquiera puede ver esta entidad
+Anyone can view a published entity,Cualquiera puede ver una entidad publicada
 Appearance,Aparición
 Apply,Aplicar
 Are you sure you want to continue?,Estás seguro que quieres continuar?
@@ -1013,6 +1021,7 @@ og:image,og:image
 og:title,og:title
 Ok,De acuerdo
 OK,De acuerdo
+"On document text, * matches the stem and leaves out common words without quotes. A quoted word still matches variants.","En el texto del documento, * se compara con la raíz y omite las palabras comunes sin comillas. Una palabra entre comillas sigue encontrando variantes."
 On this entity,En esta entidad
 on this page,en esta página
 one character,un carácter
@@ -1267,6 +1276,7 @@ Row actions,Acciones de fila
 Row density,Densidad de filas
 Rows failed,Filas fallidas
 Rows processed,Filas procesadas
+same property name,same property name
 Sample,Ejemplo
 Satellite,Satélite
 Save,Guardar
@@ -1769,6 +1779,8 @@ With great power comes great responsibility!,"¡Con un gran poder, viene una gra
 With your Uwazi username.,Con tu nombre de usuario de Uwazi.
 "words that end with these letters, such as England and Finland","palabras que terminan en landia, como Finlandia e Islandia"
 words that start with these letters,palabras que empiezan por estas letras
+"words that start with these letters, such as jurisdiction and jurists","palabras que empiezan por estas letras, como jurisdicción y juristas"
+"words together and in that order, unlike without quotes","palabras juntas y en ese orden, distinto de sin comillas"
 x,x
 x less,menos
 x more,más
@@ -1795,8 +1807,3 @@ Zoom in,Aumentar zoom
 Zoom in library view,Aumentar zoom en la colección
 Zoom out,Reducir zoom
 Zoom out library view,Reducir zoom en la colección
-Always,Siempre
-Anyone can view a published entity,Cualquiera puede ver una entidad publicada
-"On document text, * matches the stem and leaves out common words without quotes. A quoted word still matches variants.","En el texto del documento, * se compara con la raíz y omite las palabras comunes sin comillas. Una palabra entre comillas sigue encontrando variantes."
-"words that start with these letters, such as jurisdiction and jurists","palabras que empiezan por estas letras, como jurisdicción y juristas"
-"words together and in that order, unlike without quotes","palabras juntas y en ese orden, distinto de sin comillas"

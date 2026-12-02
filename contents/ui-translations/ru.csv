@@ -1,8 +1,8 @@
 Key,Russian
 """Costa Rica""","""Коста-Рика"""
 """the status""~5","""правовой статус""~5"
-*please keep this key secret and don't share it.,"*Пожалуйста, держите этот ключ в секрете и никому его не сообщайте."
 *land,*ландия
+*please keep this key secret and don't share it.,"*Пожалуйста, держите этот ключ в секрете и никому его не сообщайте."
 + Add data source,+ Добавить источник данных
 + Add filter,+ Добавить фильтр
 + click to select multiple cards.,"+ Нажмите, чтобы выбрать несколько карточек."
@@ -12,6 +12,12 @@ A → Z,А → Я
 A default template cannot be deleted.,Шаблон по умолчанию удалить нельзя.
 A friendly hand for serious work — I'll act in the context shown above.,Дружеская помощь в серьезном деле — я буду действовать в соответствии с приведенным выше контекстом.
 A generated ID will be the default title.,Сгенерированный идентификатор будет назначен заголовком по умолчанию
+A label like this already exists in this template,A label like this already exists in this template
+A property with this name has a different type,A property with this name has a different type
+A property with this name inherits a different type,A property with this name inherits a different type
+A property with this name links to a different template,A property with this name links to a different template
+A property with this name uses a different relationship,A property with this name uses a different relationship
+A property with this name uses a different thesaurus,A property with this name uses a different thesaurus
 A source template must,Шаблон источника должен
 A target template needs to have the following properties,Шаблон цели должен обладать следующими свойствами
 A valid email is required,Требутся электронная почта
@@ -112,6 +118,7 @@ Allow public embedding without login,Разрешить публичную вс�
 Already exists,Уже существует
 already exists. Save selects it.,already exists. Save selects it.
 Already the same value.,Значение уже совпадает.
+Always,Всегда
 Amount,Количество
 An admin needs to add relationship types before you can create a relationship.,"Прежде чем вы сможете создать связь, администратор должен добавить типы связей."
 An error has occured while deleting a language:,При удалении языка произошла ошибка:
@@ -128,6 +135,7 @@ Any,Любой
 Any entity,Любой объект
 Any type,Любой тип
 Anyone can see this entity,Этот объект виден всем
+Anyone can view a published entity,Опубликованную запись может видеть кто угодно
 Appearance,Порядок появления
 Apply,Применить
 Are you sure you want to continue?,"Вы уверены, что хотите продолжить?"
@@ -1016,6 +1024,7 @@ og:image,og:image
 og:title,og:title
 Ok,Окей
 OK,Окей
+"On document text, * matches the stem and leaves out common words without quotes. A quoted word still matches variants.",В тексте документа * сравнивается с основой и отбрасывает обычные слова без кавычек. Слово в кавычках находит варианты.
 On this entity,У этого объекта
 on this page,на этой странице
 one character,один символ
@@ -1267,6 +1276,7 @@ Row actions,Действия строки
 Row density,Плотность строк
 Rows failed,Строки с ошибками
 Rows processed,Обработанные строки
+same property name,same property name
 Sample,Образец
 Satellite,Спутник
 Save,Сохранить
@@ -1770,6 +1780,8 @@ With great power comes great responsibility!,С большой силой при
 With your Uwazi username.,С именем пользователя Uwazi.
 "words that end with these letters, such as England and Finland","слова, которые заканчиваются на ландия, например Финляндия и Ирландия"
 words that start with these letters,"слова, которые начинаются с этих букв"
+"words that start with these letters, such as jurisdiction and jurists","слова, которые начинаются с этих букв, например юрисдикция и юрисдикционный"
+"words together and in that order, unlike without quotes","слова вместе и в этом порядке, иначе чем без кавычек"
 x,x
 x less,меньше
 x more,больше
@@ -1796,8 +1808,3 @@ Zoom in,Увеличить масштаб
 Zoom in library view,Увеличить масштаб просмотра библиотеки
 Zoom out,Уменьшить масштаб
 Zoom out library view,Уменьшить масштаб просмотра библиотеки
-Always,Всегда
-Anyone can view a published entity,Опубликованную запись может видеть кто угодно
-"On document text, * matches the stem and leaves out common words without quotes. A quoted word still matches variants.",В тексте документа * сравнивается с основой и отбрасывает обычные слова без кавычек. Слово в кавычках находит варианты.
-"words that start with these letters, such as jurisdiction and jurists","слова, которые начинаются с этих букв, например юрисдикция и юрисдикционный"
-"words together and in that order, unlike without quotes","слова вместе и в этом порядке, иначе чем без кавычек"

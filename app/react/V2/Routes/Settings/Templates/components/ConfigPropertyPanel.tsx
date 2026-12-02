@@ -4,7 +4,6 @@ import { useForm, FormProvider } from 'react-hook-form';
 import { Sidepanel } from '#V2/Components/UI/Sidepanel.js';
 import { t, Translate } from '#app/I18N/index.js';
 import { Button } from '#V2/Components/UI/Button.js';
-import { PropertyTypeSchema } from '#shared/types/commonTypes.js';
 import { ClientTemplateSchema, ClientProperty } from '#V2/shared/types.js';
 import { propertyIcons } from '#V2/Components/UI/Icons.js';
 import { useAtomValue } from 'jotai';
@@ -24,7 +23,8 @@ import {
 import { ThesaurusField } from './fields/ThesaurusField.js';
 import { RelationshipFields } from './fields/RelationshipFields.js';
 import { MatchingPropertiesTable } from './MatchingPropertiesTable.js';
-import { optionalIdMatches, relationshipConfigMatches, translationsKeys } from '../helpers.js';
+import { translationsKeys } from '../helpers.js';
+import { propertyMatchingForForm } from '../propertyMatchingForForm.js';
 import { PropertyRow } from '../types.js';
 import { GeneratedIdField } from './fields/GeneratedIdField.js';
 
@@ -149,53 +149,30 @@ export const ConfigPropertyPanel: React.FC<ConfigPropertyPanelProps> = ({
     }
   }, [filter, setValue, isCommonProperty]);
 
-  // eslint-disable-next-line max-statements
-  const validateMatchingProperties = () => {
-    const lowerLabel = label.trim().toLowerCase();
-
-    const matchingProperties = templates.flatMap((templ: ClientTemplateSchema) =>
-      [...(templ.properties || [])]
-        .filter((prop: ClientProperty) => prop.label?.trim().toLowerCase() === lowerLabel)
-        .filter((prop: ClientProperty) => prop._id !== propertyToEdit?._id)
-    );
-
-    if (matchingProperties.length === 0) {
-      return true;
-    }
-
-    const hasTypeMismatch = matchingProperties.some((prop: ClientProperty) => prop.type !== type);
-    if (hasTypeMismatch) {
-      return false;
-    }
-
-    if (type === 'select' || type === 'multiselect') {
-      const hasContentMismatch = matchingProperties.some(
-        (prop: ClientProperty) => !optionalIdMatches(prop.content, content)
-      );
-      if (hasContentMismatch) {
-        return false;
-      }
-    }
-
-    if (type === 'relationship') {
-      const hasRelationshipMismatch = matchingProperties.some(
-        (prop: ClientProperty) =>
-          !relationshipConfigMatches(prop, { content, relationType, inherit })
-      );
-      if (hasRelationshipMismatch) {
-        return false;
-      }
-    }
-
-    return true;
-  };
+  const editingPropertyId = propertyToEdit?._id ?? propertyToEdit?.rowId;
+  const { duplicate, matches } = propertyMatchingForForm({
+    candidate: {
+      _id: editingPropertyId ?? 'candidate',
+      label,
+      name: '',
+      type,
+      content,
+      relationType,
+      inherit,
+    },
+    template,
+    templates,
+    editingPropertyId,
+  });
+  const canSaveProperty =
+    duplicate === undefined && matches.every(match => match.conflicts.length === 0);
 
   const submitForm = (data: ClientProperty) => {
     if (Object.keys(errors).length > 0) {
       return;
     }
 
-    if (validateMatchingProperties()) {
+    if (canSaveProperty) {
       onSubmit(data);
       onClose();
     }
@@ -244,7 +221,9 @@ export const ConfigPropertyPanel: React.FC<ConfigPropertyPanelProps> = ({
                 <LabelField
                   register={register}
                   errors={errors}
-                  template={template}
+                  duplicate={duplicate}
+                  conflicts={matches.flatMap(match => match.conflicts)}
+                  type={type}
                   propertyToEdit={propertyToEdit}
                 />
                 {fullWidthTypes.includes(type) && <StyleField control={control} />}
@@ -276,22 +255,15 @@ export const ConfigPropertyPanel: React.FC<ConfigPropertyPanelProps> = ({
                 </div>
               </div>
               {!isCommonProperty && (
-                <div>
-                  <h3 className="mb-2 text-sm font-semibold text-ink-secondary">
-                    <Translate>
-                      Properties from other templates in the collection using the same label.
-                    </Translate>
-                  </h3>
-                  <MatchingPropertiesTable
-                    label={label}
-                    type={type as PropertyTypeSchema}
-                    template={template}
-                    content={content}
-                    relationType={relationType}
-                    inherit={inherit}
-                    _id={propertyToEdit?._id}
-                  />
-                </div>
+                <MatchingPropertiesTable
+                  label={label}
+                  type={type}
+                  template={template}
+                  content={content}
+                  relationType={relationType}
+                  inherit={inherit}
+                  _id={editingPropertyId}
+                />
               )}
             </div>
           </Sidepanel.Body>
@@ -299,7 +271,7 @@ export const ConfigPropertyPanel: React.FC<ConfigPropertyPanelProps> = ({
             <Button type="button" variant="secondary" onClick={onClose}>
               <Translate>Cancel</Translate>
             </Button>
-            <Button type="submit" variant="success" disabled={!validateMatchingProperties()}>
+            <Button type="submit" variant="success" disabled={!canSaveProperty}>
               <Translate>{propertyToEdit ? 'Save' : 'Add property'}</Translate>
             </Button>
           </Sidepanel.Footer>

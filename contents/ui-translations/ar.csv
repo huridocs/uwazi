@@ -1,8 +1,8 @@
 Key,Arabic
-"""Costa Rica""","""حقوق الإنسان"""
+"""Costa Rica""","""كوستاريكا"""
 """the status""~5","""الوضع القانوني""~5"
-*please keep this key secret and don't share it.,*يرجى الحفاظ على سرية هذا الرمز وعدم مشاركته مع أي شخص.
 *land,*ستان
+*please keep this key secret and don't share it.,*يرجى الحفاظ على سرية هذا الرمز وعدم مشاركته مع أي شخص.
 + Add data source,+ إضافة مصدر بيانات
 + Add filter,+ إضافة مرشح
 + click to select multiple cards.,+ انقر لتحديد عدة بطاقات.
@@ -12,6 +12,12 @@ A → Z,أ → ي
 A default template cannot be deleted.,لا يمكن حذف القالب الافتراضي.
 A friendly hand for serious work — I'll act in the context shown above.,يد ودودة لعمل جاد — سأتصرف وفقاً للسياق الموضح أعلاه.
 A generated ID will be the default title.,سيكون معرف تم إنشاؤه العنوان.
+A label like this already exists in this template,A label like this already exists in this template
+A property with this name has a different type,A property with this name has a different type
+A property with this name inherits a different type,A property with this name inherits a different type
+A property with this name links to a different template,A property with this name links to a different template
+A property with this name uses a different relationship,A property with this name uses a different relationship
+A property with this name uses a different thesaurus,A property with this name uses a different thesaurus
 A source template must,يجب أن يستوفي القالب المصدر ما يلي:
 A target template needs to have the following properties,يجب أن يتضمن القالب المستهدف الخصائص التالية
 A valid email is required,البريد الإلكتروني مطلوب
@@ -112,6 +118,7 @@ Allow public embedding without login,السماح بالتضمين العام د
 Already exists,موجود بالفعل
 already exists. Save selects it.,already exists. Save selects it.
 Already the same value.,القيمة نفسها بالفعل.
+Always,دائمًا
 Amount,العدد
 An admin needs to add relationship types before you can create a relationship.,يجب على المسؤول إضافة أنواع العلاقات قبل أن تتمكن من إنشاء علاقة.
 An error has occured while deleting a language:,حدث خطأ أثناء حذف إحدى اللغات:
@@ -128,6 +135,7 @@ Any,أي
 Any entity,أي كيان
 Any type,أي نوع
 Anyone can see this entity,يمكن لأي شخص رؤية هذا الكيان
+Anyone can view a published entity,يمكن لأي شخص عرض الكيان المنشور
 Appearance,الظهور
 Apply,تطبيق
 Are you sure you want to continue?,هل أنت متأكد من أنك تريد المتابعة؟
@@ -1015,6 +1023,7 @@ og:image,og:image
 og:title,og:title
 Ok,موافق
 OK,موافق
+"On document text, * matches the stem and leaves out common words without quotes. A quoted word still matches variants.",في نص الوثيقة، * تُقارن بالجذر وتُسقط الكلمات الشائعة بلا علامات تنصيص. الكلمة بين علامتي تنصيص ما زالت تطابق الصيغ المشابهة.
 On this entity,بشأن هذا الكيان
 on this page,في هذه الصفحة
 one character,حرف واحد
@@ -1270,6 +1279,7 @@ Row actions,إجراءات الصف
 Row density,كثافة الصفوف
 Rows failed,عدد الصفوف الفاشلة
 Rows processed,عدد الصفوف التي تمت معالجتها
+same property name,same property name
 Sample,عينة
 Satellite,القمر الصناعي
 Save,احفظ
@@ -1774,6 +1784,8 @@ With great power comes great responsibility!,كلما ازدادت القوة، 
 With your Uwazi username.,باسم مستخدم Uwazi.
 "words that end with these letters, such as England and Finland",كلمات تنتهي بـ ستان، مثل باكستان وأفغانستان
 words that start with these letters,كلمات تبدأ بهذه الأحرف
+"words that start with these letters, such as jurisdiction and jurists",كلمات تبدأ بهذه الأحرف، مثل قانون وقانوني
+"words together and in that order, unlike without quotes",الكلمات معًا وبهذا الترتيب، بخلاف كتابتها بلا علامات تنصيص
 x,x
 x less,X أقل
 x more,X أكثر
@@ -1800,8 +1812,3 @@ Zoom in,تكبير
 Zoom in library view,تكبير في المعاينة المكتبية
 Zoom out,تصغير
 Zoom out library view,تصغير في المعاينة المكتبية
-Always,دائمًا
-Anyone can view a published entity,يمكن لأي شخص عرض الكيان المنشور
-"On document text, * matches the stem and leaves out common words without quotes. A quoted word still matches variants.",في نص الوثيقة، * تُقارن بالجذر وتُسقط الكلمات الشائعة بلا علامات تنصيص. الكلمة بين علامتي تنصيص ما زالت تطابق الصيغ المشابهة.
-"words that start with these letters, such as jurisdiction and jurists",كلمات تبدأ بهذه الأحرف، مثل قانون وقانوني
-"words together and in that order, unlike without quotes",الكلمات معًا وبهذا الترتيب، بخلاف كتابتها بلا علامات تنصيص

@@ -1,8 +1,8 @@
 Key,English
 """Costa Rica""","""Costa Rica"""
 """the status""~5","""the status""~5"
-*please keep this key secret and don't share it.,*please keep this key secret and don't share it.
 *land,*land
+*please keep this key secret and don't share it.,*please keep this key secret and don't share it.
 + Add data source,+ Add data source
 + Add filter,+ Add filter
 + click to select multiple cards.,+ click to select multiple cards.
@@ -12,6 +12,12 @@ A → Z,A → Z
 A default template cannot be deleted.,A default template cannot be deleted.
 A friendly hand for serious work — I'll act in the context shown above.,A friendly hand for serious work — I'll act in the context shown above.
 A generated ID will be the default title.,A generated ID will be the default title.
+A label like this already exists in this template,A label like this already exists in this template
+A property with this name has a different type,A property with this name has a different type
+A property with this name inherits a different type,A property with this name inherits a different type
+A property with this name links to a different template,A property with this name links to a different template
+A property with this name uses a different relationship,A property with this name uses a different relationship
+A property with this name uses a different thesaurus,A property with this name uses a different thesaurus
 A source template must,A source template must
 A target template needs to have the following properties,A target template needs to have the following properties
 A valid email is required,A valid email is required
@@ -112,6 +118,7 @@ Allow public embedding without login,Allow public embedding without login
 Already exists,Already exists
 already exists. Save selects it.,already exists. Save selects it.
 Already the same value.,Already the same value.
+Always,Always
 Amount,Amount
 An admin needs to add relationship types before you can create a relationship.,An admin needs to add relationship types before you can create a relationship.
 An error has occured while deleting a language:,An error has occured while deleting a language:
@@ -128,6 +135,7 @@ Any,Any
 Any entity,Any entity
 Any type,Any type
 Anyone can see this entity,Anyone can see this entity
+Anyone can view a published entity,Anyone can view a published entity
 Appearance,Appearance
 Apply,Apply
 Are you sure you want to continue?,Are you sure you want to continue?
@@ -1016,6 +1024,7 @@ og:image,og:image
 og:title,og:title
 Ok,Ok
 OK,OK
+"On document text, * matches the stem and leaves out common words without quotes. A quoted word still matches variants.","On document text, * matches the stem and leaves out common words without quotes. A quoted word still matches variants."
 On this entity,On this entity
 on this page,on this page
 one character,one character
@@ -1271,6 +1280,7 @@ Row actions,Row actions
 Row density,Row density
 Rows failed,Rows failed
 Rows processed,Rows processed
+same property name,same property name
 Sample,Sample
 Satellite,Satellite
 Save,Save
@@ -1775,6 +1785,8 @@ With great power comes great responsibility!,With great power comes great respon
 With your Uwazi username.,With your Uwazi username.
 "words that end with these letters, such as England and Finland","words that end with these letters, such as England and Finland"
 words that start with these letters,words that start with these letters
+"words that start with these letters, such as jurisdiction and jurists","words that start with these letters, such as jurisdiction and jurists"
+"words together and in that order, unlike without quotes","words together and in that order, unlike without quotes"
 x,x
 x less,less
 x more,more
@@ -1801,8 +1813,3 @@ Zoom in,Zoom in
 Zoom in library view,Zoom in library view
 Zoom out,Zoom out
 Zoom out library view,Zoom out library view
-Always,Always
-Anyone can view a published entity,Anyone can view a published entity
-"On document text, * matches the stem and leaves out common words without quotes. A quoted word still matches variants.","On document text, * matches the stem and leaves out common words without quotes. A quoted word still matches variants."
-"words that start with these letters, such as jurisdiction and jurists","words that start with these letters, such as jurisdiction and jurists"
-"words together and in that order, unlike without quotes","words together and in that order, unlike without quotes"

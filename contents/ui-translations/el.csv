@@ -1,8 +1,8 @@
 Key,Greek
 """Costa Rica""","""Κόστα Ρίκα"""
 """the status""~5","""η κατάσταση""~5"
-*please keep this key secret and don't share it.,*κρατήστε μυστικό αυτό το κλειδί και μην το μοιραστείτε με κανέναν.
 *land,*λανδία
+*please keep this key secret and don't share it.,*κρατήστε μυστικό αυτό το κλειδί και μην το μοιραστείτε με κανέναν.
 + Add data source,+ Προσθήκη πηγής δεδομένων
 + Add filter,+ Προσθήκη φίλτρου
 + click to select multiple cards.,+ κάντε κλικ για να επιλέξετε πολλαπλές κάρτες.
@@ -12,6 +12,12 @@ A → Z,Α → Ω
 A default template cannot be deleted.,Ένα προεπιλεγμένο πρότυπο δεν μπορεί να διαγραφεί.
 A friendly hand for serious work — I'll act in the context shown above.,Ένα φιλικό χέρι για σοβαρή δουλειά — Θα ενεργήσω σύμφωνα με το πλαίσιο που παρουσιάζεται παραπάνω.
 A generated ID will be the default title.,Ως προεπιλεγμένος τίτλος θα χρησιμοποιηθεί ένα αυτόματα παραγόμενο αναγνωριστικό.
+A label like this already exists in this template,A label like this already exists in this template
+A property with this name has a different type,A property with this name has a different type
+A property with this name inherits a different type,A property with this name inherits a different type
+A property with this name links to a different template,A property with this name links to a different template
+A property with this name uses a different relationship,A property with this name uses a different relationship
+A property with this name uses a different thesaurus,A property with this name uses a different thesaurus
 A source template must,Ένα πρότυπο προέλευσης πρέπει
 A target template needs to have the following properties,Ένα πρότυπο προορισμού πρέπει να έχει τις ακόλουθες ιδιότητες
 A valid email is required,Απαιτείται έγκυρη διεύθυνση email
@@ -112,6 +118,7 @@ Allow public embedding without login,Να επιτρέπεται η δημόσι
 Already exists,Υπάρχει ήδη
 already exists. Save selects it.,already exists. Save selects it.
 Already the same value.,Ήδη η ίδια τιμή.
+Always,Πάντα
 Amount,Ποσό
 An admin needs to add relationship types before you can create a relationship.,Ο διαχειριστής πρέπει να προσθέσει τύπους σχέσεων προτού μπορέσετε να δημιουργήσετε μια σχέση.
 An error has occured while deleting a language:,Παρουσιάστηκε σφάλμα κατά τη διαγραφή μιας γλώσσας:
@@ -128,6 +135,7 @@ Any,Οποιοδήποτε
 Any entity,Οποιαδήποτε οντότητα
 Any type,Οποιοσδήποτε τύπος
 Anyone can see this entity,Οποιοσδήποτε μπορεί να δει αυτή την οντότητα
+Anyone can view a published entity,Οποιοσδήποτε μπορεί να δει μια δημοσιευμένη οντότητα
 Appearance,Εμφάνιση
 Apply,Εφαρμογή
 Are you sure you want to continue?,Θέλετε σίγουρα να συνεχίσετε;
@@ -1015,6 +1023,7 @@ og:image,og:image
 og:title,og:title
 Ok,Εντάξει
 OK,Εντάξει
+"On document text, * matches the stem and leaves out common words without quotes. A quoted word still matches variants.","Στο κείμενο του εγγράφου, το * συγκρίνεται με το θέμα και αφαιρεί τις συνηθισμένες λέξεις χωρίς εισαγωγικά. Μία λέξη σε εισαγωγικά βρίσκει ακόμη παραλλαγές."
 On this entity,Σε αυτή την οντότητα
 on this page,σε αυτήν τη σελίδα
 one character,ένας χαρακτήρας
@@ -1270,6 +1279,7 @@ Row actions,Ενέργειες γραμμής
 Row density,Πυκνότητα σειρών
 Rows failed,Αποτυχία σειρών
 Rows processed,Επεξεργασμένες σειρές
+same property name,same property name
 Sample,Δείγμα
 Satellite,Δορυφόρος
 Save,Αποθήκευση
@@ -1774,6 +1784,8 @@ With great power comes great responsibility!,Με τη μεγάλη δύναμη
 With your Uwazi username.,Με το όνομα χρήστη σας στο Uwazi.
 "words that end with these letters, such as England and Finland","λέξεις που τελειώνουν σε λανδία, όπως η Φινλανδία και η Ιρλανδία"
 words that start with these letters,λέξεις που αρχίζουν με αυτά τα γράμματα
+"words that start with these letters, such as jurisdiction and jurists","λέξεις που αρχίζουν με αυτά τα γράμματα, όπως δικαιοσύνη και δικαιώματα"
+"words together and in that order, unlike without quotes","οι λέξεις μαζί και με αυτή τη σειρά, διαφορετικά από ό,τι χωρίς εισαγωγικά"
 x,x
 x less,λιγότερα
 x more,περισσότερα
@@ -1800,8 +1812,3 @@ Zoom in,Μεγέθυνση
 Zoom in library view,Μεγέθυνση προβολής βιβλιοθήκης
 Zoom out,Σμίκρυνση
 Zoom out library view,Σμίκρυνση προβολής βιβλιοθήκης
-Always,Πάντα
-Anyone can view a published entity,Οποιοσδήποτε μπορεί να δει μια δημοσιευμένη οντότητα
-"On document text, * matches the stem and leaves out common words without quotes. A quoted word still matches variants.","Στο κείμενο του εγγράφου, το * συγκρίνεται με το θέμα και αφαιρεί τις συνηθισμένες λέξεις χωρίς εισαγωγικά. Μία λέξη σε εισαγωγικά βρίσκει ακόμη παραλλαγές."
-"words that start with these letters, such as jurisdiction and jurists","λέξεις που αρχίζουν με αυτά τα γράμματα, όπως δικαιοσύνη και δικαιώματα"
-"words together and in that order, unlike without quotes","οι λέξεις μαζί και με αυτή τη σειρά, διαφορετικά από ό,τι χωρίς εισαγωγικά"

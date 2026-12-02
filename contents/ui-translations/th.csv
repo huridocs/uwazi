@@ -1,8 +1,8 @@
 Key,Thai
 """Costa Rica""","""คอสตาริกา"""
 """the status""~5","""สถานภาพ ทางกฎหมาย""~5"
-*please keep this key secret and don't share it.,*โปรดเก็บรหัสนี้ไว้เป็นความลับและอย่าเปิดเผยให้ใครทราบ
 *land,*แลนด์
+*please keep this key secret and don't share it.,*โปรดเก็บรหัสนี้ไว้เป็นความลับและอย่าเปิดเผยให้ใครทราบ
 + Add data source,+ เพิ่มแหล่งข้อมูล
 + Add filter,+ เพิ่มตัวกรอง
 + click to select multiple cards.,+ คลิกเพื่อเลือกบัตรหลายใบ
@@ -12,6 +12,12 @@ A → Z,A → Z
 A default template cannot be deleted.,ไม่สามารถลบแม่แบบเริ่มต้นได้
 A friendly hand for serious work — I'll act in the context shown above.,มือที่อบอุ่นสำหรับงานที่จริงจัง — ฉันจะดำเนินการตามบริบทที่แสดงไว้ข้างต้น
 A generated ID will be the default title.,ID ที่สร้างขึ้นจะเป็นชื่อเริ่มต้น
+A label like this already exists in this template,A label like this already exists in this template
+A property with this name has a different type,A property with this name has a different type
+A property with this name inherits a different type,A property with this name inherits a different type
+A property with this name links to a different template,A property with this name links to a different template
+A property with this name uses a different relationship,A property with this name uses a different relationship
+A property with this name uses a different thesaurus,A property with this name uses a different thesaurus
 A source template must,แม่แบบต้นแบบต้อง
 A target template needs to have the following properties,แม่แบบเป้าหมายต้องมีคุณสมบัติต่อไปนี้
 A valid email is required,จำเป็นต้องใช้อีเมล
@@ -112,6 +118,7 @@ Allow public embedding without login,อนุญาตให้ผู้ใช�
 Already exists,มีอยู่แล้ว
 already exists. Save selects it.,already exists. Save selects it.
 Already the same value.,เป็นค่าเดียวกันอยู่แล้ว
+Always,เสมอ
 Amount,จำนวน
 An admin needs to add relationship types before you can create a relationship.,ผู้ดูแลระบบต้องเพิ่มประเภทความสัมพันธ์ก่อนที่คุณจะสามารถสร้างความสัมพันธ์ได้
 An error has occured while deleting a language:,เกิดข้อผิดพลาดระหว่างการลบภาษา:
@@ -128,6 +135,7 @@ Any,ใดๆ
 Any entity,เอนทิตีใดก็ตาม
 Any type,ประเภทใดก็ตาม
 Anyone can see this entity,ใครก็ตามสามารถเห็นเอนทิตีนี้ได้
+Anyone can view a published entity,ทุกคนสามารถดูเอนทิตีที่เผยแพร่ได้
 Appearance,ลำดับการปรากฏ
 Apply,นำไปใช้
 Are you sure you want to continue?,คุณแน่ใจหรือไม่ว่าต้องการดำเนินการต่อ?
@@ -1016,6 +1024,7 @@ og:image,og:image
 og:title,og:title
 Ok,ตกลง
 OK,ตกลง
+"On document text, * matches the stem and leaves out common words without quotes. A quoted word still matches variants.",ในเนื้อหาเอกสาร * เทียบกับรากคำและตัดคำสามัญที่ไม่มีเครื่องหมายคำพูด คำในเครื่องหมายคำพูดยังตรงกับรูปแปร
 On this entity,เกี่ยวกับเอนทิตีนี้
 on this page,ในหน้านี้
 one character,ตัวอักษรหนึ่งตัว
@@ -1271,6 +1280,7 @@ Row actions,การทำงานของแถว
 Row density,ความหนาแน่นของแถว
 Rows failed,แถวไม่ผ่าน
 Rows processed,จำนวนแถวที่ประมวลผลแล้ว
+same property name,same property name
 Sample,ตัวอย่าง
 Satellite,ดาวเทียม
 Save,บันทึก
@@ -1775,6 +1785,8 @@ With great power comes great responsibility!,พลังที่ยิ่ง�
 With your Uwazi username.,ด้วยชื่อผู้ใช้ Uwazi
 "words that end with these letters, such as England and Finland",คำที่ลงท้ายด้วย แลนด์ เช่น ฟินแลนด์และไอซ์แลนด์
 words that start with these letters,คำที่ขึ้นต้นด้วยตัวอักษรเหล่านี้
+"words that start with these letters, such as jurisdiction and jurists",คำที่ขึ้นต้นด้วยตัวอักษรเหล่านี้ เช่น นิติศาสตร์และนิติบุคคล
+"words together and in that order, unlike without quotes",คำรวมกันตามลำดับนั้น ต่างจากเมื่อไม่มีเครื่องหมายคำพูด
 x,x
 x less,ลดขนาดลง
 x more,เพิ่มขนาดขึ้น
@@ -1801,8 +1813,3 @@ Zoom in,ขยายเข้า
 Zoom in library view,ขยายเข้าไปยังมุมมองไลบรารี
 Zoom out,ขยายออก
 Zoom out library view,ขยายออกไปยังมุมมองไลบรารี
-Always,เสมอ
-Anyone can view a published entity,ทุกคนสามารถดูเอนทิตีที่เผยแพร่ได้
-"On document text, * matches the stem and leaves out common words without quotes. A quoted word still matches variants.",ในเนื้อหาเอกสาร * เทียบกับรากคำและตัดคำสามัญที่ไม่มีเครื่องหมายคำพูด คำในเครื่องหมายคำพูดยังตรงกับรูปแปร
-"words that start with these letters, such as jurisdiction and jurists",คำที่ขึ้นต้นด้วยตัวอักษรเหล่านี้ เช่น นิติศาสตร์และนิติบุคคล
-"words together and in that order, unlike without quotes",คำรวมกันตามลำดับนั้น ต่างจากเมื่อไม่มีเครื่องหมายคำพูด

@@ -1,8 +1,8 @@
 Key,French
 """Costa Rica""","""Costa Rica"""
 """the status""~5","""le statut""~5"
-*please keep this key secret and don't share it.,*Veuillez garder cette clé secrète et ne la communiquez à personne.
 *land,*lande
+*please keep this key secret and don't share it.,*Veuillez garder cette clé secrète et ne la communiquez à personne.
 + Add data source,+ Ajouter une source de données
 + Add filter,+ Ajouter un filtre
 + click to select multiple cards.,+ Cliquez pour sélectionner plusieurs cartes.
@@ -12,6 +12,12 @@ A → Z,A → Z
 A default template cannot be deleted.,Un modèle par défaut ne peut pas être supprimé.
 A friendly hand for serious work — I'll act in the context shown above.,Une main amicale pour un travail sérieux — Je vais agir dans le contexte présenté ci-dessus.
 A generated ID will be the default title.,Un identifiant généré sera le titre par défaut.
+A label like this already exists in this template,A label like this already exists in this template
+A property with this name has a different type,A property with this name has a different type
+A property with this name inherits a different type,A property with this name inherits a different type
+A property with this name links to a different template,A property with this name links to a different template
+A property with this name uses a different relationship,A property with this name uses a different relationship
+A property with this name uses a different thesaurus,A property with this name uses a different thesaurus
 A source template must,Un modèle source doit
 A target template needs to have the following properties,Un modèle cible doit posséder les propriétés suivantes
 A valid email is required,L'email est obligatoire
@@ -112,6 +118,7 @@ Allow public embedding without login,Autoriser l'intégration publique sans conn
 Already exists,Existe déjà
 already exists. Save selects it.,already exists. Save selects it.
 Already the same value.,Déjà la même valeur.
+Always,Toujours
 Amount,Montant
 An admin needs to add relationship types before you can create a relationship.,Un administrateur doit d'abord ajouter des types de relations avant que vous puissiez créer une relation.
 An error has occured while deleting a language:,Une erreur s'est produite lors de la suppression d'une langue :
@@ -128,6 +135,7 @@ Any,Peu importe
 Any entity,Toute entité
 Any type,Tout type
 Anyone can see this entity,Tout le monde peut voir cette entité
+Anyone can view a published entity,Tout le monde peut voir une entité publiée
 Appearance,Apparition
 Apply,Appliquer
 Are you sure you want to continue?,Êtes-vous sûr de vouloir continuer ?
@@ -1016,6 +1024,7 @@ og:image,og:image
 og:title,og:title
 Ok,D'accord
 OK,OK
+"On document text, * matches the stem and leaves out common words without quotes. A quoted word still matches variants.","Dans le texte du document, * est comparé au radical et ignore les mots courants sans guillemets. Un mot entre guillemets trouve encore des variantes."
 On this entity,Sur cette entité
 on this page,sur cette page
 one character,un caractère
@@ -1270,6 +1279,7 @@ Row actions,Actions de ligne
 Row density,Densité des lignes
 Rows failed,Lignes ayant échoué
 Rows processed,Nombre de lignes traitées
+same property name,same property name
 Sample,Echantillon
 Satellite,Satellite
 Save,Sauvegarder
@@ -1774,6 +1784,8 @@ With great power comes great responsibility!,De grands pouvoirs impliquent de gr
 With your Uwazi username.,Avec votre nom d'utilisateur Uwazi.
 "words that end with these letters, such as England and Finland","mots qui se terminent par lande, comme Finlande et Irlande"
 words that start with these letters,mots qui commencent par ces lettres
+"words that start with these letters, such as jurisdiction and jurists","mots qui commencent par ces lettres, comme juridiction et juristes"
+"words together and in that order, unlike without quotes","mots ensemble et dans cet ordre, différent de sans guillemets"
 x,x
 x less,x en moins
 x more,x en plus
@@ -1800,8 +1812,3 @@ Zoom in,Zoom avant
 Zoom in library view,Zoom avant sur la vue de la bibliothèque
 Zoom out,Zoom arrière
 Zoom out library view,Zoom arrière sur la vue de la bibliothèque
-Always,Toujours
-Anyone can view a published entity,Tout le monde peut voir une entité publiée
-"On document text, * matches the stem and leaves out common words without quotes. A quoted word still matches variants.","Dans le texte du document, * est comparé au radical et ignore les mots courants sans guillemets. Un mot entre guillemets trouve encore des variantes."
-"words that start with these letters, such as jurisdiction and jurists","mots qui commencent par ces lettres, comme juridiction et juristes"
-"words together and in that order, unlike without quotes","mots ensemble et dans cet ordre, différent de sans guillemets"

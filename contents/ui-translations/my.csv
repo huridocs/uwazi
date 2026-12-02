@@ -1,8 +1,8 @@
 Key,Burmese
 """Costa Rica""","""ကိုစတာရီကာ"""
 """the status""~5","""ဥပဒေရေးရာ အခြေအနေ""~5"
-*please keep this key secret and don't share it.,*ဒီသော့ကို လျှို့ဝှက်ထားပြီး မမျှဝေပါနှင့်။
 *land,*လန်
+*please keep this key secret and don't share it.,*ဒီသော့ကို လျှို့ဝှက်ထားပြီး မမျှဝေပါနှင့်။
 + Add data source,+ ဒေတာရင်းမြစ် ထည့်ပါ
 + Add filter,+ စစ်ထုတ်မှု ထည့်ပါ
 + click to select multiple cards.,+ ကတ်များစွာကိုရွေးရန်နှိပ်ပါ။
@@ -12,6 +12,12 @@ A → Z,A → Z
 A default template cannot be deleted.,မူလပုံစံကို ဖျက်၍ မရပါ။
 A friendly hand for serious work — I'll act in the context shown above.,အရေးကြီးသော အလုပ်များအတွက် မိတ်ဆွေတစ်ဦးလို ကူညီပေးမည့်သူ — အထက်တွင် ပြထားသည့် အကြောင်းအရာအရ ကျွန်ုပ် လုပ်ဆောင်ပါမည်။
 A generated ID will be the default title.,ထုတ်ပေးသည့် ID သည် ပုံသေမူလ ခေါင်းစဉ် ဖြစ်ပါမည်။
+A label like this already exists in this template,A label like this already exists in this template
+A property with this name has a different type,A property with this name has a different type
+A property with this name inherits a different type,A property with this name inherits a different type
+A property with this name links to a different template,A property with this name links to a different template
+A property with this name uses a different relationship,A property with this name uses a different relationship
+A property with this name uses a different thesaurus,A property with this name uses a different thesaurus
 A source template must,အရင်းအမြစ်ပုံစံသည်
 A target template needs to have the following properties,ပစ်မှတ်ပုံစံတစ်ခုတွင် အောက်ပါ အင်္ဂါရပ်များ ပါရှိရမည်။
 A valid email is required,အီးမေးလ် လိုအပ်သည်
@@ -112,6 +118,7 @@ Allow public embedding without login,ဝင်ရောက်ခြင်းမ�
 Already exists,ယခင်ကတည်းက ရှိပြီးသား
 already exists. Save selects it.,already exists. Save selects it.
 Already the same value.,ယခင်ကတည်းက တူညီသော တန်ဖိုးဖြစ်သည်။
+Always,အမြဲ
 Amount,ပမာဏ
 An admin needs to add relationship types before you can create a relationship.,ဆက်နွယ်မှုတစ်ခုကို ဖန်တီးနိုင်ရန် မတိုင်မီ အုပ်ချုပ်သူသည် ဆက်နွယ်မှုအမျိုးအစားများကို ထည့်သွင်းရမည်။
 An error has occured while deleting a language:,ဘာသာစကား ဖျက်နေစဉ် အမှားတစ်ခု ဖြစ်ပေါ်ခဲ့သည် -
@@ -128,6 +135,7 @@ Any,မည်သည့်
 Any entity,မည်သည့်အဖွဲ့အစည်းမဆို
 Any type,မည်သည့်အမျိုးအစားမဆို
 Anyone can see this entity,မည်သူမဆို ဤအရာကို မြင်နိုင်သည်။
+Anyone can view a published entity,ထုတ်ဝေထားသော မှတ်တမ်းကို မည်သူမဆို ကြည့်နိုင်သည်
 Appearance,ပုံသဏ္ဍာန်
 Apply,အသုံးချပါ
 Are you sure you want to continue?,ဆက်လက်လုပ်ဆောင်ချင်ပါသလား?
@@ -1004,6 +1012,7 @@ og:image,og:image
 og:title,og:title
 Ok,အိုကေ
 OK,အိုကေ
+"On document text, * matches the stem and leaves out common words without quotes. A quoted word still matches variants.",စာရွက်စာတမ်းစာသားတွင် * ကို ဝေါဟာရမြစ်နှင့် နှိုင်းပြီး ကိုးကားပုဒ်မပါသော သာမန်စကားလုံးများကို ချန်သည်။ ကိုးကားထားသော စကားလုံးသည် ဆင်တူပုံစံများကို ဆက်တွေ့သည်။
 On this entity,ဤအဖွဲ့အစည်းအပေါ်
 on this page,ဤစာမျက်နှာတွင်
 one character,အက္ခရာတစ်လုံး
@@ -1253,6 +1262,7 @@ Row actions,တန်း လုပ်ဆောင်ချက်များ
 Row density,တန်း သိပ်သည်းမှု
 Rows failed,တန်းများ မအောင်မြင်ခဲ့ပါ
 Rows processed,စိစစ်ပြီးစီးသော တန်းများ
+same property name,same property name
 Sample,နမူနာ
 Satellite,ဂြိုလ်တု
 Save,သိမ်းဆည်းရန်
@@ -1746,6 +1756,8 @@ With great power comes great responsibility!,လုပ်ပိုင်ခွ�
 With your Uwazi username.,Uwazi အသုံးပြုသူ အမည်ဖြင့်။
 "words that end with these letters, such as England and Finland",လန် ဖြင့် ဆုံးသော စကားလုံးများ၊ အင်္ဂလန် နှင့် ဖင်လန် ကဲ့သို့
 words that start with these letters,ဤအက္ခရာများဖြင့် စသော စကားလုံးများ
+"words that start with these letters, such as jurisdiction and jurists",ဤအက္ခရာများဖြင့် စသော စကားလုံးများ၊ ဥပဒေ နှင့် ဥပဒေရေးရာ ကဲ့သို့
+"words together and in that order, unlike without quotes",စကားလုံးများ အစဉ်အတိုင်း အတူတကွ၊ ကိုးကားပုဒ်မပါလျှင် မတူ
 x,အက်စ်
 x less,x လျော့
 x more,x ပို
@@ -1772,8 +1784,3 @@ Zoom in,ချုံ့သည်
 Zoom in library view,စာကြည့်တိုက် မြင်ကွင်းကို ချုံ့သည်
 Zoom out,ချဲ့သည်
 Zoom out library view,စာကြည့်တိုက် မြင်ကွင်းကို ချဲ့သည်
-Always,အမြဲ
-Anyone can view a published entity,ထုတ်ဝေထားသော မှတ်တမ်းကို မည်သူမဆို ကြည့်နိုင်သည်
-"On document text, * matches the stem and leaves out common words without quotes. A quoted word still matches variants.",စာရွက်စာတမ်းစာသားတွင် * ကို ဝေါဟာရမြစ်နှင့် နှိုင်းပြီး ကိုးကားပုဒ်မပါသော သာမန်စကားလုံးများကို ချန်သည်။ ကိုးကားထားသော စကားလုံးသည် ဆင်တူပုံစံများကို ဆက်တွေ့သည်။
-"words that start with these letters, such as jurisdiction and jurists",ဤအက္ခရာများဖြင့် စသော စကားလုံးများ၊ ဥပဒေ နှင့် ဥပဒေရေးရာ ကဲ့သို့
-"words together and in that order, unlike without quotes",စကားလုံးများ အစဉ်အတိုင်း အတူတကွ၊ ကိုးကားပုဒ်မပါလျှင် မတူ

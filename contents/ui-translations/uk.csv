@@ -1,8 +1,8 @@
 Key,Ukrainian
 """Costa Rica""","""Коста-Ріка"""
 """the status""~5","""правовий статус""~5"
-*please keep this key secret and don't share it.,"*будь ласка, зберігайте цей ключ у таємниці та не передавайте його нікому."
 *land,*ландія
+*please keep this key secret and don't share it.,"*будь ласка, зберігайте цей ключ у таємниці та не передавайте його нікому."
 + Add data source,+ Додати джерело даних
 + Add filter,+ Додати фільтр
 + click to select multiple cards.,"(+) натисніть, щоб вибрати декілька карток"
@@ -12,6 +12,12 @@ A → Z,А → Я
 A default template cannot be deleted.,Шаблон за замовчуванням не можна видалити.
 A friendly hand for serious work — I'll act in the context shown above.,Допомога у серйозній роботі — я діятиму відповідно до наведеного вище контексту.
 A generated ID will be the default title.,Згенерований ідентифікатор буде призначено заголовком за замовчуванням
+A label like this already exists in this template,A label like this already exists in this template
+A property with this name has a different type,A property with this name has a different type
+A property with this name inherits a different type,A property with this name inherits a different type
+A property with this name links to a different template,A property with this name links to a different template
+A property with this name uses a different relationship,A property with this name uses a different relationship
+A property with this name uses a different thesaurus,A property with this name uses a different thesaurus
 A source template must,Вихідний шаблон повинен
 A target template needs to have the following properties,Цільовий шаблон повинен мати такі властивості
 A valid email is required,Потрібна дійсна електронна адреса
@@ -112,6 +118,7 @@ Allow public embedding without login,Дозволити публічне вбу�
 Already exists,Вже існує
 already exists. Save selects it.,already exists. Save selects it.
 Already the same value.,Вже те саме значення.
+Always,Завжди
 Amount,Сума
 An admin needs to add relationship types before you can create a relationship.,"Перш ніж ви зможете створити зв’язок, адміністратор повинен додати типи зв’язків."
 An error has occured while deleting a language:,Під час видалення мови сталася помилка:
@@ -128,6 +135,7 @@ Any,Будь-який
 Any entity,Будь-який суб'єкт
 Any type,Будь-який тип
 Anyone can see this entity,Цей об’єкт може побачити будь-хто
+Anyone can view a published entity,Опублікований запис може бачити будь-хто
 Appearance,Порядок появи
 Apply,Подати заявку
 Are you sure you want to continue?,"Ви впевнені, що хочете продовжувати?"
@@ -1016,6 +1024,7 @@ og:image,og:image
 og:title,og:title
 Ok,Гаразд
 OK,ГАРАЗД.
+"On document text, * matches the stem and leaves out common words without quotes. A quoted word still matches variants.",У тексті документа * порівнюється з основою і відкидає звичайні слова без лапок. Слово в лапках знаходить варіанти.
 On this entity,На цьому об’єкті
 on this page,на цій сторінці
 one character,один символ
@@ -1271,6 +1280,7 @@ Row actions,Дії рядка
 Row density,Щільність рядів
 Rows failed,Помилки в рядках
 Rows processed,Кількість оброблених рядків
+same property name,same property name
 Sample,Зразок
 Satellite,Супутник
 Save,Зберегти
@@ -1775,6 +1785,8 @@ With great power comes great responsibility!,З великою силою при
 With your Uwazi username.,З іменем користувача Uwazi.
 "words that end with these letters, such as England and Finland","слова, що закінчуються на ландія, наприклад Фінляндія та Ірландія"
 words that start with these letters,"слова, що починаються на ці літери"
+"words that start with these letters, such as jurisdiction and jurists","слова, що починаються на ці літери, наприклад юрисдикція та юрисдикційний"
+"words together and in that order, unlike without quotes","слова разом і в цьому порядку, інакше ніж без лапок"
 x,x
 x less,менше
 x more,більше
@@ -1801,8 +1813,3 @@ Zoom in,Збільшити масштаб
 Zoom in library view,Збільшити масштаб перегляду бібліотеки
 Zoom out,Зменшити масштаб
 Zoom out library view,Зменшити масштаб перегляду бібліотеки
-Always,Завжди
-Anyone can view a published entity,Опублікований запис може бачити будь-хто
-"On document text, * matches the stem and leaves out common words without quotes. A quoted word still matches variants.",У тексті документа * порівнюється з основою і відкидає звичайні слова без лапок. Слово в лапках знаходить варіанти.
-"words that start with these letters, such as jurisdiction and jurists","слова, що починаються на ці літери, наприклад юрисдикція та юрисдикційний"
-"words together and in that order, unlike without quotes","слова разом і в цьому порядку, інакше ніж без лапок"

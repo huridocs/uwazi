@@ -1,8 +1,8 @@
 Key,Turkish
 """Costa Rica""","""Kosta Rika"""
 """the status""~5","""hukuki durum""~5"
-*please keep this key secret and don't share it.,*Lütfen bu anahtarı gizli tutun ve kimseyle paylaşmayın.
 *land,*istan
+*please keep this key secret and don't share it.,*Lütfen bu anahtarı gizli tutun ve kimseyle paylaşmayın.
 + Add data source,+ Veri kaynağı ekle
 + Add filter,+ Filtre ekle
 + click to select multiple cards.,+ Birden fazla kartı seçmek için tıklayın.
@@ -12,6 +12,12 @@ A → Z,A → Z
 A default template cannot be deleted.,Varsayılan şablon silinemez.
 A friendly hand for serious work — I'll act in the context shown above.,Ciddi işler için dostça bir yardım — Yukarıda gösterilen bağlamda hareket edeceğim.
 A generated ID will be the default title.,"Oluşturulan kimlik, varsayılan başlık olacaktır."
+A label like this already exists in this template,A label like this already exists in this template
+A property with this name has a different type,A property with this name has a different type
+A property with this name inherits a different type,A property with this name inherits a different type
+A property with this name links to a different template,A property with this name links to a different template
+A property with this name uses a different relationship,A property with this name uses a different relationship
+A property with this name uses a different thesaurus,A property with this name uses a different thesaurus
 A source template must,Bir kaynak şablonu şunları içermelidir:
 A target template needs to have the following properties,Bir hedef şablonunun aşağıdaki özelliklere sahip olması gerekir
 A valid email is required,E-posta gerekli
@@ -112,6 +118,7 @@ Allow public embedding without login,Giriş yapmadan herkese açık gömme izni 
 Already exists,Zaten mevcut
 already exists. Save selects it.,already exists. Save selects it.
 Already the same value.,Zaten aynı değer.
+Always,Her zaman
 Amount,Miktar
 An admin needs to add relationship types before you can create a relationship.,Bir ilişki oluşturabilmeniz için önce bir yöneticinin ilişki türlerini eklemesi gerekir.
 An error has occured while deleting a language:,Bir dili silerken bir hata oluştu:
@@ -128,6 +135,7 @@ Any,Herhangi bir
 Any entity,Herhangi bir varlık
 Any type,Herhangi bir tür
 Anyone can see this entity,Bu varlığı herkes görebilir
+Anyone can view a published entity,Yayımlanmış bir varlığı herkes görüntüleyebilir
 Appearance,Görünüş
 Apply,Uygula
 Are you sure you want to continue?,Devam etmek istediğinizden emin misiniz?
@@ -1015,6 +1023,7 @@ og:image,og:image
 og:title,og:title
 Ok,Tamam
 OK,TAMAM
+"On document text, * matches the stem and leaves out common words without quotes. A quoted word still matches variants.",Belge metninde * kökle karşılaştırılır ve tırnaksız yaygın kelimeler çıkarılır. Tırnak içindeki bir kelime varyantlarıyla eşleşir.
 On this entity,Bu varlıkta
 on this page,bu sayfada
 one character,bir karakter
@@ -1270,6 +1279,7 @@ Row actions,Satır eylemleri
 Row density,Satır yoğunluğu
 Rows failed,Başarısız satırlar
 Rows processed,İşlenen satırlar
+same property name,same property name
 Sample,Örnek
 Satellite,Uydu
 Save,Kaydet
@@ -1774,6 +1784,8 @@ With great power comes great responsibility!,Büyük güç büyük sorumluluk ge
 With your Uwazi username.,Uwazi kullanıcı adınızla.
 "words that end with these letters, such as England and Finland","istan ile biten kelimeler, Pakistan ve Afganistan gibi"
 words that start with these letters,bu harflerle başlayan kelimeler
+"words that start with these letters, such as jurisdiction and jurists","bu harflerle başlayan kelimeler, hukuk ve hukuki gibi"
+"words together and in that order, unlike without quotes","kelimeler bir arada ve bu sırayla, tırnak olmadan yazılandan farklı"
 x,x
 x less,daha az
 x more,daha az
@@ -1800,8 +1812,3 @@ Zoom in,Yakınlaştır
 Zoom in library view,Kütüphane görünümünü yakınlaştır
 Zoom out,Uzaklaştır
 Zoom out library view,Kütüphane görünümünü uzaklaştır
-Always,Her zaman
-Anyone can view a published entity,Yayımlanmış bir varlığı herkes görüntüleyebilir
-"On document text, * matches the stem and leaves out common words without quotes. A quoted word still matches variants.",Belge metninde * kökle karşılaştırılır ve tırnaksız yaygın kelimeler çıkarılır. Tırnak içindeki bir kelime varyantlarıyla eşleşir.
-"words that start with these letters, such as jurisdiction and jurists","bu harflerle başlayan kelimeler, hukuk ve hukuki gibi"
-"words together and in that order, unlike without quotes","kelimeler bir arada ve bu sırayla, tırnak olmadan yazılandan farklı"

@@ -1,8 +1,8 @@
 Key,Korean
 """Costa Rica""","""인권 침해"""
 """the status""~5","""법적 상태""~5"
-*please keep this key secret and don't share it.,*이 키는 비밀로 유지하시고 다른 사람과 공유하지 마십시오.
 *land,*랜드
+*please keep this key secret and don't share it.,*이 키는 비밀로 유지하시고 다른 사람과 공유하지 마십시오.
 + Add data source,+ 데이터 소스 추가
 + Add filter,+ 필터 추가
 + click to select multiple cards.,+ 클릭하여 여러 장의 카드를 선택하세요.
@@ -12,6 +12,12 @@ A → Z,A → Z
 A default template cannot be deleted.,기본 템플릿은 삭제할 수 없습니다.
 A friendly hand for serious work — I'll act in the context shown above.,진지한 작업을 위한 친절한 도움 — 위에서 제시된 맥락에 따라 행동하겠습니다.
 A generated ID will be the default title.,생성된 아이디가 기본값으로 설정됩니다.
+A label like this already exists in this template,A label like this already exists in this template
+A property with this name has a different type,A property with this name has a different type
+A property with this name inherits a different type,A property with this name inherits a different type
+A property with this name links to a different template,A property with this name links to a different template
+A property with this name uses a different relationship,A property with this name uses a different relationship
+A property with this name uses a different thesaurus,A property with this name uses a different thesaurus
 A source template must,소스 템플릿은 반드시
 A target template needs to have the following properties,대상 템플릿에는 다음 속성이 있어야 합니다.
 A valid email is required,이메일이 필요합니다.
@@ -112,6 +118,7 @@ Allow public embedding without login,로그인 없이 공개 임베딩 허용
 Already exists,이미 존재합니다
 already exists. Save selects it.,already exists. Save selects it.
 Already the same value.,이미 동일한 값입니다.
+Always,항상
 Amount,수량
 An admin needs to add relationship types before you can create a relationship.,관계를 생성하려면 관리자가 먼저 관계 유형을 추가해야 합니다.
 An error has occured while deleting a language:,언어를 삭제하는 과정에서 오류가 발생했습니다:
@@ -128,6 +135,7 @@ Any,전체
 Any entity,모든 엔티티
 Any type,모든 유형
 Anyone can see this entity,누구나 이 개체를 볼 수 있습니다
+Anyone can view a published entity,게시된 엔티티는 누구나 볼 수 있습니다
 Appearance,등장 순서
 Apply,적용
 Are you sure you want to continue?,정말 계속하시겠습니까?
@@ -1008,6 +1016,7 @@ og:image,og:image
 og:title,og:title
 Ok,확인
 OK,확인
+"On document text, * matches the stem and leaves out common words without quotes. A quoted word still matches variants.",문서 본문에서 *는 어간과 비교되고 따옴표 없는 흔한 단어는 빠집니다. 따옴표로 묶은 단어는 변형도 찾습니다.
 On this entity,이 엔티티에 관하여
 on this page,이 페이지에서
 one character,한 글자
@@ -1263,6 +1272,7 @@ Row actions,행 작업
 Row density,행 밀도
 Rows failed,행 처리 실패
 Rows processed,처리된 행 수
+same property name,same property name
 Sample,샘플
 Satellite,위성
 Save,저장
@@ -1767,6 +1777,8 @@ With great power comes great responsibility!,큰 일에는 큰 책임이 따르�
 With your Uwazi username.,Uwazi 사용자 이름으로.
 "words that end with these letters, such as England and Finland","랜드로 끝나는 단어, 예를 들어 잉글랜드와 아일랜드"
 words that start with these letters,이 글자로 시작하는 단어
+"words that start with these letters, such as jurisdiction and jurists","이 글자로 시작하는 단어, 예를 들어 법률과 법원"
+"words together and in that order, unlike without quotes","단어를 그 순서대로 함께, 따옴표 없을 때와 다름"
 x,x
 x less,덜 보기
 x more,더 보기
@@ -1793,8 +1805,3 @@ Zoom in,확대
 Zoom in library view,라이브러리 뷰 확대
 Zoom out,축소
 Zoom out library view,라이브러리 뷰 축소
-Always,항상
-Anyone can view a published entity,게시된 엔티티는 누구나 볼 수 있습니다
-"On document text, * matches the stem and leaves out common words without quotes. A quoted word still matches variants.",문서 본문에서 *는 어간과 비교되고 따옴표 없는 흔한 단어는 빠집니다. 따옴표로 묶은 단어는 변형도 찾습니다.
-"words that start with these letters, such as jurisdiction and jurists","이 글자로 시작하는 단어, 예를 들어 법률과 법원"
-"words together and in that order, unlike without quotes","단어를 그 순서대로 함께, 따옴표 없을 때와 다름"
