@@ -132,7 +132,10 @@ describe('POST /api/suggestions/train', () => {
       .send({ extractorId: factory.id('super_powers_extractor').toString() });
 
     expect(response.status).toBe(409);
-    await expect(response.body.error).toMatch(/not ready|processing|training/i);
+    expect(response.body).toMatchObject({
+      error: 'Model for extractor with ID super_powers_extractor is not ready.',
+      type: 'MODEL_NOT_READY',
+    });
   });
 
   it('should accept options.samplePolicy', async () => {
@@ -156,7 +159,10 @@ describe('POST /api/suggestions/process', () => {
       .send({ extractorId, mode: 'process_extractor' });
 
     expect(response.status).toBe(409);
-    expect(response.body.error).toBe(`Model for extractor with ID ${extractorId} is not ready.`);
+    expect(response.body).toMatchObject({
+      error: `Model for extractor with ID ${extractorId} is not ready.`,
+      type: 'MODEL_NOT_READY',
+    });
   });
 });
 

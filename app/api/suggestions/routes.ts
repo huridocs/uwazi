@@ -14,6 +14,8 @@ import {
   IXSuggestionsQuery,
 } from '#shared/types/suggestionType.js';
 import { handleError } from '#api/utils/index.js';
+import { mapErrors } from '#api/core/infrastructure/express/errors/mapErrors.js';
+import { ModelNotReadyError } from '#api/services/informationextraction/errors.js';
 import { serviceMiddleware } from './serviceMiddleware.js';
 import { GetSuggestionsForTableQueryFactory } from './infrastructure/GetSuggestionsForTableQueryFactory.js';
 import { ProcessSuggestionsController } from './adapters/ProcessSuggestionsController.js';
@@ -158,21 +160,16 @@ export const suggestionsRoutes = (app: Application) => {
         },
       },
     }),
-    async (req, res, next) => {
-      try {
-        const { extractorId, suggestionsToFind, options } = req.body;
-        const output = await IX.trainModel(
-          ObjectId.createFromHexString(extractorId),
-          suggestionsToFind,
-          options
-        );
-        res.status(202).json(output);
-      } catch (e: unknown) {
-        // The error middleware decides the status: a run already in flight is a 409 conflict, not
-        // the 500 this route used to answer for everything it caught (F52).
-        next(e);
-      }
-    }
+    // A run already in flight is a conflict the user can act on, not a server failure (F52).
+    mapErrors([[ModelNotReadyError, 409]], async (req, res) => {
+      const { extractorId, suggestionsToFind, options } = req.body;
+      const output = await IX.trainModel(
+        ObjectId.createFromHexString(extractorId),
+        suggestionsToFind,
+        options
+      );
+      res.status(202).json(output);
+    })
   );
 
   app.post(

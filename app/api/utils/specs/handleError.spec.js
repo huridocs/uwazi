@@ -9,10 +9,8 @@ import { legacyLogger } from '#api/log/index.js';
 import { createError } from '#api/utils/index.js';
 import { OperationalError } from '#api/common.v2/errors/OperationalError.js';
 import { S3Error } from '#api/files/S3Storage.js';
-import { IXValidationError } from '#api/services/informationextraction/IXValidationError.js';
 import { ExecutionContext } from '#api/core/libs/ExecutionContext.js';
 import { NonRetryableJobError } from '#api/core/libs/queue/infrastructure/errors.js';
-import { ModelNotReadyError } from '#api/services/informationextraction/errors.js';
 import { handleError, prettifyError } from '../handleError.js';
 
 jest.mock('@sentry/node-core/light', () => ({ captureException: jest.fn() }));
@@ -54,30 +52,6 @@ describe('handleError', () => {
         const error = handleError(errorInstance);
         expect(error).toMatchObject({ code: 422, logLevel: 'debug' });
         expect(legacyLogger.debug.mock.calls[0][0]).toContain('job error');
-      });
-    });
-    describe('and is instance of IXValidationError', () => {
-      it('should be a 422 debug logLevel', () => {
-        const errorInstance = new IXValidationError(
-          IXValidationError.codes.TEMPLATE_MISSING,
-          'template not found'
-        );
-        const error = handleError(errorInstance);
-        expect(error).toMatchObject({ code: 422, logLevel: 'debug' });
-        expect(legacyLogger.debug.mock.calls[0][0]).toContain('template not found');
-      });
-    });
-
-    describe('and is instance of ModelNotReadyError', () => {
-      it('should be a 409 debug logLevel with the plain message, not a stack trace', () => {
-        const errorInstance = new ModelNotReadyError('extractor1');
-        const error = handleError(errorInstance);
-        expect(error).toMatchObject({
-          code: 409,
-          logLevel: 'debug',
-          prettyMessage: '\nModel for extractor with ID extractor1 is not ready.',
-        });
-        expect(error.originalError).toBeUndefined();
       });
     });
     describe('and is instance of S3Error', () => {

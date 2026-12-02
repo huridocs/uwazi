@@ -11,8 +11,6 @@ import { config } from '#api/config.js';
 import { FileNotFound } from '#api/files/FileNotFound.js';
 import { S3Error } from '#api/files/S3Storage.js';
 import { legacyLogger } from '#api/log/index.js';
-import { IXValidationError } from '#api/services/informationextraction/IXValidationError.js';
-import { ModelNotReadyError } from '#api/services/informationextraction/errors.js';
 import { SuggestionAcceptanceError } from '#api/suggestions/errors.js';
 import { ExecutionContext } from '#api/core/libs/ExecutionContext.js';
 import { createError } from '#api/utils/index.js';
@@ -90,7 +88,7 @@ const prettifyError = (error, { req = {}, uncaught = false } = {}) => {
     result = { code: 400, message: util.inspect(error), logLevel: 'debug' };
   }
 
-  if (error instanceof IXValidationError || error instanceof NonRetryableJobError) {
+  if (error instanceof NonRetryableJobError) {
     result = { code: 422, message: util.inspect(error), logLevel: 'debug' };
   }
 
@@ -136,11 +134,6 @@ const prettifyError = (error, { req = {}, uncaught = false } = {}) => {
 
   if (error instanceof FileNotFound) {
     result = { code: 404, message: error.message, logLevel: 'debug' };
-  }
-
-  // A concurrent process/train run is a user-caused conflict, not a server failure.
-  if (error instanceof ModelNotReadyError) {
-    result = { code: 409, message: error.message, logLevel: 'debug' };
   }
 
   // Accepting a suggestion fails on the request, not the server: unknown ids, a mixed batch, a
