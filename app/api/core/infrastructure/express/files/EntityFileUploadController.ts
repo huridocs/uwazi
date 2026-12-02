@@ -12,6 +12,8 @@ import { TransactionManagerFactory } from '../../factories/TransactionManagerFac
 import { PDFPostProcessJobHandler } from '../../jobs/PDFPostProcessJobHandler.js';
 import { V1WebSocketsWrapper } from '../../services/V1WebSocketsWrapper.js';
 import { DispatcherFactory } from '#api/core/infrastructure/factories/DispatcherFactory.js';
+import { EntityNotFoundError } from '#api/core/domain/entity/errors.js';
+import { MapErrors } from '../decorators/MapErrors.js';
 
 class EntityFileUploadController extends AbstractController {
   private fileType: 'document' | 'attachment' = 'document';
@@ -40,6 +42,7 @@ class EntityFileUploadController extends AbstractController {
     };
   }
 
+  @MapErrors([[EntityNotFoundError, 404]])
   protected async handle(): Promise<void> {
     const logger = LoggerFactory.default();
     const namespace = this.fileType === 'document' ? 'Document_Upload' : 'Attachment_Upload';

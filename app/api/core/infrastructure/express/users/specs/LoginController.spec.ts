@@ -25,6 +25,10 @@ const buildFixtures = async () => {
   return {
     users: [
       f.user({ username: 'validuser', role: UserRole.EDITOR, password: bcryptPassword }),
+      {
+        ...f.user({ username: 'lockeduser', role: UserRole.EDITOR, password: bcryptPassword }),
+        accountLocked: true,
+      },
       f.user({ username: 'sha256user', role: UserRole.EDITOR, password: sha256Password }),
       {
         ...f.user({ username: '2fauser', role: UserRole.EDITOR, password: bcryptPassword }),
@@ -77,6 +81,16 @@ describe('POST /api/login', () => {
       .send({ username: 'validuser', password: 'wrongpassword' });
 
     expect(response.status).toBe(401);
+    expect(response.body.error).toBe('Invalid username or password');
+  });
+
+  it('should return 401 on a locked account', async () => {
+    const response = await request(app)
+      .post('/api/login')
+      .send({ username: 'lockeduser', password: 'validpassword' });
+
+    expect(response.status).toBe(401);
+    expect(response.body.error).toBe('Invalid username or password');
   });
 
   it('should return 422 when the body is invalid', async () => {
@@ -117,6 +131,7 @@ describe('POST /api/login', () => {
         .send({ username: '2fauser', password: 'validpassword' });
 
       expect(response.status).toBe(409);
+      expect(response.body.error).toBe('Two-step verification token required');
     });
 
     it('should return 400 when the 2FA token is wrong', async () => {

@@ -1,8 +1,12 @@
 Key,Spanish
+"""{label}"" links to a different template than the property with the same name in ""{existingTemplateName}"". Properties with the same name must use the same relationship type and related template. Rename this property to save the template.","""{label}"" links to a different template than the property with the same name in ""{existingTemplateName}"". Properties with the same name must use the same relationship type and related template. Rename this property to save the template."
+"""{label}"" links to a different template than the property with the same name in another template. Properties with the same name must use the same relationship type and related template. Rename this property to save the template.","""{label}"" links to a different template than the property with the same name in another template. Properties with the same name must use the same relationship type and related template. Rename this property to save the template."
+"""{label}"" uses a different relationship type than the property with the same name in ""{existingTemplateName}"". Properties with the same name must use the same relationship type and related template. Rename this property to save the template.","""{label}"" uses a different relationship type than the property with the same name in ""{existingTemplateName}"". Properties with the same name must use the same relationship type and related template. Rename this property to save the template."
+"""{label}"" uses a different relationship type than the property with the same name in another template. Properties with the same name must use the same relationship type and related template. Rename this property to save the template.","""{label}"" uses a different relationship type than the property with the same name in another template. Properties with the same name must use the same relationship type and related template. Rename this property to save the template."
 """Costa Rica""","""Costa Rica"""
 """the status""~5","""el estado""~5"
-*please keep this key secret and don't share it.,"*Por favor, mantén esta clave en secreto y no la compartas."
 *land,*landia
+*please keep this key secret and don't share it.,"*Por favor, mantén esta clave en secreto y no la compartas."
 + Add data source,+ Añadir fuente de datos
 + Add filter,+ Añadir filtro
 + click to select multiple cards.,+ para seleccionar múltiples tarjetas
@@ -10,16 +14,19 @@ Key,Spanish
 2FA Enabled,Autenticación de dos factores activada
 A → Z,A → Z
 A default template cannot be deleted.,No se puede eliminar una plantilla predeterminada.
+"A default template is required, but none is configured in the system.","A default template is required, but none is configured in the system."
 A friendly hand for serious work — I'll act in the context shown above.,Una mano amiga para un trabajo serio: actuaré según el contexto que se muestra más arriba.
 A generated ID will be the default title.,El ID autogenerado será el título por defecto
 A source template must,Una plantilla de origen debe
 A target template needs to have the following properties,Una plantilla de destino debe tener las siguientes propiedades
+"A thesaurus with name ""{name}"" already exists","A thesaurus with name ""{name}"" already exists"
 A valid email is required,La dirección de correo electrónico es obligatorio
 About Uwazi,Acerca de Uwazi
 Accept,Aceptar
 Accept all,Aceptar todo
 Accepted suggestion on entity,Sugerencia aceptada en la entidad
 Accepting suggestions,Aceptando sugerencias
+Access grants must be unique per refId,Access grants must be unique per refId
 Accessibility checks need attention,Hay que prestar atención a las comprobaciones de accesibilidad
 Account,Cuenta
 Account locked,Cuenta bloqueada
@@ -112,6 +119,7 @@ Allow public embedding without login,Permitir la incrustación pública sin nece
 Already exists,Ya existe
 already exists. Save selects it.,ya existe. Guardar lo selecciona.
 Already the same value.,Ya es el mismo valor.
+Always,Siempre
 Amount,Cantidad
 An admin needs to add relationship types before you can create a relationship.,Un administrador necesita añadir tipos de relación para poder crear una relación.
 An error has occured while deleting a language:,Se ha producido un error al eliminar un idioma:
@@ -128,6 +136,7 @@ Any,Cualquiera
 Any entity,Cualquier entidad
 Any type,Cualquier tipo
 Anyone can see this entity,Cualquiera puede ver esta entidad
+Anyone can view a published entity,Cualquiera puede ver una entidad publicada
 Appearance,Aparición
 Apply,Aplicar
 Are you sure you want to continue?,Estás seguro que quieres continuar?
@@ -146,6 +155,7 @@ Are you sure?,Estás seguro?
 Ask Bert,Pregúntale a Bert
 "Ask Bert anything, or describe a task…",Pregúntale lo que quieras a Bert o describe una tarea…
 Attachment,Archivo
+Attachment at index '{index}' was not found. {available},Attachment at index '{index}' was not found. {available}
 Attachment deleted,Archivo adjunto eliminado
 Attachment renamed,Archivo adjunto renombrado
 Attachment uploaded,Archivo adjunto subido
@@ -178,16 +188,30 @@ Browse files to upload,Explorar archivos para subir
 "by ids, methods, keywords, etc.","por ids, métodos, palabras clave, etc."
 By logging in you accept the essential session cookie required to stay signed in.,"Al iniciar sesión, aceptas la cookie de sesión imprescindible necesaria para mantenerte conectado."
 Can edit,Puede editar
+Can only compare with another {expectedType},Can only compare with another {expectedType}
 Can see,Puede visualizar
 Can view,Puede visualizar
+Can't change property types.,Can't change property types.
 Cancel,Cancelar
 cancel csv import,Cancelar el proceso de importación. Esto detendrá la creación de nuevas entidades. Las entidades ya creadas no serán afectadas
 Canceling,Cancelando
 Canceling...,Cancelando
 Cancelled,Cancelado
+Cannot change own role,Cannot change own role
+Cannot change the type of property {propertyName} from {currentType} to {newType},Cannot change the type of property {propertyName} from {currentType} to {newType}
 Cannot connect to server,No se puede conectar con el servidor
+Cannot create entity from non-PDF file.,Cannot create entity from non-PDF file.
+Cannot delete a template that has existing entities. Please remove the related entities first.,Cannot delete a template that has existing entities. Please remove the related entities first.
+Cannot delete last remaining user,Cannot delete last remaining user
+Cannot delete system users,Cannot delete system users
+Cannot delete the default language.,Cannot delete the default language.
+Cannot delete thesaurus with {templateCount} associated templates. Please remove the related templates first.,Cannot delete thesaurus with {templateCount} associated templates. Please remove the related templates first.
 Cannot find extractor,No se puede encontrar el extractor
+Cannot modify system user,Cannot modify system user
+Cannot remove the last locale from a page,Cannot remove the last locale from a page
+Cannot remove the last remaining admin,Cannot remove the last remaining admin
 Captcha,Captcha
+"Captcha ""{id}"" not found","Captcha ""{id}"" not found"
 Captcha bypass,"Al estar activo, puede permitir que los usuarios envíen sus plantillas incluidas en la lista blanca sin tener que ingresar un CAPTCHA.
 El formulario aún presentará el captcha a los usuarios finales, pero el endpoint de la API permitirá envíos sin validación de CAPTCHA si se incluye la cabecera ""Bypass-Captcha: true"". Esta opción no es segura y puede ser aprovechada para inundar su instancia con spam o contenido malicioso."
 Cards,Tarjetas
@@ -405,6 +429,7 @@ Default file,Archivo predeterminado
 Default filter,Filtro predeterminado
 Default language,Idioma Predeterminado
 Default language change success,Cambio de idioma predeterminado exitoso
+Default language needs to be defined.,Default language needs to be defined.
 Default template,Plantilla predeterminada
 Default template set successfully.,La plantilla predeterminada se ha configurado correctamente.
 Default View,Vista predeterminada
@@ -474,6 +499,7 @@ Draft restored from release.,Borrador recuperado de la versión publicada.
 Drag and drop file in this window to upload,Arrastrar y soltar el archivo en esta ventana para subir.
 Drag row,Arrastrar fila
 Drop your files here to upload or,Suelta los archivos aquí para cargar o
+Duplicate member ids: {memberIds},Duplicate member ids: {memberIds}
 Duplicate values not allowed.,No se permiten valores duplicados.
 Duplicated email,Correo electrónico duplicado
 Duplicated name,Nombre duplicado
@@ -528,6 +554,7 @@ entities,Entidades
 entities · generated,entidades · generadas
 Entities across all languages,Entidades en todos los idiomas
 Entities created,Entidades creadas
+Entities reference non-existent templates: {templateIds},Entities reference non-existent templates: {templateIds}
 Entities updated,Entidades actualizadas
 Entity,Entidad
 Entity creation stage completed.,Se ha completado la fase de creación de la entidad.
@@ -541,6 +568,9 @@ Entity type (template),Tipo de entidad (plantilla)
 Entity types,Tipos de entidades
 Entity updated,Entidad actualizada
 Entity view,Vista de entidad
+Entity with shared ID '{sharedId}' does not exist.,Entity with shared ID '{sharedId}' does not exist.
+EntityAccessPolicy for sharedId '{sharedId}' does not exist.,EntityAccessPolicy for sharedId '{sharedId}' does not exist.
+entitySharedId and language are required,entitySharedId and language are required
 Error,Error
 Error adding thesauri.,Error al añadir tesauros.
 Error loading your image,Error al cargar la imagen
@@ -584,9 +614,12 @@ File details,Detalles del archivo
 File extraction completed successfully.,La extracción del archivo se ha completado correctamente.
 File language,Idioma del archivo
 File name,Nombre del archivo
+file not found,file not found
 File preview unavailable,No se puede previsualizar el archivo
 File updated,Archivo actualizado
 File usage,File usage
+file with id: {id} not found,file with id: {id} not found
+file: {filename} not found,file: {filename} not found
 Files,Archivos
 files,archivos
 Files and database usage,Uso de archivos y base de datos
@@ -724,11 +757,14 @@ Installing languages,Instalando idiomas
 "Instructions on how to achieve this will vary according to the app used, please refer to the app's documentation.",Las instrucciones para hacerlo variarán en función de la aplicación que se utilice; consulta la documentación de la aplicación.
 Instructions to reset password,"Se han enviado las instrucciones para restablecer tu contraseña, por favor revisa tu correo electrónico."
 Instructions to reset the password were sent to the user,Se han enviado al usuario las instrucciones para restablecer la contraseña.
+Insufficient permissions to change the published status of this entity,Insufficient permissions to change the published status of this entity
 Invalid captcha,Captcha no válido
 Invalid csv: all the values for a row must be either nested or non-nested,CSV no válido: o todos o ninguno de los valores para una fila deben estar anidados
 Invalid csv: nested value need to be under a non-nested value,CSV no válido: los valores anidados necesitan estar bajo un valor no anidado
 Invalid form,Es necesario introducir un valor o el valor introducido no es válido. Corrígelo e inténtalo de nuevo.
 Invalid URL,URL no válida
+Invalid username or password,Invalid username or password
+Invalid username or unlock code,Invalid username or unlock code
 It could also very easily break the app. Only write code here if you know exactly what you are doing.,La aplicación incluso podría dejar de funcionar. Escribe código aquí únicamente si sabes exactamente lo que estás haciendo.
 it has been logged with request id #,ha sido registrado con el id de solicitud #
 Item,Elemento
@@ -752,8 +788,10 @@ Un documento: */document/4y9i99fadjp833di*
 Importante: Debes usar URLs relativos. Estos empiezan con / y no incluyen el nombre del dominio. Por ejemplo: En la dirección *https://yoursite.com/landingpage*, el URL relativo es /landingpage"
 Landscape,Horizontal
 Language,Idioma
+"Language ""{language}"" is not installed.","Language ""{language}"" is not installed."
 Language Code,Código de Idioma
 Language deleted,Idioma eliminado
+Language not found: {key},Language not found: {key}
 Language reset success,Idioma reseteado exitósamente
 Language uninstalled successfully,El idioma se ha desinstalado correctamente
 Language:,Idioma:
@@ -795,6 +833,7 @@ Load example,Cargar ejemplo
 Load more,Ver más
 Loading,Cargando
 Local time,Hora local
+"Locale ""{language}"" was not found on this page","Locale ""{language}"" was not found on this page"
 Log in,Acceder
 Logging in…,Accediendo…
 Login,Acceder
@@ -870,6 +909,7 @@ Minutes,Minutos
 Mismatch,Desajuste
 mismatched passwords,Las contraseñas no coinciden
 mismatching,desajuste
+Missing extractor.,Missing extractor.
 Mixed access,Acceso mixto
 ML TOC,ML TdC
 Modified,Modificado
@@ -934,6 +974,7 @@ No context,Sin contexto
 No CSVs yet,Aún no hay archivos CSV
 No data,No hay datos
 NO DATA AVAILABLE,NO HAY DATOS DISPONIBLES
+no document without toc found,no document without toc found
 No entities found,No se han encontrado entidades
 NO EXTRACTORS,SIN EXTRACTORES
 No files available,No hay archivos disponibles
@@ -1006,6 +1047,7 @@ OCR description tip 1,"Esto habilitará la función de reconocimiento óptico de
 OCR description tip 2,"Cuando está activado, esto permitirá a los usuarios administradores y editores enviar documentos PDF al servicio OCR."
 OCR error,Error ROC
 OCR error tip,El motor de OCR no pudo leer el documento debido a un formato incorrecto. Última actualización
+OCR is not enabled,OCR is not enabled
 OCR PDF,ROC PDF
 of,de
 og:description,og:description
@@ -1013,6 +1055,7 @@ og:image,og:image
 og:title,og:title
 Ok,De acuerdo
 OK,De acuerdo
+"On document text, * matches the stem and leaves out common words without quotes. A quoted word still matches variants.","En el texto del documento, * se compara con la raíz y omite las palabras comunes sin comillas. Una palabra entre comillas sigue encontrando variantes."
 On this entity,En esta entidad
 on this page,en esta página
 one character,un carácter
@@ -1055,9 +1098,11 @@ p.,p.
 Page,Página
 Page embed code,Código de inserción en página
 Page language,Idioma de la página
+Page must have a sharedId to publish,Page must have a sharedId to publish
 Page not found,Página no encontrada
 Page published successfully.,La página se ha publicado correctamente.
 Page title,Título de la página
+"Page with sharedId ""{sharedId}"" was not found","Page with sharedId ""{sharedId}"" was not found"
 Pages,Páginas
 Pagination,Paginación
 Paragrap number extraction property (numeric),Propiedad de extracción del número de párrafo (numérico)
@@ -1133,10 +1178,14 @@ Processed rows,Filas procesadas
 Processing,Procesando
 Progress,Progreso
 Properties,Propiedades
+Properties can not be deleted because are being inherited: [properties={properties}],Properties can not be deleted because are being inherited: [properties={properties}]
 Properties from other templates in the collection using the same label,Propiedades de otras plantillas de la colección que utilizan la misma etiqueta.
 Properties from other templates in the collection using the same label.,Propiedades de otras plantillas de la colección que utilizan la misma etiqueta.
 "Properties marked as priority sorting will be used as default sorting criteria. If more than one property is marked as priority sorting the system will try to pick-up the best fit. When listing mixed template types, the system will pick-up the best combined priority sorting.","Las propiedades marcadas como ""ordenación prioritaria"" se utilizarán como criterios de ordenación por defecto. Si hay más de una propiedad marcada como ""ordenación prioritaria"", el sistema intentará seleccionar la que mejor se adapte. Al mostrar una lista con tipos de plantillas mixtos, el sistema seleccionará la mejor combinación de ordenación prioritaria."
 Property,Propiedad
+"Property ""{property}"" is not translatable; send it with the target language values, not under ""{language}"".","Property ""{property}"" is not translatable; send it with the target language values, not under ""{language}""."
+"Property ""{property}"" is required and cannot be empty in translation ""{language}"".","Property ""{property}"" is required and cannot be empty in translation ""{language}""."
+Property {propertyName} does not exist in entity metadata,Property {propertyName} does not exist in entity metadata
 Property as filter description,"Esta propiedad se utilizará para filtrar los resultados de la colección. Cuando las propiedades coincidan en el mismo nombre y tipo de campo con otros tipos de entidades, se combinarán para el filtrado."
 property date,Fecha
 property daterange,Rango de fechas
@@ -1155,6 +1204,12 @@ property relationship,Relación
 property select,Selección
 property text,Texto
 Property type,Tipo de propiedad
+Property with name {propertyName} not found in template {templateInfo},Property with name {propertyName} not found in template {templateInfo}
+"Property with the name ""{existingName}"" has a thesaurus mismatch. It must be linked to {existingContent} thesaurus, but a link to {attemptedContent} thesaurus was provided.","Property with the name ""{existingName}"" has a thesaurus mismatch. It must be linked to {existingContent} thesaurus, but a link to {attemptedContent} thesaurus was provided."
+"Property with the name ""{existingName}"" must have type ""{existingType}"", but type ""{attemptedType}"" was provided.","Property with the name ""{existingName}"" must have type ""{existingType}"", but type ""{attemptedType}"" was provided."
+"Property with the name ""{name}"" has an inheritance mismatch. It must inherit the property ""{existingType}"", but a configuration to inherit the property ""{attemptedType}"" was provided.","Property with the name ""{name}"" has an inheritance mismatch. It must inherit the property ""{existingType}"", but a configuration to inherit the property ""{attemptedType}"" was provided."
+"Property with the name ""{name}"" has an inheritance mismatch. It must inherit the property ""{existingType}"", but a configuration to not inherit any property was provided.","Property with the name ""{name}"" has an inheritance mismatch. It must inherit the property ""{existingType}"", but a configuration to not inherit any property was provided."
+"Property with the name ""{name}"" has an inheritance mismatch. It must not inherit any property, but a configuration to inherit the property ""{attemptedType}"" was provided.","Property with the name ""{name}"" has an inheritance mismatch. It must not inherit any property, but a configuration to inherit the property ""{attemptedType}"" was provided."
 Protection,Protección
 ProTip!,¡Consejo avanzado!
 "Provide chart-ready data as JSON. Each series needs id, label, and a points array with
@@ -1185,6 +1240,7 @@ Ready,Listo
 Receiving email,Correo electrónico de recepción
 Receiving email description,"Si tienes un formulario de contacto, esta es la dirección de correo electrónico que recibirá los envíos del formulario."
 Recommended,Recomendado
+Recovery key not found,Recovery key not found
 Reference,Referencia
 References,Referencias
 references,referencias
@@ -1198,6 +1254,8 @@ Related entities created,Entidades relacionadas creadas
 Relation type,Tipo de relación
 Relationship,Relación
 Relationship created,Relación creada
+"Relationship property ""{propertyName}"" expects template {expectedContent}, got: {wrongTemplate}","Relationship property ""{propertyName}"" expects template {expectedContent}, got: {wrongTemplate}"
+"Relationship property ""{propertyName}"" references non-existent entities: {missing}","Relationship property ""{propertyName}"" references non-existent entities: {missing}"
 Relationship Type,Tipo de relación
 Relationship type,Tipo de relación
 Relationship type created successfully.,Tipo de relación creado exitosamente.
@@ -1210,6 +1268,8 @@ Relationships saved,Relaciones guardadas
 relationships? This action cannot be undone.,relactiones? Esta acción no puede revertirse.
 RelationType saved,Tipo de Relación guardada
 Release message,Mensaje de la versión
+Release message is required,Release message is required
+"Release version {version} for page ""{pageId}"" was not found","Release version {version} for page ""{pageId}"" was not found"
 Relevance,Relevancia
 remaining,restante
 remaining files,archivos restantes
@@ -1359,6 +1419,7 @@ selected of,seleccionados de
 Selected or suggested,Seleccionado o sugerido
 Selected templates,Plantillas seleccionadas
 Selection,Selección
+selectionRectangles should not be empty,selectionRectangles should not be empty
 Send,Enviar
 Send message,Enviar mensaje
 Send recovery email,Enviar correo electrónico de recuperación
@@ -1489,6 +1550,7 @@ Target:,Destino:
 Target's role in the relationship Source-Target.,"El papel del destino en la relación ""fuente-destino""."
 Tasks,Tareas
 Template,Plantilla
+Template (ID: {templateId}) is already the default.,Template (ID: {templateId}) is already the default.
 Template changes are being applied to all related entities.,Se están aplicando los cambios de la plantilla a todas las entidades relacionadas.
 Template color,Color de la plantilla
 Template colors,Colores de la plantilla
@@ -1496,6 +1558,9 @@ Template colors,Colores de la plantilla
               type. Otherwise the chart palette is used as fallback.","Los colores de la plantilla se aplican al comparar fuentes de datos o cuando la dimensión es de tipo entidad.
 En los demás casos, se utiliza la paleta del gráfico como alternativa."
 Template conflict,Conflicto de plantilla
+Template contains duplicate property name: [name={name}].,Template contains duplicate property name: [name={name}].
+"Template contains duplicate property name: [name={name}]. Conflicts: ""{conflictingLabel}"" ({conflictingType}) and ""{label}"" ({type}).","Template contains duplicate property name: [name={name}]. Conflicts: ""{conflictingLabel}"" ({conflictingType}) and ""{label}"" ({type})."
+Template has the missing Property. Type = {type},Template has the missing Property. Type = {type}
 Template name,Nombre de plantilla
 Template name already exists,El nombre de la plantilla ya existe
 Template processing completed.,El procesamiento de la plantilla ha finalizado.
@@ -1508,12 +1573,45 @@ Templates:,Plantillas:
 Tertiary text,Texto terciario
 Text,Texto
 Text references limit warning,Las referencias de texto están temporalmente limitadas a un máximo de 300. Actualmente estamos trabajando en una solución para este problema.
+"The content of the file ""{filename}"" is not in storage","The content of the file ""{filename}"" is not in storage"
+"The CSV Import with Id ""{importId}"" does not have a failed rows CSV report.","The CSV Import with Id ""{importId}"" does not have a failed rows CSV report."
+"The CSV Import with Id ""{importId}"" was not found.","The CSV Import with Id ""{importId}"" was not found."
+The default template cannot be deleted. Please set a different template as the default before deleting this one.,The default template cannot be deleted. Please set a different template as the default before deleting this one.
+"The email ""{email}"" already exists","The email ""{email}"" already exists"
+"The file ""{filename}"" already has an OCR task","The file ""{filename}"" already has an OCR task"
+"The file ""{filename}"" is not a document","The file ""{filename}"" is not a document"
+The file type is not supported for creation,The file type is not supported for creation
+The following field is required. Field = {fieldName},The following field is required. Field = {fieldName}
+The following Property was not found. PropertyName = {propertyName},The following Property was not found. PropertyName = {propertyName}
+The following PropertyName is not valid for CreationDateProperty. PropertyName = {name},The following PropertyName is not valid for CreationDateProperty. PropertyName = {name}
+The following PropertyName is not valid for TitleProperty. PropertyName = {name},The following PropertyName is not valid for TitleProperty. PropertyName = {name}
+The following style type is not valid for Image Property. Type = {type},The following style type is not valid for Image Property. Type = {type}
+The following Template has a used Name on the system. Name = {templateName},The following Template has a used Name on the system. Name = {templateName}
+The following Thesaurus does not exist. Thesaurus Id = {thesaurusId},The following Thesaurus does not exist. Thesaurus Id = {thesaurusId}
+The following type is incorrect for {serviceName}. Type = {actualType},The following type is incorrect for {serviceName}. Type = {actualType}
+The following type is not valid for {propertyName}. Type = {type},The following type is not valid for {propertyName}. Type = {type}
+The following type is not valid for CreationDateProperty. Type = {type},The following type is not valid for CreationDateProperty. Type = {type}
+The following type is not valid for ModifiedDateProperty. Type = {type},The following type is not valid for ModifiedDateProperty. Type = {type}
+The following type was not handled. Type = {type},The following type was not handled. Type = {type}
+"The group name ""{name}"" already exists","The group name ""{name}"" already exists"
+The nested Property type is not available for your organization {props},The nested Property type is not available for your organization {props}
+The OCR feature has no service url configured,The OCR feature has no service url configured
+"The OCR service does not support the language ""{language}""","The OCR service does not support the language ""{language}"""
+The OCR service is unavailable,The OCR service is unavailable
 "The process of extracting the paragraphs has successfully started. Check the Status
               column for updates on the process.","El proceso de extracción de los párrafos se ha iniciado correctamente. Consulta la columna ""Estado"" para ver las actualizaciones del proceso."
+"The provided Target Property type ""{providedType}"" does not match with the Target Template type ""{existingType}""","The provided Target Property type ""{providedType}"" does not match with the Target Template type ""{existingType}"""
+"The provided Target Property with id ""{propertyId}"" was not found on Template with id ""{templateId}""","The provided Target Property with id ""{propertyId}"" was not found on Template with id ""{templateId}"""
+The provided template (ID: {templateId}) is not the current default.,The provided template (ID: {templateId}) is not the current default.
+"The Relationship Type with Id ""{relationType}"" was not found.","The Relationship Type with Id ""{relationType}"" was not found."
 The request could not be processed.,La petición no pudo ser procesada.
 The source of this template is a sync.,El origen de esta plantilla es una sincronización.
+"The Template with Id ""{templateId}"" was not found.","The Template with Id ""{templateId}"" was not found."
+"The Thesaurus with Id ""{thesaurusId}"" was not found","The Thesaurus with Id ""{thesaurusId}"" was not found"
 The token does not validate against the secret key,El token no se valida con la clave secreta
 The token does not validate against the secret key!,¡El token no es válido en base a la clave secreta!
+"The username ""{username}"" already exists","The username ""{username}"" already exists"
+"The value ""{value}"" does not exist in the referenced Thesaurus ""{thesaurusName}""","The value ""{value}"" does not exist in the referenced Thesaurus ""{thesaurusName}"""
 the words within 5 of each other,las palabras que estén separadas por 5 o menos
 Theme and branding,Tema e imagen de marca
 Theme colors,Colores del tema
@@ -1569,6 +1667,7 @@ This import is waiting in queue.,Esta importación está en cola.
 This label already exists in this template,Esta etiqueta ya existe en esta plantilla
 This link no longer works,Este enlace ya no funciona
 This page does not need Markdown,Esta página no necesita Markdown
+This page is in use by the following templates: {templateNames}. Remove the page from the templates before trying again.,This page is in use by the following templates: {templateNames}. Remove the page from the templates before trying again.
 "This page uses HTML only (Markdown is not processed). You can embed maps, charts, entity
           lists, and other components.","Esta página utiliza únicamente HTML (no se procesa Markdown). Puedes insertar mapas, gráficos,
 listas de entidades y otros componentes."
@@ -1624,14 +1723,23 @@ Training sample,Muestra de formación
 Translate,Traducir
 Translating,Traduciendo
 Translation,Traducción
+"Translation ""{language}"" is missing the translatable property ""{property}"".","Translation ""{language}"" is missing the translatable property ""{property}""."
+Translation for language '{language}' does not exist. {availableLanguages},Translation for language '{language}' does not exist. {availableLanguages}
+"Translation language ""{language}"" is not installed.","Translation language ""{language}"" is not installed."
+Translation service did not return translated_text,Translation service did not return translated_text
 Translation service is unavailable,El servicio de traducción no está disponible
+Translation service request failed,Translation service request failed
+Translation service request failed: {reason},Translation service request failed: {reason}
 Translations,Traducciones
+"Translations are missing the installed language ""{language}"".","Translations are missing the installed language ""{language}""."
 Translations are still pending,Las traducciones siguen pendientes
+"Translations cannot include ""{language}"": it is the target language of the request.","Translations cannot include ""{language}"": it is the target language of the request."
 Translations imported.,Traducciones importadas.
 Translations reset successfully,Traducciones reseteadas exitosamente
 Translations saved,Traducciones guardadas
 Tree,Árbol
 Try a different search or clear filters.,Prueba a realizar otra búsqueda o borra los filtros.
+Trying to compare different properties.,Trying to compare different properties.
 Turn off inline translation,Desactivar la traducción en línea
 Turn off live translate,Desactivar la traducción en vivo
 "Two categorical dimensions enable stacked bar charts (e.g. country with sex
@@ -1640,6 +1748,7 @@ desglose por sexo)."
 Two-Factor Authentication,Autenticación de dos factores
 Two-factor authentication enabled,Doble factor de autenticación habilitado
 Two-factor authentication failed.,Doble factor de autenticación fallido.
+Two-factor authentication is already enabled,Two-factor authentication is already enabled
 Two-factor authentication secret,Secreto doble factor autenticación
 Two-factor verification failed,Fallo en la verificación del doble factor de autenticación
 Two-factor verification failed. Check the code and try again.,La verificación de dos pasos falló. Revisa el código e inténtalo de nuevo.
@@ -1655,6 +1764,7 @@ Uninstall,Desinstalar
 Uninstall language,Desinstalar idioma
 Uninstalling language,Desinstalando un idioma
 Unknown entity,Entidad desconocida
+Unknown language keys: {keys},Unknown language keys: {keys}
 Unknown template,Plantilla desconocida
 Unlink,Desenlazar
 Unlock account,Desbloquear cuenta
@@ -1704,7 +1814,9 @@ Used in {n} refs — cannot delete,Usado en {n} referencias — no se puede elim
 Used in templates — cannot delete,Usado en plantillas — no se puede eliminar
 Used in templates and {n} refs — cannot delete,Usado en plantillas y {n} referencias — no se puede eliminar
 User,Usuario
+User {id} not found,User {id} not found
 User Action,Acción del usuario
+"User group ""{id}"" not found","User group ""{id}"" not found"
 User Role,Rol de usuario
 User updated,Usuario actualizado
 Username,Nombre de usuario
@@ -1715,6 +1827,7 @@ Username is too short,El nombre de usuario es demasiado corto
 Usernames cannot have spaces,Los nombres de usuario no pueden contener espacios
 Users,Usuarios
 Users & Groups,Usuarios y grupos
+Users cannot delete themselves,Users cannot delete themselves
 Using Authenticator,Cómo utilizar Authenticator
 Using URLs,Uso de direcciones URL
 Uwazi,Uwazi
@@ -1769,6 +1882,8 @@ With great power comes great responsibility!,"¡Con un gran poder, viene una gra
 With your Uwazi username.,Con tu nombre de usuario de Uwazi.
 "words that end with these letters, such as England and Finland","palabras que terminan en landia, como Finlandia e Islandia"
 words that start with these letters,palabras que empiezan por estas letras
+"words that start with these letters, such as jurisdiction and jurists","palabras que empiezan por estas letras, como jurisdicción y juristas"
+"words together and in that order, unlike without quotes","palabras juntas y en ese orden, distinto de sin comillas"
 x,x
 x less,menos
 x more,más
@@ -1780,6 +1895,7 @@ You can create metadata templates in,Puedes crear plantillas de metadatos en
 "You can delete at most 10,000 entities at once.",Puedes eliminar como máximo 10.000 entidades a la vez.
 "You can embed advanced components like maps, charts and entity lists in your page.","Puedes incorporar componentes avanzados, como mapas, gráficos y listas de entidades, en tu página."
 You do not have write permission on all entities,No tienes permiso de escritura en todas las entidades
+You have tried to create a CommonProperty with wrong properties. isCommonProperty = false,You have tried to create a CommonProperty with wrong properties. isCommonProperty = false
 You have unsaved changes. Discard them? This action cannot be undone.,Tienes cambios sin guardar. ¿Quieres descartarlos? Esta acción no se puede deshacer.
 You have unsaved changes. Do you want to continue?,Tienes cambios sin guardar. Quieres continuar??
 You should activate this feature for enhanced account security,Activa esta función para mejorar la seguridad de la cuenta.
@@ -1795,8 +1911,3 @@ Zoom in,Aumentar zoom
 Zoom in library view,Aumentar zoom en la colección
 Zoom out,Reducir zoom
 Zoom out library view,Reducir zoom en la colección
-Always,Siempre
-Anyone can view a published entity,Cualquiera puede ver una entidad publicada
-"On document text, * matches the stem and leaves out common words without quotes. A quoted word still matches variants.","En el texto del documento, * se compara con la raíz y omite las palabras comunes sin comillas. Una palabra entre comillas sigue encontrando variantes."
-"words that start with these letters, such as jurisdiction and jurists","palabras que empiezan por estas letras, como jurisdicción y juristas"
-"words together and in that order, unlike without quotes","palabras juntas y en ese orden, distinto de sin comillas"

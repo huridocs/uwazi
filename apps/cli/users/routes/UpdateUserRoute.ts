@@ -29,6 +29,10 @@ class UpdateUserRoute implements Route<UpdateUserCliInput, UpdatedUserOutput> {
   /** `username` in domain errors is the new one: the user is named by `username` | `id`. */
   readonly fieldMap = { username: 'newUsername', assignedGroupIds: 'groups' };
 
+  readonly errors = new LazyModule(
+    async () => (await import('../UserErrors.js')).UserErrors.categories
+  );
+
   private readonly controller = new LazyModule(
     async () => import('../controllers/UpdateUserController.js')
   );

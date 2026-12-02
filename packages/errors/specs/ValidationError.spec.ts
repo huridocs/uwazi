@@ -32,6 +32,29 @@ describe('ValidationError', () => {
     expect(error).toBeInstanceOf(ValidationError);
   });
 
+  it('should be named after its subclass', () => {
+    class InvalidThing extends ValidationError {}
+
+    expect(new InvalidThing([]).name).toBe('InvalidThing');
+  });
+
+  it('should keep the code a subclass gives it', () => {
+    expect(new ValidationError([], { code: 'thing.invalid' }).code).toBe('thing.invalid');
+    expect(new ValidationError([]).code).toBeUndefined();
+  });
+
+  it('should read as the rule that failed when it has a code', () => {
+    const error = new ValidationError(
+      [
+        { pointer: '', code: 'taken', template: 'The name {name} is taken', params: { name: 'a' } },
+        { pointer: '/b', code: 'required', template: 'b is required' },
+      ],
+      { code: 'thing.invalid' }
+    );
+
+    expect(error.message).toBe('The name a is taken\nb is required');
+  });
+
   it('should keep the cause', () => {
     const cause = new Error('ajv');
 

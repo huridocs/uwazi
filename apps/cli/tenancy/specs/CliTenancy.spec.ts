@@ -59,7 +59,6 @@ describe('CliTenancy', () => {
       await expect(CliTenancy.resolve('does-not-exist')).rejects.toThrow(TenantNotFound);
       await expect(CliTenancy.resolve('does-not-exist')).rejects.toMatchObject({
         code: 'tenant.not_found',
-        category: 'not_found',
       });
     });
   });

@@ -221,7 +221,7 @@ describe('POST /api/users', () => {
         });
 
       expect(response.status).toBe(422);
-      expect(response.body.validations[0].instancePath).toBe(field);
+      expect(response.body.validations[0].instancePath).toBe(`/${field}`);
     });
   });
 

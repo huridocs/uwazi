@@ -1,79 +1,102 @@
 /* eslint-disable max-classes-per-file */
-import { DomainError } from '#api/core/domain/error/DomainError.js';
-import { AJVObject, ValidationError } from '#api/core/domain/error/ValidationError.js';
+import { ApplicationError, ValidationError } from '#errors';
 
-export class ThesaurusValueNotFoundError extends DomainError {
+export class ThesaurusValueNotFoundError extends ApplicationError<{
+  value: string;
+  thesaurusName: string;
+}> {
   constructor(value: string, thesaurusName: string) {
-    super(
-      `The value "${value}" does not exist in the referenced Thesaurus "${thesaurusName}"`,
-      'application.property_assignment_creator.thesaurus_value_not_found_error'
-    );
+    super({
+      code: 'application.property_assignment_creator.thesaurus_value_not_found_error',
+      template: 'The value "{value}" does not exist in the referenced Thesaurus "{thesaurusName}"',
+      params: { value, thesaurusName },
+    });
   }
 }
 
-export class IncorrectPropertyTypeError extends DomainError {
+export class IncorrectPropertyTypeError extends ApplicationError<{
+  serviceName: string;
+  actualType: string;
+}> {
   constructor(actualType: string, serviceName: string) {
-    super(
-      `The following type is incorrect for ${serviceName}. Type = ${actualType}`,
-      'application.property_creator.incorrect_property_type_error'
-    );
+    super({
+      code: 'application.property_creator.incorrect_property_type_error',
+      template: 'The following type is incorrect for {serviceName}. Type = {actualType}',
+      params: { serviceName, actualType },
+    });
   }
 }
 
-export class InsufficientPermissionsToPublishError extends DomainError {
+export class InsufficientPermissionsToPublishError extends ApplicationError {
   constructor() {
-    super(
-      'Insufficient permissions to change the published status of this entity',
-      'entity_access_policy.insufficient_permissions_to_publish'
-    );
+    super({
+      code: 'entity_access_policy.insufficient_permissions_to_publish',
+      template: 'Insufficient permissions to change the published status of this entity',
+    });
   }
 }
 
 export class UnknownTranslationLanguageError extends ValidationError {
   constructor(readonly language: string) {
     super(
-      `Translation language "${language}" is not installed.`,
-      'entity.translations.unknown_language_error'
+      [
+        {
+          pointer: '',
+          code: 'unknownTranslationLanguage',
+          template: 'Translation language "{language}" is not installed.',
+          params: { language },
+        },
+      ],
+      { code: 'entity.translations.unknown_language_error' }
     );
-  }
-
-  asAJV(): AJVObject {
-    return { message: this.message, keyword: 'unknownTranslationLanguage' };
   }
 }
 
 export class UnknownTargetLanguageError extends ValidationError {
   constructor(readonly language: string) {
-    super(`Language "${language}" is not installed.`, 'entity.language.unknown_language_error');
-  }
-
-  asAJV(): AJVObject {
-    return { message: this.message, keyword: 'unknownTargetLanguage' };
+    super(
+      [
+        {
+          pointer: '',
+          code: 'unknownTargetLanguage',
+          template: 'Language "{language}" is not installed.',
+          params: { language },
+        },
+      ],
+      { code: 'entity.language.unknown_language_error' }
+    );
   }
 }
 
 export class TargetLanguageInTranslationsError extends ValidationError {
   constructor(readonly language: string) {
     super(
-      `Translations cannot include "${language}": it is the target language of the request.`,
-      'entity.translations.target_language_error'
+      [
+        {
+          pointer: '',
+          code: 'targetLanguageInTranslations',
+          template:
+            'Translations cannot include "{language}": it is the target language of the request.',
+          params: { language },
+        },
+      ],
+      { code: 'entity.translations.target_language_error' }
     );
-  }
-
-  asAJV(): AJVObject {
-    return { message: this.message, keyword: 'targetLanguageInTranslations' };
   }
 }
 
 export class MissingTranslationLanguageError extends ValidationError {
   constructor(readonly language: string) {
     super(
-      `Translations are missing the installed language "${language}".`,
-      'entity.translations.missing_language_error'
+      [
+        {
+          pointer: '',
+          code: 'missingTranslationLanguage',
+          template: 'Translations are missing the installed language "{language}".',
+          params: { language },
+        },
+      ],
+      { code: 'entity.translations.missing_language_error' }
     );
-  }
-
-  asAJV(): AJVObject {
-    return { message: this.message, keyword: 'missingTranslationLanguage' };
   }
 }

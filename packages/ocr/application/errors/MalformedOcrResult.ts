@@ -1,11 +1,18 @@
-import { DomainError } from '#api/core/domain/error/DomainError.js';
+import { ApplicationError } from '#errors';
 
-/** The OCR service sent something that cannot be understood. Retrying will not help. */
-class MalformedOcrResult extends DomainError {
-  static readonly category = 'validation';
-
+/**
+ * The OCR service sent something that cannot be understood. Retrying will not help.
+ *
+ * Job only. @untranslated
+ */
+class MalformedOcrResult extends ApplicationError<{ reason: string }> {
   constructor(reason: string, cause?: Error) {
-    super(`Malformed OCR result: ${reason}`, 'ocr.malformed_result', cause);
+    super({
+      code: 'ocr.malformed_result',
+      template: 'Malformed OCR result: {reason}',
+      params: { reason },
+      cause,
+    });
   }
 }
 

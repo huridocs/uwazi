@@ -1,102 +1,116 @@
 /* eslint-disable max-classes-per-file */
-import { DomainError } from '../error/DomainError.js';
-import { ConflictError } from '../error/ConflictError.js';
-import { NotFoundError } from '../error/NotFoundError.js';
+import { ApplicationError } from '#errors';
 
-class UsernameExists extends ConflictError {
+class UsernameExists extends ApplicationError<{ username: string }> {
   constructor(username: string) {
-    super(`The username "${username}" already exists`, 'user.duplicated_user');
+    super({
+      code: 'user.duplicated_user',
+      template: 'The username "{username}" already exists',
+      params: { username },
+    });
   }
 }
 
-class EmailInUse extends ConflictError {
+class EmailInUse extends ApplicationError<{ email: string }> {
   constructor(email: string) {
-    super(`The email "${email}" already exists`, 'user.duplicated_email');
+    super({
+      code: 'user.duplicated_email',
+      template: 'The email "{email}" already exists',
+      params: { email },
+    });
   }
 }
 
-class IsDeleteOfPublicUser extends DomainError {
+class IsDeleteOfPublicUser extends ApplicationError {
   constructor() {
-    super('Cannot delete system users', 'user.delete_system_user');
+    super({ code: 'user.delete_system_user', template: 'Cannot delete system users' });
   }
 }
 
-class IsDeletingSelf extends DomainError {
+class IsDeletingSelf extends ApplicationError {
   constructor() {
-    super('Users cannot delete themselves', 'user.delete_self');
+    super({ code: 'user.delete_self', template: 'Users cannot delete themselves' });
   }
 }
 
-class IsDeleteOfLastUser extends DomainError {
+class IsDeleteOfLastUser extends ApplicationError {
   constructor() {
-    super('Cannot delete last remaining user', 'user.last_user');
+    super({ code: 'user.last_user', template: 'Cannot delete last remaining user' });
   }
 }
 
 /** A tenant must always keep an admin, or nobody can manage its users again. */
-class IsRemovingLastAdmin extends DomainError {
+class IsRemovingLastAdmin extends ApplicationError {
   constructor() {
-    super('Cannot remove the last remaining admin', 'user.last_admin');
+    super({ code: 'user.last_admin', template: 'Cannot remove the last remaining admin' });
   }
 }
 
-class UserNotFound extends NotFoundError {
+class UserNotFound extends ApplicationError<{ id: string }> {
   constructor(id: string) {
-    super(`User ${id} not found`, 'user.not_found');
+    super({ code: 'user.not_found', template: 'User {id} not found', params: { id } });
   }
 }
 
-class UsersGetError extends DomainError {
+class UpdateUserError extends ApplicationError {
+  constructor({ template }: { template: string }) {
+    super({ code: 'user.update', template });
+  }
+
+  static ofSystemUser() {
+    return new UpdateUserError({ template: 'Cannot modify system user' });
+  }
+
+  static ofOwnRole() {
+    return new UpdateUserError({ template: 'Cannot change own role' });
+  }
+}
+
+class InvalidUnlockCode extends ApplicationError {
   constructor() {
-    super('Could not get users', 'user.get');
+    super({ code: 'user.invalid_unlock_code', template: 'Invalid username or unlock code' });
   }
 }
 
-class UpdateUserError extends DomainError {
-  constructor(message: string) {
-    super(message, 'user.update');
-  }
-}
-
-class InvalidUnlockCode extends DomainError {
+class RecoveryKeyNotFound extends ApplicationError {
   constructor() {
-    super('Invalid username or unlock code', 'user.invalid_unlock_code');
+    super({ code: 'user.recovery_key_not_found', template: 'Recovery key not found' });
   }
 }
 
-class RecoveryKeyNotFound extends DomainError {
+class TwoFactorAlreadyEnabled extends ApplicationError {
   constructor() {
-    super('Recovery key not found', 'user.recovery_key_not_found');
+    super({
+      code: 'user.two_factor_already_enabled',
+      template: 'Two-factor authentication is already enabled',
+    });
   }
 }
 
-class TwoFactorAlreadyEnabled extends DomainError {
+class TwoFactorTokenInvalid extends ApplicationError {
   constructor() {
-    super('Two-factor authentication is already enabled', 'user.two_factor_already_enabled');
+    super({ code: 'user.two_factor_token_invalid', template: 'Two-factor authentication failed.' });
   }
 }
 
-class TwoFactorTokenInvalid extends DomainError {
+class TwoFactorTokenRequired extends ApplicationError {
   constructor() {
-    super('Two-factor authentication failed.', 'user.two_factor_token_invalid');
+    super({
+      code: 'user.two_factor_token_required',
+      template: 'Two-step verification token required',
+    });
   }
 }
 
-class TwoFactorTokenRequired extends DomainError {
+class InvalidCredentials extends ApplicationError {
   constructor() {
-    super('Two-step verification token required', 'user.two_factor_token_required');
+    super({ code: 'user.invalid_credentials', template: 'Invalid username or password' });
   }
 }
 
-class InvalidCredentials extends DomainError {
+class AccountLocked extends ApplicationError {
   constructor() {
-    super('Invalid username or password', 'user.invalid_credentials');
-  }
-}
-
-class AccountLocked extends DomainError {
-  constructor() {
-    super('Invalid username or password', 'user.account_locked');
+    super({ code: 'user.account_locked', template: 'Invalid username or password' });
   }
 }
 
@@ -108,7 +122,6 @@ export {
   IsDeleteOfLastUser,
   IsRemovingLastAdmin,
   UserNotFound,
-  UsersGetError,
   UpdateUserError,
   InvalidUnlockCode,
   RecoveryKeyNotFound,

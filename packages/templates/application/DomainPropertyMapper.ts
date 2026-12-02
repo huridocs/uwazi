@@ -1,4 +1,4 @@
-import { DomainError } from '#api/core/domain/error/DomainError.js';
+import { ApplicationError, ValidationError } from '#errors';
 import { Property } from '#api/core/domain/template/Property.js';
 import {
   PropertyFactory,
@@ -36,12 +36,16 @@ class DomainPropertyMapper {
     try {
       return PropertyFactory.create(props as PropertyFactoryCreateInput);
     } catch (error) {
-      if (!(error instanceof DomainError)) throw error;
+      if (!DomainPropertyMapper.isDomainRefusal(error)) throw error;
       // The editor sends properties while they are still being filled in (a select with no
       // thesaurus yet), and the factory does not build every type. Such a property still has a
       // name and a type to match on; checks that need the missing fields start once they are set.
       return new Property(props);
     }
+  }
+
+  private static isDomainRefusal(error: unknown) {
+    return error instanceof ApplicationError || error instanceof ValidationError;
   }
 
   private static inheritOf({ inherit }: PropertyInput) {

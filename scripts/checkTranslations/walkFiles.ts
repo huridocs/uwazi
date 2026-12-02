@@ -35,4 +35,12 @@ const listSourceFiles = async (dir: string): Promise<string[]> => {
   return nested.flat();
 };
 
-export { listSourceFiles };
+/** `roots` is a comma-separated list of directories, relative to `cwd`. */
+const listSourceFilesIn = async (cwd: string, roots: string): Promise<string[]> => {
+  const files = await Promise.all(
+    roots.split(',').map(async root => listSourceFiles(path.resolve(cwd, root)))
+  );
+  return files.flat();
+};
+
+export { listSourceFiles, listSourceFilesIn };

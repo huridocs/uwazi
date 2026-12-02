@@ -24,14 +24,21 @@ import {
 import { validateConnectionSchema } from './validateConnectionSchema.js';
 import { relationshipsSearch } from './relationshipsSearch.js';
 import { ConnectedEntitiesForGrouping } from './ConnectedEntitiesForGrouping.js';
-import { ValidationError } from '#api/core/domain/error/ValidationError.js';
+import { ApplicationError } from '#errors';
 
 function excludeRefs(template) {
   delete template.refs;
   return template;
 }
 
-class RequiredParameters extends ValidationError {}
+class RequiredParameters extends ApplicationError {
+  constructor() {
+    super({
+      code: 'relationships.search.required_parameters',
+      template: 'entitySharedId and language are required',
+    });
+  }
+}
 
 // A table of contents can be tens of KB and is repeated on every reference to the same entity;
 // connection lists never display it.
@@ -330,10 +337,7 @@ export default {
 
   async search(entitySharedId, query, language, user) {
     if (!entitySharedId || !language) {
-      throw new RequiredParameters(
-        'entitySharedId and language are required',
-        'relationships.search.required_parameters'
-      );
+      throw new RequiredParameters();
     }
 
     return relationshipsSearch(entitySharedId, query, language, user);

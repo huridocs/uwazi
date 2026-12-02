@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { ApplicationError, ValidationError } from '#errors';
 import { RowErrorCode } from '../../../domain/CsvImportRowError.js';
 import { CsvRowImportErrorFactory } from '../CsvRowImportErrorFactory.js';
 import {
@@ -154,6 +155,50 @@ describe('CsvRowImportErrorFactory', () => {
         sourceErrorName: 'ZodError',
       })
     );
+  });
+
+  it('maps application errors to VALUE_INVALID_FORMAT with their text and code', () => {
+    class ThingMissing extends ApplicationError<{ name: string }> {
+      constructor(name: string) {
+        super({ code: 'thing.missing', template: 'Thing {name} is missing', params: { name } });
+      }
+    }
+
+    const rowError = CsvRowImportErrorFactory.fromException({
+      generateId: () => 'error-id',
+      importId: 'import-1',
+      rowIndex: 3,
+      error: new ThingMissing('a'),
+    });
+
+    expect(rowError.code).toBe(RowErrorCode.ValueInvalidFormat);
+    expect(rowError.message).toBe('Thing a is missing');
+    expect(rowError.details).toEqual({
+      sourceErrorName: 'ThingMissing',
+      sourceErrorCode: 'thing.missing',
+    });
+  });
+
+  it('maps contract validation errors to VALUE_INVALID_FORMAT with the text of each field', () => {
+    const rowError = CsvRowImportErrorFactory.fromException({
+      generateId: () => 'error-id',
+      importId: 'import-1',
+      rowIndex: 3,
+      error: new ValidationError(
+        [
+          { pointer: '/a', code: 'required', template: 'a is required' },
+          { pointer: '/b', code: 'required', template: 'b is required' },
+        ],
+        { code: 'thing.invalid' }
+      ),
+    });
+
+    expect(rowError.code).toBe(RowErrorCode.ValueInvalidFormat);
+    expect(rowError.message).toBe('a is required\nb is required');
+    expect(rowError.details).toEqual({
+      sourceErrorName: 'ValidationError',
+      sourceErrorCode: 'thing.invalid',
+    });
   });
 
   it('sanitizes unknown errors to INTERNAL_ERROR', () => {

@@ -13,6 +13,8 @@ type ErrorResponseBody = ProblemDetails & {
   prettyMessage: string;
 };
 
+const VALIDATION_FAILED = 'validation failed';
+
 const SERVICE_UNAVAILABLE = 'A dependent service is unavailable';
 
 /**
@@ -64,8 +66,10 @@ class ErrorResponse {
     return new ErrorResponse({
       status,
       body: {
-        error: error.message,
-        prettyMessage: [error.message, ...lines].join('\n'),
+        // Controllers always answered the generic text with their 422; V1 routes, which map to
+        // 400, the text of the error.
+        error: status === 422 ? VALIDATION_FAILED : error.message,
+        prettyMessage: [VALIDATION_FAILED, ...lines].join('\n'),
         validations: error.errors.map(({ pointer, message, code }) => ({
           instancePath: pointer,
           message,

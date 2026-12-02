@@ -19,6 +19,10 @@ class DumpBlankStateRoute implements Route<NoInput, BlankStateDumpOutput> {
 
   readonly fieldMap = {};
 
+  readonly errors = new LazyModule(
+    async () => (await import('../../BackupErrors.js')).BackupErrors.categories
+  );
+
   private readonly controller = new LazyModule(
     async () => import('../controllers/DumpBlankStateController.js')
   );

@@ -1,21 +1,27 @@
-import { DomainError } from '#api/core/domain/error/DomainError.js';
+import { ApplicationError } from '#errors';
+import type { Params } from '#errors';
 
-export class InvalidTranslationResponseError extends DomainError {
+export class InvalidTranslationResponseError extends ApplicationError {
   constructor() {
-    super(
-      'Translation service did not return translated_text',
-      'translationService.invalid_response'
-    );
+    super({
+      code: 'translationService.invalid_response',
+      template: 'Translation service did not return translated_text',
+    });
   }
 }
 
-export class TranslationServiceRequestError extends DomainError {
+export class TranslationServiceRequestError extends ApplicationError<Params> {
   constructor(cause?: Error) {
-    const detail = cause?.message ? `: ${cause.message}` : '';
+    const code = 'translationService.request_failed';
     super(
-      `Translation service request failed${detail}`,
-      'translationService.request_failed',
-      cause
+      cause?.message
+        ? {
+            code,
+            template: 'Translation service request failed: {reason}',
+            params: { reason: cause.message },
+            cause,
+          }
+        : { code, template: 'Translation service request failed', params: {}, cause }
     );
   }
 }

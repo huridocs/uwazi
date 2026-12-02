@@ -1,8 +1,12 @@
 Key,Turkish
+"""{label}"" links to a different template than the property with the same name in ""{existingTemplateName}"". Properties with the same name must use the same relationship type and related template. Rename this property to save the template.","""{label}"" links to a different template than the property with the same name in ""{existingTemplateName}"". Properties with the same name must use the same relationship type and related template. Rename this property to save the template."
+"""{label}"" links to a different template than the property with the same name in another template. Properties with the same name must use the same relationship type and related template. Rename this property to save the template.","""{label}"" links to a different template than the property with the same name in another template. Properties with the same name must use the same relationship type and related template. Rename this property to save the template."
+"""{label}"" uses a different relationship type than the property with the same name in ""{existingTemplateName}"". Properties with the same name must use the same relationship type and related template. Rename this property to save the template.","""{label}"" uses a different relationship type than the property with the same name in ""{existingTemplateName}"". Properties with the same name must use the same relationship type and related template. Rename this property to save the template."
+"""{label}"" uses a different relationship type than the property with the same name in another template. Properties with the same name must use the same relationship type and related template. Rename this property to save the template.","""{label}"" uses a different relationship type than the property with the same name in another template. Properties with the same name must use the same relationship type and related template. Rename this property to save the template."
 """Costa Rica""","""Kosta Rika"""
 """the status""~5","""hukuki durum""~5"
-*please keep this key secret and don't share it.,*Lütfen bu anahtarı gizli tutun ve kimseyle paylaşmayın.
 *land,*istan
+*please keep this key secret and don't share it.,*Lütfen bu anahtarı gizli tutun ve kimseyle paylaşmayın.
 + Add data source,+ Veri kaynağı ekle
 + Add filter,+ Filtre ekle
 + click to select multiple cards.,+ Birden fazla kartı seçmek için tıklayın.
@@ -10,16 +14,19 @@ Key,Turkish
 2FA Enabled,2FA Etkin
 A → Z,A → Z
 A default template cannot be deleted.,Varsayılan şablon silinemez.
+"A default template is required, but none is configured in the system.","A default template is required, but none is configured in the system."
 A friendly hand for serious work — I'll act in the context shown above.,Ciddi işler için dostça bir yardım — Yukarıda gösterilen bağlamda hareket edeceğim.
 A generated ID will be the default title.,"Oluşturulan kimlik, varsayılan başlık olacaktır."
 A source template must,Bir kaynak şablonu şunları içermelidir:
 A target template needs to have the following properties,Bir hedef şablonunun aşağıdaki özelliklere sahip olması gerekir
+"A thesaurus with name ""{name}"" already exists","A thesaurus with name ""{name}"" already exists"
 A valid email is required,E-posta gerekli
 About Uwazi,Uwazi hakkında
 Accept,Kabul Et
 Accept all,Hepsini kabul et
 Accepted suggestion on entity,Varlıkla ilgili kabul edilen öneri
 Accepting suggestions,Öneriler kabul ediliyor
+Access grants must be unique per refId,Access grants must be unique per refId
 Accessibility checks need attention,Erişilebilirlik denetimlerine özen gösterilmesi gerekiyor
 Account,Hesap
 Account locked,Hesap kilitlendi
@@ -112,6 +119,7 @@ Allow public embedding without login,Giriş yapmadan herkese açık gömme izni 
 Already exists,Zaten mevcut
 already exists. Save selects it.,already exists. Save selects it.
 Already the same value.,Zaten aynı değer.
+Always,Her zaman
 Amount,Miktar
 An admin needs to add relationship types before you can create a relationship.,Bir ilişki oluşturabilmeniz için önce bir yöneticinin ilişki türlerini eklemesi gerekir.
 An error has occured while deleting a language:,Bir dili silerken bir hata oluştu:
@@ -128,6 +136,7 @@ Any,Herhangi bir
 Any entity,Herhangi bir varlık
 Any type,Herhangi bir tür
 Anyone can see this entity,Bu varlığı herkes görebilir
+Anyone can view a published entity,Yayımlanmış bir varlığı herkes görüntüleyebilir
 Appearance,Görünüş
 Apply,Uygula
 Are you sure you want to continue?,Devam etmek istediğinizden emin misiniz?
@@ -146,6 +155,7 @@ Are you sure?,Emin misiniz?
 Ask Bert,Bert’e sor
 "Ask Bert anything, or describe a task…",Bert’e bir şey sorun veya bir görev tanımlayın…
 Attachment,Ek
+Attachment at index '{index}' was not found. {available},Attachment at index '{index}' was not found. {available}
 Attachment deleted,Ek silindi
 Attachment renamed,Ekin adı değiştirildi
 Attachment uploaded,Ek yüklendi
@@ -178,16 +188,30 @@ Browse files to upload,Yüklenecek dosyalara göz atın
 "by ids, methods, keywords, etc.","kimliklere, yöntemlere, anahtar kelimelere vb. göre"
 By logging in you accept the essential session cookie required to stay signed in.,"Giriş yaparak, oturumunuzu açık tutmak için gerekli olan temel oturum çerezini kabul etmiş olursunuz."
 Can edit,Düzenleyebilir
+Can only compare with another {expectedType},Can only compare with another {expectedType}
 Can see,Görebilir
 Can view,Görüntüleyebilir
+Can't change property types.,Can't change property types.
 Cancel,İptal et
 cancel csv import,"İçe aktarma işlemini iptal edin. Bu işlem, yeni varlıkların oluşturulmasını durduracaktır. Halihazırda oluşturulmuş varlıklar bundan etkilenmeyecektir."
 Canceling,İptal etme
 Canceling...,İptal ediliyor...
 Cancelled,İptal edildi
+Cannot change own role,Cannot change own role
+Cannot change the type of property {propertyName} from {currentType} to {newType},Cannot change the type of property {propertyName} from {currentType} to {newType}
 Cannot connect to server,Sunucuya bağlanılamıyor
+Cannot create entity from non-PDF file.,Cannot create entity from non-PDF file.
+Cannot delete a template that has existing entities. Please remove the related entities first.,Cannot delete a template that has existing entities. Please remove the related entities first.
+Cannot delete last remaining user,Cannot delete last remaining user
+Cannot delete system users,Cannot delete system users
+Cannot delete the default language.,Cannot delete the default language.
+Cannot delete thesaurus with {templateCount} associated templates. Please remove the related templates first.,Cannot delete thesaurus with {templateCount} associated templates. Please remove the related templates first.
 Cannot find extractor,Çıkarıcı bulunamıyor
+Cannot modify system user,Cannot modify system user
+Cannot remove the last locale from a page,Cannot remove the last locale from a page
+Cannot remove the last remaining admin,Cannot remove the last remaining admin
 Captcha,Güvenlik kodu
+"Captcha ""{id}"" not found","Captcha ""{id}"" not found"
 Captcha bypass,"Bunu etkinleştirdiğinizde, kullanıcıların bir güvenlik kodu doldurmak zorunda kalmadan beyaz listeye alınmış şablonlarınıza gönderim yapmasına izin verebilirsiniz.
 Form, son kullanıcılara güvenlik kodunu göstermeye devam edecektir; ancak API uç noktası, bir
 ""Bypass-Captcha: true"" başlığı gönderildiğinde güvenlik kodu doğrulaması olmadan gönderimlere izin verecektir. Bu seçenek güvensizdir ve örneğinizi spam veya
@@ -407,6 +431,7 @@ Default file,Varsayılan dosya
 Default filter,Varsayılan filtre
 Default language,Varsayılan dil
 Default language change success,Varsayılan dil değişikliği başarısı
+Default language needs to be defined.,Default language needs to be defined.
 Default template,Varsayılan şablon
 Default template set successfully.,Varsayılan şablon başarıyla ayarlandı.
 Default View,Varsayılan Görünüm
@@ -476,6 +501,7 @@ Draft restored from release.,Taslak sürümden geri yüklendi.
 Drag and drop file in this window to upload,Yüklemek için dosyayı bu pencerede sürükleyip bırakın
 Drag row,Satırı sürükle
 Drop your files here to upload or,Dosyalarınızı yüklemek için buraya bırakın veya
+Duplicate member ids: {memberIds},Duplicate member ids: {memberIds}
 Duplicate values not allowed.,Aynı değerler kullanılamaz.
 Duplicated email,Mükerrer e-posta
 Duplicated name,Mükerrer ad
@@ -530,6 +556,7 @@ entities,Varlıklar
 entities · generated,varlıklar · oluşturulan
 Entities across all languages,Tüm dillerdeki varlıklar
 Entities created,Oluşturulan varlıklar
+Entities reference non-existent templates: {templateIds},Entities reference non-existent templates: {templateIds}
 Entities updated,Güncellenen varlıklar
 Entity,Varlık
 Entity creation stage completed.,Varlık oluşturma aşaması tamamlandı.
@@ -543,6 +570,9 @@ Entity type (template),Varlık türü (şablon)
 Entity types,Varlık türü
 Entity updated,Varlık güncellendi
 Entity view,Varlık görünümü
+Entity with shared ID '{sharedId}' does not exist.,Entity with shared ID '{sharedId}' does not exist.
+EntityAccessPolicy for sharedId '{sharedId}' does not exist.,EntityAccessPolicy for sharedId '{sharedId}' does not exist.
+entitySharedId and language are required,entitySharedId and language are required
 Error,Hata
 Error adding thesauri.,Thesaurus eklenirken hata oluştu.
 Error loading your image,Resminiz yüklenirken hata oluştu
@@ -586,9 +616,12 @@ File details,Dosya ayrıntıları
 File extraction completed successfully.,Dosya çıkarma işlemi başarıyla tamamlandı.
 File language,Dosya dili
 File name,Dosya adı
+file not found,file not found
 File preview unavailable,Dosya önizlemesi mevcut değil
 File updated,Dosya güncellendi
 File usage,File usage
+file with id: {id} not found,file with id: {id} not found
+file: {filename} not found,file: {filename} not found
 Files,Dosyalar
 files,dosyalar
 Files and database usage,Dosya ve veritabanı kullanımı
@@ -726,11 +759,14 @@ Installing languages,Diller yükleniyor
 "Instructions on how to achieve this will vary according to the app used, please refer to the app's documentation.","Bunu gerçekleştirmeye yönelik talimatlar, kullanılan uygulamaya göre değişiklik gösterebilir; lütfen uygulamanın kullanım kılavuzuna başvurun."
 Instructions to reset password,"Verilen e-posta adresi doğruysa, şifreyi sıfırlamak için gerekli talimatları göndereceğiz."
 Instructions to reset the password were sent to the user,Kullanıcıya şifreyi sıfırlama talimatları gönderildi
+Insufficient permissions to change the published status of this entity,Insufficient permissions to change the published status of this entity
 Invalid captcha,Geçersiz güvenlik kodu
 Invalid csv: all the values for a row must be either nested or non-nested,Geçersiz CSV: Bir satırdaki tüm değerler ya iç içe geçmiş ya da iç içe geçmemiş olmalıdır
 Invalid csv: nested value need to be under a non-nested value,"Geçersiz CSV: İç içe geçmiş değerlerin, iç içe geçmemiş bir değerin altında yer alması gerekir"
 Invalid form,Bir alan zorunludur veya geçersiz bir değer içeriyor. Lütfen düzeltip tekrar deneyin.
 Invalid URL,Geçersiz URL
+Invalid username or password,Invalid username or password
+Invalid username or unlock code,Invalid username or unlock code
 It could also very easily break the app. Only write code here if you know exactly what you are doing.,Ayrıca uygulamayı çok kolay bozabilir. Buraya sadece tam olarak ne yaptığınızı biliyorsanız kod yazın.
 it has been logged with request id #,"Bu olay, # numaralı istek kimliği ile kaydedilmiştir."
 Item,Öğe
@@ -754,8 +790,10 @@ Bir belge: */document/4y9i99fadjp833di*
 Önemli: Göreli URL kullanmanız gerekir. Bu URL'ler bir eğik çizgiyle başlar ve alan adını içermez. Örneğin: *https://yoursite.com/landingpage* adresinde göreli URL /landingpage'dir."
 Landscape,Yatay
 Language,Dil
+"Language ""{language}"" is not installed.","Language ""{language}"" is not installed."
 Language Code,Dil Kodu
 Language deleted,Dil silindi
+Language not found: {key},Language not found: {key}
 Language reset success,Dil sıfırlama işlemi başarıyla tamamlandı
 Language uninstalled successfully,Dil başarıyla kaldırıldı
 Language:,Dil:
@@ -797,6 +835,7 @@ Load example,Örnek yükle
 Load more,Daha fazlasını yükle
 Loading,Yükleniyor
 Local time,Yerel saat
+"Locale ""{language}"" was not found on this page","Locale ""{language}"" was not found on this page"
 Log in,Giriş
 Logging in…,Giriş yapılıyor…
 Login,Giriş
@@ -871,6 +910,7 @@ Minutes,Dakika
 Mismatch,Uyumsuzluk
 mismatched passwords,Şifreler uyuşmuyor
 mismatching,uyumsuzluk
+Missing extractor.,Missing extractor.
 Mixed access,Karma erişim
 ML TOC,ML İçindekiler
 Modified,Değiştirildi
@@ -935,6 +975,7 @@ No context,Bağlam yok
 No CSVs yet,Henüz CSV dosyası yok
 No data,Veri yok
 NO DATA AVAILABLE,VERİ YOK
+no document without toc found,no document without toc found
 No entities found,Hiçbir varlık bulunamadı
 NO EXTRACTORS,ÇIKARICI YOK
 No files available,Mevcut dosya yok
@@ -1008,6 +1049,7 @@ OCR description tip 1,"Bu işlem, PDF belgeleri için Optik Karakter Tanıma (OC
 OCR description tip 2,"Bu özellik etkinleştirildiğinde, yönetici ve editör kullanıcıları PDF belgelerini OCR hizmetine gönderebileceklerdir."
 OCR error,OKT hatası
 OCR error tip,"OCR motoru, biçim hatası nedeniyle belgeyi okuyamadı. Son güncelleme tarihi"
+OCR is not enabled,OCR is not enabled
 OCR PDF,OKT PDF
 of,nın-nin
 og:description,og:description
@@ -1015,6 +1057,7 @@ og:image,og:image
 og:title,og:title
 Ok,Tamam
 OK,TAMAM
+"On document text, * matches the stem and leaves out common words without quotes. A quoted word still matches variants.",Belge metninde * kökle karşılaştırılır ve tırnaksız yaygın kelimeler çıkarılır. Tırnak içindeki bir kelime varyantlarıyla eşleşir.
 On this entity,Bu varlıkta
 on this page,bu sayfada
 one character,bir karakter
@@ -1057,9 +1100,11 @@ p.,s.
 Page,Sayfa
 Page embed code,Sayfa yerleştirme kodu
 Page language,Sayfa dili
+Page must have a sharedId to publish,Page must have a sharedId to publish
 Page not found,Sayfa bulunamadı
 Page published successfully.,Sayfa başarıyla yayınlandı.
 Page title,Sayfa başlığı
+"Page with sharedId ""{sharedId}"" was not found","Page with sharedId ""{sharedId}"" was not found"
 Pages,Sayfalar
 Pagination,Sayfalama
 Paragrap number extraction property (numeric),Paragraf numarası çıkarma özelliği (sayısal)
@@ -1135,10 +1180,14 @@ Processed rows,İşlenen satırlar
 Processing,İşleniyor
 Progress,İlerleme
 Properties,Özellikler
+Properties can not be deleted because are being inherited: [properties={properties}],Properties can not be deleted because are being inherited: [properties={properties}]
 Properties from other templates in the collection using the same label,Koleksiyondaki aynı etiketi kullanan diğer şablonlardaki özellikler
 Properties from other templates in the collection using the same label.,Aynı etiketi kullanan koleksiyondaki diğer şablonlara ait özellikler.
 "Properties marked as priority sorting will be used as default sorting criteria. If more than one property is marked as priority sorting the system will try to pick-up the best fit. When listing mixed template types, the system will pick-up the best combined priority sorting.","Öncelikli sıralama olarak işaretlenen özellikler, varsayılan sıralama kriterleri olarak kullanılacaktır. Birden fazla özellik öncelikli sıralama olarak işaretlenmişse, sistem en uygun olanı seçmeye çalışacaktır. Karışık şablon türleri listelendiğinde, sistem en uygun birleşik öncelikli sıralamayı seçecektir."
 Property,Özellik
+"Property ""{property}"" is not translatable; send it with the target language values, not under ""{language}"".","Property ""{property}"" is not translatable; send it with the target language values, not under ""{language}""."
+"Property ""{property}"" is required and cannot be empty in translation ""{language}"".","Property ""{property}"" is required and cannot be empty in translation ""{language}""."
+Property {propertyName} does not exist in entity metadata,Property {propertyName} does not exist in entity metadata
 Property as filter description,"Bu özellik, kütüphane sonuçlarını filtrelemek için kullanılacaktır. Özelliklerin adı ve alan türü diğer varlık türlerindeki özelliklerle aynı olduğunda, filtreleme amacıyla birleştirilecektir."
 property date,Tarih
 property daterange,Tarih aralığı
@@ -1157,6 +1206,12 @@ property relationship,İlişki
 property select,Seç
 property text,Metin
 Property type,Özellik türü
+Property with name {propertyName} not found in template {templateInfo},Property with name {propertyName} not found in template {templateInfo}
+"Property with the name ""{existingName}"" has a thesaurus mismatch. It must be linked to {existingContent} thesaurus, but a link to {attemptedContent} thesaurus was provided.","Property with the name ""{existingName}"" has a thesaurus mismatch. It must be linked to {existingContent} thesaurus, but a link to {attemptedContent} thesaurus was provided."
+"Property with the name ""{existingName}"" must have type ""{existingType}"", but type ""{attemptedType}"" was provided.","Property with the name ""{existingName}"" must have type ""{existingType}"", but type ""{attemptedType}"" was provided."
+"Property with the name ""{name}"" has an inheritance mismatch. It must inherit the property ""{existingType}"", but a configuration to inherit the property ""{attemptedType}"" was provided.","Property with the name ""{name}"" has an inheritance mismatch. It must inherit the property ""{existingType}"", but a configuration to inherit the property ""{attemptedType}"" was provided."
+"Property with the name ""{name}"" has an inheritance mismatch. It must inherit the property ""{existingType}"", but a configuration to not inherit any property was provided.","Property with the name ""{name}"" has an inheritance mismatch. It must inherit the property ""{existingType}"", but a configuration to not inherit any property was provided."
+"Property with the name ""{name}"" has an inheritance mismatch. It must not inherit any property, but a configuration to inherit the property ""{attemptedType}"" was provided.","Property with the name ""{name}"" has an inheritance mismatch. It must not inherit any property, but a configuration to inherit the property ""{attemptedType}"" was provided."
 Protection,Koruma
 ProTip!,Uzman İpucu!
 "Provide chart-ready data as JSON. Each series needs id, label, and a points array with
@@ -1187,6 +1242,7 @@ Ready,Hazır
 Receiving email,E-posta alma
 Receiving email description,"Bir iletişim formunuz varsa, bu e-posta adresi formdan gönderilen mesajları alacak adrestir."
 Recommended,Önerilen
+Recovery key not found,Recovery key not found
 Reference,Kaynak
 References,Referanslar
 references,referanslar
@@ -1201,6 +1257,8 @@ Related entities created,İlgili varlıklar oluşturuldu
 Relation type,İlişki türü
 Relationship,İlişki
 Relationship created,İlişki oluşturuldu
+"Relationship property ""{propertyName}"" expects template {expectedContent}, got: {wrongTemplate}","Relationship property ""{propertyName}"" expects template {expectedContent}, got: {wrongTemplate}"
+"Relationship property ""{propertyName}"" references non-existent entities: {missing}","Relationship property ""{propertyName}"" references non-existent entities: {missing}"
 Relationship Type,İlişki Türü
 Relationship type,İlişki türü
 Relationship type created successfully.,İlişki türü başarıyla oluşturuldu.
@@ -1213,6 +1271,8 @@ Relationships saved,İlişkiler kaydedildi
 relationships? This action cannot be undone.,ilişkiler mi? Bu işlem geri alınamaz.
 RelationType saved,İlişki türü kaydedildi
 Release message,Duyuru metni
+Release message is required,Release message is required
+"Release version {version} for page ""{pageId}"" was not found","Release version {version} for page ""{pageId}"" was not found"
 Relevance,Alaka Düzeyi
 remaining,kalan
 remaining files,kalan dosyalar
@@ -1362,6 +1422,7 @@ selected of,arasından seçildi
 Selected or suggested,Seçilmiş veya önerilen
 Selected templates,Seçilmiş şablonlar
 Selection,Seçim
+selectionRectangles should not be empty,selectionRectangles should not be empty
 Send,Gönder
 Send message,Mesaj gönder
 Send recovery email,Kurtarma e-postası gönder
@@ -1492,6 +1553,7 @@ Target:,Hedef:
 Target's role in the relationship Source-Target.,Kaynak-Hedef ilişkisinde Hedef'in rolü.
 Tasks,Görevler
 Template,Şablon
+Template (ID: {templateId}) is already the default.,Template (ID: {templateId}) is already the default.
 Template changes are being applied to all related entities.,"Şablon değişiklikleri, ilgili tüm varlıklar üzerinde uygulanmaktadır."
 Template color,Şablon rengi
 Template colors,Şablon renkleri
@@ -1499,6 +1561,9 @@ Template colors,Şablon renkleri
               type. Otherwise the chart palette is used as fallback.","Veri kaynakları karşılaştırılırken veya boyutun varlık
 türü olduğu durumlarda şablon renkleri uygulanır. Aksi takdirde, yedek olarak grafik paleti kullanılır."
 Template conflict,Şablon çakışması
+Template contains duplicate property name: [name={name}].,Template contains duplicate property name: [name={name}].
+"Template contains duplicate property name: [name={name}]. Conflicts: ""{conflictingLabel}"" ({conflictingType}) and ""{label}"" ({type}).","Template contains duplicate property name: [name={name}]. Conflicts: ""{conflictingLabel}"" ({conflictingType}) and ""{label}"" ({type})."
+Template has the missing Property. Type = {type},Template has the missing Property. Type = {type}
 Template name,Şablon adı
 Template name already exists,Şablon adı zaten mevcut
 Template processing completed.,Şablon işleme tamamlandı.
@@ -1512,13 +1577,46 @@ Templates:,Şablonlar:
 Tertiary text,Üçüncül metin
 Text,Metin
 Text references limit warning,Metin referansları geçici olarak en fazla 300 ile sınırlandırılmıştır. Şu anda bu sorunun çözümü için çalışıyoruz.
+"The content of the file ""{filename}"" is not in storage","The content of the file ""{filename}"" is not in storage"
+"The CSV Import with Id ""{importId}"" does not have a failed rows CSV report.","The CSV Import with Id ""{importId}"" does not have a failed rows CSV report."
+"The CSV Import with Id ""{importId}"" was not found.","The CSV Import with Id ""{importId}"" was not found."
+The default template cannot be deleted. Please set a different template as the default before deleting this one.,The default template cannot be deleted. Please set a different template as the default before deleting this one.
+"The email ""{email}"" already exists","The email ""{email}"" already exists"
+"The file ""{filename}"" already has an OCR task","The file ""{filename}"" already has an OCR task"
+"The file ""{filename}"" is not a document","The file ""{filename}"" is not a document"
+The file type is not supported for creation,The file type is not supported for creation
+The following field is required. Field = {fieldName},The following field is required. Field = {fieldName}
+The following Property was not found. PropertyName = {propertyName},The following Property was not found. PropertyName = {propertyName}
+The following PropertyName is not valid for CreationDateProperty. PropertyName = {name},The following PropertyName is not valid for CreationDateProperty. PropertyName = {name}
+The following PropertyName is not valid for TitleProperty. PropertyName = {name},The following PropertyName is not valid for TitleProperty. PropertyName = {name}
+The following style type is not valid for Image Property. Type = {type},The following style type is not valid for Image Property. Type = {type}
+The following Template has a used Name on the system. Name = {templateName},The following Template has a used Name on the system. Name = {templateName}
+The following Thesaurus does not exist. Thesaurus Id = {thesaurusId},The following Thesaurus does not exist. Thesaurus Id = {thesaurusId}
+The following type is incorrect for {serviceName}. Type = {actualType},The following type is incorrect for {serviceName}. Type = {actualType}
+The following type is not valid for {propertyName}. Type = {type},The following type is not valid for {propertyName}. Type = {type}
+The following type is not valid for CreationDateProperty. Type = {type},The following type is not valid for CreationDateProperty. Type = {type}
+The following type is not valid for ModifiedDateProperty. Type = {type},The following type is not valid for ModifiedDateProperty. Type = {type}
+The following type was not handled. Type = {type},The following type was not handled. Type = {type}
+"The group name ""{name}"" already exists","The group name ""{name}"" already exists"
+The nested Property type is not available for your organization {props},The nested Property type is not available for your organization {props}
+The OCR feature has no service url configured,The OCR feature has no service url configured
+"The OCR service does not support the language ""{language}""","The OCR service does not support the language ""{language}"""
+The OCR service is unavailable,The OCR service is unavailable
 "The process of extracting the paragraphs has successfully started. Check the Status
               column for updates on the process.","Paragrafların çıkarılması işlemi başarıyla başlatıldı. İşlemle ilgili güncellemeler için
 “Durum” sütununu kontrol edin."
+"The provided Target Property type ""{providedType}"" does not match with the Target Template type ""{existingType}""","The provided Target Property type ""{providedType}"" does not match with the Target Template type ""{existingType}"""
+"The provided Target Property with id ""{propertyId}"" was not found on Template with id ""{templateId}""","The provided Target Property with id ""{propertyId}"" was not found on Template with id ""{templateId}"""
+The provided template (ID: {templateId}) is not the current default.,The provided template (ID: {templateId}) is not the current default.
+"The Relationship Type with Id ""{relationType}"" was not found.","The Relationship Type with Id ""{relationType}"" was not found."
 The request could not be processed.,İstek işleme alınamadı.
 The source of this template is a sync.,Bu şablonun kaynağı bir senkronizasyondur.
+"The Template with Id ""{templateId}"" was not found.","The Template with Id ""{templateId}"" was not found."
+"The Thesaurus with Id ""{thesaurusId}"" was not found","The Thesaurus with Id ""{thesaurusId}"" was not found"
 The token does not validate against the secret key,"Jeton, gizli anahtarla eşleşmiyor"
 The token does not validate against the secret key!,"Jeton, gizli anahtarla eşleşmiyor!"
+"The username ""{username}"" already exists","The username ""{username}"" already exists"
+"The value ""{value}"" does not exist in the referenced Thesaurus ""{thesaurusName}""","The value ""{value}"" does not exist in the referenced Thesaurus ""{thesaurusName}"""
 the words within 5 of each other,birbirinden 5 birim uzaklıkta bulunan kelimeler
 Theme and branding,Tema ve marka kimliği
 Theme colors,Tema renkleri
@@ -1574,6 +1672,7 @@ This import is waiting in queue.,Bu içe aktarma işlemi sırada bekliyor.
 This label already exists in this template,Bu şablonda bu etiket zaten mevcut
 This link no longer works,Bu bağlantı artık çalışmıyor
 This page does not need Markdown,Bu sayfada Markdown kullanılmasına gerek yoktur
+This page is in use by the following templates: {templateNames}. Remove the page from the templates before trying again.,This page is in use by the following templates: {templateNames}. Remove the page from the templates before trying again.
 "This page uses HTML only (Markdown is not processed). You can embed maps, charts, entity
           lists, and other components.","Bu sayfada yalnızca HTML kullanılmaktadır (Markdown işlenmemektedir). Haritalar, grafikler, varlık
 listeleri ve diğer bileşenleri sayfaya ekleyebilirsiniz."
@@ -1629,14 +1728,23 @@ Training sample,Eğitim örneği
 Translate,Çevir
 Translating,Translating
 Translation,Çeviri
+"Translation ""{language}"" is missing the translatable property ""{property}"".","Translation ""{language}"" is missing the translatable property ""{property}""."
+Translation for language '{language}' does not exist. {availableLanguages},Translation for language '{language}' does not exist. {availableLanguages}
+"Translation language ""{language}"" is not installed.","Translation language ""{language}"" is not installed."
+Translation service did not return translated_text,Translation service did not return translated_text
 Translation service is unavailable,Translation service is unavailable
+Translation service request failed,Translation service request failed
+Translation service request failed: {reason},Translation service request failed: {reason}
 Translations,Çeviriler
+"Translations are missing the installed language ""{language}"".","Translations are missing the installed language ""{language}""."
 Translations are still pending,Çeviriler hâlâ sürüyor
+"Translations cannot include ""{language}"": it is the target language of the request.","Translations cannot include ""{language}"": it is the target language of the request."
 Translations imported.,Çeviriler içe aktarıldı.
 Translations reset successfully,Çeviriler başarıyla sıfırlandı
 Translations saved,Çeviriler kaydedildi
 Tree,Ağaç
 Try a different search or clear filters.,Farklı bir arama deneyin veya filtreleri temizleyin.
+Trying to compare different properties.,Trying to compare different properties.
 Turn off inline translation,Satır içi çeviriyi devre dışı bırak
 Turn off live translate,Canlı çeviriyi kapat
 "Two categorical dimensions enable stacked bar charts (e.g. country with sex
@@ -1645,6 +1753,7 @@ göre dağılım)."
 Two-Factor Authentication,İki Faktörlü Kimlik Doğrulama
 Two-factor authentication enabled,İki faktörlü kimlik doğrulama etkinleştirildi
 Two-factor authentication failed.,İki faktörlü kimlik doğrulama başarısız oldu.
+Two-factor authentication is already enabled,Two-factor authentication is already enabled
 Two-factor authentication secret,İki faktörlü kimlik doğrulama gizli anahtarı
 Two-factor verification failed,İki faktörlü doğrulama başarısız oldu
 Two-factor verification failed. Check the code and try again.,İki adımlı doğrulama başarısız oldu. Kodu kontrol edip yeniden deneyin.
@@ -1660,6 +1769,7 @@ Uninstall,Kaldır
 Uninstall language,Dili kaldır
 Uninstalling language,Dil kaldırılıyor
 Unknown entity,Bilinmeyen varlık
+Unknown language keys: {keys},Unknown language keys: {keys}
 Unknown template,Bilinmeyen şablon
 Unlink,Bağlantıyı kaldır
 Unlock account,Hesabın kilidini aç
@@ -1709,7 +1819,9 @@ Used in {n} refs — cannot delete,{n} referansta kullanılıyor — silinemez
 Used in templates — cannot delete,Şablonlarda kullanılıyor — silinemez
 Used in templates and {n} refs — cannot delete,Şablonlarda ve {n} referansta kullanılmaktadır — silinemez
 User,Kullanıcı
+User {id} not found,User {id} not found
 User Action,Kullanıcı Eylemi
+"User group ""{id}"" not found","User group ""{id}"" not found"
 User Role,Kullanıcı Rolü
 User updated,Kullanıcı güncellendi
 Username,Kullanıcı adı
@@ -1720,6 +1832,7 @@ Username is too short,Kullanıcı adı çok kısa
 Usernames cannot have spaces,Kullanıcı adlarında boşluk bulunamaz
 Users,Kullanıcılar
 Users & Groups,Kullanıcılar ve Gruplar
+Users cannot delete themselves,Users cannot delete themselves
 Using Authenticator,Authenticator'ı Kullanma
 Using URLs,URL'lerin kullanımı
 Uwazi,Uwazi
@@ -1774,6 +1887,8 @@ With great power comes great responsibility!,Büyük güç büyük sorumluluk ge
 With your Uwazi username.,Uwazi kullanıcı adınızla.
 "words that end with these letters, such as England and Finland","istan ile biten kelimeler, Pakistan ve Afganistan gibi"
 words that start with these letters,bu harflerle başlayan kelimeler
+"words that start with these letters, such as jurisdiction and jurists","bu harflerle başlayan kelimeler, hukuk ve hukuki gibi"
+"words together and in that order, unlike without quotes","kelimeler bir arada ve bu sırayla, tırnak olmadan yazılandan farklı"
 x,x
 x less,daha az
 x more,daha az
@@ -1785,6 +1900,7 @@ You can create metadata templates in,Meta veri şablonları oluşturabilirsiniz
 "You can delete at most 10,000 entities at once.",Aynı anda en fazla 10.000 varlık silebilirsiniz.
 "You can embed advanced components like maps, charts and entity lists in your page.","Sayfanıza haritalar, grafikler ve varlık listeleri gibi gelişmiş bileşenleri ekleyebilirsiniz."
 You do not have write permission on all entities,Tüm varlıklar üzerinde yazma izniniz yok
+You have tried to create a CommonProperty with wrong properties. isCommonProperty = false,You have tried to create a CommonProperty with wrong properties. isCommonProperty = false
 You have unsaved changes. Discard them? This action cannot be undone.,Kaydedilmemiş değişiklikleriniz var. Bunlardan vazgeçmek istiyor musunuz? Bu işlem geri alınamaz.
 You have unsaved changes. Do you want to continue?,Kaydedilmemiş değişiklikleriniz var. Devam etmek istiyor musunuz?
 You should activate this feature for enhanced account security,Gelişmiş hesap güvenliği için bu özelliği etkinleştirmelisiniz
@@ -1800,8 +1916,3 @@ Zoom in,Yakınlaştır
 Zoom in library view,Kütüphane görünümünü yakınlaştır
 Zoom out,Uzaklaştır
 Zoom out library view,Kütüphane görünümünü uzaklaştır
-Always,Her zaman
-Anyone can view a published entity,Yayımlanmış bir varlığı herkes görüntüleyebilir
-"On document text, * matches the stem and leaves out common words without quotes. A quoted word still matches variants.",Belge metninde * kökle karşılaştırılır ve tırnaksız yaygın kelimeler çıkarılır. Tırnak içindeki bir kelime varyantlarıyla eşleşir.
-"words that start with these letters, such as jurisdiction and jurists","bu harflerle başlayan kelimeler, hukuk ve hukuki gibi"
-"words together and in that order, unlike without quotes","kelimeler bir arada ve bu sırayla, tırnak olmadan yazılandan farklı"

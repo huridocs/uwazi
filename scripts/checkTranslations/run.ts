@@ -7,7 +7,7 @@ import { extractUsages } from './extractUsages.js';
 import { addContextStubs, stubsForAddedKeys } from './translationContext.js';
 import { addMissingKeysToCsvs, loadEnglishTranslations } from './translations.js';
 import type { CheckTranslationsOptions, CheckTranslationsResult, Finding } from './types.js';
-import { listSourceFiles } from './walkFiles.js';
+import { listSourceFilesIn } from './walkFiles.js';
 
 const KIND_ORDER: Finding['kind'][] = [
   'unwrapped-jsx-text',
@@ -68,7 +68,7 @@ const isHelpFlag = (arg: string): boolean => arg === '--help' || arg === '-h';
 
 const parseArgs = (argv: string[]): CheckTranslationsOptions => {
   const options: CheckTranslationsOptions = {
-    dir: './app',
+    dir: './app,./packages',
     translationsDir: 'contents/ui-translations',
     contextFile: 'contents/translation-context.csv',
     fix: false,
@@ -100,7 +100,7 @@ Checks System UI copy against contents/ui-translations and prints a table
                         Leaves composed strings and option-label maps for a human.
   --strict              Fail on warnings as well as errors.
   --unused              Also report CSV keys that are never looked up or found as UI copy.
-  --dir                 Source root to scan (default: ./app)
+  --dir                 Source roots to scan, comma-separated (default: ./app,./packages)
   --translations-dir    Locale CSV directory (default: contents/ui-translations)
   --context-file        Translator brief CSV (default: contents/translation-context.csv)
 
@@ -260,7 +260,7 @@ const runCheckTranslations = async (
   const cwd = options.cwd ?? process.cwd();
   const translationsDir = path.resolve(cwd, options.translationsDir);
   const contextFile = path.resolve(cwd, options.contextFile ?? 'contents/translation-context.csv');
-  const files = await listSourceFiles(path.resolve(cwd, options.dir));
+  const files = await listSourceFilesIn(cwd, options.dir);
   const usages = await collectUsages(files);
   const translations = await loadEnglishTranslations(translationsDir);
   const findings = classifyUsages(usages, translations, { includeUnused: options.unused });

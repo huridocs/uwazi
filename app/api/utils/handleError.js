@@ -8,8 +8,6 @@ import { UnauthorizedError } from '#api/authorization.v2/errors/UnauthorizedErro
 import { OperationalError } from '#api/common.v2/errors/OperationalError.js';
 import { ValidationError } from '#api/common.v2/validation/ValidationError.js';
 import { config } from '#api/config.js';
-import { DomainError } from '#api/core/domain/error/DomainError.js';
-import { EntityNotFoundError } from '#api/core/domain/entity/errors.js';
 import { FileNotFound } from '#api/files/FileNotFound.js';
 import { S3Error } from '#api/files/S3Storage.js';
 import { legacyLogger } from '#api/log/index.js';
@@ -19,13 +17,8 @@ import { ModelNotReadyError } from '#api/services/informationextraction/errors.j
 import { SuggestionAcceptanceError } from '#api/suggestions/errors.js';
 import { ExecutionContext } from '#api/core/libs/ExecutionContext.js';
 import { createError } from '#api/utils/index.js';
-import { FileNotFound as FileNotFoundV2 } from '../core/domain/files/errors.js';
+import { ContractErrorReport } from './ContractErrorReport.js';
 import { NonRetryableJobError } from '#api/core/libs/queue/infrastructure/errors.js';
-import {
-  AccountLocked,
-  InvalidCredentials,
-  TwoFactorTokenRequired,
-} from '#api/core/domain/user/errors.js';
 
 const ajvPrettifier = error => {
   const errorMessage = [error.message];
@@ -81,6 +74,9 @@ const obfuscateCredentials = req => {
 
 // eslint-disable-next-line max-statements
 const prettifyError = (error, { req = {}, uncaught = false } = {}) => {
+  // An uncaught contract error is a crash like any other.
+  const contractError = !uncaught && ContractErrorReport.for(error);
+  if (contractError) return contractError;
   let result = error;
 
   if (error instanceof Error) {
@@ -139,26 +135,12 @@ const prettifyError = (error, { req = {}, uncaught = false } = {}) => {
     result = { code: 422, message: error.message, validations: error.errors, logLevel: 'debug' };
   }
 
-  if (error instanceof DomainError) {
-    result = { code: 400, message: error.message, logLevel: 'debug' };
-  }
-
-  if (error instanceof EntityNotFoundError) {
-    result = { code: 404, message: error.message, logLevel: 'debug' };
-  }
-
   if (error instanceof UnauthorizedError) {
     result = { code: 401, message: error.message, logLevel: 'debug' };
   }
 
-  if (error instanceof FileNotFound || error instanceof FileNotFoundV2) {
+  if (error instanceof FileNotFound) {
     result = { code: 404, message: error.message, logLevel: 'debug' };
-  }
-
-  // The frontend login form branches on this exact status to switch to the 2FA prompt
-  // (see app/react/V2/Routes/Auth/Login.tsx), matching the legacy `createError(..., 409)` behavior.
-  if (error instanceof TwoFactorTokenRequired) {
-    result = { code: 409, message: error.message, logLevel: 'debug' };
   }
 
   // A concurrent process/train run is a user-caused conflict, not a server failure.
@@ -173,17 +155,6 @@ const prettifyError = (error, { req = {}, uncaught = false } = {}) => {
   // reports over the websocket, so that generic text was all the user ever saw.
   if (error instanceof SuggestionAcceptanceError) {
     result = { code: 422, message: error.message, logLevel: 'debug' };
-  }
-
-  // Failed authentication answers 401, not the generic DomainError 400: both API clients
-  // read 401 as "not authenticated" — app/react/utils/api.js redirects to /login without a
-  // toast, and V2's auth policy (app/react/V2/api/policies.ts) redirects on it — while 400
-  // raises a notification over the login form's own inline error. Only `Login` throws these
-  // two, so the override cannot reach another use case. `TwoFactorTokenInvalid` is
-  // deliberately left on 400: `EnableTwoFactorAuth` throws it too, where the legacy status
-  // was 409 rather than 401.
-  if (error instanceof InvalidCredentials || error instanceof AccountLocked) {
-    result = { code: 401, message: error.message, logLevel: 'debug' };
   }
 
   if (error instanceof URIError) {

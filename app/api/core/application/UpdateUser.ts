@@ -34,7 +34,7 @@ class UpdateUser extends AbstractUseCase<Input, Output, Deps> {
     const { _id, password, assignedGroupIds, ...patch } = UpdateUserInputSchema.parse(input);
 
     if (_id === PUBLIC_USER_ID.toString()) {
-      throw new UpdateUserError('Cannot modify system user');
+      throw UpdateUserError.ofSystemUser();
     }
 
     const user = (await this.deps.usersDS.getAccountById(_id)).getDataOrThrow();
@@ -48,7 +48,7 @@ class UpdateUser extends AbstractUseCase<Input, Output, Deps> {
     }
 
     if (isEditingSelf && patch.role !== undefined && patch.role !== user.role) {
-      throw new UpdateUserError('Cannot change own role');
+      throw UpdateUserError.ofOwnRole();
     }
 
     const wasAdmin = user.role === UserRole.ADMIN;
