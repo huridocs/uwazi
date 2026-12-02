@@ -1,11 +1,10 @@
 Key,Component,View,Context,DoNotTranslate
-"""Costa Rica""",Search tip example,Entity view,"Monospace example query in the search tips popover, illustrating an exact phrase search."
-"""the status""~5",Search tip example,Entity view,"Monospace example query in the search tips popover, illustrating a proximity search."
+"""Costa Rica""",Search tip example,Entity view,"Quoted sample inserted into the search. The locale value includes the quotes and is the same phrase the tip text cites."
+"""the status""~5",Search tip example,Entity view,"Proximity sample inserted into the search. Each locale value is a two-word phrase in that language followed by ~5, and the tip text names those same words. Keep ~5."
 *please keep this key secret and don't share it.,Field label (warning note),Settings > Account,"Secondary warning line under the secret-key label, cautioning the user not to share the key."
 + Add data source,Button label,Settings > Dataviz > Data tab,Button below the data sources list that opens the Add Data Source modal.
 + Add filter,Button label,Settings > Data Visualizations,Adds a new empty filter row in the Filters section of the Dataviz editor.
 + click to select multiple cards.,Inline hint text,Library,Closing phrase of the multi-select keyboard hint shown under the Library grid.
-198?,Search tip example,Entity view,"Monospace example query in the search tips popover, illustrating a single-character wildcard."
 2FA Enabled,Toast notification,Settings > Account,Success toast shown after the user successfully enables two-factor authentication.
 A → Z,Dropdown option label,Entity view,Ascending sort option in the relationships panel's sort menu.
 A default template cannot be deleted.,Tooltip text,Settings > Templates,Tooltip on the disabled row-selection checkbox for a default template in the templates list table.
@@ -113,7 +112,6 @@ Analytics description,Tooltip,Settings > Collection,Tooltip on the analytics fie
 AND OR NOT,Code example,Entity view,Code-styled example of boolean search operators inside the search-tips popover.
 Any,Facet option label,Library,"Row at the bottom of a filter facet tree meaning ""match any value"" for that property."
 Any entity,Dropdown option / table cell text,Settings > Templates,"Default option meaning no entity-type restriction, shown in the relationship property's entity dropdown and as fallback text in the matching-properties table."
-any single character,Search tip description,Entity view,"Explanatory text next to the ""198?"" example in the search tips popover."
 Any type,Filter toggle button,Copy From dialog in Entity view or Library,Button in the Copy From search view's type-filter chip row that clears the same-type restriction so search results include entities of any template.
 Anyone can see this entity,Warning text,Entity view,Warning shown under General access in the Share modal when the entity's visibility is set to Published.
 Appearance,Dropdown option label,Entity view,"""Sort by appearance order"" option in the relationships panel's sort menu."
@@ -587,7 +585,7 @@ It could also very easily break the app. Only write code here if you know exactl
 it has been logged with request id #,Error toast notification message fragment,Global,"Text appended to the generic error notification with the server's request id, so the user can reference it when reporting the issue."
 Item,Card heading,Settings > Thesauri,Heading on each sub-item card inside the add-group and add-item sidepanels.
 Javascript,Tab label,Settings > Pages,Label of the tab in the Page Editor for writing the page's custom Javascript.
-juris*,Search tip example,Entity view,"Monospace example query shown in the search tips popover, illustrating a wildcard search."
+juris*,Search tip example,Entity view,"Prefix sample inserted into the search. English uses juris*. Each locale value uses a prefix that words in that language start with, and the tip text names that same prefix."
 Label,Field label,Shared (used across 6 views),"Generic ""Label"" field caption reused across the link-field editor, several V2 Settings table columns (Filters, Menu, Relationship types, Thesauri) and the Templates property editor."
 "Label date ""From""",Field label,Library / Entity view,"""From:"" label on date-range and numeric-range property fields in the entity metadata edit form."
 "Label date ""to""",Field label,Library / Entity view,"""To:"" label on the same date-range and numeric-range property fields."
@@ -660,7 +658,11 @@ match,Count unit label (singular),Entity view,"Singular unit after a match count
 Match,Checkbox label,Settings > Metadata extraction,Filter checkbox in the Stats & Filters sidepanel for processed suggestions whose value matches the current entity value.
 match verbatim,List item description,Entity view,Short description labeling the exact-phrase example as verbatim matching in the search-tips popover.
 matches,Count unit label (plural),Entity view,"Plural unit after a match count, in the document search page tab aria-label and results summary line."
-"matches jurisdiction, jurists, jurisprudence",Search tip description,Entity view,"Explanatory text next to the ""juris*"" example in the search tips popover."
+*land,Search tip example,Entity view,"Suffix sample inserted into the search. English uses *land (England, Finland). Each locale value uses a suffix that real words in that language end with, and the tip text names that same suffix."
+words that start with these letters,Search tip description,Entity view,"Short label next to stat* in the relationship search tips. The star is after the letters, so the word starts with them."
+"words that start with these letters, such as jurisdiction and jurists",Search tip description,Entity view,"Label next to juris* in the library and entity search tips. The examples are words that start with that prefix in the locale."
+"words that end with these letters, such as England and Finland",Search tip description,Entity view,"Short label next to *land in the relationship search tips. The star is before the letters, so the word ends with land."
+"On document text, * matches the stem and leaves out common words without quotes. A quoted word still matches variants.",Search tip description,Entity view,"Note under the library and entity search tips. On document text * matches the stem and leaves out common words without quotes. A quoted word still matches variants."
 Matches show the passage and the page they are on.,Blank state helper text,Entity view,"Subtext under the initial no-search state of the document search panel, explaining what results look like."
 matching,Table cell label,Settings > Metadata extraction,"Unit label after a count in the suggestions table, showing how many child suggestions match the current value."
 Matomo,Input field label,Settings > Collection,"Label for the field entering the Matomo analytics configuration, in the Analytics card."
@@ -1022,11 +1024,10 @@ Search text description,Input aria-label,Library,Accessibility label on the Libr
 Search this document,Search input placeholder/aria-label and blank-state heading,Entity view,"Placeholder and aria-label on the in-document search input, and the headline shown before any search is entered."
 Search tips,Popover heading,Entity view,Heading and aria-label of the search-tips popover explaining query syntax for the relationships search bar.
 Search Tips,Tooltip trigger label,Shared (used across 3 views),"Label on the help-icon trigger beside search inputs in the document text-search tab, the Library search bar, and the embeddable search widget used in custom Pages content."
-Search Tips: boolean,Help modal list item,Global navigation,"List item in the Search Tips modal opened from the global search box, explaining AND/OR/NOT boolean search syntax."
-Search Tips: exact term,Help modal list item,Global navigation,"List item in the Search Tips modal opened from the global search box, explaining exact-phrase search with quotes."
-Search Tips: one char wildcard,Help modal list item,Global navigation,"List item in the Search Tips modal opened from the global search box, explaining the `?` single-character wildcard syntax."
-Search Tips: proximity,Help modal list item,Global navigation,"List item in the Search Tips modal opened from the global search box, explaining the `~` proximity search syntax."
-Search Tips: wildcard,Help modal list item,Global navigation,"List item in the Search Tips modal opened from the global search box, explaining the `*` wildcard syntax."
+Search Tips: boolean words,Help modal list item,Global navigation,"List item in the Search Tips modal opened from the global search box, explaining AND/OR/NOT boolean search syntax."
+Search Tips: wildcard position,Help modal list item,Global navigation,"List item in the Search Tips modal. The star stands for the missing characters in that position. Each locale names a prefix and a suffix that words in that language actually use. On document text the star matches the stem, and common words without quotes are left out."
+Search Tips: proximity words,Help modal list item,Global navigation,"List item in the Search Tips modal opened from the global search box, explaining the ~ proximity search syntax."
+Search Tips: quoted words,Help modal list item,Global navigation,"List item in the Search Tips modal opened from the global search box. Quotes find the words together and in that order, and one quoted word on document full text still matches variants."
 Search title & metadata,Input placeholder,Library,Placeholder text in the Library toolbar's main search box.
 Searching...,Loading indicator text,Entity view,Text shown in place of results while an entity search request is in flight.
 Secondary button,Preview button label,Settings > Theme and branding,Sample secondary/outline button shown in the theme editor's live preview.
@@ -1117,11 +1118,11 @@ Source template,Dropdown option label,Entity view,"""Group by source template"" 
 Source Template,Table column header,Settings > Extract Data (Paragraph Extraction) — Extractors list,"`generateTableHeader('Source Template')` in `.../ParagraphExtraction/components/extractors/TableElements/columns.tsx:12`; `generateTableHeader` is a curried factory whose returned header component renders `<Translate>{translationKey}</Translate>` (`utils/generateTableHeader.tsx:15`) — the string is passed as a function argument, never appearing as a literal inside `<Translate>` or `t()` directly."
 Source's role in the relationship Source-Target.,Form field helper text,Settings > Paragraph Extraction,Descriptive subtext under the source relationship type dropdown in the create-extractor wizard.
 Stage,Field label,Settings > Import CSV,Label preceding the pipeline stage name in the failure details panel shown when an import fails.
-stat*,Code example,Entity view,Code-styled example of a multi-character wildcard search term in the search-tips popover.
+stat*,Code example,Entity view,"Prefix example in the relationship search tips. English uses stat*. Each locale value uses a prefix that words in that language start with."
 Statistics,Section label,Settings > Metadata extraction,Section heading in the Stats & Filters sidepanel above the model accuracy statistic.
 Stats & Filters,Button label / panel title,Settings > Metadata extraction,"Toolbar button on the suggestions table that opens the filters sidepanel, and that sidepanel's own title."
 Status,Filter section heading,Shared (used across 4 views),Title of the facet card grouping the Published/Restricted status filters in the Library sidebar.
-status AND women NOT Nicaragua,Example search query text,Entity view,Sample boolean query shown in the relationship search tips popover and as a clickable insert-example row in the document search tips popover.
+status AND women NOT Nicaragua,Example search query text,Entity view,"Boolean sample. Keep AND, OR and NOT in English. Translate only the words, and use those same words in the tip text."
 Stop filling,Button aria-label,Entity view,Accessible label on the close (X) button of the listening chip that stops voice dictation for a field.
 Storage,Card title,Settings > Dashboard,Title of the card showing total storage usage on the dashboard.
 Streets,Multi-select option label,Settings > Collection,"Option in the Map Layers multi-select, under the Map card, selecting the streets map tile style."
@@ -1178,7 +1179,7 @@ Text references limit warning,Warning banner,Entity view,"Inline warning in the 
 The request could not be processed.,Error page body text,"Generic error page (`/error/:errorCode`, e.g. `/error/400`)","`message` for the 400 entry in the `handledErrors` map (`app/react/V2/shared/errorUtils.tsx:10`); rendered via `<Translate>{currentError.message}</Translate>` in `ErrorFallback.tsx:33`, same dynamic mechanism as ""Something went wrong""."
 The source of this template is a sync.,Tooltip text,Settings > Templates,"First line of the tooltip shown when hovering the ""Synced template"" badge in the templates list table."
 The token does not validate against the secret key!,Validation error message,Settings > Account,Error text shown under the verification-code input when the entered code fails to validate.
-"the words together, in that order",Search tip description,Entity view,Explanatory text next to the phrase-search example in the search tips popover.
+"words together and in that order, unlike without quotes",Search tip description,Entity view,"Label next to the quoted example. Quotes keep the words together and in that order, and the same words without quotes differ."
 the words within 5 of each other,Search tip description,Entity view,Explanatory text next to the proximity-search example in the search tips popover.
 Theme and branding,Card heading and sidepanel title,Settings > Collection,Title of the theme summary card and of the sidepanel it opens for editing theme colors and branding assets.
 Theme colors imported,Toast notification,Settings > Theme and branding,Success toast shown after a theme instance file is successfully imported and applied.
@@ -1372,13 +1373,10 @@ Welcome to Uwazi,Heading,Library,Heading of the blank-state welcome panel shown 
 "When enabled, visitors must accept or reject non-essential cookies before they are set.
     Analytics and language preference cookies are blocked until accepted.",Tooltip,Settings > Collection,Tooltip on the cookie policy toggle describing the consent behavior it enables.
 Whitelisted templates,Multi-select field label,Settings > Collection,Label with tooltip for the multi-select choosing which templates are allowed in public forms.
-wildcard (many chars),List item description,Entity view,"Short description labeling the ""stat*"" example as a multi-character wildcard in the search-tips popover."
-wildcard (one char),List item description,Entity view,"Short description labeling the ""wom?n"" example as a single-character wildcard in the search-tips popover."
 "Will attempt to fill the container, using its entire width. In cards, cropping is likely to occur.",Tooltip text,Settings > Templates,"Tooltip on the help icon next to the ""Fill"" style radio option in the property editor panel."
 will be updated with the same value.,Warning banner text (part 2),Library,"Second half of the multi-edit warning sentence in the Library's multi-select side panel, following the warning-triangle icon."
 Will show the entire media inside the container.,Tooltip text,Settings > Templates,"Tooltip on the help icon next to the ""Fit"" style radio option in the property editor panel."
 With great power comes great responsibility!,Tooltip / warning banner heading,Shared (used across 2 views),"Bold opening line of the global JavaScript tooltip in Collection settings, and of the JS notification banner in the Pages editor."
-wom?n,Code example,Entity view,Code-styled example of a single-character wildcard search term in the search-tips popover.
 x,Count multiplier label,Entity view,Multiplier symbol shown next to a nested relationship row indicating how many matching references it represents.
 x less,Toggle link text,Library / Entity view,"""Show less"" toggle collapsing the expanded options list in a multiselect metadata/filter field."
 x more,Link/button label,Shared (used across 3 views),"Count-suffixed ""more"" label reused for the Library entity-list ""load more"" link, the Relationships panel's ""load more hubs"" button, and the multiselect field's ""show more options"" toggle."

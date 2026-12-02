@@ -2,10 +2,10 @@ Key,Spanish
 """Costa Rica""","""Costa Rica"""
 """the status""~5","""el estado""~5"
 *please keep this key secret and don't share it.,"*Por favor, mantén esta clave en secreto y no la compartas."
+*land,*landia
 + Add data source,+ Añadir fuente de datos
 + Add filter,+ Añadir filtro
 + click to select multiple cards.,+ para seleccionar múltiples tarjetas
-198?,198?
 2FA,Autenticación de dos factores (2FA)
 2FA Enabled,Autenticación de dos factores activada
 A → Z,A → Z
@@ -126,7 +126,6 @@ Analytics description,"Si quieres dar seguimiento a las analíticas relacionadas
 AND OR NOT,AND OR NOT
 Any,Cualquiera
 Any entity,Cualquier entidad
-any single character,cualquier carácter individual
 Any type,Cualquier tipo
 Anyone can see this entity,Cualquiera puede ver esta entidad
 Appearance,Aparición
@@ -846,7 +845,6 @@ Match,Coincidencia
 match,coincidencia
 match verbatim,coincidir al pie de la letra
 matches,condicencisas
-"matches jurisdiction, jurists, jurisprudence","coincide con: jurisdicción, juristas, jurisprudencia"
 Matches show the passage and the page they are on.,Las coincidencias muestran el fragmento y la página en la que se encuentran.
 Matching,Coincidencia
 matching,coincidencia
@@ -1307,11 +1305,10 @@ Search text description,Escribe algo en la barra de búsqueda para obtener resul
 Search this document,Buscar en este documento
 Search Tips,Consejos de búsqueda
 Search tips,Consejos para la búsqueda
-Search Tips: boolean,"AND, OR y NOT para búsquedas lógicas. Por ejemplo. ""estado AND mujer NOT Nicaragua"" coincidirá con cualquier cosa que contenga tanto las palabras estado como mujer, y que no contenga la palabra Nicaragua."
-Search Tips: exact term,"Coincidencia exacta del término encerrando su cadena de búsqueda entre comillas. Por ejemplo. ""Costa Rica"" arrojará resultados diferentes a los de Costa Rica sin comillas."
-Search Tips: one char wildcard,"? para un carácter comodín. Es decir: ""198?"" coincidirá con 1980 a 1989 y también con 198a, 198b, etc."
-Search Tips: proximity,"~ para búsquedas de proximidad. Es decir: ""el estado""~5 encontrará cualquier cosa que tenga ""el"" y ""estado"" dentro de una distancia de 5 palabras, como ""el estado procesal"", ""el estado legal específico""."
-Search Tips: wildcard,"Utilice un * para la búsqueda con comodines. Es decir: ""juris*"" coincidirá con palabras como jurisdicción, jurisdiccional, juristas, jurisprudencia, etc."
+Search Tips: boolean words,"AND, OR y NOT para búsquedas lógicas. p. ej. ""estado AND mujer NOT Nicaragua"" coincide con lo que contiene estado y mujer, y no contiene Nicaragua."
+Search Tips: proximity words,"~ para búsquedas de proximidad. p. ej. ""el estado""~5 encuentra ""el"" y ""estado"" a una distancia de 5 palabras, como ""el estado procesal"" y ""el estado legal específico""."
+Search Tips: quoted words,"Las comillas encuentran las palabras juntas y en ese orden. p. ej. ""Costa Rica"" da resultados distintos de Costa Rica sin comillas. Una palabra entre comillas en el texto del documento sigue encontrando variantes."
+Search Tips: wildcard position,"Use * para los caracteres que faltan en esa posición. p. ej. juris* coincide con palabras como jurisdicción, jurisdiccional, juristas y jurisprudencia, y *landia con palabras que terminan en landia, como Finlandia e Islandia. En el texto del documento, * se compara con la raíz y se omiten las palabras comunes sin comillas."
 Search title & metadata,Buscar en el título y los metadatos
 Search to see where terms match,Busca para ver dónde coinciden los términos
 Searching...,Buscando...
@@ -1443,7 +1440,7 @@ Source template,Plantilla de origen
 Source Template,Plantilla de origen
 Source's role in the relationship Source-Target.,"El papel de la fuente en la relación ""fuente-destino""."
 Stage,Etapa
-stat*,stat*
+stat*,juris*
 State,Estado
 Statistics,Estadísticas
 Stats & Filters,Estadísticas y filtros
@@ -1517,7 +1514,6 @@ The request could not be processed.,La petición no pudo ser procesada.
 The source of this template is a sync.,El origen de esta plantilla es una sincronización.
 The token does not validate against the secret key,El token no se valida con la clave secreta
 The token does not validate against the secret key!,¡El token no es válido en base a la clave secreta!
-"the words together, in that order","las palabras juntas, en ese orden"
 the words within 5 of each other,las palabras que estén separadas por 5 o menos
 Theme and branding,Tema e imagen de marca
 Theme colors,Colores del tema
@@ -1765,15 +1761,14 @@ Welcome to Uwazi,Bienvenido a Uwazi
     Las cookies de análisis y de preferencias de idioma quedan bloqueadas hasta que se acepten."
 Whitelisted templates,Plantillas incluidas en la lista blanca
 wildcard,comodín
-wildcard (many chars),comodín (muchos caracteres)
-wildcard (one char),comodín (un carácter)
 "Will attempt to fill the container, using its entire width. In cards, cropping is likely to occur.","Intentará ocupar todo el ancho del contenedor. En las tarjetas, es probable que se recorten."
 will be updated with the same value.,se actualizará con el mismo valor
 Will show the entire media inside the container.,Mostrará todo el contenido multimedia que hay dentro del contenedor.
 with,con
 With great power comes great responsibility!,"¡Con un gran poder, viene una gran responsabilidad!"
 With your Uwazi username.,Con tu nombre de usuario de Uwazi.
-wom?n,muj?r
+"words that end with these letters, such as England and Finland","palabras que terminan en landia, como Finlandia e Islandia"
+words that start with these letters,palabras que empiezan por estas letras
 x,x
 x less,menos
 x more,más
@@ -1802,3 +1797,6 @@ Zoom out,Reducir zoom
 Zoom out library view,Reducir zoom en la colección
 Always,Siempre
 Anyone can view a published entity,Cualquiera puede ver una entidad publicada
+"On document text, * matches the stem and leaves out common words without quotes. A quoted word still matches variants.","En el texto del documento, * se compara con la raíz y omite las palabras comunes sin comillas. Una palabra entre comillas sigue encontrando variantes."
+"words that start with these letters, such as jurisdiction and jurists","palabras que empiezan por estas letras, como jurisdicción y juristas"
+"words together and in that order, unlike without quotes","palabras juntas y en ese orden, distinto de sin comillas"

@@ -2,10 +2,10 @@ Key,English
 """Costa Rica""","""Costa Rica"""
 """the status""~5","""the status""~5"
 *please keep this key secret and don't share it.,*please keep this key secret and don't share it.
+*land,*land
 + Add data source,+ Add data source
 + Add filter,+ Add filter
 + click to select multiple cards.,+ click to select multiple cards.
-198?,198?
 2FA,2FA
 2FA Enabled,2FA Enabled
 A → Z,A → Z
@@ -126,7 +126,6 @@ Analytics description,"If you want to track analytics related to your collection
 AND OR NOT,AND OR NOT
 Any,Any
 Any entity,Any entity
-any single character,any single character
 Any type,Any type
 Anyone can see this entity,Anyone can see this entity
 Appearance,Appearance
@@ -848,7 +847,6 @@ Match,Match
 match,match
 match verbatim,match verbatim
 matches,matches
-"matches jurisdiction, jurists, jurisprudence","matches jurisdiction, jurists, jurisprudence"
 Matches show the passage and the page they are on.,Matches show the passage and the page they are on.
 Matching,Matching
 matching,matching
@@ -1311,11 +1309,10 @@ Search text description,Type something in the search box to get some results.
 Search this document,Search this document
 Search Tips,Search Tips
 Search tips,Search tips
-Search Tips: boolean,"AND, OR and NOT for boolean searches. Ie. ""status AND women NOT Nicaragua"" will match anything containing both the words status and women, and necessarily not containing the word Nicaragua."
-Search Tips: exact term,"Exact term match by enclosing your search string with quotes. Ie. ""Costa Rica"" will toss different results compared to Costa Rica without quotes."
-Search Tips: one char wildcard,"? for one character wildcard. Ie: ""198?"" will match 1980 to 1989 and also 198a, 198b, etc."
-Search Tips: proximity,"~ for proximity searches. Ie: ""the status""~5 will find anything having ""the"" and""status"" within a distance of 5 words, such as ""the procedural status"", ""the specific legal status""."
-Search Tips: wildcard,"Use an * for wildcard search. Ie: ""juris*"" will match words  such as jurisdiction, jurisdictional, jurists, jurisprudence, etc."
+Search Tips: boolean words,"AND, OR and NOT for boolean searches. e.g. ""status AND women NOT Nicaragua"" matches anything containing both status and women, and not containing Nicaragua."
+Search Tips: proximity words,"~ for proximity searches. e.g. ""the status""~5 finds ""the"" and ""status"" within 5 words, such as ""the procedural status"" and ""the specific legal status""."
+Search Tips: quoted words,"Quotes find the words together and in that order. e.g. ""Costa Rica"" gives different results from Costa Rica without quotes. One quoted word on document text still matches variants."
+Search Tips: wildcard position,"Use * for the missing characters in that position. e.g. juris* matches words such as jurisdiction, jurisdictional, jurists and jurisprudence, and *land matches words that end with land, such as England and Finland. On document text, * matches the stem, and common words without quotes are left out."
 Search title & metadata,Search title & metadata
 Search to see where terms match,Search to see where terms match
 Searching...,Searching...
@@ -1523,7 +1520,6 @@ The request could not be processed.,The request could not be processed.
 The source of this template is a sync.,The source of this template is a sync.
 The token does not validate against the secret key,The token does not validate against the secret key
 The token does not validate against the secret key!,The token does not validate against the secret key!
-"the words together, in that order","the words together, in that order"
 the words within 5 of each other,the words within 5 of each other
 Theme and branding,Theme and branding
 Theme colors,Theme colors
@@ -1771,15 +1767,14 @@ Welcome to Uwazi,Welcome to Uwazi
     Analytics and language preference cookies are blocked until accepted."
 Whitelisted templates,Whitelisted templates
 wildcard,wildcard
-wildcard (many chars),wildcard (many chars)
-wildcard (one char),wildcard (one char)
 "Will attempt to fill the container, using its entire width. In cards, cropping is likely to occur.","Will attempt to fill the container, using its entire width. In cards, cropping is likely to occur."
 will be updated with the same value.,will be updated with the same value.
 Will show the entire media inside the container.,Will show the entire media inside the container.
 with,with
 With great power comes great responsibility!,With great power comes great responsibility!
 With your Uwazi username.,With your Uwazi username.
-wom?n,wom?n
+"words that end with these letters, such as England and Finland","words that end with these letters, such as England and Finland"
+words that start with these letters,words that start with these letters
 x,x
 x less,less
 x more,more
@@ -1808,3 +1803,6 @@ Zoom out,Zoom out
 Zoom out library view,Zoom out library view
 Always,Always
 Anyone can view a published entity,Anyone can view a published entity
+"On document text, * matches the stem and leaves out common words without quotes. A quoted word still matches variants.","On document text, * matches the stem and leaves out common words without quotes. A quoted word still matches variants."
+"words that start with these letters, such as jurisdiction and jurists","words that start with these letters, such as jurisdiction and jurists"
+"words together and in that order, unlike without quotes","words together and in that order, unlike without quotes"

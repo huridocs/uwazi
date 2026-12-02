@@ -1,11 +1,11 @@
 Key,Russian
 """Costa Rica""","""Коста-Рика"""
-"""the status""~5","""статус""~5"
+"""the status""~5","""правовой статус""~5"
 *please keep this key secret and don't share it.,"*Пожалуйста, держите этот ключ в секрете и никому его не сообщайте."
+*land,*ландия
 + Add data source,+ Добавить источник данных
 + Add filter,+ Добавить фильтр
 + click to select multiple cards.,"+ Нажмите, чтобы выбрать несколько карточек."
-198?,198?
 2FA,2FA
 2FA Enabled,Включена двухфакторная аутентификация
 A → Z,А → Я
@@ -126,7 +126,6 @@ Analytics description,"Если вы хотите отслеживать ана�
 AND OR NOT,AND OR NOT
 Any,Любой
 Any entity,Любой объект
-any single character,любой отдельный символ
 Any type,Любой тип
 Anyone can see this entity,Этот объект виден всем
 Appearance,Порядок появления
@@ -848,7 +847,6 @@ Match,Совпадение
 match,совпадение
 match verbatim,дословно совпадать
 matches,совпадения
-"matches jurisdiction, jurists, jurisprudence","соответствует понятиям ""юрисдикция"", ""юристы"", ""юриспруденция"""
 Matches show the passage and the page they are on.,"В результатах поиска указаны фрагмент текста и номер страницы, на которой он находится."
 Matching,Сопоставление
 matching,соответствующий
@@ -1307,11 +1305,10 @@ Search text description,"Введите что-нибудь в поле поис
 Search this document,Поиск в этом документе
 Search Tips,Поиск советов
 Search tips,Советы по поиску
-Search Tips: boolean,"AND, OR и NOT для логического поиска. Например, запрос ""статус AND женщины NOT Никарагуа"" найдёт всё, что содержит слова ""статус"" и ""женщины"", но не содержит слово ""Никарагуа""."
-Search Tips: exact term,"Точное совпадение термина — заключите поисковый запрос в кавычки. Например, ""Коста-Рика"" даст другие результаты по сравнению с Коста-Рика без кавычек."
-Search Tips: one char wildcard,"? — подстановочный знак для одного символа. Например, ""198?"" найдёт значения от 1980 до 1989, а также 198a, 198b и т. д."
-Search Tips: proximity,"~ для поиска по близости слов. Например, ""статус""~5 найдёт документы, где слово ""статус"" встречается рядом с другими словами запроса на расстоянии не более 5 слов, например ""текущий правовой статус"", ""процессуальный статус дела""."
-Search Tips: wildcard,"Используйте * для поиска с подстановочным знаком. Например, ""юрис*"" найдёт слова ""юрисдикция"", ""юрисдикционный"", ""юристы"", ""юриспруденция"" и другие."
+Search Tips: boolean words,"AND, OR и NOT для логического поиска. Напр. ""статус AND женщины NOT Никарагуа"" находит всё, что содержит статус и женщины и не содержит Никарагуа."
+Search Tips: proximity words,"~ для поиска по близости. Напр. ""правовой статус""~5 находит ""правовой"" и ""статус"" в пределах 5 слов, например ""процессуальный правовой статус"" и ""конкретный правовой статус""."
+Search Tips: quoted words,"Кавычки находят слова вместе и в этом порядке. Напр. ""Коста-Рика"" даёт иные результаты, чем Коста-Рика без кавычек. Одно слово в кавычках в тексте документа находит варианты."
+Search Tips: wildcard position,"Используйте * вместо недостающих букв. Напр. юрис* находит слова вроде юрисдикция и юрисдикционный, а *ландия — слова на ландия, например Финляндия и Ирландия. В тексте документа * сравнивается с основой, и обычные слова без кавычек отбрасываются."
 Search title & metadata,Поиск по названию и метаданным
 Search to see where terms match,"Выполните поиск, чтобы увидеть, где совпадают термины"
 Searching...,Поиск...
@@ -1518,7 +1515,6 @@ The request could not be processed.,Запрос не удалось обраб�
 The source of this template is a sync.,Источником этого шаблона является синхронизация.
 The token does not validate against the secret key,Токен не проходит проверку по секретному ключу
 The token does not validate against the secret key!,Токен не подтверждается по секретному ключу!
-"the words together, in that order","эти слова вместе, именно в таком порядке"
 the words within 5 of each other,"слова, расположенные на расстоянии не более 5 друг от друга"
 Theme and branding,Тема и брендинг
 Theme colors,Цвета темы
@@ -1766,15 +1762,14 @@ Welcome to Uwazi,Добро пожаловать в Uwazi
     Файлы cookie, используемые для аналитики и определения языковых настроек, блокируются до тех пор, пока их не примут."
 Whitelisted templates,Шаблоны из белого списка
 wildcard,подстановочный знак
-wildcard (many chars),подстановочный знак (несколько символов)
-wildcard (one char),подстановочный знак (один символ)
 "Will attempt to fill the container, using its entire width. In cards, cropping is likely to occur.","Будет предпринята попытка заполнить контейнер, используя всю его ширину. В случае с карточками, скорее всего, произойдёт обрезка."
 will be updated with the same value.,будет обновляться с тем же значением
 Will show the entire media inside the container.,Полностью отобразит медиафайл внутри контейнера.
 with,с
 With great power comes great responsibility!,С большой силой приходит большая ответственность!
 With your Uwazi username.,С именем пользователя Uwazi.
-wom?n,кошк?
+"words that end with these letters, such as England and Finland","слова, которые заканчиваются на ландия, например Финляндия и Ирландия"
+words that start with these letters,"слова, которые начинаются с этих букв"
 x,x
 x less,меньше
 x more,больше
@@ -1803,3 +1798,6 @@ Zoom out,Уменьшить масштаб
 Zoom out library view,Уменьшить масштаб просмотра библиотеки
 Always,Всегда
 Anyone can view a published entity,Опубликованную запись может видеть кто угодно
+"On document text, * matches the stem and leaves out common words without quotes. A quoted word still matches variants.",В тексте документа * сравнивается с основой и отбрасывает обычные слова без кавычек. Слово в кавычках находит варианты.
+"words that start with these letters, such as jurisdiction and jurists","слова, которые начинаются с этих букв, например юрисдикция и юрисдикционный"
+"words together and in that order, unlike without quotes","слова вместе и в этом порядке, иначе чем без кавычек"
