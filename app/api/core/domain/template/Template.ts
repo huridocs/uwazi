@@ -201,13 +201,11 @@ class Template {
 
   setAsDefault(currentDefault?: Template) {
     if (currentDefault && !currentDefault.isDefault) {
-      throw new DefaultTemplateConflictError(
-        `The provided template (ID: ${currentDefault.id}) is not the current default.`
-      );
+      throw DefaultTemplateConflictError.notTheDefault(currentDefault.id);
     }
 
     if (this.isDefault) {
-      throw new DefaultTemplateConflictError(`Template (ID: ${this.id}) is already the default.`);
+      throw DefaultTemplateConflictError.alreadyTheDefault(this.id);
     }
 
     if (currentDefault) {
