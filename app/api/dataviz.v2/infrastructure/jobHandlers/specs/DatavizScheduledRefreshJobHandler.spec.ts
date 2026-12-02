@@ -1,3 +1,4 @@
+import { ApplicationError } from '#errors';
 import { NonRetryableJobError } from '#api/core/libs/queue/infrastructure/errors.js';
 import {
   DatavizInvalidQueryError,
@@ -83,7 +84,11 @@ describe('DatavizScheduledRefreshJobHandler', () => {
 
     const handler = createJobHandler(job);
 
-    await expect((handler as any).handle(null, testParams)).rejects.toThrow(timeout);
+    const error = await (handler as any).handle(null, testParams).catch((e: Error) => e);
+
+    expect(error.message).toBe(timeout.message);
+    expect(error.cause).toBe(timeout);
+    expect(error).not.toBeInstanceOf(ApplicationError);
     expect(rescheduleDatavizRefresh).toHaveBeenCalled();
   });
 });

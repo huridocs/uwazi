@@ -1,3 +1,4 @@
+import { ExternalServiceError } from '#errors';
 import { FilesDataSource } from '#api/core/application/contracts/FilesDataSource.js';
 import { FileStorage } from '#api/core/application/contracts/FileStorage.js';
 import { FileContents } from '#api/core/domain/files/FileContents.js';
@@ -8,10 +9,7 @@ import {
   imageThumbnailLocation,
   imageThumbnailSkipLocation,
 } from '../domain/imageThumbnail.js';
-import {
-  ImageThumbnailRejected,
-  ImageThumbnailUnavailable,
-} from '../domain/imageThumbnailErrors.js';
+import { ImageThumbnailRejected } from '../domain/imageThumbnailErrors.js';
 
 type Input = {
   filename: string;
@@ -29,7 +27,7 @@ const skipMarker = () =>
   });
 
 const rejectionFor = (failure: Error): ImageThumbnailRejected | undefined => {
-  if (failure instanceof ImageThumbnailUnavailable) {
+  if (failure instanceof ExternalServiceError) {
     return undefined;
   }
   if (failure instanceof ImageThumbnailRejected) {
