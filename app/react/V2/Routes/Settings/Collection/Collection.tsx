@@ -15,7 +15,7 @@ import { mergeClientSettings } from '#V2/atoms/mergeClientSettings.js';
 import { settingsAtom } from '#V2/atoms/settingsAtom.js';
 import { SettingsContent } from '#V2/Components/Layouts/SettingsContent.js';
 import { Translate, t } from '#app/I18N/index.js';
-import { previewThemeCustomization } from '#app/utils/v2Preview.js';
+import { clientVersionCookie, previewThemeCustomization } from '#app/utils/v2Preview.js';
 import { isClient } from '#app/utils/index.js';
 import { getStore } from '#shared/atomStore/index.js';
 import { ClientSettings, Template } from '#app/apiResponseTypes.js';
@@ -28,22 +28,28 @@ import { FileType } from '#shared/types/fileType.js';
 import { useRequestStatus } from '#V2/atoms/requestStatusAtom.js';
 import { faviconImageSizeRule } from './Theming/brandImageUploadRules.js';
 
-type SettingsWithThemeFlag = ClientSettings & { themeCustomization?: boolean };
+type SettingsWithVersionFlag = ClientSettings & {
+  themeCustomization?: boolean;
+  frontendv1?: boolean;
+};
 
 const collectionLoader =
   (headers?: IncomingHttpHeaders): LoaderFunction =>
   async ({ request }) => {
     const [raw] = await SettingsAPI.get(headers);
-    const { themeCustomization: themeCustomizationFlag, ...settings } =
-      raw as SettingsWithThemeFlag;
+    const {
+      themeCustomization: _themeFlag,
+      frontendv1: frontendV1Flag,
+      ...settings
+    } = (raw ?? {}) as SettingsWithVersionFlag;
     const headerCookie = typeof headers?.cookie === 'string' ? headers.cookie : undefined;
     const cookieHeader = headerCookie ?? request.headers.get('cookie') ?? undefined;
     const hydratedPreview =
-      isClient &&
-      !cookieHeader &&
-      !themeCustomizationFlag &&
-      Boolean(getStore().get(settingsAtom).themeCustomization)
-        ? 'uwazi_v2_preview=1'
+      isClient && !cookieHeader
+        ? clientVersionCookie(
+            Boolean(frontendV1Flag),
+            getStore().get(settingsAtom).themeCustomization
+          )
         : undefined;
     const [[templates, templatesError], customFilesRaw] = await Promise.all([
       TemplatesAPI.getAll(headers),
@@ -54,7 +60,7 @@ const collectionLoader =
     return {
       settings,
       templates,
-      themeCustomization: previewThemeCustomization(themeCustomizationFlag, {
+      themeCustomization: previewThemeCustomization(Boolean(frontendV1Flag), {
         search: new URL(request.url).search,
         cookieHeader: cookieHeader ?? hydratedPreview,
       }),
@@ -154,7 +160,11 @@ const Collection = () => {
     } = data;
     const payload = themeCustomization ? { ...withoutTheme } : { ...data };
     payload.private = !payload.private;
-    const { themeCustomization: _, ...rest } = payload as SettingsWithThemeFlag;
+    const {
+      themeCustomization: _,
+      frontendv1: _frontendV1,
+      ...rest
+    } = payload as SettingsWithVersionFlag;
     const [response, error] = await SettingsAPI.save(rest);
     if (error) {
       notify(
