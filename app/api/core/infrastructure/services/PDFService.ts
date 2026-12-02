@@ -1,6 +1,6 @@
+import { ApplicationError } from '#errors';
 // eslint-disable-next-line no-restricted-imports
 import { PDFService } from '#api/core/application/contracts/PDFService.js';
-import { DomainError } from '#api/core/domain/error/DomainError.js';
 import { Result } from '#api/core/libs/Result.js';
 import { ShellExecutor } from '#api/core/libs/shell/ShellExecutor.js';
 import { FileContents } from '#api/core/domain/files/FileContents.js';
@@ -13,9 +13,14 @@ import { LanguageUtils } from '#shared/language/index.js';
 import { inspect } from 'util';
 import { FileContentsIO } from '../files/FileContentIO.js';
 
-class FileIsNotAPDF extends DomainError {
+class FileIsNotAPDF extends ApplicationError<{ filePath: string }> {
   constructor(file: DiskFile, cause?: Error) {
-    super(`File is not a pdf ${file.path}`, 'file.not_pdf', cause);
+    super({
+      code: 'file.not_pdf',
+      template: 'File is not a pdf {filePath}',
+      params: { filePath: file.path },
+      cause,
+    });
   }
 }
 

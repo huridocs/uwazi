@@ -8,8 +8,11 @@ import { LoggerFactory } from '../../factories/LoggerFactory.js';
 import { FileStorageFactory } from '../../files/FileStorageFactory.js';
 import { DeleteFileFromStorageJobHandler } from '../../jobs/DeleteFileFromStorageJobHandler.js';
 import { DispatcherFactory } from '#api/core/infrastructure/factories/DispatcherFactory.js';
+import { FileNotFound } from '#api/core/domain/files/errors.js';
+import { MapErrors } from '../decorators/MapErrors.js';
 
 class FileDeleteController extends AbstractController {
+  @MapErrors([[FileNotFound, 404]])
   protected async handle(): Promise<void> {
     const logger = LoggerFactory.default();
     try {

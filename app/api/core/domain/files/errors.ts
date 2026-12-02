@@ -1,40 +1,71 @@
 /* eslint-disable max-classes-per-file */
-import { DomainError } from '#api/core/domain/error/DomainError.js';
+import { ApplicationError } from '#errors';
+import type { Params } from '#errors';
 import { PDFDocument } from './PDFDocument.js';
 
-export class ProcessingFileNotFound extends DomainError {
+export class ProcessingFileNotFound extends ApplicationError<{ fileId: string }> {
   constructor(fileId: string) {
-    super(`The File with Id "${fileId}" was not found.`, 'file.processing_file_not_found');
+    super({
+      code: 'file.processing_file_not_found',
+      template: 'The File with Id "{fileId}" was not found.',
+      params: { fileId },
+    });
   }
 }
 
-export class ProcessingFileFailed extends DomainError {
+export class ProcessingFileFailed extends ApplicationError<{ fileId: string }> {
   readonly file: PDFDocument;
 
   constructor(file: PDFDocument, cause: Error) {
-    super(`Failed PostProcess for file with Id "${file.id}"`, 'file.post_process_failed', cause);
+    super({
+      code: 'file.post_process_failed',
+      template: 'Failed PostProcess for file with Id "{fileId}"',
+      params: { fileId: file.id },
+      cause,
+    });
     this.file = file;
   }
 }
 
-export class FileContentError extends DomainError {
-  constructor(message: string, cause?: Error) {
-    super(message, 'file.contents.error', cause);
+export class FileNotFound extends ApplicationError<Params> {
+  constructor({ template, params = {} }: { template: string; params?: Params }) {
+    super({ code: 'file.not_found', template, params });
+  }
+
+  static withId(id: string) {
+    return new FileNotFound({ template: 'file with id: {id} not found', params: { id } });
+  }
+
+  static named(filename: string) {
+    return new FileNotFound({ template: 'file: {filename} not found', params: { filename } });
+  }
+
+  static withoutToc() {
+    return new FileNotFound({ template: 'no document without toc found' });
+  }
+
+  static withSegmentation() {
+    return new FileNotFound({ template: 'file not found' });
+  }
+
+  static inStorage(filename: string) {
+    return new FileNotFound({
+      template: 'The content of the file "{filename}" is not in storage',
+      params: { filename },
+    });
   }
 }
 
-export class FileNotFound extends DomainError {
-  constructor(message: string, cause?: Error) {
-    super(message, 'file.not_found', cause);
-  }
-}
-
-export class CannotTransformFileToAttachment extends DomainError {
+export class CannotTransformFileToAttachment extends ApplicationError<{
+  id: string;
+  type: string;
+}> {
   constructor(id: string, type: string, cause?: Error) {
-    super(
-      `Cannot transform File ${id}: type is '${type}', expected 'document'`,
-      'file.cannot_transform_to_attachment',
-      cause
-    );
+    super({
+      code: 'file.cannot_transform_to_attachment',
+      template: "Cannot transform File {id}: type is '{type}', expected 'document'",
+      params: { id, type },
+      cause,
+    });
   }
 }
