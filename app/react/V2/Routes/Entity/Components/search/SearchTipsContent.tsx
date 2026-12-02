@@ -2,35 +2,37 @@ import React from 'react';
 import { LightBulbIcon } from '@heroicons/react/24/outline';
 import { Translate, t } from '#app/I18N/index.js';
 
-// Entity Searchtab tips UI — Library keeps App/SearchTipsContent (intentional split).
-
 type Tip = {
   example: () => string;
-  prose: React.ReactElement;
+  prose: () => React.ReactNode;
   wide?: boolean;
 };
 
 const TIPS: Tip[] = [
   {
     example: () => t('System', 'juris*', 'juris*', false),
-    prose: <Translate>matches jurisdiction, jurists, jurisprudence</Translate>,
+    prose: () => (
+      <Translate>words that start with these letters, such as jurisdiction and jurists</Translate>
+    ),
   },
   {
-    example: () => t('System', '198?', '198?', false),
-    prose: <Translate>any single character</Translate>,
+    example: () => t('System', '*land', '*land', false),
+    prose: () => (
+      <Translate>words that end with these letters, such as England and Finland</Translate>
+    ),
   },
   {
     example: () => t('System', '"Costa Rica"', '"Costa Rica"', false),
-    prose: <Translate>the words together, in that order</Translate>,
+    prose: () => <Translate>words together and in that order, unlike without quotes</Translate>,
   },
   {
     example: () => t('System', '"the status"~5', '"the status"~5', false),
-    prose: <Translate>the words within 5 of each other</Translate>,
+    prose: () => <Translate>the words within 5 of each other</Translate>,
   },
   {
     example: () =>
       t('System', 'status AND women NOT Nicaragua', 'status AND women NOT Nicaragua', false),
-    prose: <Translate>combine or exclude terms</Translate>,
+    prose: () => <Translate>combine or exclude terms</Translate>,
     wide: true,
   },
 ];
@@ -68,15 +70,23 @@ const SearchTipsContent = ({ onInsert }: SearchTipsContentProps) => (
                   : 'grid grid-cols-[7rem_1fr] items-baseline gap-x-3'
               }`}
             >
-              <span dir="ltr" className={EXAMPLE_CLASS}>
+              <span className={EXAMPLE_CLASS}>
                 {example}
               </span>
-              <span className={PROSE_CLASS}>{tip.prose}</span>
+              <span className={PROSE_CLASS}>{tip.prose()}</span>
             </button>
           </li>
         );
       })}
     </ul>
+    <p className="px-2 pt-2 text-nano leading-snug text-ink-tertiary">
+      {t(
+        'System',
+        'On document text, * matches the stem and leaves out common words without quotes. A quoted word still matches variants.',
+        'On document text, * matches the stem and leaves out common words without quotes. A quoted word still matches variants.',
+        false
+      )}
+    </p>
   </>
 );
 

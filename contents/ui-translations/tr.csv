@@ -1,11 +1,11 @@
 Key,Turkish
 """Costa Rica""","""Kosta Rika"""
-"""the status""~5","""durum""~5"
+"""the status""~5","""hukuki durum""~5"
 *please keep this key secret and don't share it.,*Lütfen bu anahtarı gizli tutun ve kimseyle paylaşmayın.
+*land,*istan
 + Add data source,+ Veri kaynağı ekle
 + Add filter,+ Filtre ekle
 + click to select multiple cards.,+ Birden fazla kartı seçmek için tıklayın.
-198?,198?
 2FA,2FA
 2FA Enabled,2FA Etkin
 A → Z,A → Z
@@ -126,7 +126,6 @@ Analytics description,"Koleksiyon ziyaretlerinizle ilgili analiz verilerini taki
 AND OR NOT,AND OR NOT
 Any,Herhangi bir
 Any entity,Herhangi bir varlık
-any single character,herhangi bir tek karakter
 Any type,Herhangi bir tür
 Anyone can see this entity,Bu varlığı herkes görebilir
 Appearance,Görünüş
@@ -847,7 +846,6 @@ Match,Eşleşme
 match,eşleşme
 match verbatim,kelimesi kelimesine eşleştir
 matches,eşleşmeler
-"matches jurisdiction, jurists, jurisprudence","hukuki yetki, hukukçu, hukuk bilimiyle eşleşir"
 Matches show the passage and the page they are on.,"Eşleşmeler, ilgili pasajı ve bulundukları sayfayı gösterir."
 Matching,Eşleştirme
 matching,eşleşen
@@ -1310,11 +1308,10 @@ Search text description,Sonuç almak için arama kutusuna bir şey yazın.
 Search this document,Bu belgede arama yap
 Search Tips,Arama İpuçları
 Search tips,Arama ipuçları
-Search Tips: boolean,"Boole araması için AND, OR ve NOT kullanın. Örneğin: ""status AND women NOT Nicaragua"" sorgusu, hem status hem de women kelimelerini içeren ve Nicaragua kelimesini kesinlikle içermeyen her şeyle eşleşir."
-Search Tips: exact term,"Arama dizenizi tırnak içine alarak tam terim eşleşmesi yapabilirsiniz. Örneğin: ""Kosta Rika"" araması, tırnaksız Kosta Rika aramasına kıyasla farklı sonuçlar verir."
-Search Tips: one char wildcard,"Tek karakterlik joker karakter için ? kullanın. Örneğin: ""198?"" araması 1980'den 1989'a kadar olan yılların yanı sıra 198a, 198b gibi sonuçlarla da eşleşir."
-Search Tips: proximity,"Yakınlık araması için ~ kullanın. Örneğin: ""durum""~5 araması, ""usul durumu"" veya ""belirli hukuki durum"" gibi, ""durum"" kelimesinin en fazla 5 kelime mesafesinde geçtiği her şeyi bulur."
-Search Tips: wildcard,"Joker karakter araması için * kullanın. Örneğin: ""hukuk*"" araması; hukuki, hukukçu, hukuk bilimi gibi kelimelerle eşleşir."
+Search Tips: boolean words,"AND, OR ve NOT kelimeleri birleştirir veya çıkarır. Örn. ""durum AND kadınlar NOT Nikaragua"" hem durum hem kadınlar içeren ve Nikaragua içermeyen sonuçlarla eşleşir."
+Search Tips: proximity words,"~ yakın kelimeler içindir. Örn. ""hukuki durum""~5, ""hukuki"" ile ""durum""u 5 kelime içinde bulur, ""usule ilişkin hukuki durum"" ve ""belirli bir hukuki durum"" gibi."
+Search Tips: quoted words,"Tırnak işaretleri kelimeleri bir arada ve bu sırayla bulur. Örn. ""Kosta Rika"", tırnaksız Kosta Rika ile farklı sonuç verir. Belge metninde tırnak içindeki bir kelime varyantlarıyla eşleşir."
+Search Tips: wildcard position,"* eksik karakterlerin yerini tutar. Örn. hukuk* hukuk, hukuki ve hukukçu gibi kelimeleri, *istan ise istan ile biten kelimeleri bulur, Pakistan ve Afganistan gibi. Belge metninde * kökle karşılaştırılır ve tırnaksız yaygın kelimeler çıkarılır."
 Search title & metadata,Başlık ve meta verileri ara
 Search to see where terms match,Terimlerin nerede eşleştiğini görmek için arayın
 Searching...,Aranıyor...
@@ -1446,12 +1443,12 @@ Source template,Kaynak şablonu
 Source Template,Kaynak Şablonu
 Source's role in the relationship Source-Target.,Kaynak-Hedef ilişkisinde kaynağın rolü.
 Stage,Aşama
-stat*,stat*
+stat*,hukuk*
 State,Eyalet
 Statistics,İstatistikler
 Stats & Filters,İstatistikler ve Filtreler
 Status,Durum
-status AND women NOT Nicaragua,status AND women NOT Nicaragua
+status AND women NOT Nicaragua,durum AND kadınlar NOT Nikaragua
 Stop filling,Doldurmayı durdurun
 Storage,Depolama
 Streets,Sokaklar
@@ -1522,7 +1519,6 @@ The request could not be processed.,İstek işleme alınamadı.
 The source of this template is a sync.,Bu şablonun kaynağı bir senkronizasyondur.
 The token does not validate against the secret key,"Jeton, gizli anahtarla eşleşmiyor"
 The token does not validate against the secret key!,"Jeton, gizli anahtarla eşleşmiyor!"
-"the words together, in that order",kelimeleri bu sırayla bir araya getirin
 the words within 5 of each other,birbirinden 5 birim uzaklıkta bulunan kelimeler
 Theme and branding,Tema ve marka kimliği
 Theme colors,Tema renkleri
@@ -1770,15 +1766,14 @@ Welcome to Uwazi,Uwazi'ye hoş geldiniz
     Analiz ve dil tercihi çerezleri, kabul edilene kadar engellenir."
 Whitelisted templates,Beyaz listeye alınmış şablonlar
 wildcard,joker karakter
-wildcard (many chars),joker karakter (birden fazla karakter)
-wildcard (one char),joker karakter (tek karakter)
 "Will attempt to fill the container, using its entire width. In cards, cropping is likely to occur.","Kutuyu, genişliğinin tamamını kullanarak doldurmaya çalışacaktır. Kartlarda kırpma olması muhtemeldir."
 will be updated with the same value.,aynı değerle güncellenecektir.
 Will show the entire media inside the container.,Konteynerin içindeki tüm medya öğelerini gösterecektir.
 with,ile
 With great power comes great responsibility!,Büyük güç büyük sorumluluk getirir!
 With your Uwazi username.,Uwazi kullanıcı adınızla.
-wom?n,wom?n
+"words that end with these letters, such as England and Finland","istan ile biten kelimeler, Pakistan ve Afganistan gibi"
+words that start with these letters,bu harflerle başlayan kelimeler
 x,x
 x less,daha az
 x more,daha az
@@ -1807,3 +1802,6 @@ Zoom out,Uzaklaştır
 Zoom out library view,Kütüphane görünümünü uzaklaştır
 Always,Her zaman
 Anyone can view a published entity,Yayımlanmış bir varlığı herkes görüntüleyebilir
+"On document text, * matches the stem and leaves out common words without quotes. A quoted word still matches variants.",Belge metninde * kökle karşılaştırılır ve tırnaksız yaygın kelimeler çıkarılır. Tırnak içindeki bir kelime varyantlarıyla eşleşir.
+"words that start with these letters, such as jurisdiction and jurists","bu harflerle başlayan kelimeler, hukuk ve hukuki gibi"
+"words together and in that order, unlike without quotes","kelimeler bir arada ve bu sırayla, tırnaksızdan farklı"

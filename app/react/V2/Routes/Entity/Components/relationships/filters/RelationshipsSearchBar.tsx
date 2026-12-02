@@ -34,13 +34,13 @@ const RelationshipsSearchTips = () => (
         <code className="font-mono text-nano text-ink">
           <Translate>stat*</Translate>
         </code>{' '}
-        — <Translate>wildcard (many chars)</Translate>
+        — <Translate>words that start with these letters</Translate>
       </li>
       <li>
         <code className="font-mono text-nano text-ink">
-          <Translate>wom?n</Translate>
+          <Translate>*land</Translate>
         </code>{' '}
-        — <Translate>wildcard (one char)</Translate>
+        — <Translate>words that end with these letters, such as England and Finland</Translate>
       </li>
       <li>
         <code className="font-mono text-nano text-ink">( ... )</code> —{' '}
