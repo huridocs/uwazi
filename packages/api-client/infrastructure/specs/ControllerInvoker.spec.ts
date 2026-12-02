@@ -36,7 +36,7 @@ class RichBodyController extends AbstractController {
 
 class ClientErrorController extends AbstractController {
   protected async handle() {
-    this.clientError('bad input');
+    this.response.status(400).json({ message: 'bad input' });
   }
 }
 

@@ -66,16 +66,6 @@ export abstract class AbstractController<RequestBody = any> {
     }
   }
 
-  protected serverError(error: Error) {
-    this.response.status(500).json({
-      message: error.message,
-    });
-  }
-
-  protected clientError(message: string) {
-    this.response.status(400).json({ message });
-  }
-
   protected jsonResponse(body: any) {
     this.response.status(200).json(body);
   }
