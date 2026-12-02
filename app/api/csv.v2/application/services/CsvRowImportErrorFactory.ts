@@ -1,6 +1,5 @@
 import { ZodError } from 'zod';
 import { ApplicationError, ValidationError } from '#errors';
-import { DomainError } from '#api/core/domain/error/DomainError.js';
 import { CsvImportRowError, RowErrorCode } from '../../domain/CsvImportRowError.js';
 import {
   CsvImportFileNotFoundError,
@@ -187,9 +186,9 @@ const mapZodError = (input: BuildRowErrorInput) => {
   });
 };
 
-const mapDomainError = (input: BuildRowErrorInput) => {
+const mapApplicationError = (input: BuildRowErrorInput) => {
   const { importId, rowIndex, error } = input;
-  if (!(error instanceof DomainError || error instanceof ApplicationError)) {
+  if (!(error instanceof ApplicationError)) {
     return undefined;
   }
 
@@ -235,7 +234,7 @@ const mapKnownError = (input: BuildRowErrorInput) => {
     mapPropertyValidationError,
     mapZodError,
     mapValidationError,
-    mapDomainError,
+    mapApplicationError,
   ];
 
   for (const mapper of mappers) {

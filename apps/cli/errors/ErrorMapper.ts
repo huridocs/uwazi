@@ -1,8 +1,6 @@
 import { ZodError } from 'zod';
-import { ApplicationError, ValidationError as ContractValidationError } from '#errors';
+import { ApplicationError, ValidationError } from '#errors';
 import type { Params } from '#errors';
-import { DomainError } from '#api/core/domain/error/DomainError.js';
-import { ValidationError } from '#api/core/domain/error/ValidationError.js';
 import { ErrorPayload, ErrorPayloadCategory } from '../contracts/ErrorPayload.js';
 import { ConfigMissing } from '../runtime/ConfigMissing.js';
 import { ExitCode } from './ExitCode.js';
@@ -11,7 +9,7 @@ import { UsageError } from './UsageError.js';
 /** Domain field name → request field or flag, so validation issues point at what the user sent. */
 type FieldMap = Record<string, string>;
 
-type ErrorClass = abstract new (...args: never[]) => ApplicationError<Params> | DomainError;
+type ErrorClass = abstract new (...args: never[]) => ApplicationError<Params>;
 
 /** Checked in order: list a subclass before its parent. */
 type ErrorCategoryMappings = [ErrorClass, ErrorPayloadCategory][];
@@ -56,8 +54,8 @@ class ErrorMapper {
   }
 
   /** Whether the backend refused the command, the kind of error the mappings categorise. */
-  static isRefusal(error: unknown): error is ApplicationError | DomainError {
-    return error instanceof ApplicationError || error instanceof DomainError;
+  static isRefusal(error: unknown): error is ApplicationError {
+    return error instanceof ApplicationError;
   }
 
   private static categoryOf(error: unknown, errors: ErrorCategoryMappings): ErrorPayloadCategory {
@@ -67,12 +65,11 @@ class ErrorMapper {
     if (
       error instanceof ZodError ||
       error instanceof UsageError ||
-      error instanceof ContractValidationError
+      error instanceof ValidationError
     ) {
       return 'validation';
     }
     if (error instanceof ApplicationError) return 'rule_violation';
-    if (error instanceof DomainError) return error.category;
     return 'unexpected';
   }
 
@@ -92,7 +89,7 @@ class ErrorMapper {
       };
     }
 
-    if (error instanceof ContractValidationError) {
+    if (error instanceof ValidationError) {
       return {
         code: error.code ?? 'validation.failed',
         category: 'validation',
@@ -100,16 +97,6 @@ class ErrorMapper {
         validation: error.errors.map(({ pointer, code, message }) =>
           ErrorMapper.issue({ field: ErrorMapper.domainPath(pointer), code, message }, fieldMap)
         ),
-      };
-    }
-
-    if (error instanceof ValidationError) {
-      const { instancePath = '', keyword, message } = error.asAJV();
-      return {
-        code: error.code,
-        category: 'validation',
-        message: error.message,
-        validation: [ErrorMapper.issue({ field: instancePath, code: keyword, message }, fieldMap)],
       };
     }
 

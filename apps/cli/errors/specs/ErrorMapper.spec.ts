@@ -1,10 +1,6 @@
 /* eslint-disable max-classes-per-file */
 import { z } from 'zod';
-import { ApplicationError, ValidationError as ContractValidationError } from '#errors';
-import { DomainError } from '#api/core/domain/error/DomainError.js';
-import { NotFoundError } from '#api/core/domain/error/NotFoundError.js';
-import { ConflictError } from '#api/core/domain/error/ConflictError.js';
-import { AJVObject, ValidationError } from '#api/core/domain/error/ValidationError.js';
+import { ApplicationError, ValidationError } from '#errors';
 import { ErrorPayloadSchema } from '../../contracts/ErrorPayload.js';
 import { ConfigMissing } from '../../runtime/ConfigMissing.js';
 import { ErrorMapper } from '../ErrorMapper.js';
@@ -12,31 +8,37 @@ import type { ErrorCategoryMappings } from '../ErrorMapper.js';
 import { UsageError } from '../UsageError.js';
 import { ExitCode } from '../ExitCode.js';
 
-class RuleBroken extends DomainError {
+class RuleBroken extends ApplicationError {
   constructor() {
-    super('Cannot delete last remaining user', 'user.last_user');
+    super({ code: 'user.last_user', template: 'Cannot delete last remaining user' });
   }
 }
 
-class Missing extends NotFoundError {
+class Missing extends ApplicationError {
   constructor() {
-    super('User bob not found', 'user.not_found');
+    super({ code: 'user.not_found', template: 'User bob not found' });
   }
 }
 
-class Duplicated extends ConflictError {
+class Duplicated extends ApplicationError {
   constructor() {
-    super('The username "bob" already exists', 'user.duplicated_user');
+    super({ code: 'user.duplicated_user', template: 'The username "bob" already exists' });
   }
 }
 
 class InvalidLanguage extends ValidationError {
   constructor() {
-    super('Language "xx" is not installed.', 'entity.language.unknown_language_error');
-  }
-
-  asAJV(): AJVObject {
-    return { message: this.message, keyword: 'unknownLanguage', instancePath: 'language' };
+    super(
+      [
+        {
+          pointer: '/language',
+          code: 'unknownLanguage',
+          template: 'Language "{language}" is not installed.',
+          params: { language: 'xx' },
+        },
+      ],
+      { code: 'entity.language.unknown_language_error' }
+    );
   }
 }
 
@@ -48,13 +50,7 @@ class ThingMissing extends ApplicationError<{ name: string }> {
 
 class SpecialThingMissing extends ThingMissing {}
 
-class ThingRefused extends ApplicationError {
-  constructor() {
-    super({ code: 'thing.refused', template: 'Refused' });
-  }
-}
-
-const invalidThing = new ContractValidationError(
+const invalidThing = new ValidationError(
   [
     { pointer: '/language', code: 'unknownLanguage', template: 'is not installed' },
     { pointer: '/values/0', code: 'required', template: 'is required' },
@@ -63,6 +59,8 @@ const invalidThing = new ContractValidationError(
 );
 
 const errors: ErrorCategoryMappings = [
+  [Missing, 'not_found'],
+  [Duplicated, 'conflict'],
   [SpecialThingMissing, 'conflict'],
   [ThingMissing, 'not_found'],
 ];
@@ -87,7 +85,6 @@ describe('ErrorMapper', () => {
       [new RuleBroken(), ExitCode.RuleViolation],
       [new ThingMissing('a'), ExitCode.NotFound],
       [new SpecialThingMissing('a'), ExitCode.Conflict],
-      [new ThingRefused(), ExitCode.RuleViolation],
       [invalidThing, ExitCode.Validation],
       [new UsageError('Unknown argument: foo'), ExitCode.Validation],
       [new ConfigMissing(['MONGO_URI']), ExitCode.Unexpected],
@@ -123,7 +120,7 @@ describe('ErrorMapper', () => {
       expect(payload.error.validation?.map(v => v.field)).toEqual(['email', 'assignedGroupIds']);
     });
 
-    it('should map a domain validation error through asAJV()', () => {
+    it('should map the validation error of a named rule', () => {
       expect(ErrorMapper.toPayload(new InvalidLanguage(), { fieldMap, errors }).error).toEqual({
         code: 'entity.language.unknown_language_error',
         category: 'validation',

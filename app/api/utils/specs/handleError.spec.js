@@ -12,7 +12,6 @@ import { S3Error } from '#api/files/S3Storage.js';
 import { IXValidationError } from '#api/services/informationextraction/IXValidationError.js';
 import { PXValidationError } from '#api/paragraphExtraction/domain/PXValidationError.js';
 import { ExecutionContext } from '#api/core/libs/ExecutionContext.js';
-import { DomainError } from '#api/core/domain/error/DomainError.js';
 import { NonRetryableJobError } from '#api/core/libs/queue/infrastructure/errors.js';
 import { ModelNotReadyError } from '#api/services/informationextraction/errors.js';
 import { handleError, prettifyError } from '../handleError.js';
@@ -22,8 +21,6 @@ jest.mock('@sentry/node-core/light', () => ({ captureException: jest.fn() }));
 const contextRequestId = '1234';
 
 const { ConnectionError } = elasticErrors;
-
-class TestDomainError extends DomainError {}
 
 describe('handleError', () => {
   beforeEach(() => {
@@ -329,17 +326,6 @@ describe('handleError', () => {
     });
   });
 
-  it('should handle DomainError correctly', () => {
-    const result = handleError(new TestDomainError('Test error', 'code'));
-
-    expect(result).toMatchObject({
-      code: 400,
-      message: 'Test error',
-      logLevel: 'debug',
-      prettyMessage: '\nTest error',
-    });
-  });
-
   describe('contract errors', () => {
     class ThingMissing extends ApplicationError {
       constructor(name) {
@@ -424,7 +410,6 @@ describe('handleError', () => {
       const sensitiveError = new Error('Sensitive error message', {
         cause: 'Sensitive error cause',
       });
-      const domainError = new TestDomainError('Test error', 'code');
 
       expect(handleError(sensitiveError)).toMatchObject({
         code: 500,
@@ -432,13 +417,6 @@ describe('handleError', () => {
         requestId: contextRequestId,
         prettyMessage: 'A server side error has occurred',
         error: 'A server side error has occurred',
-      });
-
-      expect(handleError(domainError)).toMatchObject({
-        code: 400,
-        logLevel: 'debug',
-        requestId: contextRequestId,
-        prettyMessage: '\nTest error',
       });
     });
 

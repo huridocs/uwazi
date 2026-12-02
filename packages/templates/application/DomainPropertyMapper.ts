@@ -1,5 +1,4 @@
 import { ApplicationError, ValidationError } from '#errors';
-import { DomainError } from '#api/core/domain/error/DomainError.js';
 import { Property } from '#api/core/domain/template/Property.js';
 import {
   PropertyFactory,
@@ -46,11 +45,7 @@ class DomainPropertyMapper {
   }
 
   private static isDomainRefusal(error: unknown) {
-    return (
-      error instanceof DomainError ||
-      error instanceof ApplicationError ||
-      error instanceof ValidationError
-    );
+    return error instanceof ApplicationError || error instanceof ValidationError;
   }
 
   private static inheritOf({ inherit }: PropertyInput) {
