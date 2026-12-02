@@ -1,14 +1,16 @@
-import { DomainError } from '#api/core/domain/error/DomainError.js';
+import { ApplicationError } from '#errors';
 
 /**
  * The service no longer holds the result: it hands each one out once, so a result already fetched,
  * or lost on its side, is gone. Requesting the segmentation again is the way forward.
  */
-class SegmentationResultGone extends DomainError {
-  static readonly category = 'not_found';
-
+class SegmentationResultGone extends ApplicationError {
   constructor(cause?: Error) {
-    super('The segmentation result is no longer available', 'segmentation.result_gone', cause);
+    super({
+      code: 'segmentation.result_gone',
+      template: 'The segmentation result is no longer available',
+      cause,
+    });
   }
 }
 

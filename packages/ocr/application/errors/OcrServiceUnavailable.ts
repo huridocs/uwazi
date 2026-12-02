@@ -1,9 +1,9 @@
-import { DomainError } from '#api/core/domain/error/DomainError.js';
+import { ApplicationError } from '#errors';
 
 /** The OCR service could not be reached, or failed on its side. Worth retrying. */
-class OcrServiceUnavailable extends DomainError {
+class OcrServiceUnavailable extends ApplicationError {
   constructor(cause?: Error) {
-    super('The OCR service is unavailable', 'ocr.service_unavailable', cause);
+    super({ code: 'ocr.service_unavailable', template: 'The OCR service is unavailable', cause });
   }
 }
 

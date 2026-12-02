@@ -1,11 +1,14 @@
-import { DomainError } from '#api/core/domain/error/DomainError.js';
+import { ApplicationError } from '#errors';
 
 /** The segmentation service sent something that cannot be understood. Retrying will not help. */
-class MalformedSegmentationResult extends DomainError {
-  static readonly category = 'validation';
-
+class MalformedSegmentationResult extends ApplicationError<{ reason: string }> {
   constructor(reason: string, cause?: Error) {
-    super(`Malformed segmentation result: ${reason}`, 'segmentation.malformed_result', cause);
+    super({
+      code: 'segmentation.malformed_result',
+      template: 'Malformed segmentation result: {reason}',
+      params: { reason },
+      cause,
+    });
   }
 }
 
