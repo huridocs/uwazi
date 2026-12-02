@@ -62,9 +62,7 @@ describe('DatavizScheduledRefreshJobHandler', () => {
   });
 
   it('should throw NonRetryableJobError when the query configuration is invalid', async () => {
-    const invalidQuery = new DatavizInvalidQueryError(
-      'Manual data visualizations cannot be refreshed'
-    );
+    const invalidQuery = DatavizInvalidQueryError.manualCannotBeRefreshed();
     const job = {
       execute: jest.fn().mockRejectedValue(invalidQuery),
     };

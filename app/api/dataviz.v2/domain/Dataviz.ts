@@ -124,7 +124,7 @@ class Dataviz {
 
   private validate(): void {
     if (!this.name.trim()) {
-      throw new DatavizInvalidQueryError('Dataviz name is required');
+      throw DatavizInvalidQueryError.nameRequired();
     }
 
     if (this.isManual) {

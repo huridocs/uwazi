@@ -4,19 +4,19 @@ import { DatavizInvalidQueryError } from '../errors.js';
 
 const validateQueryStructure = (query: DatavizQuery): void => {
   if (query.sources.length === 0) {
-    throw new DatavizInvalidQueryError('At least one data source is required');
+    throw DatavizInvalidQueryError.sourceRequired();
   }
 
   if (query.measures.length === 0) {
-    throw new DatavizInvalidQueryError('At least one measure is required');
+    throw DatavizInvalidQueryError.measureRequired();
   }
 
   if (query.dimensions.length === 0 && !isMetricCountQuery(query)) {
-    throw new DatavizInvalidQueryError('At least one dimension is required for this measure');
+    throw DatavizInvalidQueryError.dimensionRequired();
   }
 
   if (query.join?.type === 'relationship') {
-    throw new DatavizInvalidQueryError('Relationship joins are not supported yet');
+    throw DatavizInvalidQueryError.relationshipJoinNotSupported();
   }
 };
 
