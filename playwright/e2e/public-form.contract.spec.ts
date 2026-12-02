@@ -32,7 +32,11 @@ test('public form contract creates an entity through /api/public', async ({ page
     const settingsResponse = await page.request.get('/api/settings');
     expect(settingsResponse.ok()).toBeTruthy();
     const settingsPayload = await settingsResponse.json();
-    const { themeCustomization: _themeCustomization, ...sanitizedSettingsPayload } = settingsPayload;
+    const {
+      themeCustomization: _themeCustomization,
+      frontendv1: _frontendV1,
+      ...sanitizedSettingsPayload
+    } = settingsPayload;
     const saveSettingsResponse = await page.request.post('/api/settings', {
       data: {
         ...sanitizedSettingsPayload,
@@ -59,9 +63,12 @@ test('public form contract creates an entity through /api/public', async ({ page
       headers: { 'Bypass-Captcha': 'true', 'X-Requested-With': 'XMLHttpRequest' },
     });
     const publicResponseBody = await publicResponse.text();
-    expect(publicResponse.ok(), `Public submit failed: ${publicResponse.status()} ${publicResponseBody}`).toBeTruthy();
+    expect(
+      publicResponse.ok(),
+      `Public submit failed: ${publicResponse.status()} ${publicResponseBody}`
+    ).toBeTruthy();
     const publicPayload = JSON.parse(publicResponseBody);
-    const sharedId = publicPayload.sharedId;
+    const {sharedId} = publicPayload;
     expect(sharedId).toBeTruthy();
     await loginAsAdmin(page);
     const createdEntityResponse = await page.request.get(`/api/entities?sharedId=${sharedId}`);

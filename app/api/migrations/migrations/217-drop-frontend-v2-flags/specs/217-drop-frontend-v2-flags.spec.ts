@@ -31,10 +31,11 @@ describe('migration drop-frontend-v2-flags', () => {
   it('should drop the retired flags from tenants and archives and not reindex', async () => {
     await testingDB.setupFixturesAndContext({});
     tenantDb = testingDB.mongodb!;
-    shared = tenantDb.client.db('uwazi_shared_db_testing');
-    await shared.collection('tenants').deleteMany({ name: { $in: NAMES } });
-    await shared.collection('archives').deleteMany({ name: { $in: NAMES } });
-    await shared.collection('tenants').insertMany([
+    const sharedDb = testingDB.db('uwazi_shared_db_testing');
+    shared = sharedDb;
+    await sharedDb.collection('tenants').deleteMany({ name: { $in: NAMES } });
+    await sharedDb.collection('archives').deleteMany({ name: { $in: NAMES } });
+    await sharedDb.collection('tenants').insertMany([
       {
         name: 'mig-217-a',
         featureFlags: {
@@ -46,7 +47,7 @@ describe('migration drop-frontend-v2-flags', () => {
       },
       { name: 'mig-217-b', featureFlags: { sync: true } },
     ]);
-    await shared.collection('archives').insertMany([
+    await sharedDb.collection('archives').insertMany([
       {
         name: 'mig-217-a',
         featureFlags: { themeCustomization: true, featureFlagLibraryV2: true, s3Storage: false },
@@ -57,10 +58,10 @@ describe('migration drop-frontend-v2-flags', () => {
     migration.reindex = true;
     await migration.up(tenantDb);
 
-    const tenantA = await shared.collection('tenants').findOne({ name: 'mig-217-a' });
-    const tenantB = await shared.collection('tenants').findOne({ name: 'mig-217-b' });
-    const archivedA = await shared.collection('archives').findOne({ name: 'mig-217-a' });
-    const archivedC = await shared.collection('archives').findOne({ name: 'mig-217-c' });
+    const tenantA = await sharedDb.collection('tenants').findOne({ name: 'mig-217-a' });
+    const tenantB = await sharedDb.collection('tenants').findOne({ name: 'mig-217-b' });
+    const archivedA = await sharedDb.collection('archives').findOne({ name: 'mig-217-a' });
+    const archivedC = await sharedDb.collection('archives').findOne({ name: 'mig-217-c' });
 
     expect(tenantA?.featureFlags).toEqual({ postgresCore: true });
     expect(tenantB?.featureFlags).toEqual({ sync: true });
@@ -72,17 +73,18 @@ describe('migration drop-frontend-v2-flags', () => {
   it('should give the same result when run twice', async () => {
     await testingDB.setupFixturesAndContext({});
     tenantDb = testingDB.mongodb!;
-    shared = tenantDb.client.db('uwazi_shared_db_testing');
-    await shared.collection('tenants').deleteMany({ name: { $in: NAMES } });
-    await shared.collection('tenants').insertOne({
+    const sharedDb = testingDB.db('uwazi_shared_db_testing');
+    shared = sharedDb;
+    await sharedDb.collection('tenants').deleteMany({ name: { $in: NAMES } });
+    await sharedDb.collection('tenants').insertOne({
       name: 'mig-217-a',
       featureFlags: { themeCustomization: true, postgresCore: true },
     });
 
     await migration.up(tenantDb);
-    const once = await shared.collection('tenants').findOne({ name: 'mig-217-a' });
+    const once = await sharedDb.collection('tenants').findOne({ name: 'mig-217-a' });
     await migration.up(tenantDb);
-    const twice = await shared.collection('tenants').findOne({ name: 'mig-217-a' });
+    const twice = await sharedDb.collection('tenants').findOne({ name: 'mig-217-a' });
 
     expect(twice?.featureFlags).toEqual(once?.featureFlags);
     expect(once?.featureFlags).toEqual({ postgresCore: true });

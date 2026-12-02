@@ -21,6 +21,16 @@ const stillPresent = {
   ],
 };
 
+// The driver types hide `client`. The runner only hands this tenant's Db, and the registry
+// lives in the shared database on the same client.
+const sharedDatabase = (db: Db): Db => {
+  const { client } = db as Db & { client?: { db(name: string): Db } };
+  if (!client) {
+    throw new Error('drop-frontend-v2-flags needs the Mongo client to reach the shared database');
+  }
+  return client.db(sharedDbName());
+};
+
 // eslint-disable-next-line import/no-default-export
 export default {
   delta: 217,
@@ -35,7 +45,7 @@ export default {
 
   async up(db: Db) {
     process.stdout.write(`${this.name}...\r\n`);
-    const shared = db.client.db(sharedDbName());
+    const shared = sharedDatabase(db);
     await shared.collection('tenants').updateMany(stillPresent, { $unset: retiredFlags });
     await shared.collection('archives').updateMany(stillPresent, { $unset: retiredFlags });
     this.reindex = false;
