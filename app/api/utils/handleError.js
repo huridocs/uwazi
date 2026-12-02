@@ -11,7 +11,6 @@ import { config } from '#api/config.js';
 import { FileNotFound } from '#api/files/FileNotFound.js';
 import { S3Error } from '#api/files/S3Storage.js';
 import { legacyLogger } from '#api/log/index.js';
-import { SuggestionAcceptanceError } from '#api/suggestions/errors.js';
 import { ExecutionContext } from '#api/core/libs/ExecutionContext.js';
 import { createError } from '#api/utils/index.js';
 import { ContractErrorReport } from './ContractErrorReport.js';
@@ -134,15 +133,6 @@ const prettifyError = (error, { req = {}, uncaught = false } = {}) => {
 
   if (error instanceof FileNotFound) {
     result = { code: 404, message: error.message, logLevel: 'debug' };
-  }
-
-  // Accepting a suggestion fails on the request, not the server: unknown ids, a mixed batch, a
-  // suggestion carrying an extraction error, or a value the target property rejects. 422 keeps it
-  // out of Sentry and — the point of the mapping — out of the `code >= 500` branch below, which
-  // replaces the reason with 'A server side error has occurred'. The accept route answers 202 and
-  // reports over the websocket, so that generic text was all the user ever saw.
-  if (error instanceof SuggestionAcceptanceError) {
-    result = { code: 422, message: error.message, logLevel: 'debug' };
   }
 
   if (error instanceof URIError) {
