@@ -478,3 +478,33 @@ export class InvalidPropertyComparisonTypeError extends ApplicationError<{ expec
     });
   }
 }
+
+export class TemplatePropertiesSwapNames extends ValidationError {
+  constructor(propertyName: string) {
+    super(
+      [
+        {
+          pointer: `/${propertyName}`,
+          code: 'propertiesSwapNames',
+          template: 'Properties cannot swap names',
+        },
+      ],
+      { code: 'template.properties_swap_names' }
+    );
+  }
+}
+
+export class TemplateBeingProcessed extends ValidationError {
+  constructor() {
+    super(
+      [
+        {
+          pointer: '/processing',
+          code: 'templateBeingProcessed',
+          template: 'template is being processed you can not update it yet',
+        },
+      ],
+      { code: 'template.being_processed' }
+    );
+  }
+}

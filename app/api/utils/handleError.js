@@ -5,7 +5,6 @@ import { ZodError } from 'zod';
 import { errors as elasticErrors } from '@elastic/elasticsearch';
 import util, { inspect } from 'node:util';
 import { UnauthorizedError } from '#api/authorization.v2/errors/UnauthorizedError.js';
-import { OperationalError } from '#api/common.v2/errors/OperationalError.js';
 import { ValidationError } from '#api/common.v2/validation/ValidationError.js';
 import { config } from '#api/config.js';
 import { S3Error } from '#api/files/S3Storage.js';
@@ -79,10 +78,6 @@ const prettifyError = (error, { req = {}, uncaught = false } = {}) => {
   }
 
   if (error instanceof SyntaxError && error.type === 'entity.parse.failed') {
-    result = { code: 400, message: util.inspect(error), logLevel: 'debug' };
-  }
-
-  if (error instanceof OperationalError) {
     result = { code: 400, message: util.inspect(error), logLevel: 'debug' };
   }
 

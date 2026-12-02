@@ -198,7 +198,7 @@ describe('Search routes', () => {
         .query({ query: 'undefined', searchTerm: 'Bat', property: 'relationship' });
 
       expect(res.status).toBe(400);
-      expect(res.body.error).toContain('Invalid Query');
+      expect(res.body).toMatchObject({ error: 'Invalid Query', type: 'search.malformed_query' });
     });
 
     it('should respond 400 when property does not exists', async () => {
@@ -207,7 +207,11 @@ describe('Search routes', () => {
         .query({ query: JSON.stringify({}), searchTerm: 'Bat', property: 'nonExistant' });
 
       expect(res.status).toBe(400);
-      expect(res.body.error).toContain('Property nonExistant not found');
+      expect(res.body).toMatchObject({
+        error: 'Property nonExistant not found',
+        type: 'search.property_not_found',
+        params: { property: 'nonExistant' },
+      });
     });
 
     it('should respond 422 when the order is not asc nor desc', async () => {

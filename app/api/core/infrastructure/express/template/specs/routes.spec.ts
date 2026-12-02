@@ -288,7 +288,10 @@ describe('templates routes', () => {
         });
 
       expect(response).toHaveStatus(422);
-      expect(response.body.error).toContain('swap');
+      expect(response.body).toMatchObject({
+        detail: 'Properties cannot swap names',
+        validations: [{ instancePath: '/numeric', message: 'Properties cannot swap names' }],
+      });
     });
 
     describe('when there is an error other than mapping conflict', () => {

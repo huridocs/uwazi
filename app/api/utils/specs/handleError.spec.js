@@ -7,7 +7,6 @@ import { ApplicationError, ExternalServiceError, ValidationError } from '#errors
 import { config } from '#api/config.js';
 import { legacyLogger } from '#api/log/index.js';
 import { createError } from '#api/utils/index.js';
-import { OperationalError } from '#api/common.v2/errors/OperationalError.js';
 import { FileNotFound } from '#api/files/FileNotFound.js';
 import { S3Error } from '#api/files/S3Storage.js';
 import { ExecutionContext } from '#api/core/libs/ExecutionContext.js';
@@ -37,14 +36,6 @@ describe('handleError', () => {
         const error = handleError(errorInstance);
         expect(error).toMatchObject({ code: 400, logLevel: 'debug' });
         expect(legacyLogger.debug.mock.calls[0][0]).toContain('parsing error');
-      });
-    });
-    describe('and is instance of OperationalError', () => {
-      it('should be a 422 debug logLevel', () => {
-        const errorInstance = new OperationalError('operational error');
-        const error = handleError(errorInstance);
-        expect(error).toMatchObject({ code: 400, logLevel: 'debug' });
-        expect(legacyLogger.debug.mock.calls[0][0]).toContain('operational error');
       });
     });
     describe('and is instance of NonRetryableJobError', () => {

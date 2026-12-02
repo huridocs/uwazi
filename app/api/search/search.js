@@ -2,7 +2,6 @@
 import _ from 'lodash';
 import { errors as elasticErrors } from '@elastic/elasticsearch';
 
-import { OperationalError } from '#api/common.v2/errors/OperationalError.js';
 import { TranslationsQueryServiceFactory } from '#api/core/infrastructure/factories/TranslationsQueryServiceFactory.js';
 import { permissionsContext } from '#api/permissions/permissionsContext.js';
 import { UsersDirectoryFactory } from '#api/core/infrastructure/factories/UsersDirectoryFactory.js';
@@ -20,7 +19,7 @@ import templatesFacade from '../core/v1_layer/templates/index.js';
 import thesauri from '../core/v1_layer/thesauri/index.js';
 import documentQueryBuilder from './documentQueryBuilder.js';
 import { elastic } from './elastic.js';
-import { InvalidSearchQuery } from './InvalidSearchQuery.js';
+import { InvalidSearchQuery, SearchPropertyNotFound } from './errors.js';
 import { MetadataSearchTerm } from './metadataSearchTerm/MetadataSearchTerm.js';
 import { bulkIndex, indexEntities, updateMapping } from './entitiesIndex.js';
 import * as v2 from './v2_support.js';
@@ -1015,7 +1014,7 @@ const search = {
       .find(p => p.name === propertyName);
 
     if (!property) {
-      throw new OperationalError(`Property ${propertyName} not found`);
+      throw new SearchPropertyNotFound(propertyName);
     }
 
     const newRelationshipsEnabled = await v2.checkFeatureEnabled();

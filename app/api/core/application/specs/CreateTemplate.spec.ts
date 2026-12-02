@@ -565,7 +565,7 @@ describe('CreateTemplateUseCase', () => {
         errors: [
           expect.objectContaining({
             message: 'The selected page does not exist',
-            keyword: 'entityViewPageExists',
+            code: 'entityViewPageExists',
           }),
         ],
       });
@@ -599,7 +599,7 @@ describe('CreateTemplateUseCase', () => {
         errors: [
           expect.objectContaining({
             message: 'The selected page is not enabled for entity view',
-            keyword: 'entityViewPageIsEnabled',
+            code: 'entityViewPageIsEnabled',
           }),
         ],
       });
