@@ -93,6 +93,18 @@ describe('POST /api/login', () => {
     expect(response.body.error).toBe('Invalid username or password');
   });
 
+  it('should answer a locked account the same whether the password is right or wrong', async () => {
+    const attempt = async (password: string) => {
+      const { status, body } = await request(app)
+        .post('/api/login')
+        .send({ username: 'lockeduser', password });
+      const { requestId, ...rest } = body;
+      return { status, body: rest };
+    };
+
+    expect(await attempt('validpassword')).toEqual(await attempt('wrongpassword'));
+  });
+
   it('should return 422 when the body is invalid', async () => {
     const response = await request(app).post('/api/login').send({ username: 'validuser' });
 

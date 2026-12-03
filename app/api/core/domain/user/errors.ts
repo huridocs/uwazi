@@ -108,9 +108,13 @@ class InvalidCredentials extends ApplicationError {
   }
 }
 
+/**
+ * Indistinguishable from `InvalidCredentials` on the wire, code included: it is only thrown when the
+ * password is right, so telling them apart would let an attacker keep guessing after the lock.
+ */
 class AccountLocked extends ApplicationError {
   constructor() {
-    super({ code: 'user.account_locked', template: 'Invalid username or password' });
+    super({ code: 'user.invalid_credentials', template: 'Invalid username or password' });
   }
 }
 

@@ -27,7 +27,7 @@ describe('user errors', () => {
     expect(error).toBeInstanceOf(ApplicationError);
     expect(error).toBeInstanceOf(AccountLocked);
     expect(error.message).toBe('Invalid username or password');
-    expect(error.code).toBe('user.account_locked');
+    expect(error.code).toBe('user.invalid_credentials');
   });
 
   it.each([
