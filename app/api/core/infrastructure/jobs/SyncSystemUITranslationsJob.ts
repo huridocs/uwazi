@@ -29,12 +29,11 @@ class SyncSystemUITranslationsJob implements Dispatchable {
     const tenantNames = Object.keys(this.deps.tenantsManager.tenants);
     this.deps.logger.info('Starting System UI translations sync', { tenants: tenantNames });
 
-    for (const tenantName of tenantNames) {
-      // eslint-disable-next-line no-await-in-loop -- tenants must run sequentially
+    await tenantNames.reduce(async (previous, tenantName) => {
+      await previous;
       await this.deps.syncTenant(tenantName);
-      // eslint-disable-next-line no-await-in-loop -- heartbeat must wait for the tenant to finish
       await heartbeat();
-    }
+    }, Promise.resolve());
 
     this.deps.logger.info('System UI translations sync complete');
   }

@@ -29,17 +29,24 @@ const createDispatcher = async () => {
   return dispatcher;
 };
 
-const run = async () => {
-  await DB.connect(config.DBHOST, config.DBAUTH);
-  await tenants.setupTenants();
+const disconnect = async () => {
+  await DB.disconnect();
+  await PostgresDB.disconnect();
+};
 
-  const dispatcher = await createDispatcher();
-  const correlationId = randomUUID();
-  const logger = LoggerFactory.systemLogger(
-    withFeature(StandardJSONWriter, 'translation-sync'),
-    correlationId
+const isAlreadyQueued = async (dispatcher, logger) => {
+  const existingJobs = await dispatcher.countByName(SyncSystemUITranslationsJob);
+  if (existingJobs === 0) {
+    return false;
+  }
+
+  logger.warning(
+    `Skipping System UI translations sync dispatch: ${existingJobs} SyncSystemUITranslationsJob(s) already queued`
   );
+  return true;
+};
 
+const dispatchSync = async (dispatcher, correlationId, logger) => {
   await ExecutionContextFactory.run(
     {
       correlationId,
@@ -53,15 +60,37 @@ const run = async () => {
       await dispatcher.dispatch(SyncSystemUITranslationsJob, { correlationId });
     }
   );
+};
 
-  await DB.disconnect();
-  await PostgresDB.disconnect();
+const finalMessage = (skipped, correlationId) => {
+  if (skipped) {
+    return 'System UI translations sync already queued\n';
+  }
+  if (isAsync) {
+    return `Dispatched System UI translations sync (correlation ${correlationId})\n`;
+  }
+  return 'System UI translations sync complete\n';
+};
 
-  process.stdout.write(
-    isAsync
-      ? `Dispatched System UI translations sync (correlation ${correlationId})\n`
-      : 'System UI translations sync complete\n'
+const run = async () => {
+  await DB.connect(config.DBHOST, config.DBAUTH);
+  await tenants.setupTenants();
+
+  const dispatcher = await createDispatcher();
+  const correlationId = randomUUID();
+  const logger = LoggerFactory.systemLogger(
+    withFeature(StandardJSONWriter, 'translation-sync'),
+    correlationId
   );
+
+  const skipped = isAsync && (await isAlreadyQueued(dispatcher, logger));
+
+  if (!skipped) {
+    await dispatchSync(dispatcher, correlationId, logger);
+  }
+
+  await disconnect();
+  process.stdout.write(finalMessage(skipped, correlationId));
 };
 
 await run().catch(async error => {

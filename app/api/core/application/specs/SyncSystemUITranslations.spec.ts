@@ -3,9 +3,8 @@ import { testingTenants } from '#api/utils/testingTenants.js';
 import { getFixturesFactory } from '#api/utils/fixturesFactory.js';
 import db, { DBFixture } from '#api/utils/testing_db.js';
 
-import { TranslationsQueryServiceFactory } from '#api/core/infrastructure/factories/TranslationsQueryServiceFactory.js';
 import { SyncSystemUITranslationsFactory } from '#api/core/infrastructure/factories/SyncSystemUITranslationsFactory.js';
-import { PredefinedUITranslations } from '#api/core/application/translation/PredefinedUITranslations.js';
+import { PredefinedUITranslations } from '#api/core/application/contracts/PredefinedUITranslations.js';
 import { LanguageISO6391 } from '#shared/types/commonTypes.js';
 
 const createTranslationDBO = getFixturesFactory().v2.database.translationDBO;
@@ -70,14 +69,15 @@ describe('SyncSystemUITranslations', () => {
           : undefined
       );
 
-    const systemValuesFor = async (locale: string) =>
-      withContext(async () => {
-        const result = await TranslationsQueryServiceFactory.default().getLegacy({
-          locale: locale as LanguageISO6391,
-          context: 'System',
-        });
-        return result[0]?.contexts?.find(c => c.id === 'System')?.values ?? {};
-      });
+    const systemValuesFor = async (locale: string): Promise<Record<string, string>> => {
+      const rows = await testingEnvironment.db.getAllFrom('translationsV2');
+      return rows
+        .filter(row => row.language === locale && row.context?.id === 'System')
+        .reduce<Record<string, string>>((values, row) => {
+          values[row.key] = row.value;
+          return values;
+        }, {});
+    };
 
     beforeEach(async () => {
       await testingEnvironment.setFixtures(fixtures);

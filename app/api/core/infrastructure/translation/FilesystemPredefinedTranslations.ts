@@ -1,6 +1,6 @@
 import { Readable } from 'stream';
 import csv from '#api/csv/index.js';
-import { PredefinedUITranslations } from '#api/core/application/translation/PredefinedUITranslations.js';
+import { PredefinedUITranslations } from '#api/core/application/contracts/PredefinedUITranslations.js';
 import { DefaultTranslations } from '#api/i18n/defaultTranslations.js';
 import { LanguageISO6391 } from '#shared/types/commonTypes.js';
 

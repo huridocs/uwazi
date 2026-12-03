@@ -1,8 +1,9 @@
 import { LanguageISO6391 } from '#shared/types/commonTypes.js';
-import { Translation, TranslationContext } from '../../domain/translation/Translation.js';
-import { SettingsDataSource } from '../contracts/SettingsDataSource.js';
-import { TranslationsDataSource } from '../contracts/TranslationsDataSource.js';
-import { PredefinedUITranslations } from './PredefinedUITranslations.js';
+import { Translation, TranslationContext } from '../domain/translation/Translation.js';
+import { SettingsDataSource } from './contracts/SettingsDataSource.js';
+import { TranslationsDataSource } from './contracts/TranslationsDataSource.js';
+import { TransactionManager } from './contracts/TransactionManager.js';
+import { PredefinedUITranslations } from './contracts/PredefinedUITranslations.js';
 
 const SYSTEM_UI_TRANSLATION_CONTEXT: TranslationContext = {
   id: 'System',
@@ -13,6 +14,7 @@ const SYSTEM_UI_TRANSLATION_CONTEXT: TranslationContext = {
 const DEFAULT_SYSTEM_UI_LANGUAGE: LanguageISO6391 = 'en';
 
 type Deps = {
+  transactionManager: TransactionManager;
   translationsDS: TranslationsDataSource;
   settingsDS: SettingsDataSource;
   predefinedTranslations: PredefinedUITranslations;
@@ -55,10 +57,10 @@ class SyncSystemUITranslations {
     const available = await this.deps.predefinedTranslations.getAvailableLanguages();
     const availableSet = new Set(available);
 
-    for (const language of languages) {
-      // eslint-disable-next-line no-await-in-loop -- languages must run sequentially
+    await languages.reduce(async (previous, language) => {
+      await previous;
       await this.syncLanguage(language, availableSet);
-    }
+    }, Promise.resolve());
   }
 
   private async syncLanguage(
@@ -67,19 +69,22 @@ class SyncSystemUITranslations {
   ): Promise<void> {
     const sourceLanguage = availableSet.has(language) ? language : DEFAULT_SYSTEM_UI_LANGUAGE;
     const csvValues = await this.deps.predefinedTranslations.getValues(sourceLanguage);
-    const existing = await this.deps.translationsDS.getByLanguageAndContext(
-      language,
-      SYSTEM_UI_TRANSLATION_CONTEXT.id
-    );
 
-    const { toInsert, toUpdate } = partitionSystemUITranslations(csvValues, existing, language);
+    await this.deps.transactionManager.run(async () => {
+      const existing = await this.deps.translationsDS.getByLanguageAndContext(
+        language,
+        SYSTEM_UI_TRANSLATION_CONTEXT.id
+      );
 
-    if (toInsert.length) {
-      await this.deps.translationsDS.insert(toInsert);
-    }
-    if (toUpdate.length) {
-      await this.deps.translationsDS.upsert(toUpdate);
-    }
+      const { toInsert, toUpdate } = partitionSystemUITranslations(csvValues, existing, language);
+
+      if (toInsert.length) {
+        await this.deps.translationsDS.insert(toInsert);
+      }
+      if (toUpdate.length) {
+        await this.deps.translationsDS.upsert(toUpdate);
+      }
+    });
   }
 }
 
