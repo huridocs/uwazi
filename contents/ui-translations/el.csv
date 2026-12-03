@@ -19,6 +19,7 @@ A default template cannot be deleted.,Ένα προεπιλεγμένο πρότ
 A dependent service is unavailable,A dependent service is unavailable
 A friendly hand for serious work — I'll act in the context shown above.,Ένα φιλικό χέρι για σοβαρή δουλειά — Θα ενεργήσω σύμφωνα με το πλαίσιο που παρουσιάζεται παραπάνω.
 A generated ID will be the default title.,Ως προεπιλεγμένος τίτλος θα χρησιμοποιηθεί ένα αυτόματα παραγόμενο αναγνωριστικό.
+A label like this already exists in this template,A label like this already exists in this template
 A source template must,Ένα πρότυπο προέλευσης πρέπει
 A target template needs to have the following properties,Ένα πρότυπο προορισμού πρέπει να έχει τις ακόλουθες ιδιότητες
 "A thesaurus with name ""{name}"" already exists","A thesaurus with name ""{name}"" already exists"
@@ -1375,6 +1376,7 @@ Row actions,Ενέργειες γραμμής
 Row density,Πυκνότητα σειρών
 Rows failed,Αποτυχία σειρών
 Rows processed,Επεξεργασμένες σειρές
+same property name,same property name
 Sample,Δείγμα
 Satellite,Δορυφόρος
 Save,Αποθήκευση

@@ -1,90 +1,105 @@
-/* eslint-disable max-statements */
-/* eslint-disable react/no-multi-comp */
 import React, { useMemo } from 'react';
 import { useAtomValue } from 'jotai';
+import { CellContext, createColumnHelper } from '@tanstack/react-table';
 import { templatesAtom, thesauriAtom, relationshipTypesAtom } from '#V2/atoms/index.js';
 import { Table } from '#V2/Components/UI/index.js';
 import { propertyIconsSmall } from '#V2/Components/UI/Icons.js';
 import { Translate, t } from '#app/I18N/index.js';
-import { CellContext, ColumnDef, createColumnHelper } from '@tanstack/react-table';
+import type { PropertyConflict } from '#templates';
 import { PropertyTypeSchema } from '#shared/types/commonTypes.js';
-import { ClientTemplateSchema } from '#V2/shared/types.js';
-import { inheritMatches, optionalIdMatches, translationsKeys } from '../helpers.js';
+import { ClientProperty, ClientTemplateSchema } from '#V2/shared/types.js';
+import type { ClientRelationshipType, ClientThesaurus } from '#app/apiResponseTypes.js';
+import { translationsKeys } from '../helpers.js';
+import { propertyMatchingForForm } from '../propertyMatchingForForm.js';
 
 type MatchingPropRow = {
   templateId: string;
   templateName: string;
   type: PropertyTypeSchema;
   rowId: string;
-  propId?: string;
   content?: string;
   relationType?: string;
-  inherit?: { property: string; type: string };
+  inherit?: ClientProperty['inherit'];
+  conflicts: PropertyConflict[];
 };
 
-const TypeCell =
-  (currentType: PropertyTypeSchema) => (cell: CellContext<MatchingPropRow, string>) => {
-    const value = cell.getValue() as keyof typeof translationsKeys;
-    const isMismatch = value !== currentType;
-    return (
-      <span className={`flex items-center gap-2 ${isMismatch ? 'text-error-600' : ''}`}>
-        {propertyIconsSmall[value]}
-        {t('System', translationsKeys[value] || value, null, false)}
-      </span>
-    );
-  };
+type MatchingTableProps = {
+  label: string;
+  _id?: string;
+  type: PropertyTypeSchema;
+  template: ClientTemplateSchema;
+  content?: string;
+  relationType?: string;
+  inherit?: ClientProperty['inherit'];
+  revealConflicts?: boolean;
+};
 
-const TemplateNameCell =
+type MatchingLookups = {
+  thesauri: ClientThesaurus[];
+  templates: ClientTemplateSchema[];
+  relationshipTypes: ClientRelationshipType[];
+  currentTemplateId: string;
+};
+
+const columnHelper = createColumnHelper<MatchingPropRow>();
+
+const conflictClass = (conflicts: PropertyConflict[], code: PropertyConflict) =>
+  conflicts.includes(code) ? 'text-error-600' : '';
+
+const hasKey = <T extends object>(record: T, key: string): key is keyof T & string => key in record;
+
+const typeLabel = (type: string) =>
+  t('System', hasKey(translationsKeys, type) ? translationsKeys[type] : type, null, false);
+
+const typeIcon = (type: string) =>
+  hasKey(propertyIconsSmall, type) ? propertyIconsSmall[type] : null;
+
+const templateNameCell =
   (currentTemplateId: string) => (cell: CellContext<MatchingPropRow, string>) => {
-    const value = cell.getValue();
-    const { templateId } = cell.row.original;
+    const { templateId, templateName } = cell.row.original;
+    const suffix =
+      currentTemplateId === templateId ? ` (${t('System', 'this template', null, false)})` : '';
+
     return (
       <div className="flex items-center gap-2">
         <Translate context={templateId} truncate={30}>
-          {value}
-        </Translate>{' '}
-        {currentTemplateId === templateId ? `(${t('System', 'this template', null, false)})` : ''}
+          {templateName}
+        </Translate>
+        {suffix}
       </div>
     );
   };
 
-const TemplateNameHeader = () => <Translate>Template</Translate>;
-const TypeHeader = () => <Translate>Type</Translate>;
-const ThesauriHeader = () => <Translate>Thesauri</Translate>;
-const RelationTypeHeader = () => <Translate>Relation type</Translate>;
-const EntitiesHeader = () => <Translate>Entities</Translate>;
-const InheritTypeHeader = () => <Translate>Inherit type</Translate>;
+const typeCell = (cell: CellContext<MatchingPropRow, PropertyTypeSchema>) => {
+  const value = cell.getValue();
 
-interface ThesauriCellProps {
-  value?: string;
-  currentContent?: string;
-  thesauri: { _id: string; name: string }[];
-}
-const ThesauriCellComponent: React.FC<ThesauriCellProps> = ({
-  value,
-  currentContent,
-  thesauri,
-}) => {
-  const matches = optionalIdMatches(value, currentContent);
-  const thesaurus = thesauri.find(thesaurusItem => thesaurusItem._id === value);
-  const displayName = thesaurus ? thesaurus.name : value || <Translate>No type</Translate>;
-  return <span className={matches ? '' : 'text-error-600'}>{displayName}</span>;
+  return (
+    <span
+      className={`flex items-center gap-2 ${conflictClass(cell.row.original.conflicts, 'type')}`}
+    >
+      {typeIcon(value)}
+      {typeLabel(value)}
+    </span>
+  );
 };
 
-function thesauriCellRenderer(
-  content: string | undefined,
-  thesauri: { _id: string; name: string }[]
-) {
-  return (cell: CellContext<MatchingPropRow, string | undefined>) => (
-    <ThesauriCellComponent value={cell.getValue()} currentContent={content} thesauri={thesauri} />
-  );
-}
-
-function entitiesCellRenderer(content: string | undefined, templates: ClientTemplateSchema[]) {
-  return (cell: CellContext<MatchingPropRow, string | undefined>) => {
+const thesauriCell =
+  (thesauri: ClientThesaurus[]) => (cell: CellContext<MatchingPropRow, string | undefined>) => {
     const value = cell.getValue();
-    const matches = optionalIdMatches(value, content);
-    const foundTemplate = templates.find(tmpl => tmpl._id === value);
+    const name = thesauri.find(item => item._id === value)?.name ?? value;
+
+    return (
+      <span className={conflictClass(cell.row.original.conflicts, 'content')}>
+        {name || <Translate>No type</Translate>}
+      </span>
+    );
+  };
+
+const entitiesCell =
+  (templates: ClientTemplateSchema[]) =>
+  (cell: CellContext<MatchingPropRow, string | undefined>) => {
+    const value = cell.getValue();
+    const foundTemplate = templates.find(template => template._id === value);
     const displayValue = foundTemplate ? (
       <Translate context={foundTemplate._id} truncate={30}>
         {foundTemplate.name}
@@ -92,41 +107,143 @@ function entitiesCellRenderer(content: string | undefined, templates: ClientTemp
     ) : (
       <Translate>Any entity</Translate>
     );
-    return <span className={matches ? '' : 'text-error-600'}>{displayValue}</span>;
-  };
-}
 
-function relationTypeCellRenderer(
-  relationType: string | undefined,
-  relationshipTypes: { _id: string; name: string }[]
-) {
-  return (cell: CellContext<MatchingPropRow, string | undefined>) => {
-    const value = cell.getValue();
-    const matches = optionalIdMatches(value, relationType);
-    const relationshipType = relationshipTypes.find(rt => rt._id === value);
-    const displayValue = relationshipType ? relationshipType.name : <Translate>No type</Translate>;
-    return <span className={matches ? '' : 'text-error-600'}>{displayValue}</span>;
-  };
-}
-
-function inheritTypeCellRenderer(inherit: { property: string; type: string } | undefined) {
-  return (cell: CellContext<MatchingPropRow, { type: string } | undefined>) => {
-    const value = cell.getValue()?.type as keyof typeof translationsKeys;
-    const matches = inheritMatches(cell.row.original.inherit, inherit);
     return (
-      <span className={`flex items-center gap-2 ${matches ? '' : 'text-error-600'}`}>
-        {propertyIconsSmall[value]}
-        {value ? (
-          t('System', translationsKeys[value] || value, null, false)
-        ) : (
-          <Translate>No type</Translate>
-        )}
+      <span className={conflictClass(cell.row.original.conflicts, 'content')}>{displayValue}</span>
+    );
+  };
+
+const relationTypeCell =
+  (relationshipTypes: ClientRelationshipType[]) =>
+  (cell: CellContext<MatchingPropRow, string | undefined>) => {
+    const name = relationshipTypes.find(item => item._id === cell.getValue())?.name;
+
+    return (
+      <span className={conflictClass(cell.row.original.conflicts, 'relationType')}>
+        {name || <Translate>No type</Translate>}
       </span>
     );
   };
-}
 
-export const MatchingPropertiesTable = ({
+const inheritTypeCell = (cell: CellContext<MatchingPropRow, MatchingPropRow['inherit']>) => {
+  const inheritType = cell.getValue()?.type;
+
+  return (
+    <span
+      className={`flex items-center gap-2 ${conflictClass(cell.row.original.conflicts, 'inheritType')}`}
+    >
+      {inheritType ? typeIcon(inheritType) : null}
+      {inheritType ? typeLabel(inheritType) : <Translate>No type</Translate>}
+    </span>
+  );
+};
+
+const columnsFor = (type: PropertyTypeSchema, lookups: MatchingLookups) => {
+  const templateColumn = columnHelper.accessor('templateName', {
+    id: 'templateName',
+    header: () => <Translate>Template</Translate>,
+    cell: templateNameCell(lookups.currentTemplateId),
+    enableSorting: false,
+  });
+  const typeColumn = columnHelper.accessor('type', {
+    id: 'type',
+    header: () => <Translate>Type</Translate>,
+    cell: typeCell,
+    enableSorting: false,
+  });
+  const base = [templateColumn, typeColumn];
+
+  if (type === 'select' || type === 'multiselect') {
+    return [
+      ...base,
+      columnHelper.accessor('content', {
+        id: 'thesauriOrRelationship',
+        header: () => <Translate>Thesauri</Translate>,
+        cell: thesauriCell(lookups.thesauri),
+        enableSorting: false,
+      }),
+    ];
+  }
+
+  if (type === 'relationship') {
+    return [
+      ...base,
+      columnHelper.accessor('relationType', {
+        id: 'relationType',
+        header: () => <Translate>Relation type</Translate>,
+        cell: relationTypeCell(lookups.relationshipTypes),
+        enableSorting: false,
+      }),
+      columnHelper.accessor('content', {
+        id: 'entities',
+        header: () => <Translate>Entities</Translate>,
+        cell: entitiesCell(lookups.templates),
+        enableSorting: false,
+      }),
+      columnHelper.accessor('inherit', {
+        id: 'inheritType',
+        header: () => <Translate>Inherit type</Translate>,
+        cell: inheritTypeCell,
+        enableSorting: false,
+      }),
+    ];
+  }
+
+  return base;
+};
+
+const rowsFor = (
+  { label, _id, type, template, content, relationType, inherit }: MatchingTableProps,
+  templates: ClientTemplateSchema[]
+): MatchingPropRow[] => {
+  const { matches } = propertyMatchingForForm({
+    candidate: {
+      _id: _id ?? 'candidate',
+      label,
+      name: '',
+      type,
+      content,
+      relationType,
+      inherit,
+    },
+    template,
+    templates,
+    editingPropertyId: _id,
+  });
+
+  const current: MatchingPropRow = {
+    templateId: template._id,
+    templateName: template.name,
+    type,
+    rowId: `${template._id}-current`,
+    content,
+    relationType,
+    inherit,
+    conflicts: [],
+  };
+
+  return [
+    current,
+    ...matches.map(match => {
+      const property = templates
+        .find(item => item._id === match.templateId)
+        ?.properties?.find(item => item._id === match.propertyId);
+
+      return {
+        templateId: match.templateId,
+        templateName: match.templateName,
+        type: match.type,
+        rowId: `${match.templateId}-${match.propertyId ?? match.label}`,
+        content: property?.content,
+        relationType: property?.relationType,
+        inherit: property?.inherit,
+        conflicts: match.conflicts,
+      };
+    }),
+  ];
+};
+
+const MatchingPropertiesTable = ({
   label,
   _id,
   type,
@@ -134,107 +251,35 @@ export const MatchingPropertiesTable = ({
   content,
   relationType,
   inherit,
-}: {
-  label: string;
-  _id?: string;
-  type: PropertyTypeSchema;
-  template: ClientTemplateSchema;
-  content?: string;
-  relationType?: string;
-  inherit?: { property: string; type: string };
-}) => {
+  revealConflicts = true,
+}: MatchingTableProps) => {
   const templates = useAtomValue(templatesAtom);
   const thesauri = useAtomValue(thesauriAtom);
   const relationshipTypes = useAtomValue(relationshipTypesAtom);
-
   const rows = useMemo(() => {
-    const lowerLabel = label?.trim().toLowerCase();
-    let result: MatchingPropRow[] = templates.flatMap(templ =>
-      [...(templ.properties || [])]
-        .filter(prop => prop.label?.trim().toLowerCase() === lowerLabel)
-        .filter(prop => prop._id !== _id)
-        .map(prop => ({
-          templateId: templ._id,
-          templateName: templ.name,
-          type: prop.type,
-          propId: prop._id,
-          rowId: `${templ.name}-${prop.name}`,
-          content: prop.content,
-          relationType: prop.relationType,
-          inherit: prop.inherit,
-        }))
+    const built = rowsFor(
+      { label, _id, type, template, content, relationType, inherit },
+      templates
     );
-
-    result = [
-      {
-        templateId: template._id,
-        templateName: template.name,
-        type,
-        propId: _id,
-        rowId: `${template.name}-${label}-current`,
-        content,
-        relationType,
-        inherit,
-      },
-      ...result,
-    ];
-
-    return result;
-  }, [templates, label, _id, type, template, content, relationType, inherit]);
-
-  const columnHelper = createColumnHelper<MatchingPropRow>();
-  const columns: ColumnDef<MatchingPropRow, any>[] = [
-    columnHelper.accessor('templateName', {
-      id: 'templateName',
-      header: TemplateNameHeader,
-      cell: TemplateNameCell(template._id),
-      enableSorting: false,
-    }),
-    columnHelper.accessor('type', {
-      id: 'type',
-      header: TypeHeader,
-      cell: TypeCell(type),
-      enableSorting: false,
-    }),
-  ];
-
-  if (['select', 'multiselect'].includes(type)) {
-    columns.push(
-      columnHelper.accessor('content', {
-        id: 'thesauriOrRelationship',
-        header: ThesauriHeader,
-        cell: thesauriCellRenderer(content, thesauri),
-        enableSorting: false,
-      })
-    );
-  }
-
-  if (type === 'relationship') {
-    columns.push(
-      columnHelper.accessor('relationType', {
-        id: 'relationType',
-        header: RelationTypeHeader,
-        cell: relationTypeCellRenderer(relationType, relationshipTypes),
-        enableSorting: false,
-      }),
-      columnHelper.accessor('content', {
-        id: 'entities',
-        header: EntitiesHeader,
-        cell: entitiesCellRenderer(content, templates),
-        enableSorting: false,
-      }),
-      columnHelper.accessor('inherit', {
-        id: 'inheritType',
-        header: InheritTypeHeader,
-        cell: inheritTypeCellRenderer(inherit),
-        enableSorting: false,
-      })
-    );
-  }
+    return revealConflicts ? built : built.map(row => ({ ...row, conflicts: [] }));
+  }, [label, _id, type, template, content, relationType, inherit, templates, revealConflicts]);
+  const columns = columnsFor(type, {
+    thesauri,
+    templates,
+    relationshipTypes,
+    currentTemplateId: template._id,
+  });
 
   return (
-    <div className="mt-4">
-      <Table columns={columns} data={rows} />
-    </div>
+    <>
+      <h3 className="mb-2 text-sm font-semibold text-ink-secondary">
+        <Translate>same property name</Translate>
+      </h3>
+      <div className="mt-4">
+        <Table columns={columns} data={rows} />
+      </div>
+    </>
   );
 };
+
+export { MatchingPropertiesTable };

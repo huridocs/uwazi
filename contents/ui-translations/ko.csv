@@ -19,6 +19,7 @@ A default template cannot be deleted.,기본 템플릿은 삭제할 수 없습�
 A dependent service is unavailable,A dependent service is unavailable
 A friendly hand for serious work — I'll act in the context shown above.,진지한 작업을 위한 친절한 도움 — 위에서 제시된 맥락에 따라 행동하겠습니다.
 A generated ID will be the default title.,생성된 아이디가 기본값으로 설정됩니다.
+A label like this already exists in this template,A label like this already exists in this template
 A source template must,소스 템플릿은 반드시
 A target template needs to have the following properties,대상 템플릿에는 다음 속성이 있어야 합니다.
 "A thesaurus with name ""{name}"" already exists","A thesaurus with name ""{name}"" already exists"
@@ -1368,6 +1369,7 @@ Row actions,행 작업
 Row density,행 밀도
 Rows failed,행 처리 실패
 Rows processed,처리된 행 수
+same property name,same property name
 Sample,샘플
 Satellite,위성
 Save,저장

@@ -19,6 +19,7 @@ A default template cannot be deleted.,No se puede eliminar una plantilla predete
 A dependent service is unavailable,A dependent service is unavailable
 A friendly hand for serious work — I'll act in the context shown above.,Una mano amiga para un trabajo serio: actuaré según el contexto que se muestra más arriba.
 A generated ID will be the default title.,El ID autogenerado será el título por defecto
+A label like this already exists in this template,A label like this already exists in this template
 A source template must,Una plantilla de origen debe
 A target template needs to have the following properties,Una plantilla de destino debe tener las siguientes propiedades
 "A thesaurus with name ""{name}"" already exists","A thesaurus with name ""{name}"" already exists"
@@ -1372,6 +1373,7 @@ Row actions,Acciones de fila
 Row density,Densidad de filas
 Rows failed,Filas fallidas
 Rows processed,Filas procesadas
+same property name,same property name
 Sample,Ejemplo
 Satellite,Satélite
 Save,Guardar

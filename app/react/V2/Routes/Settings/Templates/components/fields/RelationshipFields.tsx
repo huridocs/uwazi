@@ -11,9 +11,19 @@ interface RelationshipFieldsProps {
   control: any;
   disabled?: boolean;
   templateId: string;
+  fieldErrors: {
+    relationType: boolean;
+    content: boolean;
+    inheritType: boolean;
+  };
 }
 
-export const RelationshipFields = ({ control, disabled, templateId }: RelationshipFieldsProps) => {
+export const RelationshipFields = ({
+  control,
+  disabled,
+  templateId,
+  fieldErrors,
+}: RelationshipFieldsProps) => {
   const relationshipTypes = useAtomValue(relationshipTypesAtom);
   const templates = useAtomValue(templatesAtom);
   const content = useWatch({ control, name: 'content' });
@@ -95,6 +105,7 @@ export const RelationshipFields = ({ control, disabled, templateId }: Relationsh
             options={relationshipTypeOptions}
             disabled={disabled}
             {...field}
+            hasErrors={fieldErrors.relationType}
           />
         )}
       />
@@ -114,6 +125,7 @@ export const RelationshipFields = ({ control, disabled, templateId }: Relationsh
             options={entityOptions}
             disabled={disabled}
             {...field}
+            hasErrors={fieldErrors.content}
           />
         )}
       />
@@ -128,6 +140,7 @@ export const RelationshipFields = ({ control, disabled, templateId }: Relationsh
               label={<Translate>Inherit property</Translate>}
               options={propertyOptions}
               disabled={disabled}
+              hasErrors={fieldErrors.inheritType}
               onChange={(e: any) => {
                 const { value } = e.target;
                 const option = propertyOptions.find(opt => opt.value === value);
