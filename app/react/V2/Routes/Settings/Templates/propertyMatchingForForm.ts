@@ -19,9 +19,9 @@ const rowIdOf = (property: object) => {
   return property.rowId;
 };
 
-const identify = <T extends { _id?: ClientProperty['_id'] }>(property: T) => ({
+const identify = <T extends { _id?: ClientProperty['_id'] }>(property: T, fallback?: string) => ({
   ...property,
-  _id: property._id ?? rowIdOf(property),
+  _id: property._id ?? rowIdOf(property) ?? fallback,
 });
 
 const propertyMatchingForForm = ({
@@ -32,8 +32,10 @@ const propertyMatchingForForm = ({
 }: PropertyMatchingForFormInput): PropertyMatchingForForm => {
   const property = { ...candidate, _id: editingPropertyId ?? candidate._id };
   const duplicate = PropertyMatching.findDuplicateInTemplate(property, {
-    properties: template.properties?.map(identify),
-    commonProperties: template.commonProperties?.map(identify),
+    properties: template.properties?.map(item => identify(item)),
+    commonProperties: template.commonProperties?.map(item =>
+      identify(item, item.name || undefined)
+    ),
   });
   const { name, matches } = PropertyMatching.findMatches(property, templates, {
     templateId: template._id,

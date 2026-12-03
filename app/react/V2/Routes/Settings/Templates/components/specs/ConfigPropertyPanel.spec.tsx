@@ -2,11 +2,11 @@
  * @jest-environment jsdom
  */
 import React from 'react';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { createStore, Provider } from 'jotai';
 import { MemoryRouter } from 'react-router';
-import type { ClientThesaurus, Template } from '#app/apiResponseTypes.js';
-import { templatesAtom, thesauriAtom } from '#V2/atoms/index.js';
+import type { ClientRelationshipType, ClientThesaurus, Template } from '#app/apiResponseTypes.js';
+import { relationshipTypesAtom, templatesAtom, thesauriAtom } from '#V2/atoms/index.js';
 import { ConfigPropertyPanel } from '../ConfigPropertyPanel.js';
 
 jest.mock('#app/I18N/index.js', () => ({
@@ -46,13 +46,20 @@ const people: Template = {
   ],
 };
 
-const renderPanel = async () => {
+const hasErrorStyle = (element: HTMLElement) =>
+  document.querySelector(`label[for="${element.id}"]`)?.classList.contains('text-seal') ?? false;
+
+const renderPanel = async (
+  onSubmit: () => void = () => undefined,
+  setup?: (store: ReturnType<typeof createStore>) => void
+) => {
   const store = createStore();
   store.set(templatesAtom, [cases, people]);
   store.set(thesauriAtom, [
     thesaurus('thesaurus-a', 'Thesaurus A'),
     thesaurus('thesaurus-b', 'Thesaurus B'),
   ]);
+  setup?.(store);
 
   render(
     <MemoryRouter>
@@ -60,7 +67,7 @@ const renderPanel = async () => {
         <ConfigPropertyPanel
           isOpen
           onClose={() => undefined}
-          onSubmit={() => undefined}
+          onSubmit={onSubmit}
           template={cases}
         />
       </Provider>
@@ -72,24 +79,112 @@ const renderPanel = async () => {
 
 const labelInput = () => screen.getByRole('textbox', { name: /Label/ });
 const addButton = () => screen.getByRole('button', { name: 'Add property' });
+const matchingTable = () => screen.getByRole('table');
+
+const hearings: Template = {
+  _id: 'hearings',
+  name: 'Hearings',
+  properties: [{ _id: 'title', label: 'Title', name: 'title', type: 'text' }],
+};
+
+const orgs: Template = {
+  _id: 'orgs',
+  name: 'Orgs',
+  properties: [{ _id: 'body', label: 'Body', name: 'body', type: 'markdown' }],
+};
+
+const peopleWithRelationship: Template = {
+  ...people,
+  properties: [
+    ...(people.properties ?? []),
+    {
+      _id: 'related',
+      label: 'Relationship',
+      name: 'relationship',
+      type: 'relationship',
+      content: 'hearings',
+      relationType: 'victim',
+      inherit: { property: 'title', type: 'text' },
+    },
+  ],
+};
+
+const relationTypes: ClientRelationshipType[] = [
+  { _id: 'victim', name: 'Victim' },
+  { _id: 'perpetrator', name: 'Perpetrator' },
+];
+
+const chooseConflictingRelationship = async () => {
+  fireEvent.change(screen.getByRole('combobox', { name: /Property type/ }), {
+    target: { value: 'relationship' },
+  });
+  await waitFor(() => expect(labelInput()).toHaveValue('Relationship'));
+  fireEvent.change(screen.getByRole('combobox', { name: /Relationship type/ }), {
+    target: { value: 'perpetrator' },
+  });
+  fireEvent.change(screen.getByRole('combobox', { name: /Entities/ }), {
+    target: { value: 'orgs' },
+  });
+  await waitFor(() =>
+    expect(screen.getByRole('combobox', { name: /Inherit property/ })).toBeInTheDocument()
+  );
+  fireEvent.change(screen.getByRole('combobox', { name: /Inherit property/ }), {
+    target: { value: 'body' },
+  });
+};
+
+const chooseSelectOnAnotherThesaurus = async () => {
+  fireEvent.change(screen.getByRole('combobox', { name: /Property type/ }), {
+    target: { value: 'select' },
+  });
+  await waitFor(() => expect(labelInput()).toHaveValue('Select'));
+  fireEvent.change(labelInput(), { target: { value: 'Yes/No' } });
+  fireEvent.change(screen.getByRole('combobox', { name: /Thesaurus/ }), {
+    target: { value: 'thesaurus-a' },
+  });
+};
 
 describe('ConfigPropertyPanel', () => {
-  it('keeps Add property blocked when another template has the same derived name on a different thesaurus', async () => {
-    await renderPanel();
+  it('marks the other thesaurus after Add when the shared name uses a different thesaurus', async () => {
+    const onSubmit = jest.fn();
+    await renderPanel(onSubmit);
+    await chooseSelectOnAnotherThesaurus();
 
-    fireEvent.change(screen.getByRole('combobox', { name: /Property type/ }), {
-      target: { value: 'select' },
+    await waitFor(() => {
+      expect(addButton()).toBeEnabled();
+      expect(hasErrorStyle(screen.getByRole('combobox', { name: /Thesaurus/ }))).toBe(false);
     });
-    await waitFor(() => expect(labelInput()).toHaveValue('Select'));
-    fireEvent.change(labelInput(), { target: { value: 'Yes/No' } });
-    fireEvent.change(screen.getByRole('combobox', { name: /Thesaurus/ }), {
-      target: { value: 'thesaurus-a' },
-    });
-
-    await waitFor(() => expect(addButton()).toBeDisabled());
+    expect(within(matchingTable()).getByText('Thesaurus B')).not.toHaveClass('text-error-600');
     expect(
-      screen.getByText('A property with this name uses a different thesaurus')
-    ).toBeInTheDocument();
+      screen.queryByText('A property with this name uses a different thesaurus')
+    ).not.toBeInTheDocument();
+
+    fireEvent.click(addButton());
+
+    await waitFor(() => {
+      expect(within(matchingTable()).getByText('Thesaurus B')).toHaveClass('text-error-600');
+      expect(hasErrorStyle(screen.getByRole('combobox', { name: /Thesaurus/ }))).toBe(true);
+    });
+    expect(onSubmit).not.toHaveBeenCalled();
+  });
+
+  it('marks relationship fields after Add when the shared name conflicts', async () => {
+    const onSubmit = jest.fn();
+    await renderPanel(onSubmit, store => {
+      store.set(templatesAtom, [cases, peopleWithRelationship, hearings, orgs]);
+      store.set(relationshipTypesAtom, relationTypes);
+    });
+    await chooseConflictingRelationship();
+    const fields = () => [
+      screen.getByRole('combobox', { name: /Relationship type/ }),
+      screen.getByRole('combobox', { name: /Entities/ }),
+      screen.getByRole('combobox', { name: /Inherit property/ }),
+    ];
+
+    expect(fields().every(field => !hasErrorStyle(field))).toBe(true);
+    fireEvent.click(addButton());
+    await waitFor(() => expect(fields().every(hasErrorStyle)).toBe(true));
+    expect(onSubmit).not.toHaveBeenCalled();
   });
 
   it('keeps Save available when reopening an unsaved property that has only a row id', async () => {
@@ -113,6 +208,37 @@ describe('ConfigPropertyPanel', () => {
             onSubmit={() => undefined}
             template={{ ...cases, properties: [unsaved] }}
             propertyToEdit={unsaved}
+          />
+        </Provider>
+      </MemoryRouter>
+    );
+
+    const save = await screen.findByRole('button', { name: 'Save' });
+    expect(save).toBeEnabled();
+    expect(
+      screen.queryByText('A label like this already exists in this template')
+    ).not.toBeInTheDocument();
+  });
+
+  it('keeps Save available when editing a common property that has no id', async () => {
+    const store = createStore();
+    const title = {
+      label: 'Title',
+      name: 'title',
+      type: 'text' as const,
+      isCommonProperty: true,
+    };
+    store.set(templatesAtom, [cases]);
+
+    render(
+      <MemoryRouter>
+        <Provider store={store}>
+          <ConfigPropertyPanel
+            isOpen
+            onClose={() => undefined}
+            onSubmit={() => undefined}
+            template={{ ...cases, commonProperties: [title] }}
+            propertyToEdit={title}
           />
         </Provider>
       </MemoryRouter>

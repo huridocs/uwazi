@@ -71,7 +71,7 @@ const Form = ({
     defaultValues: { label, name: '', type, content },
   });
   const labelValue = form.watch('label');
-  const { duplicate, matches } = propertyMatchingForForm({
+  const { duplicate } = propertyMatchingForForm({
     candidate: {
       _id: propertyToEdit?._id ?? 'candidate',
       label: labelValue,
@@ -90,8 +90,6 @@ const Form = ({
         register={form.register}
         errors={form.formState.errors}
         duplicate={duplicate}
-        conflicts={matches.flatMap(match => match.conflicts)}
-        type={type}
         propertyToEdit={propertyToEdit}
       />
       <button type="submit">Add property</button>

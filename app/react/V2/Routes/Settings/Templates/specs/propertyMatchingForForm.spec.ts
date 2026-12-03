@@ -126,6 +126,36 @@ describe('propertyMatchingForForm', () => {
     ]);
   });
 
+  it('uses the common property name when that property has no id', () => {
+    const template: ClientTemplateSchema = {
+      _id: 'cases',
+      name: 'Cases',
+      properties: [],
+      commonProperties: [{ label: 'Title', name: 'title', type: 'text', isCommonProperty: true }],
+    };
+    const adding = propertyMatchingForForm({
+      candidate: candidate({ label: 'Title', type: 'text' }),
+      template,
+      templates: [template],
+    });
+
+    expect(adding.duplicate).toEqual({
+      propertyId: 'title',
+      label: 'Title',
+      name: 'title',
+      isCommonProperty: true,
+    });
+
+    const editing = propertyMatchingForForm({
+      candidate: candidate({ label: 'Title', type: 'text' }),
+      template,
+      templates: [template],
+      editingPropertyId: 'title',
+    });
+
+    expect(editing.duplicate).toBeUndefined();
+  });
+
   it('reports a thesaurus conflict when selects share the derived name', () => {
     const result = propertyMatchingForForm({
       candidate: candidate({ label: 'Status', type: 'select', content: 'thesaurus-a' }),

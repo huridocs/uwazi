@@ -31,6 +31,7 @@ type MatchingTableProps = {
   content?: string;
   relationType?: string;
   inherit?: ClientProperty['inherit'];
+  revealConflicts?: boolean;
 };
 
 type MatchingLookups = {
@@ -250,14 +251,18 @@ const MatchingPropertiesTable = ({
   content,
   relationType,
   inherit,
+  revealConflicts = true,
 }: MatchingTableProps) => {
   const templates = useAtomValue(templatesAtom);
   const thesauri = useAtomValue(thesauriAtom);
   const relationshipTypes = useAtomValue(relationshipTypesAtom);
-  const rows = useMemo(
-    () => rowsFor({ label, _id, type, template, content, relationType, inherit }, templates),
-    [label, _id, type, template, content, relationType, inherit, templates]
-  );
+  const rows = useMemo(() => {
+    const built = rowsFor(
+      { label, _id, type, template, content, relationType, inherit },
+      templates
+    );
+    return revealConflicts ? built : built.map(row => ({ ...row, conflicts: [] }));
+  }, [label, _id, type, template, content, relationType, inherit, templates, revealConflicts]);
   const columns = columnsFor(type, {
     thesauri,
     templates,
