@@ -38,7 +38,7 @@ describe('POST /api/suggestions/training-set', () => {
   it('should validate input (missing extractorId)', async () => {
     const response = await request(app).post('/api/suggestions/training-set').send({});
     expect(response.status).toBe(422);
-    expect(response.body.error).toContain('You should provide an Extractor');
+    expect(response.body.prettyMessage).toContain('You should provide an Extractor');
   });
 
   it('should validate suggestionIds must be a non-empty array of strings', async () => {
@@ -47,13 +47,13 @@ describe('POST /api/suggestions/training-set', () => {
       .post('/api/suggestions/training-set')
       .send({ extractorId, suggestionIds: 'not-an-array' })
       .expect(422);
-    expect(response.body.error).toContain('You should provide at least one Suggestion');
+    expect(response.body.prettyMessage).toContain('You should provide at least one Suggestion');
 
     const response2 = await request(app)
       .post('/api/suggestions/training-set')
       .send({ extractorId, suggestionIds: [] })
       .expect(422);
-    expect(response2.body.error).toContain('You should provide at least one Suggestion');
+    expect(response2.body.prettyMessage).toContain('You should provide at least one Suggestion');
   });
 
   it('should mark suggestions as useForTraining (idempotent, scoped by extractorId)', async () => {

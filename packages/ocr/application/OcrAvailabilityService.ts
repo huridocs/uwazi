@@ -32,7 +32,7 @@ class OcrAvailabilityService {
   async storedFileNamed(filename: string): Promise<BaseFile> {
     const file = (await this.deps.filesDS.getByFilename(filename)).getDataOrThrow();
     if (!(await this.deps.fileStorage.fileExists(file))) {
-      throw new FileNotFound(`The content of the file "${filename}" is not in storage`);
+      throw FileNotFound.inStorage(filename);
     }
     return file;
   }

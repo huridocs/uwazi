@@ -107,10 +107,7 @@ export class MongoPXExtractorsDataSource
     const deleteResult = await this.getCollection().deleteOne({ _id: mongoExtractorId });
 
     if (deleteResult.deletedCount === 0) {
-      throw new PXValidationError(
-        PXValidationError.codes.CANNOT_DELETE_EXTRACTOR_THAT_DOES_NOT_EXIST,
-        `Cannot delete an Extractor that does not exist. Id: ${extractorId}`
-      );
+      throw PXValidationError.extractorToDeleteNotFound(extractorId);
     }
 
     await this.getCollection(mongoPXEntitiesStatusCollection).deleteMany({

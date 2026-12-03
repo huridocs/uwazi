@@ -1,5 +1,5 @@
 /* eslint-disable max-statements */
-import { ValidationError } from '#api/common.v2/validation/ValidationError.js';
+import { TemplateBeingProcessed } from '#api/core/domain/template/errors.js';
 import { TemplateUpdateDenormalizeEntitiesBatch } from '#api/core/application/TemplateUpdateDenormalizeEntitiesBatch.js';
 import { EntitiesDataSourceFactory } from '#api/core/infrastructure/factories/EntitiesDataSourceFactory.js';
 import { EntitiesDAOFactory } from '#api/core/infrastructure/factories/EntitiesDAOFactory.js';
@@ -816,11 +816,7 @@ describe('Templates Update', () => {
 
     await expect(async () =>
       testingEnvironment.runWithContext(async () => templates.save(template, 'en'))
-    ).rejects.toEqual(
-      new ValidationError([
-        { path: 'processing', message: 'template is being processed you can not update it yet' },
-      ])
-    );
+    ).rejects.toBeInstanceOf(TemplateBeingProcessed);
   });
 
   it('Template with 0 entities should not be in processing state', async () => {

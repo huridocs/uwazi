@@ -3,11 +3,13 @@
 import { readFile } from 'fs/promises';
 
 import { createHash } from 'crypto';
+import { ApplicationError } from '#errors';
 import { TestUtils } from '#api/common.v2/utils/Test.js';
 import { WebSockets } from '#api/core/application/contracts/WebSockets.js';
 import { PDFPostProcessJob } from '#api/core/application/PDFPostProcessJob.js';
 import { DiskFile } from '#api/core/infrastructure/files/DiskFile.js';
-import { ProcessingFileNotFound } from '#api/core/domain/files/errors.js';
+import { EntityNotFoundError } from '#api/core/domain/entity/errors.js';
+import { ProcessingFileFailed, ProcessingFileNotFound } from '#api/core/domain/files/errors.js';
 import { FilesDataSourceFactory } from '#api/core/infrastructure/factories/FilesDataSourceFactory.js';
 import { FileStorageFactory } from '#api/core/infrastructure/files/FileStorageFactory.js';
 import { EventsBus } from '#api/core/libs/eventsbus/index.js';
@@ -178,6 +180,21 @@ describe('PDFPostProcessJob', () => {
   });
 
   describe('on Error (when not all retries exhausted)', () => {
+    it('should fail with an error the queue retries, even when the cause is an expected one', async () => {
+      const { job } = setUpJob(
+        TestUtils.mockClass<PDFService>({
+          extractText: jest
+            .fn()
+            .mockImplementation(() => Result.fail(new EntityNotFoundError('fileEntity'))),
+        })
+      );
+
+      const error = await executeJob(job, f.idString('processing_doc')).catch(e => e);
+
+      expect(error).toBeInstanceOf(ProcessingFileFailed);
+      expect(error).not.toBeInstanceOf(ApplicationError);
+    });
+
     it('should maintain the status on "processing"', async () => {
       const { job } = setUpJob(
         TestUtils.mockClass<PDFService>({
@@ -290,9 +307,7 @@ describe('PDFPostProcessJob', () => {
 
       await expect(async () =>
         executeJob(job, f.idString('document_does_not_exist'))
-      ).rejects.toThrow(
-        new NonRetryableJobError(new ProcessingFileNotFound(f.idString('document_does_not_exist')))
-      );
+      ).rejects.toThrow(new ProcessingFileNotFound(f.idString('document_does_not_exist')));
     });
   });
 });

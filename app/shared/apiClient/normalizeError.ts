@@ -1,5 +1,6 @@
 import { ApiError } from './ApiError.js';
-import type { ApiErrorInit, ApiValidation } from './ApiError.js';
+import type { ApiErrorInit } from './ApiError.js';
+import type { ProblemDetails } from './ProblemDetails.js';
 import { parseRetryAfterMs } from './retryPolicy.js';
 
 const PROBLEM_JSON = 'application/problem+json';
@@ -24,17 +25,6 @@ type ErrorJson = {
   validations?: { instancePath: string; message: string }[];
   retryable?: boolean;
   [key: string]: unknown;
-};
-
-type ProblemDetails = {
-  type: string;
-  title?: string;
-  status?: number;
-  detail?: string;
-  instance?: string;
-  requestId?: string;
-  retryable?: boolean;
-  validations?: ApiValidation[];
 };
 
 type LegacyHttpError = Error & {

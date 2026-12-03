@@ -1,7 +1,8 @@
-import { NotFoundError } from '#api/core/domain/error/NotFoundError.js';
+import { ApplicationError } from '#errors';
 
-export class BlankStateEmptyError extends NotFoundError {
+/** CLI only. @untranslated */
+export class BlankStateEmptyError extends ApplicationError {
   constructor() {
-    super('No blank-state data to restore.', 'blank_state.empty');
+    super({ code: 'blank_state.empty', template: 'No blank-state data to restore.' });
   }
 }

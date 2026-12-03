@@ -1,6 +1,7 @@
 import express from 'express';
 import { Server } from 'http';
 import superagent from 'superagent';
+import { ExternalServiceError } from '#errors';
 import type { HttpClient } from '#api/common.v2/contracts/HttpClient.js';
 import { ExternalAIAssistantService } from '../ExternalAIAssistantService.js';
 
@@ -192,5 +193,17 @@ describe('ExternalAIAssistantService', () => {
       status: 'error',
       error: 'AI Assistant request failed',
     });
+  });
+
+  it('should report the service as unavailable when it cannot be reached', async () => {
+    const service = new ExternalAIAssistantService({ url: 'http://localhost:1', httpClient });
+
+    await expect(service.getJobStatus('job')).rejects.toBeInstanceOf(ExternalServiceError);
+    await expect(
+      service.submitMessage({
+        message: 'Hi',
+        credentials: { url: 'http://localhost:3000', username: 'admin', password: 'secret' },
+      })
+    ).rejects.toBeInstanceOf(ExternalServiceError);
   });
 });

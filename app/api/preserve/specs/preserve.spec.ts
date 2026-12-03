@@ -1,3 +1,4 @@
+import { ExternalServiceError } from '#errors';
 import { testingEnvironment, SettingsDSWithContext } from '#api/utils/testingEnvironment.js';
 import templates from '#api/core/v1_layer/templates/index.js';
 import thesauri from '#api/core/v1_layer/thesauri/index.js';
@@ -65,6 +66,17 @@ describe('Preserve', () => {
     });
 
     describe('fail', () => {
+      it('should report preserve as unavailable when it does not give a token', async () => {
+        const refused = Object.assign(new TypeError('fetch failed'), {
+          cause: { code: 'ECONNREFUSED' },
+        });
+        jest.spyOn(request, 'post').mockRejectedValueOnce(refused);
+
+        await expect(Preserve.requestToken('http://preserve', {})).rejects.toBeInstanceOf(
+          ExternalServiceError
+        );
+      });
+
       it('should throw an error if preserve feature is not configured', async () => {
         const newSettings = [
           {
@@ -78,7 +90,7 @@ describe('Preserve', () => {
           testingEnvironment.runWithContext(async () => Preserve.setup('en', { _id: 'someid' }))
         ).rejects.toMatchObject({
           message: 'Preserve configuration not found',
-          code: 402,
+          code: 'preserve.not_configured',
         });
       });
     });

@@ -1,10 +1,13 @@
-import { DomainError } from '#api/core/domain/error/DomainError.js';
+import { ApplicationError } from '#errors';
 
-class InvalidIdempotencyKey extends DomainError {
-  static readonly category = 'validation';
-
+/** Job only. @untranslated */
+class InvalidIdempotencyKey extends ApplicationError<{ raw: string }> {
   constructor(raw: string) {
-    super(`"${raw}" is not a valid ocr idempotency key`, 'ocr.invalid_idempotency_key');
+    super({
+      code: 'ocr.invalid_idempotency_key',
+      template: '"{raw}" is not a valid ocr idempotency key',
+      params: { raw },
+    });
   }
 }
 

@@ -2,9 +2,10 @@ import type { Request, Response } from 'express';
 import { z } from 'zod';
 import { pipeline } from 'stream/promises';
 
-import { createError } from '#api/utils/index.js';
 import { AbstractController } from '#api/common.v2/infrastructure/AbstractController.js';
 import { BaseFile } from '#api/core/domain/files/BaseFile.js';
+import { FileNotFound } from '#api/core/domain/files/errors.js';
+import { MapErrors } from '#api/core/infrastructure/express/decorators/MapErrors.js';
 import { FileContents } from '#api/core/domain/files/FileContents.js';
 import { tenants } from '#api/tenants/index.js';
 import { User } from '#api/users.v2/model/User.js';
@@ -45,6 +46,7 @@ class DownloadThumbnailController extends AbstractController {
       new DownloadThumbnailController({ request, response }).handleAsync();
   }
 
+  @MapErrors([[FileNotFound, 404]])
   protected async handle(): Promise<void> {
     const {
       params: { filename },
@@ -52,7 +54,7 @@ class DownloadThumbnailController extends AbstractController {
     } = requestSchema.parse(this.request);
     const resolved = await ServeImageThumbnailFactory.default().execute({ filename });
     if (resolved.status === 'not_found' || !(await this.canRead(resolved.file))) {
-      throw createError('file not found', 404);
+      throw FileNotFound.undisclosed();
     }
     if (this.notModified(resolved)) {
       return;

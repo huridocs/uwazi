@@ -1,6 +1,6 @@
 /* eslint-disable max-classes-per-file */
+import { ApplicationError } from '#errors';
 import { AbstractController } from '#api/common.v2/infrastructure/AbstractController.js';
-import { DomainError } from '#api/core/domain/error/DomainError.js';
 import { FileType } from '#api/core/domain/files/FileType.js';
 import { CreateFileFromURLController } from './CreateFileFromURLController.js';
 import { UpdateFileController } from './UpdateFileController.js';
@@ -10,9 +10,12 @@ type Request = {
   type: FileType;
 };
 
-class FileTypeNotSupportedError extends DomainError {
+class FileTypeNotSupportedError extends ApplicationError {
   constructor() {
-    super('The file type is not supported for creation', 'file.file_type_not_supported');
+    super({
+      code: 'file.file_type_not_supported',
+      template: 'The file type is not supported for creation',
+    });
   }
 }
 

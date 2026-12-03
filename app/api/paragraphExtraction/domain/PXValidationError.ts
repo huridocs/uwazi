@@ -1,3 +1,6 @@
+import { ApplicationError } from '#errors';
+import type { Params } from '#errors';
+
 export enum PXErrorCode {
   EXTRACTOR_NOT_FOUND = 'EXTRACTOR_NOT_FOUND',
   SEGMENTATION_FILES_NOT_FOUND = 'FILES_NOT_FOUND',
@@ -27,17 +30,115 @@ export enum PXErrorCode {
   CANNOT_CREATE_ENTITY_STATUS = 'CANNOT_CREATE_ENTITY_STATUS',
 }
 
-export class PXValidationError extends Error {
+/**
+ * The factories are the errors a user sees: their templates are translation keys. Jobs and
+ * listeners build theirs in place, with text that only reaches the log.
+ */
+export class PXValidationError extends ApplicationError<Params> {
   static codes = PXErrorCode;
 
-  static name = 'PXValidationError';
+  constructor({
+    code,
+    template,
+    params = {},
+  }: {
+    code: PXErrorCode;
+    template: string;
+    params?: Params;
+  }) {
+    super({ code, template, params });
+  }
 
-  constructor(
-    public code: PXErrorCode,
-    message: string,
-    options?: ErrorOptions
-  ) {
-    super(message, options);
-    this.name = PXValidationError.name;
+  static sourceRelationshipTypeNotFound() {
+    return new PXValidationError({
+      code: PXErrorCode.SOURCE_RELATIONSHIP_TYPE_DOES_NOT_EXIST,
+      template: 'Cannot create an Extractor with a Source relationship type that does not exist',
+    });
+  }
+
+  static targetRelationshipTypeNotFound() {
+    return new PXValidationError({
+      code: PXErrorCode.TARGET_RELATIONSHIP_TYPE_DOES_NOT_EXIST,
+      template: 'Cannot create an Extractor with a Target relationship type that does not exist',
+    });
+  }
+
+  static targetTemplateNotFound(id: string) {
+    return new PXValidationError({
+      code: PXErrorCode.TARGET_TEMPLATE_NOT_FOUND,
+      template: 'Target template with id {id} was not found',
+      params: { id },
+    });
+  }
+
+  static sourceTemplateNotFound(id: string) {
+    return new PXValidationError({
+      code: PXErrorCode.SOURCE_TEMPLATE_NOT_FOUND,
+      template: 'Source template with id {id} was not found',
+      params: { id },
+    });
+  }
+
+  static sameRelationshipTypes(id: string) {
+    return new PXValidationError({
+      code: PXErrorCode.SAME_SOURCE_TARGET_RELATIONTYPE,
+      template:
+        'Cannot create an Extractor with the same source and target relationship type: {id}',
+      params: { id },
+    });
+  }
+
+  static extractorAlreadyExists(sourceTemplateId: string) {
+    return new PXValidationError({
+      code: PXErrorCode.EXTRACTOR_ALREADY_EXISTS,
+      template:
+        'Cannot create an Extractor with a source template that already has an Extractor. sourceTemplateId: {sourceTemplateId}',
+      params: { sourceTemplateId },
+    });
+  }
+
+  static extractorToDeleteNotFound(id: string) {
+    return new PXValidationError({
+      code: PXErrorCode.CANNOT_DELETE_EXTRACTOR_THAT_DOES_NOT_EXIST,
+      template: 'Cannot delete an Extractor that does not exist. Id: {id}',
+      params: { id },
+    });
+  }
+
+  static paragraphPropertyNotFound(id: string) {
+    return new PXValidationError({
+      code: PXErrorCode.PARAGRAPH_PROPERTY_DOES_NOT_EXIST,
+      template: 'Target Template does not have a Property with the id {id}',
+      params: { id },
+    });
+  }
+
+  static paragraphNumberPropertyNotFound(id: string) {
+    return new PXValidationError({
+      code: PXErrorCode.PARAGRAPH_NUMBER_PROPERTY_DOES_NOT_EXIST,
+      template: 'Target Template does not have a Property with the id {id}',
+      params: { id },
+    });
+  }
+
+  static paragraphPropertyIsNotRichText() {
+    return new PXValidationError({
+      code: PXErrorCode.PARAGRAPH_PROPERTY_IS_NOT_OF_RICH_TEXT,
+      template: 'Property type which store Paragraph is not of the rich text type',
+    });
+  }
+
+  static paragraphNumberPropertyIsNotNumeric() {
+    return new PXValidationError({
+      code: PXErrorCode.PARAGRAPH_NUMBER_PROPERTY_IS_NOT_A_NUMBER,
+      template: 'Property type which store Paragraph number is not of the number type',
+    });
+  }
+
+  static sameTemplates() {
+    return new PXValidationError({
+      code: PXErrorCode.TARGET_SOURCE_TEMPLATE_EQUAL,
+      template: 'Target and Source template cannot be the same',
+    });
   }
 }

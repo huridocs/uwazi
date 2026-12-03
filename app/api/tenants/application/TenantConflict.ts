@@ -1,8 +1,13 @@
-import { ConflictError } from '#api/core/domain/error/ConflictError.js';
+import { ApplicationError } from '#errors';
 
-class TenantConflict extends ConflictError {
+/** CLI only. @untranslated */
+class TenantConflict extends ApplicationError<{ name: string }> {
   constructor(name: string) {
-    super(`Tenant "${name}" already exists in the active registry`, 'tenant.conflict');
+    super({
+      code: 'tenant.conflict',
+      template: 'Tenant "{name}" already exists in the active registry',
+      params: { name },
+    });
   }
 }
 

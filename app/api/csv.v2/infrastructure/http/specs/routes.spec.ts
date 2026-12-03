@@ -133,7 +133,8 @@ describe('csv v2 routes', () => {
       expect(response).toHaveStatus(404);
       expect(response.body).toEqual(
         expect.objectContaining({
-          message: expect.stringContaining('does not have a failed rows CSV report'),
+          type: 'csv.import.csv_import_failed_rows_csv_does_not_exist_error',
+          error: expect.stringContaining('does not have a failed rows CSV report'),
         })
       );
     });
@@ -146,7 +147,8 @@ describe('csv v2 routes', () => {
       expect(response).toHaveStatus(404);
       expect(response.body).toEqual(
         expect.objectContaining({
-          message: expect.stringContaining('was not found'),
+          type: 'csv.import.csv_import_does_not_exist_error',
+          error: expect.stringContaining('was not found'),
         })
       );
     });

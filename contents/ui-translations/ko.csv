@@ -1,25 +1,34 @@
 Key,Korean
+"""{label}"" links to a different template than the property with the same name in ""{existingTemplateName}"". Properties with the same name must use the same relationship type and related template. Rename this property to save the template.","""{label}"" links to a different template than the property with the same name in ""{existingTemplateName}"". Properties with the same name must use the same relationship type and related template. Rename this property to save the template."
+"""{label}"" links to a different template than the property with the same name in another template. Properties with the same name must use the same relationship type and related template. Rename this property to save the template.","""{label}"" links to a different template than the property with the same name in another template. Properties with the same name must use the same relationship type and related template. Rename this property to save the template."
+"""{label}"" uses a different relationship type than the property with the same name in ""{existingTemplateName}"". Properties with the same name must use the same relationship type and related template. Rename this property to save the template.","""{label}"" uses a different relationship type than the property with the same name in ""{existingTemplateName}"". Properties with the same name must use the same relationship type and related template. Rename this property to save the template."
+"""{label}"" uses a different relationship type than the property with the same name in another template. Properties with the same name must use the same relationship type and related template. Rename this property to save the template.","""{label}"" uses a different relationship type than the property with the same name in another template. Properties with the same name must use the same relationship type and related template. Rename this property to save the template."
 """Costa Rica""","""인권 침해"""
 """the status""~5","""법적 상태""~5"
-*please keep this key secret and don't share it.,*이 키는 비밀로 유지하시고 다른 사람과 공유하지 마십시오.
 *land,*랜드
+*please keep this key secret and don't share it.,*이 키는 비밀로 유지하시고 다른 사람과 공유하지 마십시오.
 + Add data source,+ 데이터 소스 추가
 + Add filter,+ 필터 추가
 + click to select multiple cards.,+ 클릭하여 여러 장의 카드를 선택하세요.
 2FA,2단계 인증
 2FA Enabled,2단계 인증 활성화됨
 A → Z,A → Z
+"A dataviz named ""{name}"" already exists","A dataviz named ""{name}"" already exists"
 A default template cannot be deleted.,기본 템플릿은 삭제할 수 없습니다.
+"A default template is required, but none is configured in the system.","A default template is required, but none is configured in the system."
+A dependent service is unavailable,A dependent service is unavailable
 A friendly hand for serious work — I'll act in the context shown above.,진지한 작업을 위한 친절한 도움 — 위에서 제시된 맥락에 따라 행동하겠습니다.
 A generated ID will be the default title.,생성된 아이디가 기본값으로 설정됩니다.
 A source template must,소스 템플릿은 반드시
 A target template needs to have the following properties,대상 템플릿에는 다음 속성이 있어야 합니다.
+"A thesaurus with name ""{name}"" already exists","A thesaurus with name ""{name}"" already exists"
 A valid email is required,이메일이 필요합니다.
 About Uwazi,Uwazi 정보
 Accept,수락
 Accept all,모두 수락
 Accepted suggestion on entity,엔티티에 대한 제안이 수락되었습니다.
 Accepting suggestions,제안 접수 중
+Access grants must be unique per refId,Access grants must be unique per refId
 Accessibility checks need attention,접근성 점검에 주의를 기울여야 합니다
 Account,계정
 Account locked,계정 잠김
@@ -107,11 +116,13 @@ All data,모든 데이터
 All editing options will be disabled.,모든 편집 옵션이 비활성화됩니다.
 All of the paragraphs will be deleted,모든 단락이 삭제될 것입니다
 All of the previously created paragraphs will be deleted and recreated after the process.,이 작업이 완료되면 이전에 생성된 모든 단락이 삭제된 후 다시 생성됩니다.
+All suggestions must come from the same extractor,All suggestions must come from the same extractor
 Allow captcha bypass,캡차 우회 허용
 Allow public embedding without login,로그인 없이 공개 임베딩 허용
 Already exists,이미 존재합니다
 already exists. Save selects it.,already exists. Save selects it.
 Already the same value.,이미 동일한 값입니다.
+Always,항상
 Amount,수량
 An admin needs to add relationship types before you can create a relationship.,관계를 생성하려면 관리자가 먼저 관계 유형을 추가해야 합니다.
 An error has occured while deleting a language:,언어를 삭제하는 과정에서 오류가 발생했습니다:
@@ -121,6 +132,8 @@ An error has occurred during data export,데이터 내보내기 중에 오류가
 An error has occurred while installing languages:,언어 설치 중에 오류가 발생했습니다:
 An error has occurred while uninstalling a language:,언어를 제거하는 과정에서 오류가 발생했습니다:
 An error occurred,오류가 발생했습니다.
+an extractor must target at least one template,an extractor must target at least one template
+an extractor source must be either a pdf or a property,an extractor source must be either a pdf or a property
 Analytics,분석
 Analytics description,"컬렉션 방문과 관련된 분석 데이터를 추적하고 싶다면, Uwazi는 Google Analytics와 Matomo를 모두 지원합니다."
 AND OR NOT,AND OR NOT
@@ -128,6 +141,7 @@ Any,전체
 Any entity,모든 엔티티
 Any type,모든 유형
 Anyone can see this entity,누구나 이 개체를 볼 수 있습니다
+Anyone can view a published entity,게시된 엔티티는 누구나 볼 수 있습니다
 Appearance,등장 순서
 Apply,적용
 Are you sure you want to continue?,정말 계속하시겠습니까?
@@ -145,7 +159,11 @@ Are you sure you want to delete this visualization? This action cannot be undone
 Are you sure?,확실하십니까?
 Ask Bert,버트에게 물어보세요
 "Ask Bert anything, or describe a task…",Bert에게 무엇이든 묻거나 작업을 설명하세요…
+At least one data source is required,At least one data source is required
+At least one dimension is required for this measure,At least one dimension is required for this measure
+At least one measure is required,At least one measure is required
 Attachment,첨부 파일
+Attachment at index '{index}' was not found. {available},Attachment at index '{index}' was not found. {available}
 Attachment deleted,첨부 파일 삭제됨
 Attachment renamed,첨부 파일 이름 변경
 Attachment uploaded,첨부 파일 업로드됨
@@ -178,16 +196,40 @@ Browse files to upload,업로드할 파일 탐색
 "by ids, methods, keywords, etc.","ID, 메서드, 키워드 등을 기준으로"
 By logging in you accept the essential session cookie required to stay signed in.,로그인하면 로그인 상태를 유지하는 데 필요한 필수 세션 쿠키에 동의하게 됩니다.
 Can edit,편집 가능
+Can only compare with another {expectedType},Can only compare with another {expectedType}
 Can see,열람 가능
 Can view,열람 가능
+Can't change property types.,Can't change property types.
 Cancel,취소
 cancel csv import,가져오기 과정을 취소하십시오. 이렇게 하면 새로운 엔티티의 생성이 중단됩니다. 이미 생성된 엔티티에는 영향을 미치지 않습니다.
 Canceling,취소
 Canceling...,취소 중...
 Cancelled,취소됨
+Cannot change own role,Cannot change own role
+Cannot change status to '{status}' of a EntityStatus that does not exist. entityStatusId: {entityStatusId},Cannot change status to '{status}' of a EntityStatus that does not exist. entityStatusId: {entityStatusId}
+Cannot change the type of property {propertyName} from {currentType} to {newType},Cannot change the type of property {propertyName} from {currentType} to {newType}
 Cannot connect to server,서버에 연결할 수 없습니다
+Cannot create an Extractor with a Source relationship type that does not exist,Cannot create an Extractor with a Source relationship type that does not exist
+Cannot create an Extractor with a source template that already has an Extractor. sourceTemplateId: {sourceTemplateId},Cannot create an Extractor with a source template that already has an Extractor. sourceTemplateId: {sourceTemplateId}
+Cannot create an Extractor with a Target relationship type that does not exist,Cannot create an Extractor with a Target relationship type that does not exist
+Cannot create an Extractor with the same source and target relationship type: {id},Cannot create an Extractor with the same source and target relationship type: {id}
+Cannot create entity from non-PDF file.,Cannot create entity from non-PDF file.
+Cannot delete a template that has existing entities. Please remove the related entities first.,Cannot delete a template that has existing entities. Please remove the related entities first.
+Cannot delete an Extractor that does not exist. Id: {id},Cannot delete an Extractor that does not exist. Id: {id}
+Cannot delete last remaining user,Cannot delete last remaining user
+Cannot delete system users,Cannot delete system users
+Cannot delete the default language.,Cannot delete the default language.
+Cannot delete thesaurus with {templateCount} associated templates. Please remove the related templates first.,Cannot delete thesaurus with {templateCount} associated templates. Please remove the related templates first.
+Cannot delete type being used in relationship queries,Cannot delete type being used in relationship queries
+Cannot delete type being used in relationships,Cannot delete type being used in relationships
+Cannot delete type being used in templates: {templates},Cannot delete type being used in templates: {templates}
 Cannot find extractor,추출기를 찾을 수 없습니다
+Cannot modify system user,Cannot modify system user
+Cannot remove the last locale from a page,Cannot remove the last locale from a page
+Cannot remove the last remaining admin,Cannot remove the last remaining admin
+Cannot update denormalized property of a relationship property. The following properties try to do so: {properties},Cannot update denormalized property of a relationship property. The following properties try to do so: {properties}
 Captcha,보안 문자
+"Captcha ""{id}"" not found","Captcha ""{id}"" not found"
 Captcha bypass,"이 옵션을 켜면 사용자가 CAPTCHA를 입력하지 않고도 허용 목록에 등록된 템플릿에 항목을 제출할 수 있습니다. 양식에는 최종 사용자에게 여전히 캡차가 표시되지만, ""Bypass-Captcha: true"" 헤더가 함께 전송되면 API 엔드포인트는 CAPTCHA 검증 없이 제출을 허용합니다. 이 옵션은 안전하지 않으며, 스팸이나 악성 콘텐츠가 인스턴스에 대량으로 유입되도록 악용될 수 있습니다."
 Cards,카드
 Cards and panels,카드와 패널
@@ -381,7 +423,11 @@ Data sources,데이터 출처
 Data visualizations,데이터 시각화
 Data was updated recently. You can refresh again in a few seconds.,데이터가 최근에 업데이트되었습니다. 몇 초 후에 다시 새로 고침해 주세요.
 Dataviz editor,데이터 시각화 편집기
+Dataviz name is required,Dataviz name is required
+Dataviz not found: {datavizId},Dataviz not found: {datavizId}
 Dataviz preview,시각화 미리보기
+Dataviz query timed out,Dataviz query timed out
+Dataviz snapshot is being refreshed: {datavizId},Dataviz snapshot is being refreshed: {datavizId}
 Date,날짜
 Date added,추가한 날짜
 Date interval,날짜 간격
@@ -404,6 +450,7 @@ Default file,기본 파일
 Default filter,기본 필터
 Default language,기본 언어
 Default language change success,기본 언어 변경 완료
+Default language needs to be defined.,Default language needs to be defined.
 Default template,기본 템플릿
 Default template set successfully.,기본 템플릿이 성공적으로 설정되었습니다.
 Default View,기본 보기
@@ -452,6 +499,7 @@ Do you want to delete the following items?,다음 항목을 삭제하시겠습�
 Document,문서
 Document contents,문서 내용
 Document deleted,문서가 삭제됨
+document does not exists,document does not exists
 Document OCR trigger,문서 OCR 트리거
 Document Title,문서 제목
 Document updated,문서 업데이트됨
@@ -473,6 +521,7 @@ Draft restored from release.,릴리스 버전에서 복원된 초안입니다.
 Drag and drop file in this window to upload,이 창에 파일을 드래그 앤 드롭해 업로드합니다.
 Drag row,행 드래그
 Drop your files here to upload or,여기에 파일을 드롭해 업로드합니다.
+Duplicate member ids: {memberIds},Duplicate member ids: {memberIds}
 Duplicate values not allowed.,중복 값은 허용되지 않습니다.
 Duplicated email,이메일 중복
 Duplicated name,중복된 이름
@@ -527,6 +576,7 @@ entities,엔티티
 entities · generated,엔티티 · 생성됨
 Entities across all languages,모든 언어의 엔티티
 Entities created,생성된 엔티티
+Entities reference non-existent templates: {templateIds},Entities reference non-existent templates: {templateIds}
 Entities updated,업데이트된 엔티티
 Entity,엔티티
 Entity creation stage completed.,엔티티 생성 단계가 완료되었습니다.
@@ -540,6 +590,9 @@ Entity type (template),엔티티 유형(템플릿)
 Entity types,엔티티 유형
 Entity updated,엔티티가 업데이트되었습니다.
 Entity view,엔티티 보기
+Entity with shared ID '{sharedId}' does not exist.,Entity with shared ID '{sharedId}' does not exist.
+EntityAccessPolicy for sharedId '{sharedId}' does not exist.,EntityAccessPolicy for sharedId '{sharedId}' does not exist.
+entitySharedId and language are required,entitySharedId and language are required
 Error,오류
 Error adding thesauri.,시소러스 추가 오류가 발생했습니다.
 Error loading your image,이미지 불러오는 중 오류가 발생했습니다.
@@ -583,9 +636,12 @@ File details,파일 정보
 File extraction completed successfully.,파일 추출이 성공적으로 완료되었습니다.
 File language,파일 언어
 File name,파일 이름
+file not found,file not found
 File preview unavailable,파일 미리보기를 사용할 수 없습니다.
 File updated,파일 업데이트됨
 File usage,File usage
+file with id: {id} not found,file with id: {id} not found
+file: {filename} not found,file: {filename} not found
 Files,파일
 files,파일
 Files and database usage,파일 및 데이터베이스 사용량
@@ -678,7 +734,9 @@ Hybrid,하이브리드
 Icon,아이콘
 Icons,아이콘
 ID,ID
+Id is invalid: {id} ({thesaurus}).,Id is invalid: {id} ({thesaurus}).
 ID:,ID:
+Ids are invalid: {ids} ({thesaurus}).,Ids are invalid: {ids} ({thesaurus}).
 "If an account exists with the email you provide, you will receive an email with your username and a link to reset your password.",입력한 이메일의 계정이 있으면 사용자 이름과 비밀번호 재설정 링크가 담긴 이메일을 받습니다.
 "If an account exists with the email you provided, you will receive an email
                         with instructions to reset your password.","지정하신 이메일 주소로 등록된 계정이 있는 경우,
@@ -723,11 +781,16 @@ Installing languages,언어 설치
 "Instructions on how to achieve this will vary according to the app used, please refer to the app's documentation.","이를 수행하는 방법은 사용하는 앱에 따라 다를 수 있으므로, 해당 앱의 설명서를 참고하시기 바랍니다."
 Instructions to reset password,"입력하신 이메일 주소가 정확하다면, 비밀번호 재설정 방법을 안내해 드리겠습니다."
 Instructions to reset the password were sent to the user,사용자에게 비밀번호 재설정 안내가 전송되었습니다.
+Insufficient permissions to change the published status of this entity,Insufficient permissions to change the published status of this entity
 Invalid captcha,잘못된 보안문자
 Invalid csv: all the values for a row must be either nested or non-nested,잘못된 CSV: 한 행의 모든 값은 중첩된 형태이거나 중첩되지 않은 형태여야 합니다.
 Invalid csv: nested value need to be under a non-nested value,잘못된 CSV: 중첩된 값은 중첩되지 않은 값 아래에 위치해야 합니다.
 Invalid form,입력값이 누락되었거나 잘못된 값이 있습니다. 수정 후 다시 시도해 주세요.
+Invalid Query,Invalid Query
+Invalid search query,Invalid search query
 Invalid URL,잘못된 URL
+Invalid username or password,Invalid username or password
+Invalid username or unlock code,Invalid username or unlock code
 It could also very easily break the app. Only write code here if you know exactly what you are doing.,앱을 손상시킬 수 있습니다. 반드시 필요한 경우에만 코드를 입력하십시오.
 it has been logged with request id #,이 내용은 요청 ID #로 기록되었습니다.
 Item,항목
@@ -751,8 +814,10 @@ Uwazi의 필터링된 보기: */library/?searchTerm=test*
 중요: 반드시 상대 URL을 사용해야 합니다. 상대 URL은 슬래시(/)로 시작하며 도메인 이름을 포함하지 않습니다. 예를 들어 *https://yoursite.com/landingpage* 주소에서 상대 URL은 /landingpage입니다."
 Landscape,가로
 Language,언어
+"Language ""{language}"" is not installed.","Language ""{language}"" is not installed."
 Language Code,언어 코드
 Language deleted,언어가 삭제되었습니다.
+Language not found: {key},Language not found: {key}
 Language reset success,언어 재설정이 성공적으로 완료되었습니다.
 Language uninstalled successfully,언어가 성공적으로 제거되었습니다.
 Language:,언어:
@@ -787,6 +852,7 @@ List,목록
 List renders as a table. Use the options below to filter empty or zero values.,목록이 표 형태로 표시됩니다. 아래 옵션을 사용하여 빈 값이나 0인 값을 필터링할 수 있습니다.
 Live (always up to date),실시간 (항상 최신)
 Live preview,실시간 미리보기
+Live refresh is not allowed for this configuration,Live refresh is not allowed for this configuration
 Live translate,실시간 번역
 Live translate is on.,실시간 번역이 켜져 있습니다.
 Load,로드
@@ -794,6 +860,7 @@ Load example,예제 불러오기
 Load more,더 보기
 Loading,로딩 중
 Local time,현지 시간
+"Locale ""{language}"" was not found on this page","Locale ""{language}"" was not found on this page"
 Log in,로그인
 Logging in…,로그인 중…
 Login,로그인
@@ -813,6 +880,7 @@ Manage site settings and configuration,사이트 설정 및 구성 관리
 Manage types,유형 관리
 Manual,수동
 Manual data,수동 데이터
+Manual data visualizations cannot be refreshed,Manual data visualizations cannot be refreshed
 Manually set a color,색상을 수동으로 설정하기
 Map,지도
 Map api key,지도 API 키
@@ -823,6 +891,7 @@ Map layers description,지도 레이어 설명
 Map Provider,지도 제공업체
 Map view,지도 뷰
 Mapbox,Mapbox
+mapping conflict,mapping conflict
 Mapping conflict error,"컬렉션의 재색인이 필요합니다. 그 이유는 템플릿 속성에 대한 특정 변경 사항부터 엔티티 전반에 채워야 하는 새 필드에 이르기까지 다양할 수 있습니다. 이 과정은 컬렉션의 데이터에 부정적인 영향을 미치지 않습니다. 몇 분 정도 소요될 수 있으며, 컬렉션의 일부가 라이브러리에 다시 표시되기까지 다소 시간이 걸릴 수 있지만 이는 일시적인 현상입니다. 계속하시겠습니까?"
 Maps,지도
 Mark as Reviewed,검토 완료로 표시
@@ -864,8 +933,10 @@ Minutes,분
 Mismatch,불일치
 mismatched passwords,비밀번호가 일치하지 않습니다
 mismatching,불일치
+Missing extractor.,Missing extractor.
 Mixed access,혼합 접근
 ML TOC,ML 목차
+Model for extractor with ID {extractorId} is not ready.,Model for extractor with ID {extractorId} is not ready.
 Modified,수정됨
 Month,월
 Monthly,매월
@@ -928,6 +999,7 @@ No context,문맥 없음
 No CSVs yet,아직 CSV 파일이 없습니다
 No data,데이터 없음
 NO DATA AVAILABLE,데이터가 없습니다.
+no document without toc found,no document without toc found
 No entities found,해당 항목이 없습니다.
 NO EXTRACTORS,추출기 없음
 No files available,사용 가능한 파일이 없습니다.
@@ -961,6 +1033,7 @@ No relationships to graph,그래프에 연결된 관계가 없음
 No releases yet,아직 릴리스가 없습니다
 No results for the selected match types.,선택한 일치 유형에 대한 결과가 없습니다.
 No results found,결과가 없습니다.
+No snapshot available for public embed: {datavizId},No snapshot available for public embed: {datavizId}
 No supporting files yet. Add a file to get started.,아직 첨부 파일이 없습니다. 시작하려면 파일을 추가하세요.
 No table of contents,목차 없음
 No Table of contents,목차 없음
@@ -1001,6 +1074,7 @@ OCR description tip 1,이렇게 하면 PDF 문서에 대해 광학 문자 인식
 OCR description tip 2,이 기능이 활성화되면 관리자 및 편집자 사용자는 PDF 문서를 OCR 서비스로 전송할 수 있게 됩니다.
 OCR error,OCR 에러
 OCR error tip,문서 형식이 올바르지 않아 OCR 엔진이 문서를 인식하지 못했습니다. 마지막 업데이트
+OCR is not enabled,OCR is not enabled
 OCR PDF,PDF OCR 읽기
 of,의
 og:description,og:description
@@ -1008,6 +1082,7 @@ og:image,og:image
 og:title,og:title
 Ok,확인
 OK,확인
+"On document text, * matches the stem and leaves out common words without quotes. A quoted word still matches variants.",문서 본문에서 *는 어간과 비교되고 따옴표 없는 흔한 단어는 빠집니다. 따옴표로 묶은 단어는 변형도 찾습니다.
 On this entity,이 엔티티에 관하여
 on this page,이 페이지에서
 one character,한 글자
@@ -1039,6 +1114,7 @@ or drag and drop PDF files here,또는 PDF 파일을 여기에 놓으세요
 or drop your files here.,혹은 여기에 파일을 드롭하십시오.
 Or paste a URL,또는 URL을 붙여넣으세요
 Order,순서
+"order must be ""asc"" or ""desc""","order must be ""asc"" or ""desc"""
 Other,기타
 other,기타
 Other users will be affected by this action!,이 조치로 인해 다른 사용자들에게도 영향이 미칠 것입니다!
@@ -1048,11 +1124,14 @@ Outgoing,발신
 Overview,개요
 p.,p.
 Page,페이지
+page does not exists,page does not exists
 Page embed code,페이지 삽입 코드
 Page language,페이지 언어
+Page must have a sharedId to publish,Page must have a sharedId to publish
 Page not found,페이지를 찾을 수 없습니다
 Page published successfully.,페이지가 성공적으로 게시되었습니다.
 Page title,페이지 제목
+"Page with sharedId ""{sharedId}"" was not found","Page with sharedId ""{sharedId}"" was not found"
 Pages,페이지
 Pagination,페이지 매김
 Paragrap number extraction property (numeric),단락 번호 추출 속성 (숫자)
@@ -1063,6 +1142,7 @@ Paragraph extractor wizard,단락 추출 마법사
 Paragraph text extraction property (rich text),단락 텍스트 추출 속성 (서식 있는 텍스트)
 Paragraphs,단락
 Paragraphs deleted,삭제된 문단
+Partial acceptance is only allowed for multiselects or relationships.,Partial acceptance is only allowed for multiselects or relationships.
 parties,당사자들
 Passages,구절
 Password,비밀번호
@@ -1096,10 +1176,12 @@ Please type in,다음 내용을 입력해 주세요
 Please type in letters and numbers from the image to start the export.,이미지에 있는 문자와 숫자를 입력해 추출을 시작하십시오.
 Portrait,세로
 Pre-filled from your selection. Edit as needed.,선택하신 내용으로 미리 채워져 있습니다. 필요에 따라 수정하세요.
+Predefined translation for locale {locale} is not available,Predefined translation for locale {locale} is not available
 Preflight scan completed.,프리플라이트 스캔이 완료되었습니다.
 Preparing required relationships.,필요한 관계를 준비하고 있습니다.
 Preparing required thesauri values.,필요한 시소러스 값을 준비하고 있습니다.
 Preserve,보존
+Preserve configuration not found,Preserve configuration not found
 Preserve Extension,보존 확장
 Preserve Setup Description,Uwazi URL과 TOKEN을 알고 계신다면 아래 링크를 클릭하고 필수 정보를 입력해 주세요.
 Press enter to add,Enter 키를 눌러 추가
@@ -1128,10 +1210,17 @@ Processed rows,처리된 행
 Processing,처리 중
 Progress,진행 상황
 Properties,속성
+Properties can not be deleted because are being inherited: [properties={properties}],Properties can not be deleted because are being inherited: [properties={properties}]
+Properties cannot swap names,Properties cannot swap names
 Properties from other templates in the collection using the same label,이 컬렉션 내 다른 템플릿의 속성이 동일한 라벨을 사용하고 있습니다.
 Properties from other templates in the collection using the same label.,동일한 레이블을 사용하는 컬렉션 내 다른 템플릿의 속성.
 "Properties marked as priority sorting will be used as default sorting criteria. If more than one property is marked as priority sorting the system will try to pick-up the best fit. When listing mixed template types, the system will pick-up the best combined priority sorting.","우선순위 정렬로 표시된 속성은 기본 정렬 기준으로 사용됩니다. 두 개 이상의 속성이 우선순위 정렬로 표시된 경우, 시스템은 가장 적합한 것을 선택하려고 시도합니다. 다양한 템플릿 유형을 나열할 때는 시스템이 가장 적합한 조합의 우선순위 정렬을 선택합니다."
 Property,속성
+"property ""{property}"" does not exist in template ""{templateId}""","property ""{property}"" does not exist in template ""{templateId}"""
+"Property ""{property}"" is not translatable; send it with the target language values, not under ""{language}"".","Property ""{property}"" is not translatable; send it with the target language values, not under ""{language}""."
+"Property ""{property}"" is required and cannot be empty in translation ""{language}"".","Property ""{property}"" is required and cannot be empty in translation ""{language}""."
+Property {property} not found,Property {property} not found
+Property {propertyName} does not exist in entity metadata,Property {propertyName} does not exist in entity metadata
 Property as filter description,"이 속성은 라이브러리 검색 결과를 필터링하는 데 사용됩니다. 다른 엔티티 유형과 이름 및 필드 유형이 동일한 속성이 일치하는 경우, 해당 속성들은 필터링 시 통합되어 사용됩니다."
 property date,날짜
 property daterange,날짜 범위
@@ -1150,6 +1239,15 @@ property relationship,관계
 property select,선택
 property text,텍스트
 Property type,속성 유형
+"property type ""{type}"" is not allowed","property type ""{type}"" is not allowed"
+Property type which store Paragraph is not of the rich text type,Property type which store Paragraph is not of the rich text type
+Property type which store Paragraph number is not of the number type,Property type which store Paragraph number is not of the number type
+Property with name {propertyName} not found in template {templateInfo},Property with name {propertyName} not found in template {templateInfo}
+"Property with the name ""{existingName}"" has a thesaurus mismatch. It must be linked to {existingContent} thesaurus, but a link to {attemptedContent} thesaurus was provided.","Property with the name ""{existingName}"" has a thesaurus mismatch. It must be linked to {existingContent} thesaurus, but a link to {attemptedContent} thesaurus was provided."
+"Property with the name ""{existingName}"" must have type ""{existingType}"", but type ""{attemptedType}"" was provided.","Property with the name ""{existingName}"" must have type ""{existingType}"", but type ""{attemptedType}"" was provided."
+"Property with the name ""{name}"" has an inheritance mismatch. It must inherit the property ""{existingType}"", but a configuration to inherit the property ""{attemptedType}"" was provided.","Property with the name ""{name}"" has an inheritance mismatch. It must inherit the property ""{existingType}"", but a configuration to inherit the property ""{attemptedType}"" was provided."
+"Property with the name ""{name}"" has an inheritance mismatch. It must inherit the property ""{existingType}"", but a configuration to not inherit any property was provided.","Property with the name ""{name}"" has an inheritance mismatch. It must inherit the property ""{existingType}"", but a configuration to not inherit any property was provided."
+"Property with the name ""{name}"" has an inheritance mismatch. It must not inherit any property, but a configuration to inherit the property ""{attemptedType}"" was provided.","Property with the name ""{name}"" has an inheritance mismatch. It must not inherit any property, but a configuration to inherit the property ""{attemptedType}"" was provided."
 Protection,보호
 ProTip!,프로 팁
 "Provide chart-ready data as JSON. Each series needs id, label, and a points array with
@@ -1180,6 +1278,7 @@ Ready,준비됨
 Receiving email,수신 이메일 주소
 Receiving email description,"문의 양식이 있는 경우, 이 이메일 주소로 양식 제출 내용이 전송됩니다."
 Recommended,추천
+Recovery key not found,Recovery key not found
 Reference,참고 문헌
 References,참고문헌
 references,참고 문헌
@@ -1194,6 +1293,9 @@ Related entities created,관련 엔티티 생성됨
 Relation type,관계 유형
 Relationship,연결
 Relationship created,관계 생성됨
+Relationship joins are not supported yet,Relationship joins are not supported yet
+"Relationship property ""{propertyName}"" expects template {expectedContent}, got: {wrongTemplate}","Relationship property ""{propertyName}"" expects template {expectedContent}, got: {wrongTemplate}"
+"Relationship property ""{propertyName}"" references non-existent entities: {missing}","Relationship property ""{propertyName}"" references non-existent entities: {missing}"
 Relationship Type,관계 유형
 Relationship type,관계 유형
 Relationship type created successfully.,관계 유형이 성공적으로 생성되었습니다.
@@ -1206,11 +1308,14 @@ Relationships saved,관계가 저장되었습니다.
 relationships? This action cannot be undone.,관계? 이 작업은 되돌릴 수 없습니다.
 RelationType saved,연결 유형 저장 완료
 Release message,릴리스 메시지
+Release message is required,Release message is required
+"Release version {version} for page ""{pageId}"" was not found","Release version {version} for page ""{pageId}"" was not found"
 Relevance,관련성
 remaining,남은
 remaining files,나머지 파일
 Remember me,기억하기
 Remember username,사용자 이름 기억하기
+Remote public form destination not configured,Remote public form destination not configured
 Remote Server Unreachable,원격 서버에 연결할 수 없음
 Remove,제거
 Remove data source,데이터 소스 제거
@@ -1355,6 +1460,7 @@ selected of,~ 중 선택됨
 Selected or suggested,선택된 또는 추천된
 Selected templates,선택된 템플릿
 Selection,선택
+selectionRectangles should not be empty,selectionRectangles should not be empty
 Send,전송
 Send message,메시지 보내기
 Send recovery email,복구 이메일 전송
@@ -1371,6 +1477,7 @@ SEO page title description,웹사이트를 위한 명확하고 설명적인 제�
 Series,시리즈
 Server disconnected,서버 연결이 끊김
 Services,서비스
+Session not found,Session not found
 Set a new password,새 비밀번호 설정
 Set as default,기본으로 설정
 Set default language,기본 언어 설정
@@ -1420,6 +1527,9 @@ Size,크기
 Skip to main content,본문으로 건너뛰기
 Snapshot (manual),스냅샷(수동)
 Snapshot (scheduled),스냅샷(예약)
+Some of the accepted values do not exist in the suggestion: {values}. Cannot accept values that are not suggested.,Some of the accepted values do not exist in the suggestion: {values}. Cannot accept values that are not suggested.
+Some of the removed values exist in the suggestion: {values}. Cannot remove values that are suggested.,Some of the removed values exist in the suggestion: {values}. Cannot remove values that are suggested.
+Some Suggestions have an error.,Some Suggestions have an error.
 Some tasks may take a while. Bert will reply when it's done.,일부 작업은 시간이 좀 걸릴 수 있습니다. 작업이 완료되면 Bert가 답장을 드릴 것입니다.
 "Some translations are still pending, saving would stop the translation process.","일부 번역이 아직 진행 중이며, 저장하면 번역 과정이 중단됩니다."
 Something went wrong,오류
@@ -1431,9 +1541,11 @@ sorted by,정렬 기준
 Source,출처
 Source entity,원본 엔티티
 Source page,원본 페이지
+"source property ""{property}"" does not exist in template ""{templateId}""","source property ""{property}"" does not exist in template ""{templateId}"""
 Source relationship type,원본 관계 유형
 Source template,원본 템플릿
 Source Template,원본 템플릿
+Source template with id {id} was not found,Source template with id {id} was not found
 Source's role in the relationship Source-Target.,'원본-대상' 관계에서 원본이 수행하는 역할.
 Stage,단계
 stat*,법*
@@ -1455,6 +1567,7 @@ Success messages,성공 메시지
 "Success, Upload another?","성공, 하나 더 업로드할까요?"
 Suggestion,제안
 Suggestion:,제안:
+Suggestion(s) not found.,Suggestion(s) not found.
 Suggestions,자동 제안
 suggestions,제안 사항
 Suggestions sent,제안 사항이 전송되었습니다.
@@ -1476,15 +1589,20 @@ Table of Contents,목차
 Table of contents,목차
 Table of contents saved successfully,목차가 성공적으로 저장되었습니다.
 Table view,테이블 뷰
+Target and Source template cannot be the same,Target and Source template cannot be the same
 Target entity,대상 엔티티
 Target entity type,대상 엔티티 유형
 Target relationship type,대상 관계 유형
 Target Template,대상 템플릿
 Target template,대상 템플릿
+Target Template does not have a Property with the id {id},Target Template does not have a Property with the id {id}
+Target template with id {id} was not found,Target template with id {id} was not found
 Target:,대상:
 Target's role in the relationship Source-Target.,'원본-대상' 관계에서 대상의 역할.
 Tasks,작업
 Template,템플릿
+"template ""{id}"" does not exists","template ""{id}"" does not exists"
+Template (ID: {templateId}) is already the default.,Template (ID: {templateId}) is already the default.
 Template changes are being applied to all related entities.,템플릿 변경 사항이 모든 관련 엔티티에 적용되고 있습니다.
 Template color,템플릿 색상
 Template colors,템플릿 색상
@@ -1492,6 +1610,10 @@ Template colors,템플릿 색상
               type. Otherwise the chart palette is used as fallback.","데이터 소스를 비교할 때나 차원이 엔티티
  유형일 경우 템플릿 색상이 적용됩니다. 그 외의 경우에는 차트 팔레트가 대체 색상으로 사용됩니다."
 Template conflict,템플릿 충돌
+Template contains duplicate property name: [name={name}].,Template contains duplicate property name: [name={name}].
+"Template contains duplicate property name: [name={name}]. Conflicts: ""{conflictingLabel}"" ({conflictingType}) and ""{label}"" ({type}).","Template contains duplicate property name: [name={name}]. Conflicts: ""{conflictingLabel}"" ({conflictingType}) and ""{label}"" ({type})."
+Template has the missing Property. Type = {type},Template has the missing Property. Type = {type}
+template is being processed you can not update it yet,template is being processed you can not update it yet
 Template name,템플릿 이름
 Template name already exists,템플릿 이름이 이미 존재합니다
 Template processing completed.,템플릿 처리가 완료되었습니다.
@@ -1505,13 +1627,52 @@ Templates:,템플릿:
 Tertiary text,삼차 텍스트
 Text,텍스트
 Text references limit warning,텍스트 참조 수는 일시적으로 최대 300개로 제한됩니다. 현재 이 문제를 해결하기 위해 노력 중입니다.
+"The content of the file ""{filename}"" is not in storage","The content of the file ""{filename}"" is not in storage"
+"The CSV Import with Id ""{importId}"" does not have a failed rows CSV report.","The CSV Import with Id ""{importId}"" does not have a failed rows CSV report."
+"The CSV Import with Id ""{importId}"" was not found.","The CSV Import with Id ""{importId}"" was not found."
+The default template cannot be deleted. Please set a different template as the default before deleting this one.,The default template cannot be deleted. Please set a different template as the default before deleting this one.
+"The email ""{email}"" already exists","The email ""{email}"" already exists"
+"The file ""{filename}"" already has an OCR task","The file ""{filename}"" already has an OCR task"
+"The file ""{filename}"" is not a document","The file ""{filename}"" is not a document"
+The file type is not supported for creation,The file type is not supported for creation
+The following field is required. Field = {fieldName},The following field is required. Field = {fieldName}
+The following Property was not found. PropertyName = {propertyName},The following Property was not found. PropertyName = {propertyName}
+The following PropertyName is not valid for CreationDateProperty. PropertyName = {name},The following PropertyName is not valid for CreationDateProperty. PropertyName = {name}
+The following PropertyName is not valid for TitleProperty. PropertyName = {name},The following PropertyName is not valid for TitleProperty. PropertyName = {name}
+The following sharedIds do not exist in the database: {sharedIds}.,The following sharedIds do not exist in the database: {sharedIds}.
+The following sharedIds do not match the content template in the relationship property: {sharedIds}.,The following sharedIds do not match the content template in the relationship property: {sharedIds}.
+The following style type is not valid for Image Property. Type = {type},The following style type is not valid for Image Property. Type = {type}
+The following Template has a used Name on the system. Name = {templateName},The following Template has a used Name on the system. Name = {templateName}
+The following Thesaurus does not exist. Thesaurus Id = {thesaurusId},The following Thesaurus does not exist. Thesaurus Id = {thesaurusId}
+The following type is incorrect for {serviceName}. Type = {actualType},The following type is incorrect for {serviceName}. Type = {actualType}
+The following type is not valid for {propertyName}. Type = {type},The following type is not valid for {propertyName}. Type = {type}
+The following type is not valid for CreationDateProperty. Type = {type},The following type is not valid for CreationDateProperty. Type = {type}
+The following type is not valid for ModifiedDateProperty. Type = {type},The following type is not valid for ModifiedDateProperty. Type = {type}
+The following type was not handled. Type = {type},The following type was not handled. Type = {type}
+"The group name ""{name}"" already exists","The group name ""{name}"" already exists"
+The nested Property type is not available for your organization {props},The nested Property type is not available for your organization {props}
+The OCR feature has no service url configured,The OCR feature has no service url configured
+"The OCR service does not support the language ""{language}""","The OCR service does not support the language ""{language}"""
+The OCR service is unavailable,The OCR service is unavailable
 "The process of extracting the paragraphs has successfully started. Check the Status
               column for updates on the process.","단락 추출 과정이 성공적으로 시작되었습니다. 진행 상황 업데이트는 '상태'
 열에서 확인하십시오."
+"The provided Target Property type ""{providedType}"" does not match with the Target Template type ""{existingType}""","The provided Target Property type ""{providedType}"" does not match with the Target Template type ""{existingType}"""
+"The provided Target Property with id ""{propertyId}"" was not found on Template with id ""{templateId}""","The provided Target Property with id ""{propertyId}"" was not found on Template with id ""{templateId}"""
+The provided template (ID: {templateId}) is not the current default.,The provided template (ID: {templateId}) is not the current default.
+"The Relationship Type with Id ""{relationType}"" was not found.","The Relationship Type with Id ""{relationType}"" was not found."
+The request body is not valid JSON,요청 본문이 유효한 JSON이 아닙니다
 The request could not be processed.,요청을 처리할 수 없습니다.
+The selected page does not exist,The selected page does not exist
+The selected page is not enabled for entity view,The selected page is not enabled for entity view
 The source of this template is a sync.,이 템플릿의 출처는 동기화입니다.
+"The Template with Id ""{templateId}"" was not found.","The Template with Id ""{templateId}"" was not found."
+"The Thesaurus with Id ""{thesaurusId}"" was not found","The Thesaurus with Id ""{thesaurusId}"" was not found"
 The token does not validate against the secret key,이 토큰은 비밀 키와 일치하지 않습니다.
 The token does not validate against the secret key!,이 토큰이 비밀 키와 일치하지 않습니다!
+The translation service is unavailable,The translation service is unavailable
+"The username ""{username}"" already exists","The username ""{username}"" already exists"
+"The value ""{value}"" does not exist in the referenced Thesaurus ""{thesaurusName}""","The value ""{value}"" does not exist in the referenced Thesaurus ""{thesaurusName}"""
 the words within 5 of each other,서로 5 이내의 단어들
 Theme and branding,테마 및 브랜딩
 Theme colors,테마 색상
@@ -1567,6 +1728,7 @@ This import is waiting in queue.,이 가져오기 작업은 대기열에 대기 
 This label already exists in this template,이 레이블은 이 템플릿에 이미 존재합니다.
 This link no longer works,이 링크는 더 이상 사용할 수 없습니다
 This page does not need Markdown,이 페이지에는 마크다운이 필요하지 않습니다.
+This page is in use by the following templates: {templateNames}. Remove the page from the templates before trying again.,This page is in use by the following templates: {templateNames}. Remove the page from the templates before trying again.
 "This page uses HTML only (Markdown is not processed). You can embed maps, charts, entity
           lists, and other components.","이 페이지는 HTML만 사용합니다(마크다운은 처리되지 않습니다). 지도, 차트, 엔티티
 목록 및 기타 구성 요소를 삽입할 수 있습니다."
@@ -1622,14 +1784,22 @@ Training sample,훈련 데이터
 Translate,번역
 Translating,Translating
 Translation,번역
+"Translation ""{language}"" is missing the translatable property ""{property}"".","Translation ""{language}"" is missing the translatable property ""{property}""."
+Translation for language '{language}' does not exist. {availableLanguages},Translation for language '{language}' does not exist. {availableLanguages}
+"Translation language ""{language}"" is not installed.","Translation language ""{language}"" is not installed."
+Translation service did not return translated_text,Translation service did not return translated_text
 Translation service is unavailable,Translation service is unavailable
+Translation service request failed,Translation service request failed
 Translations,번역
+"Translations are missing the installed language ""{language}"".","Translations are missing the installed language ""{language}""."
 Translations are still pending,번역이 아직 진행 중입니다
+"Translations cannot include ""{language}"": it is the target language of the request.","Translations cannot include ""{language}"": it is the target language of the request."
 Translations imported.,번역본을 가져왔습니다.
 Translations reset successfully,번역이 성공적으로 초기화되었습니다.
 Translations saved,번역 저장 완료
 Tree,트리
 Try a different search or clear filters.,다른 검색어를 입력하거나 필터를 해제해 보세요.
+Trying to compare different properties.,Trying to compare different properties.
 Turn off inline translation,인라인 번역 끄기
 Turn off live translate,실시간 번역 끄기
 "Two categorical dimensions enable stacked bar charts (e.g. country with sex
@@ -1638,6 +1808,7 @@ Turn off live translate,실시간 번역 끄기
 Two-Factor Authentication,2단계 인증
 Two-factor authentication enabled,2단계 인증이 활성화되었습니다.
 Two-factor authentication failed.,2단계 인증에 실패했습니다.
+Two-factor authentication is already enabled,Two-factor authentication is already enabled
 Two-factor authentication secret,2단계 인증 비밀번호
 Two-factor verification failed,이중 인증 절차 실패
 Two-factor verification failed. Check the code and try again.,2단계 인증에 실패했습니다. 코드를 확인하고 다시 시도하세요.
@@ -1648,11 +1819,14 @@ Type to filter…,필터링하려면 입력…
 U,U
 "Unable to save, failed response","저장할 수 없음, 응답 오류"
 Unauthorized,권한 없음
+Unauthorized _id property,Unauthorized _id property
+Unauthorized public template,Unauthorized public template
 Unexpected error,예기치 않은 오류
 Uninstall,제거
 Uninstall language,언어 제거
 Uninstalling language,언어 제거
 Unknown entity,알 수 없는 개체
+Unknown language keys: {keys},Unknown language keys: {keys}
 Unknown template,알 수 없는 템플릿
 Unlink,연결 해제
 Unlock account,계정 잠금 해제
@@ -1702,9 +1876,12 @@ Used in {n} refs — cannot delete,{n}개의 참조에 사용 중 — 삭제할 
 Used in templates — cannot delete,템플릿에 사용 중 — 삭제할 수 없음
 Used in templates and {n} refs — cannot delete,템플릿 및 {n} 개의 참조에 사용됨 — 삭제할 수 없음
 User,사용자
+User {id} not found,User {id} not found
 User Action,사용자 작업
+"User group ""{id}"" not found","User group ""{id}"" not found"
 User Role,사용자 역할
 User updated,사용자가 업데이트되었습니다.
+User username not found,User username not found
 Username,사용자 이름
 Username is required,사용자 이름이 필요합니다.
 Username is too long,사용자 이름이 너무 깁니다.
@@ -1713,6 +1890,7 @@ Username is too short,사용자 이름이 너무 짧습니다.
 Usernames cannot have spaces,사용자 이름에는 공백을 사용할 수 없습니다.
 Users,사용자
 Users & Groups,사용자 및 그룹
+Users cannot delete themselves,Users cannot delete themselves
 Using Authenticator,인증기 사용법
 Using URLs,URL 사용
 Uwazi,Uwazi
@@ -1767,6 +1945,8 @@ With great power comes great responsibility!,큰 일에는 큰 책임이 따르�
 With your Uwazi username.,Uwazi 사용자 이름으로.
 "words that end with these letters, such as England and Finland","랜드로 끝나는 단어, 예를 들어 잉글랜드와 아일랜드"
 words that start with these letters,이 글자로 시작하는 단어
+"words that start with these letters, such as jurisdiction and jurists","이 글자로 시작하는 단어, 예를 들어 법률과 법원"
+"words together and in that order, unlike without quotes","단어를 그 순서대로 함께, 따옴표 없을 때와 다름"
 x,x
 x less,덜 보기
 x more,더 보기
@@ -1778,6 +1958,7 @@ You can create metadata templates in,메타데이터 템플릿을 작성할 수 
 "You can delete at most 10,000 entities at once.","한 번에 최대 10,000개의 엔티티만 삭제할 수 있습니다."
 "You can embed advanced components like maps, charts and entity lists in your page.","페이지에 지도, 차트, 엔티티 목록과 같은 고급 구성 요소를 삽입할 수 있습니다."
 You do not have write permission on all entities,모든 엔티티에 대해 쓰기 권한이 없습니다.
+You have tried to create a CommonProperty with wrong properties. isCommonProperty = false,You have tried to create a CommonProperty with wrong properties. isCommonProperty = false
 You have unsaved changes. Discard them? This action cannot be undone.,저장되지 않은 변경 사항이 있습니다. 변경 사항을 취소하시겠습니까? 이 작업은 되돌릴 수 없습니다.
 You have unsaved changes. Do you want to continue?,저장하지 않은 변경 사항이 있습니다. 계속하시겠습니까?
 You should activate this feature for enhanced account security,계정 보안 향상이 필요한 경우 이 기능을 활성화해야 합니다.
@@ -1793,8 +1974,3 @@ Zoom in,확대
 Zoom in library view,라이브러리 뷰 확대
 Zoom out,축소
 Zoom out library view,라이브러리 뷰 축소
-Always,항상
-Anyone can view a published entity,게시된 엔티티는 누구나 볼 수 있습니다
-"On document text, * matches the stem and leaves out common words without quotes. A quoted word still matches variants.",문서 본문에서 *는 어간과 비교되고 따옴표 없는 흔한 단어는 빠집니다. 따옴표로 묶은 단어는 변형도 찾습니다.
-"words that start with these letters, such as jurisdiction and jurists","이 글자로 시작하는 단어, 예를 들어 법률과 법원"
-"words together and in that order, unlike without quotes","단어를 그 순서대로 함께, 따옴표 없을 때와 다름"

@@ -13,7 +13,7 @@ import { EntitiesDataSource } from '#api/core/application/contracts/EntitiesData
 import { PXEntitiesStatusDataSource } from '../domain/PXEntitiesStatusDataSource.js';
 import { ParagraphOutput } from '../domain/PXExtractionService.js';
 import { PXExtractorsDataSource } from '../domain/PXExtractorDataSource.js';
-import { PXValidationError } from '../domain/PXValidationError.js';
+import { PXErrorCode, PXValidationError } from '../domain/PXValidationError.js';
 import { PXCreateParagraphsBatch } from './PXCreateParagraphsBatch.js';
 
 type PXCreateParagraphsInput = {
@@ -73,21 +73,19 @@ export class PXCreateParagraphs implements UseCase<PXCreateParagraphsInput, Outp
     ]);
 
     if (!extractor) {
-      throw new NonRetryableJobError(
-        new PXValidationError(
-          PXValidationError.codes.EXTRACTOR_NOT_FOUND,
-          `The Extractor with id ${entityStatus.extractorId} does not exist anymore`
-        )
-      );
+      throw new PXValidationError({
+        code: PXErrorCode.EXTRACTOR_NOT_FOUND,
+        template: 'The Extractor with id {extractorId} does not exist anymore',
+        params: { extractorId: entityStatus.extractorId },
+      });
     }
 
     if (!sourceEntity) {
-      throw new NonRetryableJobError(
-        new PXValidationError(
-          PXValidationError.codes.SOURCE_ENTITY_DOES_NOT_EXIST_ANYMORE,
-          `The source Entity for the Extractor ${extractor?.id} does not exist anymore`
-        )
-      );
+      throw new PXValidationError({
+        code: PXErrorCode.SOURCE_ENTITY_DOES_NOT_EXIST_ANYMORE,
+        template: 'The source Entity for the Extractor {extractorId} does not exist anymore',
+        params: { extractorId: extractor?.id },
+      });
     }
 
     const batches = ArrayUtils.splitInChunks(paragraphs, this.batchSize);

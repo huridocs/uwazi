@@ -1,91 +1,113 @@
 /* eslint-disable max-classes-per-file */
+import { ApplicationError, ValidationError } from '#errors';
 import { LanguageISO6391 } from '#shared/types/commonTypes.js';
 import { InputFile } from '#api/core/infrastructure/files/InputFile.js';
-import { DomainError } from '../error/DomainError.js';
-import { AJVObject, ValidationError } from '../error/ValidationError.js';
 
-export class EntityTranslationDoesNotExistError extends DomainError {
+export class EntityTranslationDoesNotExistError extends ApplicationError<{
+  language: string;
+  availableLanguages: string;
+}> {
   constructor(language: LanguageISO6391, availableLanguages: LanguageISO6391[]) {
-    super(
-      `Translation for language '${language}' does not exist. ${JSON.stringify(availableLanguages)}`,
-      'entity.entity.translation_does_not_exist_error'
-    );
+    super({
+      code: 'entity.entity.translation_does_not_exist_error',
+      template: "Translation for language '{language}' does not exist. {availableLanguages}",
+      params: { language, availableLanguages: JSON.stringify(availableLanguages) },
+    });
   }
 }
 
-export class EntityNotFoundError extends DomainError {
+export class EntityNotFoundError extends ApplicationError<{ sharedId: string }> {
   constructor(sharedId: string) {
-    super(
-      `Entity with shared ID '${sharedId}' does not exist.`,
-      'entity.entity.does_not_exist_error'
-    );
+    super({
+      code: 'entity.entity.does_not_exist_error',
+      template: "Entity with shared ID '{sharedId}' does not exist.",
+      params: { sharedId },
+    });
   }
 }
 
-export class CannotCreateEntityFromNonPDFError extends DomainError {
+export class CannotCreateEntityFromNonPDFError extends ApplicationError {
   constructor() {
-    super(
-      'Cannot create entity from non-PDF file.',
-      'entity.entity.cannot_create_entity_from_non_pdf_error'
-    );
+    super({
+      code: 'entity.entity.cannot_create_entity_from_non_pdf_error',
+      template: 'Cannot create entity from non-PDF file.',
+    });
   }
 }
 
-export class AttachmentNotFoundError extends DomainError {
+export class AttachmentNotFoundError extends ApplicationError<{
+  index: number;
+  available: string;
+}> {
   constructor(index: number, available: InputFile[]) {
-    super(
-      `Attachment at index '${index}' was not found. ${JSON.stringify(available.map(f => f.filename))}`,
-      'entity.entity.attachment_not_found_error'
-    );
+    super({
+      code: 'entity.entity.attachment_not_found_error',
+      template: "Attachment at index '{index}' was not found. {available}",
+      params: { index, available: JSON.stringify(available.map(f => f.filename)) },
+    });
   }
 }
 
-export class EntityTemplateDoesNotExistError extends DomainError {
+export class EntityTemplateDoesNotExistError extends ApplicationError<{ templateIds: string }> {
   constructor(templateIds: string[]) {
-    super(
-      `Entities reference non-existent templates: ${templateIds.join(', ')}`,
-      'entity.entity.template_does_not_exist_error'
-    );
+    super({
+      code: 'entity.entity.template_does_not_exist_error',
+      template: 'Entities reference non-existent templates: {templateIds}',
+      params: { templateIds: templateIds.join(', ') },
+    });
   }
 }
 
-export class RelationshipPropertyDoesNotExistError extends DomainError {
+export class RelationshipPropertyDoesNotExistError extends ApplicationError<{
+  propertyName: string;
+  missing: string;
+}> {
   constructor(propertyName: string, missing: string[]) {
-    super(
-      `Relationship property "${propertyName}" references non-existent entities: ${missing.join(
-        ', '
-      )}`,
-      'entity.entity.relationship_property_does_not_exist_error'
-    );
+    super({
+      code: 'entity.entity.relationship_property_does_not_exist_error',
+      template:
+        'Relationship property "{propertyName}" references non-existent entities: {missing}',
+      params: { propertyName, missing: missing.join(', ') },
+    });
   }
 }
 
-export class RelationshipTemplateMismatchError extends DomainError {
+export class RelationshipTemplateMismatchError extends ApplicationError<{
+  propertyName: string;
+  expectedContent: string;
+  wrongTemplate: string;
+}> {
   constructor(propertyName: string, expectedContent: string, wrongTemplate: string[]) {
-    super(
-      `Relationship property "${propertyName}" expects template ${expectedContent}, got: ${wrongTemplate.join(
-        ', '
-      )}`,
-      'entity.entity.relationship_template_mismatch_error'
-    );
+    super({
+      code: 'entity.entity.relationship_template_mismatch_error',
+      template:
+        'Relationship property "{propertyName}" expects template {expectedContent}, got: {wrongTemplate}',
+      params: { propertyName, expectedContent, wrongTemplate: wrongTemplate.join(', ') },
+    });
   }
 }
 
-export class PropertyDoesNotExistError extends DomainError {
+export class PropertyDoesNotExistError extends ApplicationError<{ propertyName: string }> {
   constructor(propertyName: string) {
-    super(
-      `Property ${propertyName} does not exist in entity metadata`,
-      'entity.entity.property_does_not_exist_error'
-    );
+    super({
+      code: 'entity.entity.property_does_not_exist_error',
+      template: 'Property {propertyName} does not exist in entity metadata',
+      params: { propertyName },
+    });
   }
 }
 
-export class PropertyTypeMismatchOnSetError extends DomainError {
+export class PropertyTypeMismatchOnSetError extends ApplicationError<{
+  propertyName: string;
+  currentType: string;
+  newType: string;
+}> {
   constructor(propertyName: string, currentType: string, newType: string) {
-    super(
-      `Cannot change the type of property ${propertyName} from ${currentType} to ${newType}`,
-      'entity.entity.property_type_mismatch_on_set_error'
-    );
+    super({
+      code: 'entity.entity.property_type_mismatch_on_set_error',
+      template: 'Cannot change the type of property {propertyName} from {currentType} to {newType}',
+      params: { propertyName, currentType, newType },
+    });
   }
 }
 
@@ -95,13 +117,17 @@ export class PropertyNotTranslatableError extends ValidationError {
     readonly property: string
   ) {
     super(
-      `Property "${property}" is not translatable; send it with the target language values, not under "${language}".`,
-      'entity.entity.property_not_translatable_error'
+      [
+        {
+          pointer: '',
+          code: 'propertyNotTranslatable',
+          template:
+            'Property "{property}" is not translatable; send it with the target language values, not under "{language}".',
+          params: { language, property },
+        },
+      ],
+      { code: 'entity.entity.property_not_translatable_error' }
     );
-  }
-
-  asAJV(): AJVObject {
-    return { message: this.message, keyword: 'propertyNotTranslatable' };
   }
 }
 
@@ -111,13 +137,16 @@ export class MissingTranslatedPropertyError extends ValidationError {
     readonly property: string
   ) {
     super(
-      `Translation "${language}" is missing the translatable property "${property}".`,
-      'entity.entity.missing_translated_property_error'
+      [
+        {
+          pointer: '',
+          code: 'missingTranslatedProperty',
+          template: 'Translation "{language}" is missing the translatable property "{property}".',
+          params: { language, property },
+        },
+      ],
+      { code: 'entity.entity.missing_translated_property_error' }
     );
-  }
-
-  asAJV(): AJVObject {
-    return { message: this.message, keyword: 'missingTranslatedProperty' };
   }
 }
 
@@ -127,12 +156,16 @@ export class RequiredTranslatedPropertyError extends ValidationError {
     readonly property: string
   ) {
     super(
-      `Property "${property}" is required and cannot be empty in translation "${language}".`,
-      'entity.entity.required_translated_property_error'
+      [
+        {
+          pointer: '',
+          code: 'requiredTranslatedProperty',
+          template:
+            'Property "{property}" is required and cannot be empty in translation "{language}".',
+          params: { language, property },
+        },
+      ],
+      { code: 'entity.entity.required_translated_property_error' }
     );
-  }
-
-  asAJV(): AJVObject {
-    return { message: this.message, keyword: 'requiredTranslatedProperty' };
   }
 }

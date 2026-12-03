@@ -1,25 +1,34 @@
 Key,Russian
+"""{label}"" links to a different template than the property with the same name in ""{existingTemplateName}"". Properties with the same name must use the same relationship type and related template. Rename this property to save the template.","""{label}"" links to a different template than the property with the same name in ""{existingTemplateName}"". Properties with the same name must use the same relationship type and related template. Rename this property to save the template."
+"""{label}"" links to a different template than the property with the same name in another template. Properties with the same name must use the same relationship type and related template. Rename this property to save the template.","""{label}"" links to a different template than the property with the same name in another template. Properties with the same name must use the same relationship type and related template. Rename this property to save the template."
+"""{label}"" uses a different relationship type than the property with the same name in ""{existingTemplateName}"". Properties with the same name must use the same relationship type and related template. Rename this property to save the template.","""{label}"" uses a different relationship type than the property with the same name in ""{existingTemplateName}"". Properties with the same name must use the same relationship type and related template. Rename this property to save the template."
+"""{label}"" uses a different relationship type than the property with the same name in another template. Properties with the same name must use the same relationship type and related template. Rename this property to save the template.","""{label}"" uses a different relationship type than the property with the same name in another template. Properties with the same name must use the same relationship type and related template. Rename this property to save the template."
 """Costa Rica""","""Коста-Рика"""
 """the status""~5","""правовой статус""~5"
-*please keep this key secret and don't share it.,"*Пожалуйста, держите этот ключ в секрете и никому его не сообщайте."
 *land,*ландия
+*please keep this key secret and don't share it.,"*Пожалуйста, держите этот ключ в секрете и никому его не сообщайте."
 + Add data source,+ Добавить источник данных
 + Add filter,+ Добавить фильтр
 + click to select multiple cards.,"+ Нажмите, чтобы выбрать несколько карточек."
 2FA,2FA
 2FA Enabled,Включена двухфакторная аутентификация
 A → Z,А → Я
+"A dataviz named ""{name}"" already exists","A dataviz named ""{name}"" already exists"
 A default template cannot be deleted.,Шаблон по умолчанию удалить нельзя.
+"A default template is required, but none is configured in the system.","A default template is required, but none is configured in the system."
+A dependent service is unavailable,A dependent service is unavailable
 A friendly hand for serious work — I'll act in the context shown above.,Дружеская помощь в серьезном деле — я буду действовать в соответствии с приведенным выше контекстом.
 A generated ID will be the default title.,Сгенерированный идентификатор будет назначен заголовком по умолчанию
 A source template must,Шаблон источника должен
 A target template needs to have the following properties,Шаблон цели должен обладать следующими свойствами
+"A thesaurus with name ""{name}"" already exists","A thesaurus with name ""{name}"" already exists"
 A valid email is required,Требутся электронная почта
 About Uwazi,Об Uwazi
 Accept,Принять
 Accept all,Принять всё
 Accepted suggestion on entity,Принятое предложение по объекту
 Accepting suggestions,Принятие предложений
+Access grants must be unique per refId,Access grants must be unique per refId
 Accessibility checks need attention,Необходимо уделить внимание проверкам доступности
 Account,Аккаунт
 Account locked,Аккаунт заблокирован
@@ -107,11 +116,13 @@ All data,Все данные
 All editing options will be disabled.,Все параметры редактирования будут отключены.
 All of the paragraphs will be deleted,Все абзацы будут удалены
 All of the previously created paragraphs will be deleted and recreated after the process.,После завершения процесса все ранее созданные абзацы будут удалены и созданы заново.
+All suggestions must come from the same extractor,All suggestions must come from the same extractor
 Allow captcha bypass,Разрешить обход капчи
 Allow public embedding without login,Разрешить публичную вставку без входа в систему
 Already exists,Уже существует
 already exists. Save selects it.,already exists. Save selects it.
 Already the same value.,Значение уже совпадает.
+Always,Всегда
 Amount,Количество
 An admin needs to add relationship types before you can create a relationship.,"Прежде чем вы сможете создать связь, администратор должен добавить типы связей."
 An error has occured while deleting a language:,При удалении языка произошла ошибка:
@@ -121,6 +132,8 @@ An error has occurred during data export,При экспорте данных п
 An error has occurred while installing languages:,При установке языков произошла ошибка:
 An error has occurred while uninstalling a language:,При удалении языка произошла ошибка:
 An error occurred,Произошла ошибка
+an extractor must target at least one template,an extractor must target at least one template
+an extractor source must be either a pdf or a property,an extractor source must be either a pdf or a property
 Analytics,Аналитика
 Analytics description,"Если вы хотите отслеживать аналитику посещений вашей коллекции, Uwazi поддерживает Google Analytics и Matomo."
 AND OR NOT,AND OR NOT
@@ -128,6 +141,7 @@ Any,Любой
 Any entity,Любой объект
 Any type,Любой тип
 Anyone can see this entity,Этот объект виден всем
+Anyone can view a published entity,Опубликованную запись может видеть кто угодно
 Appearance,Порядок появления
 Apply,Применить
 Are you sure you want to continue?,"Вы уверены, что хотите продолжить?"
@@ -145,7 +159,11 @@ Are you sure you want to delete this visualization? This action cannot be undone
 Are you sure?,Вы уверены?
 Ask Bert,Спросите Bert
 "Ask Bert anything, or describe a task…",Спросите Берта что угодно или опишите задачу…
+At least one data source is required,At least one data source is required
+At least one dimension is required for this measure,At least one dimension is required for this measure
+At least one measure is required,At least one measure is required
 Attachment,Вложение
+Attachment at index '{index}' was not found. {available},Attachment at index '{index}' was not found. {available}
 Attachment deleted,Вложение удалено
 Attachment renamed,Вложение переименовано
 Attachment uploaded,Вложение загружено
@@ -178,16 +196,40 @@ Browse files to upload,Просмотрите файлы для загрузки
 "by ids, methods, keywords, etc.","по идентификаторам, методам, ключевым словам и т. д."
 By logging in you accept the essential session cookie required to stay signed in.,"Войдя в систему, вы соглашаетесь на использование необходимого сессионного файла cookie, который требуется для сохранения авторизации."
 Can edit,Может редактировать
+Can only compare with another {expectedType},Can only compare with another {expectedType}
 Can see,Может видеть
 Can view,Может просматривать
+Can't change property types.,Can't change property types.
 Cancel,Отмена
 cancel csv import,Отменить процесс импорта. Это остановит создание новых объектов. Уже созданные объекты затронуты не будут
 Canceling,Отмена
 Canceling...,Отмена...
 Cancelled,Отменено
+Cannot change own role,Cannot change own role
+Cannot change status to '{status}' of a EntityStatus that does not exist. entityStatusId: {entityStatusId},Cannot change status to '{status}' of a EntityStatus that does not exist. entityStatusId: {entityStatusId}
+Cannot change the type of property {propertyName} from {currentType} to {newType},Cannot change the type of property {propertyName} from {currentType} to {newType}
 Cannot connect to server,Не удается установить соединение с сервером
+Cannot create an Extractor with a Source relationship type that does not exist,Cannot create an Extractor with a Source relationship type that does not exist
+Cannot create an Extractor with a source template that already has an Extractor. sourceTemplateId: {sourceTemplateId},Cannot create an Extractor with a source template that already has an Extractor. sourceTemplateId: {sourceTemplateId}
+Cannot create an Extractor with a Target relationship type that does not exist,Cannot create an Extractor with a Target relationship type that does not exist
+Cannot create an Extractor with the same source and target relationship type: {id},Cannot create an Extractor with the same source and target relationship type: {id}
+Cannot create entity from non-PDF file.,Cannot create entity from non-PDF file.
+Cannot delete a template that has existing entities. Please remove the related entities first.,Cannot delete a template that has existing entities. Please remove the related entities first.
+Cannot delete an Extractor that does not exist. Id: {id},Cannot delete an Extractor that does not exist. Id: {id}
+Cannot delete last remaining user,Cannot delete last remaining user
+Cannot delete system users,Cannot delete system users
+Cannot delete the default language.,Cannot delete the default language.
+Cannot delete thesaurus with {templateCount} associated templates. Please remove the related templates first.,Cannot delete thesaurus with {templateCount} associated templates. Please remove the related templates first.
+Cannot delete type being used in relationship queries,Cannot delete type being used in relationship queries
+Cannot delete type being used in relationships,Cannot delete type being used in relationships
+Cannot delete type being used in templates: {templates},Cannot delete type being used in templates: {templates}
 Cannot find extractor,Не удается найти экстрактор
+Cannot modify system user,Cannot modify system user
+Cannot remove the last locale from a page,Cannot remove the last locale from a page
+Cannot remove the last remaining admin,Cannot remove the last remaining admin
+Cannot update denormalized property of a relationship property. The following properties try to do so: {properties},Cannot update denormalized property of a relationship property. The following properties try to do so: {properties}
 Captcha,Капча
+"Captcha ""{id}"" not found","Captcha ""{id}"" not found"
 Captcha bypass,"Включив эту опцию, вы разрешаете пользователям отправлять данные в шаблоны из белого списка без заполнения CAPTCHA.
 Форма по-прежнему будет показывать капчу конечным пользователям, но конечная точка API будет принимать отправленные данные без проверки CAPTCHA, если передан
 заголовок ""Bypass-Captcha: true"". Эта опция небезопасна и может использоваться для того, чтобы наводнить ваш экземпляр спамом или
@@ -384,7 +426,11 @@ Data sources,Источники данных
 Data visualizations,Визуализация данных
 Data was updated recently. You can refresh again in a few seconds.,Данные были обновлены недавно. Вы сможете обновить их снова через несколько секунд.
 Dataviz editor,Редактор визуализации
+Dataviz name is required,Dataviz name is required
+Dataviz not found: {datavizId},Dataviz not found: {datavizId}
 Dataviz preview,Предпросмотр визуализации
+Dataviz query timed out,Dataviz query timed out
+Dataviz snapshot is being refreshed: {datavizId},Dataviz snapshot is being refreshed: {datavizId}
 Date,Дата
 Date added,Дата добавления
 Date interval,Интервал дат
@@ -407,6 +453,7 @@ Default file,Файл по умолчанию
 Default filter,Фильтр по умолчанию
 Default language,Язык по умолчанию
 Default language change success,Изменение языка по умолчанию прошло успешно
+Default language needs to be defined.,Default language needs to be defined.
 Default template,Шаблон по умолчанию
 Default template set successfully.,Шаблон по умолчанию установлен успешно.
 Default View,Вид по умолчанию
@@ -455,6 +502,7 @@ Do you want to delete the following items?,Вы хотите удалить сл
 Document,Документ
 Document contents,Содержание документа
 Document deleted,Документ удалён
+document does not exists,document does not exists
 Document OCR trigger,Триггер OCR документа
 Document Title,Название документа
 Document updated,Документ обновлен
@@ -476,6 +524,7 @@ Draft restored from release.,"Черновик восстановлен из в�
 Drag and drop file in this window to upload,"Перетащите и опустите файл в это окно, чтобы загрузить"
 Drag row,Перетащить строку
 Drop your files here to upload or,"Опустите свои файлы сюда, чтобы загрузить или"
+Duplicate member ids: {memberIds},Duplicate member ids: {memberIds}
 Duplicate values not allowed.,Повторные значения не допускаются.
 Duplicated email,Продублированный адрес электронной почты
 Duplicated name,Дублированное имя
@@ -530,6 +579,7 @@ entities,Объекты
 entities · generated,объектов · сгенерировано
 Entities across all languages,Объекты во всех языках
 Entities created,Созданные объекты
+Entities reference non-existent templates: {templateIds},Entities reference non-existent templates: {templateIds}
 Entities updated,Обновленные объекты
 Entity,Объект
 Entity creation stage completed.,Этап создания объектов завершён.
@@ -543,6 +593,9 @@ Entity type (template),Тип сущности (шаблон)
 Entity types,Типы объектов
 Entity updated,Объект обновлен
 Entity view,Просмотр объекта
+Entity with shared ID '{sharedId}' does not exist.,Entity with shared ID '{sharedId}' does not exist.
+EntityAccessPolicy for sharedId '{sharedId}' does not exist.,EntityAccessPolicy for sharedId '{sharedId}' does not exist.
+entitySharedId and language are required,entitySharedId and language are required
 Error,Ошибка
 Error adding thesauri.,Ошибка при добавлении тезаурусов.
 Error loading your image,Ошибка при загрузке изображения
@@ -586,9 +639,12 @@ File details,Сведения о файле
 File extraction completed successfully.,Извлечение файлов завершено успешно.
 File language,Язык файла
 File name,Имя файла
+file not found,file not found
 File preview unavailable,Предварительный просмотр файла недоступен
 File updated,Файл обновлен
 File usage,File usage
+file with id: {id} not found,file with id: {id} not found
+file: {filename} not found,file: {filename} not found
 Files,Файлы
 files,файлы
 Files and database usage,Использование файлов и баз данных
@@ -681,7 +737,9 @@ Hybrid,Гибридный
 Icon,Символ
 Icons,Значки
 ID,ID
+Id is invalid: {id} ({thesaurus}).,Id is invalid: {id} ({thesaurus}).
 ID:,ID:
+Ids are invalid: {ids} ({thesaurus}).,Ids are invalid: {ids} ({thesaurus}).
 "If an account exists with the email you provide, you will receive an email with your username and a link to reset your password.","Если аккаунт с указанной почтой существует, вы получите письмо с именем пользователя и ссылкой для сброса пароля."
 "If an account exists with the email you provided, you will receive an email
                         with instructions to reset your password.","Если с указанным вами адресом электронной почты уже зарегистрирована учетная запись, вы получите письмо
@@ -726,11 +784,16 @@ Installing languages,Установка языков
 "Instructions on how to achieve this will vary according to the app used, please refer to the app's documentation.","Инструкции по выполнению этой операции могут различаться в зависимости от используемого приложения; пожалуйста, ознакомьтесь с документацией к приложению."
 Instructions to reset password,"Если указанный адрес электронной почты верен, мы отправим инструкции по сбросу пароля."
 Instructions to reset the password were sent to the user,Пользователю были отправлены инструкции по сбросу пароля
+Insufficient permissions to change the published status of this entity,Insufficient permissions to change the published status of this entity
 Invalid captcha,Неверная Captcha
 Invalid csv: all the values for a row must be either nested or non-nested,"Недопустимый CSV-файл: все значения в строке должны быть либо вложенными, либо не вложенными"
 Invalid csv: nested value need to be under a non-nested value,Недопустимый CSV-файл: вложенное значение должно находиться под не вложенным значением
 Invalid form,Одно из полей обязательно для заполнения или содержит недопустимое значение. Исправьте и попробуйте снова.
+Invalid Query,Invalid Query
+Invalid search query,Invalid search query
 Invalid URL,Неверный URL-адрес
+Invalid username or password,Invalid username or password
+Invalid username or unlock code,Invalid username or unlock code
 It could also very easily break the app. Only write code here if you know exactly what you are doing.,"Это также может с легкостью нарушить работу приложения. Введите код только в случае, если точно знаете, что делаете."
 it has been logged with request id #,это событие было зарегистрировано с идентификатором запроса №
 Item,Элемент
@@ -754,8 +817,10 @@ Landing page description,"Целевая страница — это перва�
 Важно: необходимо использовать относительные URL-адреса. Они начинаются с косой черты и не включают доменное имя. Например, в адресе *https://yoursite.com/landingpage* относительный URL-адрес — /landingpage"
 Landscape,Альбомная
 Language,Язык
+"Language ""{language}"" is not installed.","Language ""{language}"" is not installed."
 Language Code,Код языка
 Language deleted,Язык удален
+Language not found: {key},Language not found: {key}
 Language reset success,Сброс переводов языка выполнен успешно
 Language uninstalled successfully,Язык удален успешно
 Language:,Язык:
@@ -790,6 +855,7 @@ List,Список
 List renders as a table. Use the options below to filter empty or zero values.,"Список отображается в виде таблицы. Воспользуйтесь приведенными ниже параметрами, чтобы отфильтровать пустые значения или значения, равные нулю."
 Live (always up to date),Вживую (всегда актуально)
 Live preview,Предварительный просмотр в режиме реального времени
+Live refresh is not allowed for this configuration,Live refresh is not allowed for this configuration
 Live translate,Перевод в режиме реального времени
 Live translate is on.,Перевод в режиме реального времени включён.
 Load,Загрузить
@@ -797,6 +863,7 @@ Load example,Загрузить пример
 Load more,Показать ещё
 Loading,Загрузка
 Local time,Местное время
+"Locale ""{language}"" was not found on this page","Locale ""{language}"" was not found on this page"
 Log in,Войти
 Logging in…,Вход…
 Login,Войти
@@ -816,6 +883,7 @@ Manage site settings and configuration,Управление сайтом и ко
 Manage types,Управление типами
 Manual,Вручную
 Manual data,Ручной ввод
+Manual data visualizations cannot be refreshed,Manual data visualizations cannot be refreshed
 Manually set a color,Установить цвет вручную
 Map,Карта
 Map api key,Ключ API карты
@@ -826,6 +894,7 @@ Map layers description,"Здесь можно настроить, какие с�
 Map Provider,Поставщик карт
 Map view,Просмотр карты
 Mapbox,Mapbox
+mapping conflict,mapping conflict
 Mapping conflict error,"Необходимо выполнить переиндексацию вашей коллекции. Причина может быть разной
         -- от изменений свойства шаблона до новых полей,
         которые нужно заполнить у всех объектов.
@@ -872,8 +941,10 @@ Minutes,Минуты
 Mismatch,Несоответствие
 mismatched passwords,Пароли не совпадают
 mismatching,несоответствие
+Missing extractor.,Missing extractor.
 Mixed access,Доступ смешанного типа
 ML TOC,Оглавление для машинного обучения
+Model for extractor with ID {extractorId} is not ready.,Model for extractor with ID {extractorId} is not ready.
 Modified,Изменено
 Month,Месяц
 Monthly,Ежемесячно
@@ -936,6 +1007,7 @@ No context,Контекст отсутствует
 No CSVs yet,CSV-файлов пока нет
 No data,Данных нет
 NO DATA AVAILABLE,ДАННЫХ НЕТ
+no document without toc found,no document without toc found
 No entities found,Объекты не найдены
 NO EXTRACTORS,НЕТ ЭКСТРАКТОРОВ
 No files available,Файлов нет
@@ -969,6 +1041,7 @@ No relationships to graph,Нет связей для отображения на
 No releases yet,Пока нет версий
 No results for the selected match types.,Нет результатов для выбранных типов совпадений.
 No results found,Результаты не найдены
+No snapshot available for public embed: {datavizId},No snapshot available for public embed: {datavizId}
 No supporting files yet. Add a file to get started.,"Пока нет сопутствующих файлов. Добавьте файл, чтобы приступить к работе."
 No table of contents,Нет содержания
 No Table of contents,Оглавление отсутствует
@@ -1009,6 +1082,7 @@ OCR description tip 1,"Это включит функцию оптическог
 OCR description tip 2,При активации эта функция позволит пользователям с ролью администратора и редактора отправлять PDF-документы в службу OCR.
 OCR error,Ошибка оптического распознавания символов
 OCR error tip,Механизм OCR не смог прочитать документ из-за некорректного формата. Последнее обновление
+OCR is not enabled,OCR is not enabled
 OCR PDF,Оптическое распознавание символов PDF
 of,из
 og:description,og:description
@@ -1016,6 +1090,7 @@ og:image,og:image
 og:title,og:title
 Ok,Окей
 OK,Окей
+"On document text, * matches the stem and leaves out common words without quotes. A quoted word still matches variants.",В тексте документа * сравнивается с основой и отбрасывает обычные слова без кавычек. Слово в кавычках находит варианты.
 On this entity,У этого объекта
 on this page,на этой странице
 one character,один символ
@@ -1045,6 +1120,7 @@ or drag and drop PDF files here,или перетащите файлы PDF сю�
 or drop your files here.,или опустите свои файлы сюда.
 Or paste a URL,Или вставьте URL-адрес
 Order,Последовательность
+"order must be ""asc"" or ""desc""","order must be ""asc"" or ""desc"""
 Other,Другой
 other,Другой
 Other users will be affected by this action!,Это действие повлияет на других пользователей!
@@ -1054,11 +1130,14 @@ Outgoing,Исходящие
 Overview,Обзор
 p.,с.
 Page,Страница
+page does not exists,page does not exists
 Page embed code,Код встраивания на страницу
 Page language,Язык страницы
+Page must have a sharedId to publish,Page must have a sharedId to publish
 Page not found,Страница не найдена
 Page published successfully.,Страница успешно опубликована.
 Page title,Заголовок страницы
+"Page with sharedId ""{sharedId}"" was not found","Page with sharedId ""{sharedId}"" was not found"
 Pages,Страницы
 Pagination,Разбивка на страницы
 Paragrap number extraction property (numeric),Свойство извлечения номера абзаца (числовое)
@@ -1069,6 +1148,7 @@ Paragraph extractor wizard,Мастер извлечения абзацев
 Paragraph text extraction property (rich text),Свойство извлечения текста из абзаца (форматированный текст)
 Paragraphs,Абзацы
 Paragraphs deleted,Абзацы удалены
+Partial acceptance is only allowed for multiselects or relationships.,Partial acceptance is only allowed for multiselects or relationships.
 parties,стороны
 Passages,Фрагменты
 Password,Пароль
@@ -1102,10 +1182,12 @@ Please type in,Введите
 Please type in letters and numbers from the image to start the export.,"Пожалуйста, введите буквы и цифры с изображения для того, чтобы начать экспорт."
 Portrait,Книжная
 Pre-filled from your selection. Edit as needed.,Поле уже заполнено в соответствии с вашим выбором. При необходимости внесите изменения.
+Predefined translation for locale {locale} is not available,Predefined translation for locale {locale} is not available
 Preflight scan completed.,Предварительное сканирование завершено.
 Preparing required relationships.,Подготовка необходимых связей.
 Preparing required thesauri values.,Подготовка необходимых значений тезауруса.
 Preserve,Preserve
+Preserve configuration not found,Preserve configuration not found
 Preserve Extension,"Расширение ""Preserve"""
 Preserve Setup Description,"Если вы знаете свой URL-адрес Uwazi и TOKEN, перейдите по ссылке ниже и заполните необходимую информацию."
 Press enter to add,"Нажмите Enter, чтобы добавить"
@@ -1134,10 +1216,17 @@ Processed rows,Обработанные строки
 Processing,Обработка
 Progress,Прогресс
 Properties,Свойства
+Properties can not be deleted because are being inherited: [properties={properties}],Properties can not be deleted because are being inherited: [properties={properties}]
+Properties cannot swap names,Properties cannot swap names
 Properties from other templates in the collection using the same label,"Свойства из других шаблонов в коллекциях, использующих ту же метку"
 Properties from other templates in the collection using the same label.,"Свойства из других шаблонов в коллекции, использующих то же название."
 "Properties marked as priority sorting will be used as default sorting criteria. If more than one property is marked as priority sorting the system will try to pick-up the best fit. When listing mixed template types, the system will pick-up the best combined priority sorting.","Свойства, отмеченные как приоритетная сортировка, будут использоваться в качестве критерия сортировки по умолчанию. Если приоритетная сортировка отмечена для нескольких свойств, система попытается выбрать наиболее подходящее. При отображении списков с разными типами шаблонов система выберет наилучшую комбинированную приоритетную сортировку."
 Property,Свойство
+"property ""{property}"" does not exist in template ""{templateId}""","property ""{property}"" does not exist in template ""{templateId}"""
+"Property ""{property}"" is not translatable; send it with the target language values, not under ""{language}"".","Property ""{property}"" is not translatable; send it with the target language values, not under ""{language}""."
+"Property ""{property}"" is required and cannot be empty in translation ""{language}"".","Property ""{property}"" is required and cannot be empty in translation ""{language}""."
+Property {property} not found,Property {property} not found
+Property {propertyName} does not exist in entity metadata,Property {propertyName} does not exist in entity metadata
 Property as filter description,"Это свойство будет использоваться для фильтрации результатов в библиотеке. Если свойства других типов объектов совпадают по имени и типу поля, они будут объединены для фильтрации."
 property date,Дата
 property daterange,Диапазон дат
@@ -1156,6 +1245,15 @@ property relationship,Взаимосвязь
 property select,Список
 property text,Текст
 Property type,Тип свойства
+"property type ""{type}"" is not allowed","property type ""{type}"" is not allowed"
+Property type which store Paragraph is not of the rich text type,Property type which store Paragraph is not of the rich text type
+Property type which store Paragraph number is not of the number type,Property type which store Paragraph number is not of the number type
+Property with name {propertyName} not found in template {templateInfo},Property with name {propertyName} not found in template {templateInfo}
+"Property with the name ""{existingName}"" has a thesaurus mismatch. It must be linked to {existingContent} thesaurus, but a link to {attemptedContent} thesaurus was provided.","Property with the name ""{existingName}"" has a thesaurus mismatch. It must be linked to {existingContent} thesaurus, but a link to {attemptedContent} thesaurus was provided."
+"Property with the name ""{existingName}"" must have type ""{existingType}"", but type ""{attemptedType}"" was provided.","Property with the name ""{existingName}"" must have type ""{existingType}"", but type ""{attemptedType}"" was provided."
+"Property with the name ""{name}"" has an inheritance mismatch. It must inherit the property ""{existingType}"", but a configuration to inherit the property ""{attemptedType}"" was provided.","Property with the name ""{name}"" has an inheritance mismatch. It must inherit the property ""{existingType}"", but a configuration to inherit the property ""{attemptedType}"" was provided."
+"Property with the name ""{name}"" has an inheritance mismatch. It must inherit the property ""{existingType}"", but a configuration to not inherit any property was provided.","Property with the name ""{name}"" has an inheritance mismatch. It must inherit the property ""{existingType}"", but a configuration to not inherit any property was provided."
+"Property with the name ""{name}"" has an inheritance mismatch. It must not inherit any property, but a configuration to inherit the property ""{attemptedType}"" was provided.","Property with the name ""{name}"" has an inheritance mismatch. It must not inherit any property, but a configuration to inherit the property ""{attemptedType}"" was provided."
 Protection,Защита
 ProTip!,Профессиональная подсказка!
 "Provide chart-ready data as JSON. Each series needs id, label, and a points array with
@@ -1185,6 +1283,7 @@ Ready,Готово
 Receiving email,Электронная почта получателя
 Receiving email description,"Если у вас есть контактная форма, это адрес электронной почты, на который будут приходить отправленные данные формы."
 Recommended,Рекомендуется
+Recovery key not found,Recovery key not found
 Reference,Ссылка
 References,Ссылки
 references,ссылки
@@ -1198,6 +1297,9 @@ Related entities created,Созданы связанные объекты
 Relation type,Тип связи
 Relationship,Взаимосвязь
 Relationship created,Связь создана
+Relationship joins are not supported yet,Relationship joins are not supported yet
+"Relationship property ""{propertyName}"" expects template {expectedContent}, got: {wrongTemplate}","Relationship property ""{propertyName}"" expects template {expectedContent}, got: {wrongTemplate}"
+"Relationship property ""{propertyName}"" references non-existent entities: {missing}","Relationship property ""{propertyName}"" references non-existent entities: {missing}"
 Relationship Type,Тип отношений
 Relationship type,Тип отношений
 Relationship type created successfully.,Тип связи создан успешно.
@@ -1210,11 +1312,14 @@ Relationships saved,Связи сохранены
 relationships? This action cannot be undone.,связи? Это действие нельзя отменить.
 RelationType saved,Тип взаимосвязи сохранен
 Release message,Сообщение о выпуске
+Release message is required,Release message is required
+"Release version {version} for page ""{pageId}"" was not found","Release version {version} for page ""{pageId}"" was not found"
 Relevance,Релевантность
 remaining,оставшиеся
 remaining files,оставшиеся файлы
 Remember me,Запомнить меня
 Remember username,Запомнить имя пользователя
+Remote public form destination not configured,Remote public form destination not configured
 Remote Server Unreachable,Не удается установить соединение с удаленным сервером
 Remove,Удалить
 Remove data source,Удалить источник данных
@@ -1359,6 +1464,7 @@ selected of,выбран из
 Selected or suggested,Выбранное или предложенное
 Selected templates,Выбранные шаблоны
 Selection,Выбор
+selectionRectangles should not be empty,selectionRectangles should not be empty
 Send,Отправить
 Send message,Отправить сообщение
 Send recovery email,Отправить письмо для восстановления на электронную почту
@@ -1375,6 +1481,7 @@ SEO page title description,Понятный и описательный заго
 Series,Серия
 Server disconnected,Сервер отключён
 Services,Услуги
+Session not found,Session not found
 Set a new password,Задать новый пароль
 Set as default,Установить по умолчанию
 Set default language,Установлен язык по умолчанию
@@ -1424,6 +1531,9 @@ Size,Размер
 Skip to main content,Перейти к основному содержанию
 Snapshot (manual),Снимок (вручную)
 Snapshot (scheduled),Снимок (по расписанию)
+Some of the accepted values do not exist in the suggestion: {values}. Cannot accept values that are not suggested.,Some of the accepted values do not exist in the suggestion: {values}. Cannot accept values that are not suggested.
+Some of the removed values exist in the suggestion: {values}. Cannot remove values that are suggested.,Some of the removed values exist in the suggestion: {values}. Cannot remove values that are suggested.
+Some Suggestions have an error.,Some Suggestions have an error.
 Some tasks may take a while. Bert will reply when it's done.,"Некоторые задачи могут занять некоторое время. Bert ответит, когда они будут выполнены."
 "Some translations are still pending, saving would stop the translation process.","Некоторые переводы ещё выполняются, сохранение остановит процесс перевода."
 Something went wrong,Что-то пошло не так
@@ -1435,9 +1545,11 @@ sorted by,отсортировано по
 Source,Источник
 Source entity,Исходный объект
 Source page,Страница-источник
+"source property ""{property}"" does not exist in template ""{templateId}""","source property ""{property}"" does not exist in template ""{templateId}"""
 Source relationship type,"Тип связи ""Источник"""
 Source template,Исходный шаблон
 Source Template,Исходный шаблон
+Source template with id {id} was not found,Source template with id {id} was not found
 Source's role in the relationship Source-Target.,"Роль источника в отношениях ""источник-цель""."
 Stage,Этап
 stat*,стат*
@@ -1459,6 +1571,7 @@ Success messages,Сообщения об успехе
 "Success, Upload another?",Удалось! Загрузить ещё один?
 Suggestion,Предложение
 Suggestion:,Предложение:
+Suggestion(s) not found.,Suggestion(s) not found.
 Suggestions,Предлагаемые варианты
 suggestions,предложения
 Suggestions sent,Предложения отправлены
@@ -1480,21 +1593,30 @@ Table of Contents,Содержание
 Table of contents,Содержание
 Table of contents saved successfully,Оглавление успешно сохранено
 Table view,Табличный вид
+Target and Source template cannot be the same,Target and Source template cannot be the same
 Target entity,Целевой объект
 Target entity type,Тип целевого объекта
 Target relationship type,Целевой тип отношений
 Target Template,Шаблон цели
 Target template,Шаблон цели
+Target Template does not have a Property with the id {id},Target Template does not have a Property with the id {id}
+Target template with id {id} was not found,Target template with id {id} was not found
 Target:,Цель:
 Target's role in the relationship Source-Target.,"Роль ""цели"" в отношениях ""источник–цель""."
 Tasks,Задачи
 Template,Шаблон
+"template ""{id}"" does not exists","template ""{id}"" does not exists"
+Template (ID: {templateId}) is already the default.,Template (ID: {templateId}) is already the default.
 Template changes are being applied to all related entities.,Изменения в шаблоне применяются ко всем связанным объектам.
 Template color,Цвет шаблона
 Template colors,Цвета шаблона
 "Template colors apply when comparing data sources or when the dimension is entity
               type. Otherwise the chart palette is used as fallback.","Цвета шаблона применяются при сравнении источников данных или если измерение имеет тип ""объект"". В остальных случаях в качестве запасного варианта используется палитра диаграммы."
 Template conflict,Конфликт шаблона
+Template contains duplicate property name: [name={name}].,Template contains duplicate property name: [name={name}].
+"Template contains duplicate property name: [name={name}]. Conflicts: ""{conflictingLabel}"" ({conflictingType}) and ""{label}"" ({type}).","Template contains duplicate property name: [name={name}]. Conflicts: ""{conflictingLabel}"" ({conflictingType}) and ""{label}"" ({type})."
+Template has the missing Property. Type = {type},Template has the missing Property. Type = {type}
+template is being processed you can not update it yet,template is being processed you can not update it yet
 Template name,Название шаблона
 Template name already exists,Название шаблона уже существует
 Template processing completed.,Обработка шаблона завершена.
@@ -1508,13 +1630,52 @@ Templates:,Шаблоны:
 Tertiary text,Третичный текст
 Text,Текст
 Text references limit warning,Текстовые ссылки временно ограничены до 300. Мы уже работаем над исправлением этой проблемы.
+"The content of the file ""{filename}"" is not in storage","The content of the file ""{filename}"" is not in storage"
+"The CSV Import with Id ""{importId}"" does not have a failed rows CSV report.","The CSV Import with Id ""{importId}"" does not have a failed rows CSV report."
+"The CSV Import with Id ""{importId}"" was not found.","The CSV Import with Id ""{importId}"" was not found."
+The default template cannot be deleted. Please set a different template as the default before deleting this one.,The default template cannot be deleted. Please set a different template as the default before deleting this one.
+"The email ""{email}"" already exists","The email ""{email}"" already exists"
+"The file ""{filename}"" already has an OCR task","The file ""{filename}"" already has an OCR task"
+"The file ""{filename}"" is not a document","The file ""{filename}"" is not a document"
+The file type is not supported for creation,The file type is not supported for creation
+The following field is required. Field = {fieldName},The following field is required. Field = {fieldName}
+The following Property was not found. PropertyName = {propertyName},The following Property was not found. PropertyName = {propertyName}
+The following PropertyName is not valid for CreationDateProperty. PropertyName = {name},The following PropertyName is not valid for CreationDateProperty. PropertyName = {name}
+The following PropertyName is not valid for TitleProperty. PropertyName = {name},The following PropertyName is not valid for TitleProperty. PropertyName = {name}
+The following sharedIds do not exist in the database: {sharedIds}.,The following sharedIds do not exist in the database: {sharedIds}.
+The following sharedIds do not match the content template in the relationship property: {sharedIds}.,The following sharedIds do not match the content template in the relationship property: {sharedIds}.
+The following style type is not valid for Image Property. Type = {type},The following style type is not valid for Image Property. Type = {type}
+The following Template has a used Name on the system. Name = {templateName},The following Template has a used Name on the system. Name = {templateName}
+The following Thesaurus does not exist. Thesaurus Id = {thesaurusId},The following Thesaurus does not exist. Thesaurus Id = {thesaurusId}
+The following type is incorrect for {serviceName}. Type = {actualType},The following type is incorrect for {serviceName}. Type = {actualType}
+The following type is not valid for {propertyName}. Type = {type},The following type is not valid for {propertyName}. Type = {type}
+The following type is not valid for CreationDateProperty. Type = {type},The following type is not valid for CreationDateProperty. Type = {type}
+The following type is not valid for ModifiedDateProperty. Type = {type},The following type is not valid for ModifiedDateProperty. Type = {type}
+The following type was not handled. Type = {type},The following type was not handled. Type = {type}
+"The group name ""{name}"" already exists","The group name ""{name}"" already exists"
+The nested Property type is not available for your organization {props},The nested Property type is not available for your organization {props}
+The OCR feature has no service url configured,The OCR feature has no service url configured
+"The OCR service does not support the language ""{language}""","The OCR service does not support the language ""{language}"""
+The OCR service is unavailable,The OCR service is unavailable
 "The process of extracting the paragraphs has successfully started. Check the Status
               column for updates on the process.","Процесс извлечения абзацев успешно запущен. Следите за обновлениями в
  столбце ""Статус"", чтобы узнать о ходе процесса."
+"The provided Target Property type ""{providedType}"" does not match with the Target Template type ""{existingType}""","The provided Target Property type ""{providedType}"" does not match with the Target Template type ""{existingType}"""
+"The provided Target Property with id ""{propertyId}"" was not found on Template with id ""{templateId}""","The provided Target Property with id ""{propertyId}"" was not found on Template with id ""{templateId}"""
+The provided template (ID: {templateId}) is not the current default.,The provided template (ID: {templateId}) is not the current default.
+"The Relationship Type with Id ""{relationType}"" was not found.","The Relationship Type with Id ""{relationType}"" was not found."
+The request body is not valid JSON,Тело запроса не является корректным JSON
 The request could not be processed.,Запрос не удалось обработать.
+The selected page does not exist,The selected page does not exist
+The selected page is not enabled for entity view,The selected page is not enabled for entity view
 The source of this template is a sync.,Источником этого шаблона является синхронизация.
+"The Template with Id ""{templateId}"" was not found.","The Template with Id ""{templateId}"" was not found."
+"The Thesaurus with Id ""{thesaurusId}"" was not found","The Thesaurus with Id ""{thesaurusId}"" was not found"
 The token does not validate against the secret key,Токен не проходит проверку по секретному ключу
 The token does not validate against the secret key!,Токен не подтверждается по секретному ключу!
+The translation service is unavailable,The translation service is unavailable
+"The username ""{username}"" already exists","The username ""{username}"" already exists"
+"The value ""{value}"" does not exist in the referenced Thesaurus ""{thesaurusName}""","The value ""{value}"" does not exist in the referenced Thesaurus ""{thesaurusName}"""
 the words within 5 of each other,"слова, расположенные на расстоянии не более 5 друг от друга"
 Theme and branding,Тема и брендинг
 Theme colors,Цвета темы
@@ -1570,6 +1731,7 @@ This import is waiting in queue.,Этот импорт находится в о�
 This label already exists in this template,Эта метка уже присутствует в этом шаблоне
 This link no longer works,Эта ссылка больше не работает
 This page does not need Markdown,На этой странице не требуется использование Markdown
+This page is in use by the following templates: {templateNames}. Remove the page from the templates before trying again.,This page is in use by the following templates: {templateNames}. Remove the page from the templates before trying again.
 "This page uses HTML only (Markdown is not processed). You can embed maps, charts, entity
           lists, and other components.","На этой странице используется только HTML (Markdown не обрабатывается). Вы можете вставлять карты, диаграммы, списки объектов
  и другие компоненты."
@@ -1625,14 +1787,22 @@ Training sample,Обучающая выборка
 Translate,Перевести
 Translating,Translating
 Translation,Перевод
+"Translation ""{language}"" is missing the translatable property ""{property}"".","Translation ""{language}"" is missing the translatable property ""{property}""."
+Translation for language '{language}' does not exist. {availableLanguages},Translation for language '{language}' does not exist. {availableLanguages}
+"Translation language ""{language}"" is not installed.","Translation language ""{language}"" is not installed."
+Translation service did not return translated_text,Translation service did not return translated_text
 Translation service is unavailable,Translation service is unavailable
+Translation service request failed,Translation service request failed
 Translations,Переводы
+"Translations are missing the installed language ""{language}"".","Translations are missing the installed language ""{language}""."
 Translations are still pending,Переводы ещё выполняются
+"Translations cannot include ""{language}"": it is the target language of the request.","Translations cannot include ""{language}"": it is the target language of the request."
 Translations imported.,Переводы импортированы.
 Translations reset successfully,Переводы успешно сброшены
 Translations saved,Переводы сохранены
 Tree,Дерево
 Try a different search or clear filters.,Попробуйте ввести другой запрос или сбросить фильтры.
+Trying to compare different properties.,Trying to compare different properties.
 Turn off inline translation,Отключить встроенный перевод
 Turn off live translate,Отключить перевод в режиме реального времени
 "Two categorical dimensions enable stacked bar charts (e.g. country with sex
@@ -1641,6 +1811,7 @@ Turn off live translate,Отключить перевод в режиме реа
 Two-Factor Authentication,Двухфакторная аутентификация
 Two-factor authentication enabled,Включена двухфакторная аутентификация
 Two-factor authentication failed.,Ошибка двухфакторной аутентификации.
+Two-factor authentication is already enabled,Two-factor authentication is already enabled
 Two-factor authentication secret,Секретный ключ для двухфакторной аутентификации
 Two-factor verification failed,Двухфакторная верификация не удалась.
 Two-factor verification failed. Check the code and try again.,Двухэтапная проверка не пройдена. Проверьте код и попробуйте снова.
@@ -1651,11 +1822,14 @@ Type to filter…,Введите для фильтрации…
 U,U
 "Unable to save, failed response","Не удалось сохранить, произошла ошибка при обработке ответа"
 Unauthorized,Не авторизован
+Unauthorized _id property,Unauthorized _id property
+Unauthorized public template,Unauthorized public template
 Unexpected error,Неожиданная ошибка
 Uninstall,Удалить
 Uninstall language,Удалить язык
 Uninstalling language,Удаление языка
 Unknown entity,Неизвестный объект
+Unknown language keys: {keys},Unknown language keys: {keys}
 Unknown template,Неизвестный шаблон
 Unlink,Отменить связь
 Unlock account,Разблокировать аккаунт
@@ -1705,9 +1879,12 @@ Used in {n} refs — cannot delete,Используется в {n} ссылка�
 Used in templates — cannot delete,Используется в шаблонах — удалить нельзя
 Used in templates and {n} refs — cannot delete,Используется в шаблонах и {n} ссылках — удалить нельзя
 User,Пользователь
+User {id} not found,User {id} not found
 User Action,Действие пользователя
+"User group ""{id}"" not found","User group ""{id}"" not found"
 User Role,Роль пользователя
 User updated,Пользователь обновлён
+User username not found,User username not found
 Username,Имя пользователя
 Username is required,Требуется имя пользователя
 Username is too long,Имя пользователя слишком длинное
@@ -1716,6 +1893,7 @@ Username is too short,Имя пользователя слишком корот�
 Usernames cannot have spaces,Имена пользователей не могут содержать пробелы
 Users,Пользователи
 Users & Groups,Пользователи и группы
+Users cannot delete themselves,Users cannot delete themselves
 Using Authenticator,Использование приложения Authenticator
 Using URLs,Использование URL-адресов
 Uwazi,Uwazi
@@ -1770,6 +1948,8 @@ With great power comes great responsibility!,С большой силой при
 With your Uwazi username.,С именем пользователя Uwazi.
 "words that end with these letters, such as England and Finland","слова, которые заканчиваются на ландия, например Финляндия и Ирландия"
 words that start with these letters,"слова, которые начинаются с этих букв"
+"words that start with these letters, such as jurisdiction and jurists","слова, которые начинаются с этих букв, например юрисдикция и юрисдикционный"
+"words together and in that order, unlike without quotes","слова вместе и в этом порядке, иначе чем без кавычек"
 x,x
 x less,меньше
 x more,больше
@@ -1781,6 +1961,7 @@ You can create metadata templates in,Вы можете создавать шаб
 "You can delete at most 10,000 entities at once.",За один раз можно удалить не более 10 000 объектов.
 "You can embed advanced components like maps, charts and entity lists in your page.","Вы можете встраивать в свою страницу сложные компоненты, такие как карты, диаграммы и списки объектов."
 You do not have write permission on all entities,У вас нет прав на запись во все объекты
+You have tried to create a CommonProperty with wrong properties. isCommonProperty = false,You have tried to create a CommonProperty with wrong properties. isCommonProperty = false
 You have unsaved changes. Discard them? This action cannot be undone.,У вас есть несохраненные изменения. Отклонить их? Это действие нельзя отменить.
 You have unsaved changes. Do you want to continue?,У вас есть несохраненные изменения. Хотите продолжить?
 You should activate this feature for enhanced account security,Вам следует активировать эту функцию для усиления безопасности аккаунта
@@ -1796,8 +1977,3 @@ Zoom in,Увеличить масштаб
 Zoom in library view,Увеличить масштаб просмотра библиотеки
 Zoom out,Уменьшить масштаб
 Zoom out library view,Уменьшить масштаб просмотра библиотеки
-Always,Всегда
-Anyone can view a published entity,Опубликованную запись может видеть кто угодно
-"On document text, * matches the stem and leaves out common words without quotes. A quoted word still matches variants.",В тексте документа * сравнивается с основой и отбрасывает обычные слова без кавычек. Слово в кавычках находит варианты.
-"words that start with these letters, such as jurisdiction and jurists","слова, которые начинаются с этих букв, например юрисдикция и юрисдикционный"
-"words together and in that order, unlike without quotes","слова вместе и в этом порядке, иначе чем без кавычек"

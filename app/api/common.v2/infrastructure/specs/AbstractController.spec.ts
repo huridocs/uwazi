@@ -1,21 +1,22 @@
-import { z } from 'zod';
-import { ValidationError } from 'ajv';
+import { z, ZodError } from 'zod';
+import { ValidationError } from '#errors';
 
 import { AbstractController } from '../AbstractController.js';
 
 const Schema = z.object({
   name: z.string(),
+  values: z.array(z.object({ label: z.string() })),
 });
 
 class TestController extends AbstractController {
   // eslint-disable-next-line class-methods-use-this
   protected async handle(): Promise<void> {
-    Schema.parse({ name: undefined });
+    Schema.parse({ values: [{ label: 1 }] });
   }
 }
 
 describe('AbstractController', () => {
-  it('should catch and map zod error to ajv error', async () => {
+  it('should catch and map a zod error to a ValidationError', async () => {
     const controller = new TestController({
       request: undefined as any,
       response: undefined as any,
@@ -24,14 +25,16 @@ describe('AbstractController', () => {
     const promise = controller.handleAsync();
     await expect(promise).rejects.toThrow(ValidationError);
     await expect(promise).rejects.toMatchObject({
+      message: 'validation failed',
       errors: [
+        { pointer: '/name', code: 'invalid_type', message: 'Required' },
         {
-          instancePath: 'name',
-          message: 'Required',
+          pointer: '/values/0/label',
+          code: 'invalid_type',
+          message: 'Expected string, received number',
         },
       ],
-      validation: true,
-      ajv: true,
+      cause: expect.any(ZodError),
     });
   });
 

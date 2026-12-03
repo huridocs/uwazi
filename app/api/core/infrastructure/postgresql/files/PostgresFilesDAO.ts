@@ -132,7 +132,7 @@ class PostgresFilesDAO extends PostgresDataSource<FilesRow> {
     const row = await this.table.select(columns).where({ _id: id }).first();
 
     if (!row) {
-      return Result.fail(new FileNotFound(`file with id: ${id} not found`));
+      return Result.fail(FileNotFound.withId(id));
     }
 
     return Result.ok(row as T);
@@ -147,7 +147,7 @@ class PostgresFilesDAO extends PostgresDataSource<FilesRow> {
     const row = await this.table.select(columns).where({ filename }).first();
 
     if (!row) {
-      return Result.fail(new FileNotFound(`file: ${filename} not found`));
+      return Result.fail(FileNotFound.named(filename));
     }
 
     return Result.ok(row as T);
@@ -247,7 +247,7 @@ class PostgresFilesDAO extends PostgresDataSource<FilesRow> {
     const { rows } = result as unknown as { rows: FilesRow[] };
 
     if (!rows || rows.length === 0) {
-      return Result.fail(new FileNotFound('no document without toc found'));
+      return Result.fail(FileNotFound.withoutToc());
     }
 
     return Result.ok(rows[0] as T);

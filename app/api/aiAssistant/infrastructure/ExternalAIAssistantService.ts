@@ -1,3 +1,4 @@
+import { ExternalCall } from '#errors';
 import { HttpClient } from '#api/common.v2/contracts/HttpClient.js';
 import type { AIAssistantService } from '../application/contracts/AIAssistantService.js';
 import type {
@@ -31,13 +32,15 @@ class ExternalAIAssistantService implements AIAssistantService {
       ? `${this.dependencies.url}/api/v1/jobs/${input.jobId}`
       : `${this.dependencies.url}/api/v1/jobs`;
 
-    const body = await this.dependencies.httpClient.postJson<SubmitResponseDTO>({
-      url,
-      body: {
-        message: input.message,
-        credentials: input.credentials,
-      },
-    });
+    const body = await ExternalCall.to('ai-assistant', async () =>
+      this.dependencies.httpClient.postJson<SubmitResponseDTO>({
+        url,
+        body: {
+          message: input.message,
+          credentials: input.credentials,
+        },
+      })
+    );
 
     if (!body?.job_id) {
       throw new Error('AI Assistant service did not return a job_id');
@@ -47,9 +50,11 @@ class ExternalAIAssistantService implements AIAssistantService {
   }
 
   async getJobStatus(jobId: string): Promise<PollResult> {
-    const dto = await this.dependencies.httpClient.get<JobStatusResponseDTO>({
-      url: `${this.dependencies.url}/api/v1/jobs/${jobId}`,
-    });
+    const dto = await ExternalCall.to('ai-assistant', async () =>
+      this.dependencies.httpClient.get<JobStatusResponseDTO>({
+        url: `${this.dependencies.url}/api/v1/jobs/${jobId}`,
+      })
+    );
 
     if (dto.status === 'completed') {
       return { status: 'completed', message: dto.result ?? '' };

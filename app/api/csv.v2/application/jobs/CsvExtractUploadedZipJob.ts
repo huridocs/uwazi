@@ -2,6 +2,7 @@ import path from 'path';
 import { TransactionManager } from '#api/core/application/contracts/TransactionManager.js';
 import { JobsDispatcher } from '#api/core/libs/queue/application/contracts/JobsDispatcher.js';
 import { NonRetryableJobError } from '#api/core/libs/queue/infrastructure/errors.js';
+import { JobFailure } from '#api/core/libs/queue/infrastructure/JobFailure.js';
 import { CsvImportsDataSource } from '../../application/contracts/CsvImportsDataSource.js';
 import { CsvImportRowsDataSource } from '../../application/contracts/CsvImportRowsDataSource.js';
 import { CsvImportDomain, CsvImportStatus } from '../../domain/CsvImport.js';
@@ -47,7 +48,7 @@ const toExtractFailure = (error: Error) => {
   const parseError = readParseError(error);
   return {
     message: error.message,
-    retryable: !(error instanceof NonRetryableJobError),
+    retryable: !JobFailure.isPermanent(error),
     at: Date.now(),
     stage: 'extracting files',
     ...(parseError
@@ -186,7 +187,7 @@ class CsvExtractUploadedZipJob extends CsvCleanupAwareJob<Input, void, Deps> {
       const withFailure = CsvImportDomain.withFailure(csvImport, failure);
       const withStatus = CsvImportDomain.withStatus(
         withFailure,
-        error instanceof NonRetryableJobError ? CsvImportStatus.Failed : CsvImportStatus.Retrying
+        JobFailure.isPermanent(error) ? CsvImportStatus.Failed : CsvImportStatus.Retrying
       );
       const withCleanup = this.withCleanupPendingIfFailed(withStatus, withStatus.status);
       await this.deps.csvImportsDS.update(withCleanup);

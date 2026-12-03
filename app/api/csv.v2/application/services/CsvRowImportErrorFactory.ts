@@ -1,5 +1,5 @@
 import { ZodError } from 'zod';
-import { DomainError } from '#api/core/domain/error/DomainError.js';
+import { ApplicationError, ValidationError } from '#errors';
 import { CsvImportRowError, RowErrorCode } from '../../domain/CsvImportRowError.js';
 import {
   CsvImportFileNotFoundError,
@@ -186,9 +186,9 @@ const mapZodError = (input: BuildRowErrorInput) => {
   });
 };
 
-const mapDomainError = (input: BuildRowErrorInput) => {
+const mapApplicationError = (input: BuildRowErrorInput) => {
   const { importId, rowIndex, error } = input;
-  if (!(error instanceof DomainError)) {
+  if (!(error instanceof ApplicationError)) {
     return undefined;
   }
 
@@ -205,6 +205,25 @@ const mapDomainError = (input: BuildRowErrorInput) => {
   });
 };
 
+const mapValidationError = (input: BuildRowErrorInput) => {
+  const { importId, rowIndex, error } = input;
+  if (!(error instanceof ValidationError)) {
+    return undefined;
+  }
+
+  return CsvImportRowError.create({
+    id: input.generateId(),
+    importId,
+    rowIndex,
+    code: RowErrorCode.ValueInvalidFormat,
+    message: error.errors.map(fieldError => fieldError.message).join('\n'),
+    details: {
+      sourceErrorName: error.name,
+      sourceErrorCode: error.code,
+    },
+  });
+};
+
 const mapKnownError = (input: BuildRowErrorInput) => {
   const mappers = [
     mapFileNotFoundError,
@@ -214,7 +233,8 @@ const mapKnownError = (input: BuildRowErrorInput) => {
     mapValueRequiredError,
     mapPropertyValidationError,
     mapZodError,
-    mapDomainError,
+    mapValidationError,
+    mapApplicationError,
   ];
 
   for (const mapper of mappers) {

@@ -26,6 +26,10 @@ class CreateUserRoute implements Route<CreateUserCliInput, CreatedUserOutput> {
 
   readonly fieldMap = { assignedGroupIds: 'groups' };
 
+  readonly errors = new LazyModule(
+    async () => (await import('../UserErrors.js')).UserErrors.categories
+  );
+
   private readonly controller = new LazyModule(
     async () => import('../controllers/CreateUserController.js')
   );

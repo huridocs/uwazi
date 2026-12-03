@@ -1,9 +1,9 @@
-import { createError } from '#api/utils/index.js';
 import { EntityPermissionChecker } from '../domain/entityAccessPolicy/EntityPermissionChecker.js';
 import { AbstractUseCase } from '../libs/UseCase.js';
 import { FilesDataSource } from './contracts/FilesDataSource.js';
 import { FilesService } from './FilesService.js';
 import { BaseFile } from '../domain/files/BaseFile.js';
+import { FileNotFound } from '../domain/files/errors.js';
 import { LanguageISO6391, PropertySelectionSchema } from '#shared/types/commonTypes.js';
 import { TableOfContent } from '../domain/files/domainTypes.js';
 
@@ -28,7 +28,7 @@ class UpdateFile extends AbstractUseCase<Input, Output, Deps> {
     const file = (await this.deps.filesDS.getById(fileId)).getDataOrThrow();
 
     if (!(await this.deps.entityPermissions.checkWritePermission(file, this.getActor()))) {
-      throw createError('file not found', 404);
+      throw FileNotFound.undisclosed();
     }
 
     const updatedFile = file.update({

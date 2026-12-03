@@ -45,6 +45,7 @@ describe('document routes', () => {
         .get('/api/documents/page')
         .query({ _id: document1.toString(), page: 9999 });
 
+      expect(res.status).toBe(404);
       expect(res.body).toEqual(
         expect.objectContaining({
           error: 'page does not exists',
@@ -65,6 +66,7 @@ describe('document routes', () => {
         .get('/api/documents/page')
         .query({ _id: db.id().toString() });
 
+      expect(res.status).toBe(404);
       expect(res.body).toEqual(
         expect.objectContaining({
           error: 'document does not exists',
@@ -87,6 +89,7 @@ describe('document routes', () => {
         .get('/api/documents/fulltext')
         .query({ _id: db.id().toString() });
 
+      expect(res.status).toBe(404);
       expect(res.body).toEqual(
         expect.objectContaining({
           error: 'document does not exists',

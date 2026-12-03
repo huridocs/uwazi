@@ -1,16 +1,17 @@
 import { Readable } from 'stream';
 import type { Argv } from 'yargs';
 import { z } from 'zod';
-import { ConflictError } from '#api/core/domain/error/ConflictError.js';
+import { ApplicationError } from '#errors';
 import { EventEmitterFactory } from '#api/core/libs/eventEmitter/EventEmitterFactory.js';
 import { CliApplication } from '../CliApplication.js';
 import { ExitCode } from '../errors/ExitCode.js';
+import { LazyModule } from '../routing/LazyModule.js';
 import { Route, type CliArgv } from '../routing/Route.js';
 import { MemoryStream } from '../testing/MemoryStream.js';
 
-class ThingExists extends ConflictError {
+class ThingExists extends ApplicationError {
   constructor() {
-    super('Thing already exists', 'thing.exists');
+    super({ code: 'thing.exists', template: 'Thing already exists' });
   }
 }
 
@@ -21,6 +22,7 @@ const listThings = (handle: Route['handle']): Route => ({
   needs: { redis: true, sessions: false },
   request: z.object({ name: z.string() }).strict(),
   fieldMap: {},
+  errors: new LazyModule(async () => [[ThingExists, 'conflict']]),
   handle,
 });
 

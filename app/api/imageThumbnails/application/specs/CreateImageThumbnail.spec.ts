@@ -1,10 +1,14 @@
 /* eslint-disable max-statements */
 // Fixture bytes are written into the tenant temp dir. The files storage helper is not a fixture writer.
 // eslint-disable-next-line no-restricted-imports
-import { mkdir, readFile, writeFile } from 'fs/promises';
+import { mkdir, readFile, rm, writeFile } from 'fs/promises';
 import path from 'path';
 
-import { ImageThumbnailRejected } from '../../domain/imageThumbnailErrors.js';
+import { ExternalServiceError } from '#errors';
+import {
+  ImageThumbnailRejected,
+  ImageThumbnailUnavailable,
+} from '../../domain/imageThumbnailErrors.js';
 import { CreateImageThumbnailFactory } from '../../infrastructure/factories/CreateImageThumbnailFactory.js';
 import { testingEnvironment } from '#api/utils/testingEnvironment.js';
 import { tenants } from '#api/tenants/index.js';
@@ -32,6 +36,13 @@ describe('CreateImageThumbnail', () => {
           type: 'attachment',
           filename: 'broken.png',
           originalname: 'broken.png',
+          mimetype: 'image/png',
+        },
+        {
+          entity: 'entity',
+          type: 'attachment',
+          filename: 'other.png',
+          originalname: 'other.png',
           mimetype: 'image/png',
         },
       ],
@@ -67,5 +78,28 @@ describe('CreateImageThumbnail', () => {
     );
     const marker = await readFile(derivative('broken.png.skip'));
     expect(marker.byteLength).toBeGreaterThan(0);
+  });
+
+  it.each([
+    ['the storage', new ExternalServiceError('s3', { cause: new Error('SlowDown') })],
+    ['the renderer', new ImageThumbnailUnavailable(new Error('ECONNREFUSED'))],
+  ])('leaves the image to be retried when %s is unavailable', async (_case, outage) => {
+    const useCase = testingEnvironment.runWithContext(() =>
+      CreateImageThumbnailFactory.default({
+        renderer: {
+          render: async () => {
+            throw outage;
+          },
+        },
+      })
+    );
+
+    await expect(useCase.execute({ filename: 'other.png' }, false)).rejects.toBe(outage);
+    expect(outage).toBeInstanceOf(ExternalServiceError);
+    await expect(readFile(derivative('other.png.skip'))).rejects.toMatchObject({ code: 'ENOENT' });
+
+    await expect(useCase.execute({ filename: 'other.png' }, true)).rejects.toBe(outage);
+    expect((await readFile(derivative('other.png.skip'))).byteLength).toBeGreaterThan(0);
+    await rm(derivative('other.png.skip'));
   });
 });

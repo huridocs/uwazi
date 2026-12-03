@@ -47,6 +47,7 @@
     "^#usage$": "<rootDir>/../packages/usage/index",
     "^#usage/composition$": "<rootDir>/../packages/usage/composition",
     "^#templates$": "<rootDir>/../packages/templates/index",
+    "^#errors$": "<rootDir>/../packages/errors/index",
     "^#api-client$": "<rootDir>/../packages/api-client/index",
     "^#api-client/server$": "<rootDir>/../packages/api-client/server",
     "^#shared/(.*)\\.js$": "<rootDir>/shared/$1",

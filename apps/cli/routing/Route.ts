@@ -1,8 +1,9 @@
 import type { Argv } from 'yargs';
 import type { z } from 'zod';
-import type { FieldMap } from '../errors/ErrorMapper.js';
+import type { ErrorCategoryMappings, FieldMap } from '../errors/ErrorMapper.js';
 import type { ConnectionNeeds } from '../runtime/CliConnections.js';
 import type { Tenancy } from '../tenancy/TenantOptions.js';
+import type { LazyModule } from './LazyModule.js';
 
 type CliArgv = Record<string, unknown>;
 
@@ -24,6 +25,11 @@ interface Route<Input = unknown, Output = unknown> {
   input?: z.ZodType<Input, z.ZodTypeDef, unknown>;
   /** Domain field → request field, for domain errors whose path is not the request's. */
   fieldMap: FieldMap;
+  /**
+   * Category of the errors this command can fail with; unlisted ones are a `rule_violation`.
+   * Lazy for the same reason controllers are: the error classes live in the backend.
+   */
+  errors?: LazyModule<ErrorCategoryMappings>;
   /** Extra command-line flags, added alongside `--request`, `--tenant` and `--schema`. */
   options?: (y: Argv) => Argv;
   /** Combines the extra flags with the parsed `--request` JSON into the command's input. */

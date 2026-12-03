@@ -173,7 +173,7 @@ describe('api/settings/links', () => {
             return [rest];
           },
           expectedFirstMessage: 'Required',
-          expectedPath: 'links.0.title',
+          expectedPath: '/links/0/title',
         },
         {
           case: 'missing type',
@@ -182,7 +182,7 @@ describe('api/settings/links', () => {
             return [rest];
           },
           expectedFirstMessage: 'Required',
-          expectedPath: 'links.0.type',
+          expectedPath: '/links/0/type',
         },
         {
           case: 'unexpected type',
@@ -192,7 +192,7 @@ describe('api/settings/links', () => {
           },
           expectedFirstMessage:
             "Invalid enum value. Expected 'link' | 'group', received 'unexpected'",
-          expectedPath: 'links.0.type',
+          expectedPath: '/links/0/type',
         },
         {
           case: 'that links have url',
@@ -201,13 +201,13 @@ describe('api/settings/links', () => {
             return [{ ...rest }];
           },
           expectedFirstMessage: 'Links of type link should have url',
-          expectedPath: 'links.0',
+          expectedPath: '/links/0',
         },
         {
           case: "that groups don't have url",
           getInput: () => [{ ...newLinks[1], url: 'unexpected' }],
           expectedFirstMessage: 'Links of type group should not have url',
-          expectedPath: 'links.0',
+          expectedPath: '/links/0',
         },
         {
           case: "that links don't have sublinks",
@@ -225,7 +225,7 @@ describe('api/settings/links', () => {
             },
           ],
           expectedFirstMessage: 'Links of type link should not have sublinks',
-          expectedPath: 'links.0',
+          expectedPath: '/links/0',
         },
         {
           case: 'that groups have sublinks',
@@ -234,7 +234,7 @@ describe('api/settings/links', () => {
             return [rest];
           },
           expectedFirstMessage: 'Links of type group should have sublinks',
-          expectedPath: 'links.0',
+          expectedPath: '/links/0',
         },
         {
           case: 'missing sublink title',
@@ -244,7 +244,7 @@ describe('api/settings/links', () => {
             return [{ ...rest, sublinks: [{ ...sublink }] }];
           },
           expectedFirstMessage: 'Required',
-          expectedPath: 'links.0.sublinks.0.title',
+          expectedPath: '/links/0/sublinks/0/title',
         },
         {
           case: 'missing sublink url',
@@ -254,7 +254,7 @@ describe('api/settings/links', () => {
             return [{ ...rest, sublinks: [{ ...sublink }] }];
           },
           expectedFirstMessage: 'Required',
-          expectedPath: 'links.0.sublinks.0.url',
+          expectedPath: '/links/0/sublinks/0/url',
         },
         {
           case: 'missing sublink type',
@@ -264,7 +264,7 @@ describe('api/settings/links', () => {
             return [{ ...rest, sublinks: [{ ...sublink }] }];
           },
           expectedFirstMessage: 'Invalid literal value, expected "link"',
-          expectedPath: 'links.0.sublinks.0.type',
+          expectedPath: '/links/0/sublinks/0/type',
         },
         {
           case: 'unexpected sublink type',
@@ -274,7 +274,7 @@ describe('api/settings/links', () => {
             return [{ ...rest, sublinks: [{ ...sublink, type: 'unexpected' }] }];
           },
           expectedFirstMessage: 'Invalid literal value, expected "link"',
-          expectedPath: 'links.0.sublinks.0.type',
+          expectedPath: '/links/0/sublinks/0/type',
         },
       ])('should validate $case', async ({ getInput, expectedFirstMessage, expectedPath }) => {
         currentUser = adminUser;
