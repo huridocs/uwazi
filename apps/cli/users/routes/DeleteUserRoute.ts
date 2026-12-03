@@ -17,6 +17,10 @@ class DeleteUserRoute implements Route<UserReferenceInput, DeletedUserOutput> {
 
   readonly fieldMap = {};
 
+  readonly errors = new LazyModule(
+    async () => (await import('../UserErrors.js')).UserErrors.categories
+  );
+
   private readonly controller = new LazyModule(
     async () => import('../controllers/DeleteUserController.js')
   );

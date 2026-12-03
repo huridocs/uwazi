@@ -3,6 +3,7 @@ import express from 'express';
 import { Server } from 'http';
 import multer from 'multer';
 
+import { ExternalServiceError } from '#errors';
 import { HttpClientFactory } from '#api/common.v2/infrastructure/HttpClientFactory.js';
 import { PXExtractionKey } from '#api/paragraphExtraction/domain/PXExtractionKey.js';
 import { GetParagraphsResultOutput } from '#api/paragraphExtraction/domain/PXExtractionService.js';
@@ -206,5 +207,16 @@ describe('ExternalExtractionService', () => {
 
       expect(output).toEqual(expectedOutput);
     });
+  });
+
+  it('should report the service as unavailable when it cannot be reached', async () => {
+    const service = new PXExternalExtractionService({
+      httpClient: HttpClientFactory.createDefault(),
+      url: 'http://localhost:1',
+    });
+
+    await expect(
+      service.getParagraphsResult('http://localhost:1/paragraphs_results')
+    ).rejects.toBeInstanceOf(ExternalServiceError);
   });
 });

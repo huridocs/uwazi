@@ -1,6 +1,4 @@
-import { OperationalError } from './OperationalError.js';
-
-export class ClientAbortedRequestError extends OperationalError {
+export class ClientAbortedRequestError extends Error {
   constructor(message?: string, options?: ErrorOptions) {
     super(message, options);
     this.name = 'ClientAbortedRequestError';

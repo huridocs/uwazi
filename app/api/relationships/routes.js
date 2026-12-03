@@ -1,24 +1,32 @@
 import Ajv from 'ajv';
 
+import { ApplicationError } from '#errors';
 import { ObjectIdAsString } from '#api/utils/ajvSchemas.js';
 import { LanguageISO6391Schema } from '#shared/types/commonSchemas.js';
-import { DomainError } from '#api/core/domain/error/DomainError.js';
+import { EntityNotFoundError } from '#api/core/domain/entity/errors.js';
+import { mapErrors } from '#api/core/infrastructure/express/errors/mapErrors.js';
 import { RelationTypesQueryServiceFactory } from '#api/relationships/query/factory/RelationTypesQueryServiceFactory.js';
 import relationships from './relationships.js';
 import { validation } from '../utils/index.js';
 import needsAuthorization from '../auth/authMiddleware.js';
 
-class SelectionRectanglesIsEmptyError extends DomainError {
+class SelectionRectanglesIsEmptyError extends ApplicationError {
   constructor() {
-    super('selectionRectangles should not be empty', 'SelectionRectanglesIsEmptyError');
+    super({
+      code: 'SelectionRectanglesIsEmptyError',
+      template: 'selectionRectangles should not be empty',
+    });
   }
 }
+
+// Saving or deleting a relationship updates the metadata of the entities it connects.
+const relationshipErrors = [[EntityNotFoundError, 404]];
 
 export default app => {
   app.post(
     '/api/relationships/bulk',
     needsAuthorization(['admin', 'editor', 'collaborator']),
-    async (req, res, next) => {
+    mapErrors(relationshipErrors, async (req, res) => {
       try {
         const response = await relationships.bulk(req.body, req.language);
         res.json(response);
@@ -29,12 +37,11 @@ export default app => {
             error => error.instancePath.match(/selectionRectangles/) && error.keyword === 'minItems'
           )
         ) {
-          next(new SelectionRectanglesIsEmptyError());
-        } else {
-          next(e);
+          throw new SelectionRectanglesIsEmptyError();
         }
+        throw e;
       }
-    }
+    })
   );
 
   app.post(
@@ -66,12 +73,9 @@ export default app => {
       },
       required: ['body'],
     }),
-    (req, res, next) => {
-      void relationships
-        .save(req.body, req.language)
-        .then(response => res.json(response))
-        .catch(next);
-    }
+    mapErrors(relationshipErrors, async (req, res) => {
+      res.json(await relationships.save(req.body, req.language));
+    })
   );
 
   app.delete(
@@ -90,12 +94,9 @@ export default app => {
       },
       required: ['query'],
     }),
-    (req, res, next) => {
-      void relationships
-        .delete({ _id: req.query._id }, req.language)
-        .then(response => res.json(response))
-        .catch(next);
-    }
+    mapErrors(relationshipErrors, async (req, res) => {
+      res.json(await relationships.delete({ _id: req.query._id }, req.language));
+    })
   );
 
   app.get(

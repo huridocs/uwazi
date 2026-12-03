@@ -20,6 +20,10 @@ class UpgradeBlankStateRoute implements Route<NoInput, BlankStateUpgradeOutput> 
 
   readonly fieldMap = {};
 
+  readonly errors = new LazyModule(
+    async () => (await import('../../BackupErrors.js')).BackupErrors.categories
+  );
+
   private readonly controller = new LazyModule(
     async () => import('../controllers/UpgradeBlankStateController.js')
   );

@@ -1,6 +1,6 @@
 import { WebSockets } from '#api/core/application/contracts/WebSockets.js';
 import { PDFPostProcessJob } from '#api/core/application/PDFPostProcessJob.js';
-import { ProcessingFileFailed, ProcessingFileNotFound } from '#api/core/domain/files/errors.js';
+import { ProcessingFileFailed } from '#api/core/domain/files/errors.js';
 import {
   HeartbeatCallback,
   JobInfo,
@@ -46,10 +46,6 @@ export class PDFPostProcessJobHandler extends UwaziJobHandler<Params> {
   }
 
   private handleError(e: any, jobInfo: JobInfo) {
-    if (e instanceof ProcessingFileNotFound) {
-      throw new NonRetryableJobError(e);
-    }
-
     if (e instanceof ProcessingFileFailed) {
       const shouldNotifyFailure =
         jobInfo.maxRetries === jobInfo.retryCount || e.cause instanceof FileIsNotAPDF;

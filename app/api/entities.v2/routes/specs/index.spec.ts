@@ -122,7 +122,10 @@ describe('entities countByTemplate V2 routes', () => {
 
       expect(response.status).toBe(400);
       expect(response.body).toEqual(
-        expect.objectContaining({ prettyMessage: 'validation failed' })
+        expect.objectContaining({
+          error: 'validation failed',
+          prettyMessage: expect.stringMatching(/^validation failed\n.+/),
+        })
       );
     });
 

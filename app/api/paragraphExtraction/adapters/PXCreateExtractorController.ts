@@ -4,6 +4,8 @@ import {
   Dependencies,
 } from '#api/common.v2/infrastructure/AbstractController.js';
 import { PXCreateExtractorFactory } from '../infrastructure/PXCreateExtractorFactory.js';
+import { MapErrors } from '#api/core/infrastructure/express/decorators/MapErrors.js';
+import { PXValidationError } from '../domain/PXValidationError.js';
 
 const RequestSchema = z.object({
   targetTemplateId: z.string({ message: 'You should provide a target template' }),
@@ -27,6 +29,7 @@ class PXCreateExtractorController extends AbstractController<RequestBodySchema> 
     super(dependencies);
   }
 
+  @MapErrors([[PXValidationError, 422]])
   protected async handle(): Promise<void> {
     const dto: RequestBodySchema = RequestSchema.parse(this.request.body);
 

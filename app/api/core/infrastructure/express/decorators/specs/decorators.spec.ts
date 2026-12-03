@@ -186,6 +186,33 @@ describe('controller decorators', () => {
       expect(withoutRequestId(decorated.body)).toEqual(withoutRequestId(middleware.body));
     });
 
+    it('should tell which fields are invalid and why', async () => {
+      const response = await request(app).get('/decorated/validated?unknown=value');
+
+      expect(response.body).toMatchObject({
+        error: 'validation failed',
+        prettyMessage: 'validation failed\n/query: must NOT have additional properties: unknown',
+        validations: [
+          {
+            instancePath: '/query',
+            message: 'must NOT have additional properties: unknown',
+            keyword: 'additionalProperties',
+          },
+        ],
+        type: 'validation_error',
+        status: 400,
+        errors: [
+          {
+            pointer: '/query',
+            code: 'additionalProperties',
+            message: 'must NOT have additional properties: unknown',
+            instancePath: '/query',
+            keyword: 'additionalProperties',
+          },
+        ],
+      });
+    });
+
     it('should coerce the request when asked to', async () => {
       const response = await request(app).get('/decorated/coerced?page=2');
 

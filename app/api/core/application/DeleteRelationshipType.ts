@@ -2,8 +2,11 @@ import { ObjectId } from 'mongodb';
 import templates from '#api/core/v1_layer/templates/index.js';
 import relationships from '#api/relationships/relationships.js';
 import * as relationshipsV2Support from '#api/relationships.v2/relationtypes/v2_support.js';
-import { createError } from '#api/utils/index.js';
 import { AbstractUseCase } from '../libs/UseCase.js';
+import {
+  RelationshipTypeInUse,
+  RelationshipTypeInUseByTemplates,
+} from '../domain/relationshipType/errors.js';
 import type { RelationshipTypesDataSource } from './contracts/RelationshipTypesDataSource.js';
 import type { RelationshipTypeTranslationService } from '../domain/relationshipType/RelationshipTypeTranslationService.js';
 
@@ -23,8 +26,7 @@ const validateTypeInTemplates = async (id: string) => {
     name: string;
   }>;
   if (templatesUsingType.length > 0) {
-    const templatesNames = templatesUsingType.map(t => t.name).join(', ');
-    throw createError(`Cannot delete type being used in templates: ${templatesNames}`, 400);
+    throw new RelationshipTypeInUseByTemplates(templatesUsingType.map(t => t.name));
   }
 };
 
@@ -37,11 +39,11 @@ const validateTypeInRelationships = async (id: string) => {
     await relationshipsV2Support.relationTypeIsUsedInQueries(relationTypeObjectId);
 
   if (connectionCount > 0 || newRelationshipCount > 0) {
-    throw createError('Cannot delete type being used in relationships', 400);
+    throw RelationshipTypeInUse.byRelationships();
   }
 
   if (relationTypeIsUsedInQueries) {
-    throw createError('Cannot delete type being used in relationship queries', 400);
+    throw RelationshipTypeInUse.byRelationshipQueries();
   }
 };
 

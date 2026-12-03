@@ -1,4 +1,4 @@
-import { NonRetryableJobError } from '#api/core/libs/queue/infrastructure/errors.js';
+import { ApplicationError } from '#errors';
 import {
   DatavizInvalidQueryError,
   DatavizNotFoundError,
@@ -47,7 +47,7 @@ describe('DatavizScheduledRefreshJobHandler', () => {
     );
   });
 
-  it('should throw NonRetryableJobError when the dataviz was deleted', async () => {
+  it('should fail for good when the dataviz was deleted', async () => {
     const notFound = new DatavizNotFoundError('dv1');
     const job = {
       execute: jest.fn().mockRejectedValue(notFound),
@@ -55,25 +55,19 @@ describe('DatavizScheduledRefreshJobHandler', () => {
 
     const handler = createJobHandler(job);
 
-    await expect((handler as any).handle(null, testParams)).rejects.toThrow(
-      new NonRetryableJobError(notFound)
-    );
+    await expect((handler as any).handle(null, testParams)).rejects.toBe(notFound);
     expect(rescheduleDatavizRefresh).toHaveBeenCalled();
   });
 
-  it('should throw NonRetryableJobError when the query configuration is invalid', async () => {
-    const invalidQuery = new DatavizInvalidQueryError(
-      'Manual data visualizations cannot be refreshed'
-    );
+  it('should fail for good when the query configuration is invalid', async () => {
+    const invalidQuery = DatavizInvalidQueryError.manualCannotBeRefreshed();
     const job = {
       execute: jest.fn().mockRejectedValue(invalidQuery),
     };
 
     const handler = createJobHandler(job);
 
-    await expect((handler as any).handle(null, testParams)).rejects.toThrow(
-      new NonRetryableJobError(invalidQuery)
-    );
+    await expect((handler as any).handle(null, testParams)).rejects.toBe(invalidQuery);
     expect(rescheduleDatavizRefresh).toHaveBeenCalled();
   });
 
@@ -85,7 +79,11 @@ describe('DatavizScheduledRefreshJobHandler', () => {
 
     const handler = createJobHandler(job);
 
-    await expect((handler as any).handle(null, testParams)).rejects.toThrow(timeout);
+    const error = await (handler as any).handle(null, testParams).catch((e: Error) => e);
+
+    expect(error.message).toBe(timeout.message);
+    expect(error.cause).toBe(timeout);
+    expect(error).not.toBeInstanceOf(ApplicationError);
     expect(rescheduleDatavizRefresh).toHaveBeenCalled();
   });
 });

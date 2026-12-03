@@ -133,7 +133,27 @@ describe('ExtractionUseCase', () => {
     ).rejects.toBeInstanceOf(NonRetryableJobError);
   });
 
-  it('should set Extraction status to "error" if use case is not going be retried', async () => {
+  it('should set Extraction status to "error" only when the job is not going to be retried', async () => {
+    const params = {
+      results: { success: true, data_url: 'url', error_message: undefined },
+      entityStatusId: extractionKey.entityStatusId,
+      userId: extractionKey.userId,
+    };
+    const statuses = async () => testingEnvironment.db.getAllFrom(mongoPXEntitiesStatusCollection);
+    (useCase.execute as jest.Mock).mockRejectedValue(new Error('may pass'));
+
+    await expect(
+      job.handleDispatch(jest.fn(), params, { retryCount: 2, maxRetries: 3, namespace: 'tenant' })
+    ).rejects.toThrow('may pass');
+    expect(await statuses()).toMatchObject([{ status: EntityStatus.Processing }]);
+
+    await expect(
+      job.handleDispatch(jest.fn(), params, { retryCount: 3, maxRetries: 3, namespace: 'tenant' })
+    ).rejects.toThrow('may pass');
+    expect(await statuses()).toMatchObject([{ status: EntityStatus.Error }]);
+  });
+
+  it('should set Extraction status to "error" at once when the failure is permanent', async () => {
     const params = {
       results: { success: false, data_url: 'url', error_message: undefined },
       entityStatusId: extractionKey.entityStatusId,
@@ -141,20 +161,11 @@ describe('ExtractionUseCase', () => {
     };
 
     await expect(
-      job.handleDispatch(jest.fn(), params, { retryCount: 2, maxRetries: 3, namespace: 'tenant' })
+      job.handleDispatch(jest.fn(), params, { retryCount: 0, maxRetries: 3, namespace: 'tenant' })
     ).rejects.toBeInstanceOf(NonRetryableJobError);
 
-    const extractions1 = await testingEnvironment.db.getAllFrom(mongoPXEntitiesStatusCollection);
-
-    expect(extractions1).toMatchObject([
-      { _id: extractionDBO._id, status: EntityStatus.Processing },
+    expect(await testingEnvironment.db.getAllFrom(mongoPXEntitiesStatusCollection)).toMatchObject([
+      { status: EntityStatus.Error },
     ]);
-
-    await expect(
-      job.handleDispatch(jest.fn(), params, { retryCount: 3, maxRetries: 3, namespace: 'tenant' })
-    ).rejects.toBeInstanceOf(NonRetryableJobError);
-
-    const extractions2 = await testingEnvironment.db.getAllFrom(mongoPXEntitiesStatusCollection);
-    expect(extractions2).toMatchObject([{ _id: extractionDBO._id, status: EntityStatus.Error }]);
   });
 });

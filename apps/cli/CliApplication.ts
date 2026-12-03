@@ -80,8 +80,8 @@ class CliApplication {
       }).parseAsync();
     } catch (error) {
       const presenter = this.presenter(argv.includes('--pretty'), argv.includes('--verbose'));
-      presenter.error(ErrorMapper.toPayload(error, {}), error);
-      return ErrorMapper.toExitCode(error);
+      presenter.error(ErrorMapper.toPayload(error, { fieldMap: {}, errors: [] }), error);
+      return ErrorMapper.toExitCode(error, []);
     }
 
     return exitCode;
@@ -145,8 +145,10 @@ class CliApplication {
           ? TenantResultsOutcome.exitCode(output)
           : ExitCode.Ok;
       } catch (error) {
-        presenter.error(ErrorMapper.toPayload(error, fieldMap), error);
-        return ErrorMapper.toExitCode(error);
+        // Only the backend raises these, so input and configuration failures never load it.
+        const errors = ErrorMapper.isRefusal(error) ? await CliApplication.errorsOf(route) : [];
+        presenter.error(ErrorMapper.toPayload(error, { fieldMap, errors }), error);
+        return ErrorMapper.toExitCode(error, errors);
       }
     });
   }
@@ -204,6 +206,7 @@ class CliApplication {
       input,
       json: !argv.pretty,
       tenants,
+      errors: await CliApplication.errorsOf(route),
     };
     const downstream = [new ControllerMiddleware(route)];
     await new Pipeline([
@@ -213,6 +216,10 @@ class CliApplication {
     ]).run(context);
 
     return context.result;
+  }
+
+  private static async errorsOf(route: Route) {
+    return [...((await route.errors?.get()) ?? []), ...(await TenantOptions.errors())];
   }
 
   private commandTree(): CommandNode {

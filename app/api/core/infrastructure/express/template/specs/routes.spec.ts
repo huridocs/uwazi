@@ -190,7 +190,7 @@ describe('templates routes', () => {
     it('should have a validation schema (_id is required)', async () => {
       const response = await request(app).get('/api/templates/count_by_thesauri');
       expect(response).toHaveStatus(422);
-      expect(response.body.error).toContain('You should provide an Id');
+      expect(response.body.prettyMessage).toContain('You should provide an Id');
     });
   });
 
@@ -216,7 +216,24 @@ describe('templates routes', () => {
     it('should have a validation schema (_id is required)', async () => {
       const response = await request(app).post('/api/templates/setasdefault');
       expect(response).toHaveStatus(422);
-      expect(response.body.error).toContain('You should provide an Id');
+      expect(response.body.prettyMessage).toContain('You should provide an Id');
+    });
+  });
+
+  describe('entity view page', () => {
+    it('should respond 422 when the selected page does not exist', async () => {
+      const response = await request(app)
+        .post('/api/templates')
+        .send({ ...templateToSave, name: 'with missing page', entityViewPage: 'missing' });
+
+      expect(response).toHaveStatus(422);
+      expect(response.body.validations).toMatchObject([
+        {
+          keyword: 'entityViewPageExists',
+          instancePath: '.templates',
+          message: 'The selected page does not exist',
+        },
+      ]);
     });
   });
 
@@ -245,7 +262,10 @@ describe('templates routes', () => {
         });
 
       expect(response).toHaveStatus(409);
-      expect(response.body.error).toContain('conflict');
+      expect(response.body).toMatchObject({
+        error: 'mapping conflict',
+        type: 'template.mapping_conflict',
+      });
     });
 
     it('should throw an error if template is reusing a property name in same operation', async () => {
@@ -268,7 +288,10 @@ describe('templates routes', () => {
         });
 
       expect(response).toHaveStatus(422);
-      expect(response.body.error).toContain('swap');
+      expect(response.body).toMatchObject({
+        detail: 'Properties cannot swap names',
+        validations: [{ instancePath: '/numeric', message: 'Properties cannot swap names' }],
+      });
     });
 
     describe('when there is an error other than mapping conflict', () => {

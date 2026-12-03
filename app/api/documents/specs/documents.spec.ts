@@ -22,7 +22,7 @@ describe('documents', () => {
     it('should fail when the document does not exist', async () => {
       await expect(documents.page(db.id().toString(), 1)).rejects.toMatchObject({
         message: 'document does not exists',
-        code: 404,
+        code: 'document.not_found',
       });
     });
   });
@@ -36,7 +36,7 @@ describe('documents', () => {
     it('should fail when the document does not exist', async () => {
       await expect(documents.fullText(db.id().toString())).rejects.toMatchObject({
         message: 'document does not exists',
-        code: 404,
+        code: 'document.not_found',
       });
     });
   });

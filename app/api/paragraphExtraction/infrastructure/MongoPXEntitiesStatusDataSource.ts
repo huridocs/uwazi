@@ -11,7 +11,6 @@ import { TransactionManager } from '#api/core/application/contracts/TransactionM
 import { ResultSet } from '#api/core/application/contracts/ResultSet.js';
 import { MongoResultSet } from '#api/core/infrastructure/mongodb/common/MongoResultSet.js';
 import { NonRetryableJobError } from '#api/core/libs/queue/infrastructure/errors.js';
-import { OperationalError } from '#api/common.v2/errors/OperationalError.js';
 import {
   CreateInput,
   GetExistingInput,
@@ -20,7 +19,8 @@ import {
 import { EntityStatus, PXEntityStatusModel } from '../domain/PXEntityStatusModel.js';
 import { MongoPXEntityStatusDBO } from './MongoPXEntityStatusDBO.js';
 import { PXExtractorsQueryService } from '../domain/PXExtractorsQueryService.js';
-import { PXValidationError } from '../domain/PXValidationError.js';
+import { PXEntityStatusNotFound } from '../domain/PXEntityStatusNotFound.js';
+import { PXErrorCode, PXValidationError } from '../domain/PXValidationError.js';
 
 export const mongoPXEntitiesStatusCollection = 'px_entities_status';
 
@@ -58,10 +58,11 @@ export class MongoPXEntitiesStatusDataSource
         e instanceof MongoServerError &&
         e.errorResponse.errmsg?.includes('duplicate key error collection')
       ) {
-        throw new PXValidationError(
-          PXValidationError.codes.CANNOT_CREATE_ENTITY_STATUS,
-          'Cannot create an EntityStatus with duplicated extractorId and entitySharedId in this collection'
-        );
+        throw new PXValidationError({
+          code: PXErrorCode.CANNOT_CREATE_ENTITY_STATUS,
+          template:
+            'Cannot create an EntityStatus with duplicated extractorId and entitySharedId in this collection',
+        });
       }
 
       throw e;
@@ -162,9 +163,7 @@ export class MongoPXEntitiesStatusDataSource
     );
 
     if (!mongoEntityStatus.modifiedCount) {
-      throw new OperationalError(
-        `Cannot change status to '${EntityStatus.Processing}' of a EntityStatus that does not exist. entityStatusId: ${entityStatusId}`
-      );
+      throw new PXEntityStatusNotFound(EntityStatus.Processing, entityStatusId);
     }
   }
 

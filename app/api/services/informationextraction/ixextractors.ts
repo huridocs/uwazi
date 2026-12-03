@@ -1,3 +1,4 @@
+import { ApplicationError } from '#errors';
 import { ObjectId } from 'mongodb';
 
 import { Suggestions } from '#api/suggestions/suggestions.js';
@@ -10,9 +11,8 @@ import {
 } from '#api/suggestions/blankSuggestions.js';
 import { Subset } from '#shared/tsUtils.js';
 import { ObjectIdSchema, PropertyTypeSchema } from '#shared/types/commonTypes.js';
-import { DomainError } from '#api/core/domain/error/DomainError.js';
 import { IXExtractorsDAOFactory } from './infrastructure/IXExtractorsDAOFactory.js';
-import { IXErrorCode, IXValidationError } from './IXValidationError.js';
+import { IXValidationError } from './IXValidationError.js';
 import { ExtractorNotFound, ModelNotReadyError } from './errors.js';
 
 type AllowedPropertyTypes =
@@ -46,10 +46,7 @@ const typeIsAllowed = (type: string): type is AllowedPropertyTypes => allowedTyp
 
 const checkTypeIsAllowed = (type: string) => {
   if (!typeIsAllowed(type)) {
-    throw new IXValidationError(
-      IXErrorCode.PROPERTY_TYPE_NOT_ALLOWED,
-      `property type "${type}" is not allowed`
-    );
+    throw IXValidationError.propertyTypeNotAllowed(type);
   }
   return type;
 };
@@ -57,7 +54,7 @@ const checkTypeIsAllowed = (type: string) => {
 const templatePropertyExistenceCheck = async (
   propertyName: string,
   templateIds: string[],
-  role: 'property' | 'source property' = 'property'
+  missing = IXValidationError.propertyMissing
 ) => {
   const tArray = await templates.get(templateIds);
   const usedTemplates = objectIndex(
@@ -67,7 +64,7 @@ const templatePropertyExistenceCheck = async (
   );
   templateIds.forEach(id => {
     if (!(id in usedTemplates)) {
-      throw new IXValidationError(IXErrorCode.TEMPLATE_MISSING, `template "${id}" does not exists`);
+      throw IXValidationError.templateMissing(id);
     }
   });
 
@@ -79,10 +76,7 @@ const templatePropertyExistenceCheck = async (
     const property = usedTemplates[id].properties?.find(p => p.name === propertyName);
 
     if (!property) {
-      throw new IXValidationError(
-        IXErrorCode.PROPERTY_MISSING,
-        `${role} "${propertyName}" does not exist in template "${id}"`
-      );
+      throw missing(propertyName, id);
     }
 
     checkTypeIsAllowed(property.type);
@@ -102,10 +96,7 @@ const extractorValidityCheck = async ({
   templates: templateIds,
 }: Pick<NewExtractorType, 'source' | 'property'> & { templates: string[] }) => {
   if (!templateIds.length) {
-    throw new IXValidationError(
-      IXErrorCode.TEMPLATES_REQUIRED,
-      'an extractor must target at least one template'
-    );
+    throw IXValidationError.templatesRequired();
   }
 
   await templatePropertyExistenceCheck(property, templateIds);
@@ -115,14 +106,15 @@ const extractorValidityCheck = async ({
   }
 
   if (source.property) {
-    await templatePropertyExistenceCheck(source.property, templateIds, 'source property');
+    await templatePropertyExistenceCheck(
+      source.property,
+      templateIds,
+      IXValidationError.sourcePropertyMissing
+    );
     return;
   }
 
-  throw new IXValidationError(
-    IXErrorCode.SOURCE_REQUIRED,
-    'an extractor source must be either a pdf or a property'
-  );
+  throw IXValidationError.sourceRequired();
 };
 
 const handlePropertyUpdate = async (updatedExtractor: IXExtractorType) => {
@@ -156,9 +148,9 @@ const handleTemplateUpdate = async (
   }
 };
 
-class MissingExtractorError extends DomainError {
+class MissingExtractorError extends ApplicationError {
   constructor() {
-    super('Missing extractor.', 'MissingExtractorError');
+    super({ code: 'MissingExtractorError', template: 'Missing extractor.' });
   }
 }
 

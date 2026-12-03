@@ -1,6 +1,5 @@
 import { ObjectId } from 'mongodb';
 import { ArrayUtils } from '#api/common.v2/utils/Array.js';
-import { createError } from '#api/utils/index.js';
 import {
   getEntityReferencesByRelationshipTypes,
   guessRelationshipPropertyHub,
@@ -87,7 +86,7 @@ const prepareSaveEntityBasedReferences = async ({
   template,
   getTemplateById,
 }) => {
-  if (!language) throw createError('Language cant be undefined');
+  if (!language) throw new Error('Language cant be undefined');
   if (!entity.template) return { relationshipProperties: [], existingReferences: {} };
 
   const entityTemplate = template || (await getTemplateById(entity.template));

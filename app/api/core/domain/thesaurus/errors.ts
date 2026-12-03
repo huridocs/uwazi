@@ -1,61 +1,40 @@
 /* eslint-disable max-classes-per-file */
-import { DomainError } from '../error/DomainError.js';
-import { AJVObject, ValidationError } from '../error/ValidationError.js';
+import { ApplicationError, ValidationError } from '#errors';
 
-export class ThesaurusNotFoundError extends DomainError {
+export class ThesaurusNotFoundError extends ApplicationError<{ thesaurusId: string }> {
   constructor(thesaurusId: string) {
-    super(
-      `The Thesaurus with Id "${thesaurusId}" was not found`,
-      'thesaurus.thesaurus_not_found_error'
-    );
+    super({
+      code: 'thesaurus.thesaurus_not_found_error',
+      template: 'The Thesaurus with Id "{thesaurusId}" was not found',
+      params: { thesaurusId },
+    });
   }
 }
 
 export class ThesaurusNameAlreadyExistsError extends ValidationError {
   constructor(name: string) {
+    const code = 'thesaurus.thesaurus_with_name_duplicated_error';
     super(
-      `A thesaurus with name "${name}" already exists`,
-      'thesaurus.thesaurus_with_name_duplicated_error'
+      [
+        {
+          pointer: '',
+          code,
+          template: 'A thesaurus with name "{name}" already exists',
+          params: { name },
+        },
+      ],
+      { code }
     );
-  }
-
-  asAJV(): AJVObject {
-    return {
-      message: this.message,
-      keyword: 'thesaurus.thesaurus_with_name_duplicated_error',
-      instancePath: '',
-    };
   }
 }
 
-export class ThesaurusInUseError extends DomainError {
+export class ThesaurusInUseError extends ApplicationError<{ templateCount: number }> {
   constructor(templateCount: number) {
-    super(
-      `Cannot delete thesaurus with ${templateCount} associated templates. Please remove the related templates first.`,
-      'thesaurus.in_use'
-    );
-  }
-}
-
-export class InvalidThesaurusValueIdsError extends ValidationError {
-  readonly invalidIds: string[];
-
-  constructor(invalidIds: string[]) {
-    const message =
-      invalidIds.length === 1
-        ? `Value ID "${invalidIds[0]}" does not exist in the current thesaurus. Cannot update thesaurus with IDs that don't exist.`
-        : `Value IDs [${invalidIds.map(id => `"${id}"`).join(', ')}] do not exist in the current thesaurus. Cannot update thesaurus with IDs that don't exist.`;
-
-    super(message, 'thesaurus.invalid_value_ids_error');
-
-    this.invalidIds = invalidIds;
-  }
-
-  asAJV(): AJVObject {
-    return {
-      message: this.message,
-      keyword: 'thesaurus.invalid_value_ids_error',
-      instancePath: '',
-    };
+    super({
+      code: 'thesaurus.in_use',
+      template:
+        'Cannot delete thesaurus with {templateCount} associated templates. Please remove the related templates first.',
+      params: { templateCount },
+    });
   }
 }

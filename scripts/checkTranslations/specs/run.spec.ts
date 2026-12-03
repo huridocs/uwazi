@@ -64,6 +64,10 @@ describe('parseArgs', () => {
     });
   });
 
+  it('scans the app and the packages by default', () => {
+    expect(parseArgs([]).dir).toBe('./app,./packages');
+  });
+
   it('rejects unknown flags', () => {
     expect(() => parseArgs(['--from-db'])).toThrow('Unknown argument: --from-db');
   });
@@ -87,6 +91,38 @@ describe('runCheckTranslations', () => {
       'untranslated-label',
     ]);
     expect(before.findings.some(finding => finding.text === 'entity.title')).toBe(false);
+  });
+
+  it('reports an error template missing from the CSV, in any of the source roots', async () => {
+    const { root, csvDir } = await makeFixture();
+    await mkdir(path.join(root, 'packages'));
+    await writeFile(
+      path.join(root, 'packages', 'ThingMissing.ts'),
+      `import { ApplicationError } from '#errors';
+class ThingMissing extends ApplicationError {
+  constructor() {
+    super({ code: 'thing.missing', template: 'Thing not found' });
+  }
+}
+`
+    );
+
+    const { errors } = await runCheckTranslations({
+      dir: './app,./packages',
+      translationsDir: csvDir,
+      fix: false,
+      strict: false,
+      unused: false,
+      cwd: root,
+    });
+
+    expect(errors).toContainEqual(
+      expect.objectContaining({
+        kind: 'missing-key',
+        key: 'Thing not found',
+        file: 'packages/ThingMissing.ts',
+      })
+    );
   });
 
   it('wraps fixable copy with --fix and leaves option labels', async () => {

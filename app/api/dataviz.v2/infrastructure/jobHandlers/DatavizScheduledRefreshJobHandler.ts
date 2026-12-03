@@ -3,7 +3,7 @@ import {
   HeartbeatCallback,
   JobInfo,
 } from '#api/core/libs/queue/application/contracts/Dispatchable.js';
-import { NonRetryableJobError } from '#api/core/libs/queue/infrastructure/errors.js';
+import { DatavizError } from '#api/dataviz.v2/domain/errors.js';
 import { JobsDispatcher } from '#api/core/libs/queue/application/contracts/JobsDispatcher.js';
 import { DatavizDataSource } from '#api/dataviz.v2/application/contracts/DatavizDataSource.js';
 import { rescheduleDatavizRefresh } from '../services/rescheduleDatavizRefresh.js';
@@ -38,8 +38,9 @@ class DatavizScheduledRefreshJobHandler extends UwaziJobHandler<Params> {
     try {
       await this.deps.job.execute({ datavizId: params.datavizId });
     } catch (error) {
-      if (isNonRetryableDatavizRefreshError(error)) {
-        throw new NonRetryableJobError(error);
+      // A timeout, or a refresh already running: native, so that the queue retries it.
+      if (error instanceof DatavizError && !isNonRetryableDatavizRefreshError(error)) {
+        throw new Error(error.message, { cause: error });
       }
       throw error;
     } finally {

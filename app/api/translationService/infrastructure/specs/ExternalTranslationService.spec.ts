@@ -2,6 +2,7 @@ import express from 'express';
 import type { Server } from 'http';
 import type { AddressInfo } from 'net';
 import superagent from 'superagent';
+import { ExternalServiceError } from '#errors';
 import type { HttpClient } from '#api/common.v2/contracts/HttpClient.js';
 import {
   InvalidTranslationResponseError,
@@ -46,6 +47,10 @@ describe('ExternalTranslationService', () => {
       const { text, language_from, language_to } = req.body;
       if (text === 'error') {
         res.status(500).json({ detail: 'translation failed' });
+        return;
+      }
+      if (text === 'invalid') {
+        res.status(422).json({ detail: 'unknown language' });
         return;
       }
       res.status(200).json({
@@ -110,37 +115,54 @@ describe('ExternalTranslationService', () => {
     ).rejects.toBeInstanceOf(InvalidTranslationResponseError);
   });
 
-  it('should throw TranslationServiceRequestError when upstream returns non-2xx', async () => {
+  it('should report the service as unavailable when it fails on its side', async () => {
     const service = new ExternalTranslationService({ url: baseUrl, httpClient });
 
-    await expect(
-      service.translate({
-        text: 'error',
-        language_from: 'en',
-        language_to: 'es',
-      })
-    ).rejects.toBeInstanceOf(TranslationServiceRequestError);
+    const error = await service
+      .translate({ text: 'error', language_from: 'en', language_to: 'es' })
+      .catch(e => e);
+
+    expect(error).toBeInstanceOf(ExternalServiceError);
+    expect(error).toMatchObject({
+      service: 'translation',
+      code: 'translationService.service_unavailable',
+      template: 'The translation service is unavailable',
+      cause: { status: 500 },
+    });
   });
 
-  it('should throw TranslationServiceRequestError when the http client fails', async () => {
+  it('should report the service as unavailable when it does not answer in time', async () => {
+    const timeout = Object.assign(new Error('Timeout of 60000ms exceeded'), {
+      timeout: 60000,
+      code: 'ECONNABORTED',
+    });
     const failingClient: HttpClient = {
       ...httpClient,
       postJson: async () => {
-        throw Object.assign(new Error('Timeout of 60000ms exceeded'), { timeout: 60000 });
+        throw timeout;
       },
     };
-
     const service = new ExternalTranslationService({ url: baseUrl, httpClient: failingClient });
 
-    await expect(
-      service.translate({
-        text: 'hola',
-        language_from: 'es',
-        language_to: 'ar',
-      })
-    ).rejects.toMatchObject({
-      name: 'TranslationServiceRequestError',
-      message: expect.stringContaining('Timeout of 60000ms exceeded'),
+    const error = await service
+      .translate({ text: 'hola', language_from: 'es', language_to: 'ar' })
+      .catch(e => e);
+
+    expect(error).toBeInstanceOf(ExternalServiceError);
+    expect(error.cause).toBe(timeout);
+  });
+
+  it('should keep why the service refused the request in the cause, out of the text', async () => {
+    const service = new ExternalTranslationService({ url: baseUrl, httpClient });
+
+    const error = await service
+      .translate({ text: 'invalid', language_from: 'en', language_to: 'es' })
+      .catch(e => e);
+
+    expect(error).toBeInstanceOf(TranslationServiceRequestError);
+    expect(error).toMatchObject({
+      message: 'Translation service request failed',
+      cause: { status: 422 },
     });
   });
 });

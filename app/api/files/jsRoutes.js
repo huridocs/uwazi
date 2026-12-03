@@ -8,7 +8,12 @@ import { permissionsContext } from '#api/permissions/permissionsContext.js';
 import { SettingsDataSourceFactory } from '#api/core/infrastructure/factories/SettingsDataSourceFactory.js';
 import { UsersDirectoryFactory } from '#api/core/infrastructure/factories/UsersDirectoryFactory.js';
 import { publicAPIMiddleware } from '../auth/publicAPIMiddleware.js';
-import { createError } from '../utils/index.js';
+import { mapErrors } from '#api/core/infrastructure/express/errors/mapErrors.js';
+import {
+  PublicEntityIdNotAllowed,
+  PublicFormDestinationNotConfigured,
+  PublicTemplateNotAllowed,
+} from './publicFormErrors.js';
 import { User } from '#api/users.v2/model/User.js';
 import { ExecutionContext } from '#api/core/libs/ExecutionContext.js';
 
@@ -16,11 +21,16 @@ const getPublicUser = async () => {
   const result = await UsersDirectoryFactory.default().getPublicUser();
 
   if (result.isError()) {
-    throw createError('Public user not configured. Migration required.', 500);
+    throw new Error('Public user not configured. Migration required.');
   }
 
   return result.getData();
 };
+
+const publicEntityErrors = [
+  [PublicEntityIdNotAllowed, 403],
+  [PublicTemplateNotAllowed, 403],
+];
 
 const routes = app => {
   const corsOptions = {
@@ -46,19 +56,17 @@ const routes = app => {
       }
       next();
     },
-    async (req, res, next) => {
+    mapErrors(publicEntityErrors, async (req, res, next) => {
       const allowedPublicTemplates =
         (await SettingsDataSourceFactory.default().readAllowedPublicTemplates()) ?? [];
       const { entity } = req.body;
 
       if (entity._id) {
-        next(createError('Unauthorized _id property', 403));
-        return;
+        throw new PublicEntityIdNotAllowed();
       }
 
       if (!allowedPublicTemplates || !allowedPublicTemplates.includes(entity.template)) {
-        next(createError('Unauthorized public template', 403));
-        return;
+        throw new PublicTemplateNotAllowed();
       }
 
       try {
@@ -83,7 +91,7 @@ const routes = app => {
       } catch (error) {
         next(error);
       }
-    }
+    })
   );
 
   app.post('/api/remotepublic', async (req, res, next) => {
@@ -91,8 +99,7 @@ const routes = app => {
       await SettingsDataSourceFactory.default().readPublicFormDestination();
 
     if (!publicFormDestination) {
-      next(createError('Remote public form destination not configured', 400));
-      return;
+      throw new PublicFormDestinationNotConfigured();
     }
 
     proxy(publicFormDestination, {

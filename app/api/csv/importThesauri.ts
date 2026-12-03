@@ -1,11 +1,11 @@
 import csvtojson from 'csvtojson';
 import { Readable } from 'stream';
-import { createError } from '#api/utils/index.js';
 import { availableLanguages } from '#shared/language/index.js';
 import { LanguageSchema } from '#shared/types/commonTypes.js';
 import { ThesaurusValueSchema } from '#shared/types/thesaurusType.js';
 import { CSVRow } from './csv.js';
 import { sanitizeStringValue } from './sanitizationUtils.js';
+import { MixedNestingInRow, NestedValueWithoutParent } from './thesaurusCsvErrors.js';
 
 type ParsedValue = { nested: boolean; value: string };
 type ParsedRow = Record<string, ParsedValue>;
@@ -84,15 +84,12 @@ const validate = (rows: ParsedRow[]) => {
   rows.forEach((row, index) => {
     const [firstValue, ...restOfTheValues] = Object.values(row);
     if (index === 0 && firstValue.nested) {
-      throw createError('Invalid csv: nested value need to be under a non-nested value', 400);
+      throw new NestedValueWithoutParent();
     }
 
     const allEqual = restOfTheValues.every(value => value.nested === firstValue.nested);
     if (!allEqual) {
-      throw createError(
-        'Invalid csv: all the values for a row must be either nested or non-nested',
-        400
-      );
+      throw new MixedNestingInRow();
     }
   });
 };

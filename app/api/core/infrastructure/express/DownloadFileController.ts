@@ -2,13 +2,14 @@ import type { Request, Response } from 'express';
 import { z } from 'zod';
 import { pipeline } from 'stream/promises';
 
-import { createError } from '#api/utils/index.js';
 import {
   AbstractController,
   Dependencies,
 } from '#api/common.v2/infrastructure/AbstractController.js';
 import { FileStorage } from '#api/core/application/contracts/FileStorage.js';
 import { BaseFile } from '#api/core/domain/files/BaseFile.js';
+import { FileNotFound } from '#api/core/domain/files/errors.js';
+import { MapErrors } from '#api/core/infrastructure/express/decorators/MapErrors.js';
 import { FileStorageFactory } from '#api/core/infrastructure/files/FileStorageFactory.js';
 import { FileDBO } from '#api/core/infrastructure/mongodb/files/schemas/FilesTypes.js';
 import { tenants } from '#api/tenants/index.js';
@@ -53,6 +54,7 @@ class DownloadFileController extends AbstractController {
       }).handleAsync();
   }
 
+  @MapErrors([[FileNotFound, 404]])
   protected async handle(): Promise<void> {
     const {
       params: { filename },
@@ -97,7 +99,7 @@ class DownloadFileController extends AbstractController {
     const fileResult = await filesDS.getByFilename(filename, this.typesAllowed);
 
     if (fileResult.isError()) {
-      throw createError('file not found', 404);
+      throw FileNotFound.undisclosed();
     }
 
     const filev2 = fileResult.getData();
@@ -105,7 +107,7 @@ class DownloadFileController extends AbstractController {
       !(await this.fileStorage.fileExists(filev2)) ||
       !(await this.checkFileReadPermissions(filev2))
     ) {
-      throw createError('file not found', 404);
+      throw FileNotFound.undisclosed();
     }
     return filev2;
   }

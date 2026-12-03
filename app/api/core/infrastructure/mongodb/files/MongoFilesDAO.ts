@@ -58,7 +58,7 @@ class MongoFilesDAO extends MongoDataSource<FileDBO> {
 
     const dbo = await this.getCollection().findOne({ _id: new ObjectId(id) }, { projection });
     if (!dbo) {
-      return Result.fail(new FileNotFound(`file with id: ${id} not found`));
+      return Result.fail(FileNotFound.withId(id));
     }
 
     return Result.ok(dbo as T);
@@ -72,7 +72,7 @@ class MongoFilesDAO extends MongoDataSource<FileDBO> {
 
     const dbo = await this.getCollection().findOne({ filename }, { projection });
     if (!dbo) {
-      return Result.fail(new FileNotFound(`file: ${filename} not found`));
+      return Result.fail(FileNotFound.named(filename));
     }
 
     return Result.ok(dbo as T);
@@ -131,7 +131,7 @@ class MongoFilesDAO extends MongoDataSource<FileDBO> {
       .toArray();
 
     if (!dbos.length) {
-      return Result.fail(new FileNotFound('no document without toc found'));
+      return Result.fail(FileNotFound.withoutToc());
     }
 
     return Result.ok(dbos[0] as T);

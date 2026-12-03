@@ -4,7 +4,8 @@ import { inspect } from 'util';
 import { Logger } from '#api/core/libs/logger/contracts/Logger.js';
 import { Dispatchable } from '../application/contracts/Dispatchable.js';
 import { DispatchableClass } from '../application/contracts/JobsDispatcher.js';
-import { NonRetryableJobError, UnregisteredJobError } from './errors.js';
+import { UnregisteredJobError } from './errors.js';
+import { JobFailure } from './JobFailure.js';
 import { Job, QueueAdapter } from './QueueAdapter.js';
 
 interface WorkerOptions {
@@ -149,7 +150,7 @@ export class QueueWorker {
 
   private async catchFailedJob(job: Job, e: any) {
     let jobToReport = job;
-    if (job.retryCount === job.options.maxRetries || e instanceof NonRetryableJobError) {
+    if (job.retryCount === job.options.maxRetries || JobFailure.isPermanent(e)) {
       jobToReport = await this.adapter.markJobAsFailed(job);
     } else {
       jobToReport = await QueueWorker.scheduleRetry(this.adapter, job);

@@ -1,7 +1,7 @@
 {
   "packageManager": "yarn@4.13.0",
   "name": "uwazi",
-  "version": "1.229.369",
+  "version": "1.229.370",
   "type": "module",
   "description": "Uwazi is a free, open-source solution for organising, analysing and publishing your documents.",
   "keywords": [
@@ -30,6 +30,7 @@
     "#usage": "./packages/usage/index.js",
     "#usage/composition": "./packages/usage/composition.js",
     "#templates": "./packages/templates/index.js",
+    "#errors": "./packages/errors/index.js",
     "#api-client": "./packages/api-client/index.js",
     "#api-client/server": {
       "browser": "./packages/api-client/server.browser.js",
@@ -65,6 +66,7 @@
     "generate-listeners": "tsx ./scripts/scripts.v2/generateListenerManifests.ts",
     "generateAutomaticTranslationConfig": "tsx ./scripts/scripts.v2/generateAutomaticTranslationConfig.ts",
     "check-translations": "tsx ./scripts/checkTranslations/index.ts",
+    "check-translations-integrity": "tsx ./scripts/checkTranslations/checkCsvIntegrityCli.ts",
     "check-untranslated-csv": "tsx ./scripts/checkTranslations/untranslatedCsvCli.ts",
     "update-translations-db": "node ./scripts/runner.js ./scripts/updateTranslationsDB.js",
     "update-translations-csv": "tsx ./scripts/checkTranslations/updateCsvCli.ts",

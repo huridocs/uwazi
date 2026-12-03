@@ -41,9 +41,9 @@ describe('BulkDeleteEntityController', () => {
   it('should throw when given empty sharedIds array', async () => {
     const { sut } = createSut({ requestDto: { sharedIds: [] } });
 
-    await expect(sut.handleAsync()).rejects.toThrow(
-      'You must provide at least one sharedId for bulk deletion'
-    );
+    await expect(sut.handleAsync()).rejects.toMatchObject({
+      errors: [{ message: 'You must provide at least one sharedId for bulk deletion' }],
+    });
   });
 
   it('should throw when given more than 10000 sharedIds', async () => {
@@ -53,9 +53,9 @@ describe('BulkDeleteEntityController', () => {
       },
     });
 
-    await expect(sut.handleAsync()).rejects.toThrow(
-      'You must provide at most 10000 sharedIds for bulk deletion'
-    );
+    await expect(sut.handleAsync()).rejects.toMatchObject({
+      errors: [{ message: 'You must provide at most 10000 sharedIds for bulk deletion' }],
+    });
   });
 
   it('should deduplicate sharedIds', async () => {

@@ -1,11 +1,18 @@
-import { DomainError } from '#api/core/domain/error/DomainError.js';
+import { ApplicationError } from '#errors';
 import { OcrStatus } from '../OcrStatus.js';
 
-class InvalidOcrTransition extends DomainError {
-  static readonly category = 'conflict';
-
+/** Job only. @untranslated */
+class InvalidOcrTransition extends ApplicationError<{
+  recordId: string;
+  action: string;
+  from: string;
+}> {
   constructor(recordId: string, from: OcrStatus, action: string) {
-    super(`Ocr record "${recordId}" cannot ${action} while ${from}`, 'ocr.invalid_transition');
+    super({
+      code: 'ocr.invalid_transition',
+      template: 'Ocr record "{recordId}" cannot {action} while {from}',
+      params: { recordId, action, from },
+    });
   }
 }
 
