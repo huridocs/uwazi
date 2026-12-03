@@ -7,7 +7,7 @@ import { SettingsQueryService } from '../SettingsQueryService.js';
 
 jest.mock('#api/tenants/index.js', () => ({
   tenants: {
-    current: () => ({ featureFlags: { themeCustomization: true } }),
+    current: () => ({ featureFlags: { frontendv1: true } }),
   },
 }));
 
@@ -40,7 +40,7 @@ describe('SettingsQueryService', () => {
 
     expect(result.site_name).toBe('Uwazi');
     expect(result.mailerConfig).toBe('smtp://secret');
-    expect(result.themeCustomization).toBe(true);
+    expect(result.frontendv1).toBe(true);
   });
 
   it('should return the public projection from get() for non-admin actors', async () => {
@@ -51,7 +51,7 @@ describe('SettingsQueryService', () => {
     expect(result.site_name).toBe('Uwazi');
     expect(result.mailerConfig).toBeUndefined();
     expect(result.seo).toEqual({ title: 'Public title', description: 'Public description' });
-    expect(result.themeCustomization).toBe(true);
+    expect(result.frontendv1).toBe(true);
   });
 
   it('should return the public projection from get() when there is no actor', async () => {
@@ -70,6 +70,6 @@ describe('SettingsQueryService', () => {
     expect(result.site_name).toBe('Uwazi');
     expect(result.mailerConfig).toBeUndefined();
     expect(result.contactEmail).toBeUndefined();
-    expect(result.themeCustomization).toBe(true);
+    expect(result.frontendv1).toBe(true);
   });
 });

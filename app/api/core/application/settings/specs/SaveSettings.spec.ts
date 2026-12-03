@@ -474,9 +474,7 @@ describe('settings', () => {
           );
           expect(result.site_name).toBeUndefined();
           expect(result.mailerConfig).toBeUndefined();
-          expect(result).toEqual(
-            expect.objectContaining({ themeCustomization: expect.any(Boolean) })
-          );
+          expect(result).toEqual(expect.objectContaining({ frontendv1: expect.any(Boolean) }));
         });
       });
 
