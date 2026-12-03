@@ -94,6 +94,19 @@ describe('core translations by-item routes', () => {
           params: { locale: 'zz' },
         });
       });
+
+      it('should respond 422 when the language is not installed', async () => {
+        const response = await request(app)
+          .post('/api/translations/populate')
+          .send({ locale: 'fr' });
+
+        expect(response.status).toBe(422);
+        expect(response.body).toMatchObject({
+          error: 'Language fr is not installed',
+          type: 'translation.language_not_installed',
+          params: { locale: 'fr' },
+        });
+      });
     });
 
     describe('/api/v2/translations', () => {

@@ -2,7 +2,7 @@ import { SettingsDataSourceFactory } from '#api/core/infrastructure/factories/Se
 import { TranslationsDataSourceFactory } from '#api/core/infrastructure/factories/TranslationsDataSourceFactory.js';
 import { ExecutionContext } from '#api/core/libs/ExecutionContext.js';
 import { AddLanguageUseCase } from '#api/core/application/AddLanguage.js';
-import { ImportPredefinedTranslationsService } from '#api/core/application/translation/ImportPredefinedTranslationsService.js';
+import { SystemUITranslationsServiceFactory } from '#api/core/infrastructure/factories/SystemUITranslationsServiceFactory.js';
 import { SyncDispatcherForTests } from '#api/core/libs/queue/infrastructure/SyncDispatcherForTests.js';
 import { CloneLanguageEntitiesJob } from '../jobs/CloneLanguageEntitiesJob.js';
 import { CloneLanguageEntitiesJobFactory } from './CloneLanguageEntitiesJobFactory.js';
@@ -32,7 +32,7 @@ class AddLanguageUseCaseFactory {
         transactionManager,
         settingsDS: SettingsDataSourceFactory.default(),
         translationsDS: TranslationsDataSourceFactory.default({ transactionManager }),
-        importPredefinedTranslations: ImportPredefinedTranslationsService,
+        systemUITranslations: SystemUITranslationsServiceFactory.default({ transactionManager }),
         eventEmitter,
         dispatcher: DispatcherFactory.default(createAddLanguageJobsDispatcher()),
         ...overrides,
