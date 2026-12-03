@@ -3,7 +3,7 @@ Key,Arabic
 """{label}"" links to a different template than the property with the same name in another template. Properties with the same name must use the same relationship type and related template. Rename this property to save the template.","""{label}"" links to a different template than the property with the same name in another template. Properties with the same name must use the same relationship type and related template. Rename this property to save the template."
 """{label}"" uses a different relationship type than the property with the same name in ""{existingTemplateName}"". Properties with the same name must use the same relationship type and related template. Rename this property to save the template.","""{label}"" uses a different relationship type than the property with the same name in ""{existingTemplateName}"". Properties with the same name must use the same relationship type and related template. Rename this property to save the template."
 """{label}"" uses a different relationship type than the property with the same name in another template. Properties with the same name must use the same relationship type and related template. Rename this property to save the template.","""{label}"" uses a different relationship type than the property with the same name in another template. Properties with the same name must use the same relationship type and related template. Rename this property to save the template."
-"""Costa Rica""","""حقوق الإنسان"""
+"""Costa Rica""","""كوستاريكا"""
 """the status""~5","""الوضع القانوني""~5"
 *land,*ستان
 *please keep this key secret and don't share it.,*يرجى الحفاظ على سرية هذا الرمز وعدم مشاركته مع أي شخص.
@@ -19,6 +19,7 @@ A default template cannot be deleted.,لا يمكن حذف القالب الاف
 A dependent service is unavailable,A dependent service is unavailable
 A friendly hand for serious work — I'll act in the context shown above.,يد ودودة لعمل جاد — سأتصرف وفقاً للسياق الموضح أعلاه.
 A generated ID will be the default title.,سيكون معرف تم إنشاؤه العنوان.
+A label like this already exists in this template,A label like this already exists in this template
 A source template must,يجب أن يستوفي القالب المصدر ما يلي:
 A target template needs to have the following properties,يجب أن يتضمن القالب المستهدف الخصائص التالية
 "A thesaurus with name ""{name}"" already exists","A thesaurus with name ""{name}"" already exists"
@@ -1375,6 +1376,7 @@ Row actions,إجراءات الصف
 Row density,كثافة الصفوف
 Rows failed,عدد الصفوف الفاشلة
 Rows processed,عدد الصفوف التي تمت معالجتها
+same property name,same property name
 Sample,عينة
 Satellite,القمر الصناعي
 Save,احفظ

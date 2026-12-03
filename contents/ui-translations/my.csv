@@ -19,6 +19,7 @@ A default template cannot be deleted.,မူလပုံစံကို ဖျ�
 A dependent service is unavailable,A dependent service is unavailable
 A friendly hand for serious work — I'll act in the context shown above.,အရေးကြီးသော အလုပ်များအတွက် မိတ်ဆွေတစ်ဦးလို ကူညီပေးမည့်သူ — အထက်တွင် ပြထားသည့် အကြောင်းအရာအရ ကျွန်ုပ် လုပ်ဆောင်ပါမည်။
 A generated ID will be the default title.,ထုတ်ပေးသည့် ID သည် ပုံသေမူလ ခေါင်းစဉ် ဖြစ်ပါမည်။
+A label like this already exists in this template,A label like this already exists in this template
 A source template must,အရင်းအမြစ်ပုံစံသည်
 A target template needs to have the following properties,ပစ်မှတ်ပုံစံတစ်ခုတွင် အောက်ပါ အင်္ဂါရပ်များ ပါရှိရမည်။
 "A thesaurus with name ""{name}"" already exists","A thesaurus with name ""{name}"" already exists"
@@ -1358,6 +1359,7 @@ Row actions,တန်း လုပ်ဆောင်ချက်များ
 Row density,တန်း သိပ်သည်းမှု
 Rows failed,တန်းများ မအောင်မြင်ခဲ့ပါ
 Rows processed,စိစစ်ပြီးစီးသော တန်းများ
+same property name,same property name
 Sample,နမူနာ
 Satellite,ဂြိုလ်တု
 Save,သိမ်းဆည်းရန်

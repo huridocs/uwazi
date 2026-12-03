@@ -19,6 +19,7 @@ A default template cannot be deleted.,Un modèle par défaut ne peut pas être s
 A dependent service is unavailable,A dependent service is unavailable
 A friendly hand for serious work — I'll act in the context shown above.,Une main amicale pour un travail sérieux — Je vais agir dans le contexte présenté ci-dessus.
 A generated ID will be the default title.,Un identifiant généré sera le titre par défaut.
+A label like this already exists in this template,A label like this already exists in this template
 A source template must,Un modèle source doit
 A target template needs to have the following properties,Un modèle cible doit posséder les propriétés suivantes
 "A thesaurus with name ""{name}"" already exists","A thesaurus with name ""{name}"" already exists"
@@ -1375,6 +1376,7 @@ Row actions,Actions de ligne
 Row density,Densité des lignes
 Rows failed,Lignes ayant échoué
 Rows processed,Nombre de lignes traitées
+same property name,same property name
 Sample,Echantillon
 Satellite,Satellite
 Save,Sauvegarder

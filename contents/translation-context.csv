@@ -1837,3 +1837,5 @@ The following sharedIds do not match the content template in the relationship pr
 A dependent service is unavailable,Toast notification,Any view,An action failed because a service the application depends on (such as file storage or search) cannot be reached; trying again later may work.,false
 The translation service is unavailable,Toast notification,Entity view,Automatic translation failed because its service cannot be reached; trying again later may work.,false
 The request body is not valid JSON,Toast notification,Unresolved,The server could not read the data a page or an API client sent because it is not valid JSON.,false
+same property name,Section heading,Settings > Templates,"Heading on the property panel table that lists properties in other templates whose labels become the same internal name, including labels that differ only by punctuation such as Yes/No and Yes&No.",false
+A label like this already exists in this template,Error message,Settings > Templates,"Shown under the property Label input when this template already has that label or another label that becomes the same internal name, such as Yes/No and Yes&No.",false

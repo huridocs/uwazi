@@ -19,6 +19,7 @@ A default template cannot be deleted.,Varsayılan şablon silinemez.
 A dependent service is unavailable,A dependent service is unavailable
 A friendly hand for serious work — I'll act in the context shown above.,Ciddi işler için dostça bir yardım — Yukarıda gösterilen bağlamda hareket edeceğim.
 A generated ID will be the default title.,"Oluşturulan kimlik, varsayılan başlık olacaktır."
+A label like this already exists in this template,A label like this already exists in this template
 A source template must,Bir kaynak şablonu şunları içermelidir:
 A target template needs to have the following properties,Bir hedef şablonunun aşağıdaki özelliklere sahip olması gerekir
 "A thesaurus with name ""{name}"" already exists","A thesaurus with name ""{name}"" already exists"
@@ -1375,6 +1376,7 @@ Row actions,Satır eylemleri
 Row density,Satır yoğunluğu
 Rows failed,Başarısız satırlar
 Rows processed,İşlenen satırlar
+same property name,same property name
 Sample,Örnek
 Satellite,Uydu
 Save,Kaydet
