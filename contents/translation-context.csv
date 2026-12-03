@@ -1836,3 +1836,4 @@ The following sharedIds do not exist in the database: {sharedIds}.,Toast notific
 The following sharedIds do not match the content template in the relationship property: {sharedIds}.,Toast notification,Settings > Metadata extraction,Accepting a relationship suggestion failed because the suggested entities have another template. {sharedIds} is the list of their ids.,false
 A dependent service is unavailable,Toast notification,Any view,An action failed because a service the application depends on (such as file storage or search) cannot be reached; trying again later may work.,false
 The translation service is unavailable,Toast notification,Entity view,Automatic translation failed because its service cannot be reached; trying again later may work.,false
+The request body is not valid JSON,Toast notification,Unresolved,The server could not read the data a page or an API client sent because it is not valid JSON.,false

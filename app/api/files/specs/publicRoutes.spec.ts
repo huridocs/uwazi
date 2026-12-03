@@ -88,6 +88,20 @@ describe('public routes', () => {
       expect(await storage.fileExists(document.filename!, 'document')).toBe(true);
     });
 
+    it('should tell which fields are invalid, without a stack trace', async () => {
+      const response = await request(app)
+        .post('/api/public')
+        .field('entity', JSON.stringify({ title: '', template: templateId.toString() }));
+
+      expect(response).toHaveStatus(422);
+      expect(response.body).toMatchObject({
+        type: 'validation_error',
+        error: 'validation failed',
+        errors: [expect.objectContaining({ pointer: '/title' })],
+      });
+      expect(JSON.stringify(response.body)).not.toContain('node_modules');
+    });
+
     it('should set req.user to Public user when not authenticated', async () => {
       let capturedUser: any = null;
 

@@ -1,3 +1,5 @@
+import Ajv from 'ajv';
+import { z } from 'zod';
 import { ExecutionContext } from '#api/core/libs/ExecutionContext.js';
 import middleware from '../error_handling_middleware.js';
 import { legacyLogger } from '../../log.js';
@@ -283,6 +285,67 @@ describe('Error handling middleware', () => {
         'ExternalServiceError: External service "segmentation" is unavailable',
         expect.objectContaining({ cause: expect.stringContaining('ECONNREFUSED') })
       );
+    });
+  });
+
+  describe('when a library rejects the request', () => {
+    beforeEach(() => {
+      res.set = jest.fn();
+    });
+
+    it('should answer a Zod error as a validation problem', () => {
+      const { error } = z.object({ title: z.string().min(1, 'Title is required') }).safeParse({
+        title: '',
+      });
+
+      middleware(error, req, res, next);
+
+      expect(res.status).toHaveBeenCalledWith(422);
+      expect(res.json).toHaveBeenCalledWith(
+        expect.objectContaining({
+          type: 'validation_error',
+          error: 'validation failed',
+          prettyMessage: 'validation failed\n/title: Title is required',
+          requestId: contextRequestId,
+        })
+      );
+    });
+
+    it('should answer an AJV error as a validation problem', () => {
+      const error = new Ajv.ValidationError([
+        { instancePath: '/title', keyword: 'type', params: {}, message: 'must be string' },
+      ]);
+
+      middleware(error, req, res, next);
+
+      expect(res.status).toHaveBeenCalledWith(422);
+      expect(res.json).toHaveBeenCalledWith(
+        expect.objectContaining({
+          type: 'validation_error',
+          error: 'validation failed',
+          validations: [{ instancePath: '/title', message: 'must be string', keyword: 'type' }],
+        })
+      );
+    });
+
+    it('should answer a body that is not JSON without exposing the stack trace', () => {
+      const error = Object.assign(new SyntaxError('Unexpected end of JSON input'), {
+        type: 'entity.parse.failed',
+      });
+
+      middleware(error, req, res, next);
+
+      expect(res.status).toHaveBeenCalledWith(400);
+      expect(res.json).toHaveBeenCalledWith({
+        error: 'The request body is not valid JSON',
+        prettyMessage: 'The request body is not valid JSON',
+        requestId: contextRequestId,
+        type: 'request.malformed_body',
+        status: 400,
+        detail: 'The request body is not valid JSON',
+        template: 'The request body is not valid JSON',
+        params: {},
+      });
     });
   });
 });

@@ -1,5 +1,5 @@
 import { AbstractController } from '#api/common.v2/infrastructure/AbstractController.js';
-import { ErrorResponse } from '#api/core/infrastructure/express/errors/ErrorResponse.js';
+import { ContractErrorResponder } from '#api/core/infrastructure/express/errors/ContractErrorResponder.js';
 import { ErrorStatusMapping } from '#api/core/infrastructure/express/errors/ErrorStatusMapping.js';
 import type { ErrorStatusMappings } from '#api/core/infrastructure/express/errors/ErrorStatusMapping.js';
 import {
@@ -31,10 +31,13 @@ abstract class DatavizController<RequestBody = any> extends AbstractController<R
       await super.handleAsync();
     } catch (error) {
       ErrorStatusMapping.assign(error, statuses);
-      const response = error instanceof DatavizError ? ErrorResponse.for(error) : undefined;
-      if (!response) throw error;
+      if (!(error instanceof DatavizError)) throw error;
 
-      this.response.status(response.status).json({ ...response.body, code: response.body.type });
+      ContractErrorResponder.respond(error, {
+        req: this.request,
+        res: this.response,
+        extend: ({ type }) => ({ code: type }),
+      });
     }
   }
 }

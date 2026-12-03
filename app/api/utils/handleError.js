@@ -74,10 +74,6 @@ const prettifyError = (error, { req = {}, uncaught = false } = {}) => {
     result = { code: 500, message: util.inspect(error), logLevel: 'error' };
   }
 
-  if (error instanceof SyntaxError && error.type === 'entity.parse.failed') {
-    result = { code: 400, message: util.inspect(error), logLevel: 'debug' };
-  }
-
   if (error instanceof NonRetryableJobError) {
     result = { code: 422, message: util.inspect(error), logLevel: 'debug' };
   }

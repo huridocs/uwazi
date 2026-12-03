@@ -1664,6 +1664,7 @@ The OCR service is unavailable,The OCR service is unavailable
 "The provided Target Property with id ""{propertyId}"" was not found on Template with id ""{templateId}""","The provided Target Property with id ""{propertyId}"" was not found on Template with id ""{templateId}"""
 The provided template (ID: {templateId}) is not the current default.,The provided template (ID: {templateId}) is not the current default.
 "The Relationship Type with Id ""{relationType}"" was not found.","The Relationship Type with Id ""{relationType}"" was not found."
+The request body is not valid JSON,Тело запроса не является корректным JSON
 The request could not be processed.,Запрос не удалось обработать.
 The selected page does not exist,The selected page does not exist
 The selected page is not enabled for entity view,The selected page is not enabled for entity view

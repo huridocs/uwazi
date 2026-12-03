@@ -11,6 +11,7 @@ import {
   DatavizSnapshotUnavailableError,
   DatavizUnauthorizedError,
 } from '#api/dataviz.v2/domain/errors.js';
+import { LoggerFactory } from '#api/core/infrastructure/factories/LoggerFactory.js';
 import { testingEnvironment } from '#api/utils/testingEnvironment.js';
 import { setUpApp } from '#api/utils/testingRoutes.js';
 import { DatavizController } from '../DatavizController.js';
@@ -65,6 +66,25 @@ describe('DatavizController', () => {
       code: testCase.code,
       type: testCase.code,
     });
+  });
+
+  it('should log the error and answer with its request id', async () => {
+    const debug = jest.fn();
+    jest.spyOn(LoggerFactory, 'default').mockReturnValue({ debug } as any);
+    errorToThrow = new DatavizQueryTimeoutError();
+
+    const response = await request(app).get('/throwing');
+
+    expect(response.body.requestId).toEqual(expect.any(String));
+    expect(debug).toHaveBeenCalledWith(
+      'DatavizQueryTimeoutError: Dataviz query timed out',
+      expect.objectContaining({
+        requestId: response.body.requestId,
+        url: '/throwing',
+        status: 503,
+      })
+    );
+    jest.restoreAllMocks();
   });
 
   it('should leave any other error to the error middleware', async () => {
