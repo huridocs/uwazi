@@ -191,11 +191,11 @@ describe('controller decorators', () => {
 
       expect(response.body).toMatchObject({
         error: 'validation failed',
-        prettyMessage: 'validation failed\n/query: must NOT have additional properties',
+        prettyMessage: 'validation failed\n/query: must NOT have additional properties: unknown',
         validations: [
           {
             instancePath: '/query',
-            message: 'must NOT have additional properties',
+            message: 'must NOT have additional properties: unknown',
             keyword: 'additionalProperties',
           },
         ],
@@ -205,7 +205,7 @@ describe('controller decorators', () => {
           {
             pointer: '/query',
             code: 'additionalProperties',
-            message: 'must NOT have additional properties',
+            message: 'must NOT have additional properties: unknown',
             instancePath: '/query',
             keyword: 'additionalProperties',
           },

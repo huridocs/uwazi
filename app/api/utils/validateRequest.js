@@ -1,7 +1,7 @@
 import Ajv from 'ajv';
 import { wrapValidator } from '#shared/tsUtils.js';
 import addFormats from 'ajv-formats';
-import { ValidationError } from '#errors';
+import { AjvValidationError } from '#api/core/infrastructure/express/errors/AjvValidationError.js';
 import { HttpErrorStatus } from '#api/core/infrastructure/express/errors/HttpErrorStatus.js';
 
 const ajv = new Ajv({ allErrors: true });
@@ -13,14 +13,7 @@ addFormats(ajv);
 
 // A request that does not match the endpoint's schema is malformed: 400, as it always was.
 const toValidationError = ajvError => {
-  const error = new ValidationError(
-    ajvError.errors.map(({ instancePath, keyword, message }) => ({
-      pointer: instancePath,
-      code: keyword,
-      template: message ?? keyword,
-    })),
-    { cause: ajvError }
-  );
+  const error = AjvValidationError.from(ajvError);
   HttpErrorStatus.assign(error, 400);
   return error;
 };

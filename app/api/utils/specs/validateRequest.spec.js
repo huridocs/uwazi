@@ -91,6 +91,30 @@ describe('validateRequest', () => {
     ]);
   });
 
+  it('should name each property the schema does not allow', async () => {
+    const schema = {
+      type: 'object',
+      properties: { query: { type: 'object', additionalProperties: false } },
+    };
+
+    await middleware(schema)({ query: { foo: 1, bar: 2 } }, res, next);
+    const [error] = next.mock.calls[0];
+
+    expect(error.errors).toEqual([
+      {
+        pointer: '/query',
+        code: 'additionalProperties',
+        template: 'must NOT have additional properties: {property}',
+        params: { property: 'foo' },
+        message: 'must NOT have additional properties: foo',
+      },
+      expect.objectContaining({
+        params: { property: 'bar' },
+        message: 'must NOT have additional properties: bar',
+      }),
+    ]);
+  });
+
   it('should keep answering a malformed request with 400', async () => {
     const schema = { type: 'object', required: ['body'] };
 
