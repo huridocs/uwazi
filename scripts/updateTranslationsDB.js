@@ -9,6 +9,7 @@ import { LoggerFactory } from '#api/core/infrastructure/factories/LoggerFactory.
 import { SyncJobsDispatcher } from '#api/core/libs/queue/infrastructure/SyncJobsDispatcher.js';
 import { withFeature } from '#api/core/libs/logger/infrastructure/StandardLogger.js';
 import { StandardJSONWriter } from '#api/core/libs/logger/infrastructure/writers/StandardJSONWriter.js';
+import { MigrationHumanReadableWriter } from '#api/core/libs/logger/infrastructure/writers/MigrationHumanReadableWriter.js';
 import { SyncSystemUITranslationsJob } from '#api/core/infrastructure/jobs/SyncSystemUITranslationsJob.js';
 import { SyncSystemUITranslationsJobFactory } from '#api/core/infrastructure/factories/SyncSystemUITranslationsJobFactory.js';
 
@@ -72,16 +73,18 @@ const finalMessage = (skipped, correlationId) => {
   return 'System UI translations sync complete\n';
 };
 
+const createLogger = correlationId =>
+  isAsync
+    ? LoggerFactory.systemLogger(withFeature(StandardJSONWriter, 'translation-sync'), correlationId)
+    : LoggerFactory.systemLogger(MigrationHumanReadableWriter, correlationId);
+
 const run = async () => {
   await DB.connect(config.DBHOST, config.DBAUTH);
   await tenants.setupTenants();
 
   const dispatcher = await createDispatcher();
   const correlationId = randomUUID();
-  const logger = LoggerFactory.systemLogger(
-    withFeature(StandardJSONWriter, 'translation-sync'),
-    correlationId
-  );
+  const logger = createLogger(correlationId);
 
   const skipped = isAsync && (await isAlreadyQueued(dispatcher, logger));
 
