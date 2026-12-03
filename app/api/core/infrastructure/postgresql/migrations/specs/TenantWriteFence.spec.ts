@@ -241,9 +241,9 @@ describe('TenantWriteFence', () => {
       await db.collection('files').insertOne({ title: 'later' });
 
       await waitForExpect(() => {
-        expect(() => fence.assertNoWrites()).toThrow(TenantWrittenDuringMigration);
+        expect(() => fence.assertNoWrites()).toThrow(/files: 2/);
       });
-      expect(() => fence.assertNoWrites()).toThrow(/files: 2/);
+      expect(() => fence.assertNoWrites()).toThrow(TenantWrittenDuringMigration);
     });
 
     it('should throw when the stream errored after the quiet point', async () => {
