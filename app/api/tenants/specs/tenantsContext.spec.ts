@@ -12,7 +12,7 @@ describe('tenantsContext', () => {
       tenants.add({
         name: 'test-tenant',
         dbName: 'test-tenant-db',
-        featureFlags: { themeCustomization: true },
+        featureFlags: { sync: true },
       });
       await tenants.run(async () => {
         expect(tenants.current()).toMatchObject({
@@ -21,7 +21,7 @@ describe('tenantsContext', () => {
           dbName: 'test-tenant-db',
           featureFlags: {
             ...config.defaultTenant.featureFlags,
-            themeCustomization: true,
+            sync: true,
           },
         });
       }, 'test-tenant');
@@ -139,7 +139,7 @@ describe('tenantsContext', () => {
   });
 
   it('should inherit feature flag defaults when unset on the tenant', async () => {
-    const featureFlag = 'themeCustomization' as const;
+    const featureFlag = 'sync' as const;
 
     tenants.add({
       name: 'test-tenant-flag-default',
@@ -154,7 +154,7 @@ describe('tenantsContext', () => {
   });
 
   it('should keep an explicit false feature flag even when the default is true', async () => {
-    const featureFlag = 'themeCustomization' as const;
+    const featureFlag = 'sync' as const;
     const previousDefault = tenants.defaultTenant.featureFlags?.[featureFlag];
 
     tenants.defaultTenant.featureFlags = {

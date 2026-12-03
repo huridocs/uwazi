@@ -393,10 +393,6 @@ const renderSSR = async (req: ExpressRequest, res: Response, ssrStart: bigint) =
   const { globalMatomo, ciMatomoActive, featureFlags } = tenants.current();
   const clientFeatureFlags: ClientFeatureFlags = {
     paragraphExtraction: featureFlags?.paragraphExtraction,
-    newHeader: featureFlags?.newHeader,
-    featureFlagEntityViewerv2: featureFlags?.featureFlagEntityViewerv2,
-    featureFlagLibraryV2: featureFlags?.featureFlagLibraryV2,
-    themeCustomization: featureFlags?.themeCustomization,
     aiAssistant: featureFlags?.aiAssistant,
     translationService: featureFlags?.translationService,
     experimentalFeatures: featureFlags?.experimentalFeatures,
@@ -416,6 +412,7 @@ const renderSSR = async (req: ExpressRequest, res: Response, ssrStart: bigint) =
     {
       search,
       cookieHeader: req.headers.cookie,
+      frontendV1: Boolean(featureFlags?.frontendv1),
     }
   );
   if (setCookie) res.append('Set-Cookie', setCookie);
