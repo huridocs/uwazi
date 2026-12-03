@@ -1,10 +1,13 @@
-import { DomainError } from '#api/core/domain/error/DomainError.js';
+import { ApplicationError } from '#errors';
 
-class InvalidDocumentLayout extends DomainError {
-  static readonly category = 'validation';
-
+/** Job only. @untranslated */
+class InvalidDocumentLayout extends ApplicationError<{ reason: string }> {
   constructor(reason: string) {
-    super(`Invalid document layout: ${reason}`, 'segmentation.invalid_layout');
+    super({
+      code: 'segmentation.invalid_layout',
+      template: 'Invalid document layout: {reason}',
+      params: { reason },
+    });
   }
 }
 

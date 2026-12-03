@@ -4,7 +4,9 @@ import urljoin from 'url-join';
 import moment from 'moment';
 import { UseCase } from '#api/core/libs/UseCase.js';
 import { ArrayUtils } from '#api/common.v2/utils/Array.js';
+import { ExternalCall } from '#errors';
 import request from '#shared/JSONRequest.js';
+import { IX_SERVICE } from './serviceName.js';
 import { LanguageISO6391 } from '#shared/types/commonTypes.js';
 import { emitToTenantAdminsAndEditors } from '#api/socketio/setupSockets.js';
 import { EnforcedWithId } from '#api/odm/index.js';
@@ -109,7 +111,9 @@ class TrainModelForText implements UseCase<Input, Output> {
           data.label_text = String(labelText);
         }
 
-        await request.post(urljoin(this.props.serviceUrl, 'labeled_data'), data);
+        await ExternalCall.to(IX_SERVICE, async () =>
+          request.post(urljoin(this.props.serviceUrl, 'labeled_data'), data)
+        );
         processedEntityIds.push(entity.sharedId!);
       });
 

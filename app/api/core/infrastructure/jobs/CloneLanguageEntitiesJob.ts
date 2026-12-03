@@ -1,5 +1,6 @@
 /* eslint-disable no-await-in-loop */
 /* eslint-disable max-statements */
+import { JobFailure } from '#api/core/libs/queue/infrastructure/JobFailure.js';
 import { ArrayUtils } from '#api/common.v2/utils/Array.js';
 import { LanguageUtils } from '#shared/language/index.js';
 import { LanguageISO6391 } from '#shared/types/commonTypes.js';
@@ -47,8 +48,6 @@ class CloneLanguageEntitiesJob extends UwaziJobHandler<Params> {
     params: Params,
     jobInfo?: JobInfo
   ): Promise<void> {
-    const isLastAttempt = jobInfo !== undefined && jobInfo.retryCount === jobInfo.maxRetries;
-
     try {
       for (const { from, to } of params.pairs) {
         await this.deps.entityDAO.cloneForLanguage(from, to);
@@ -78,7 +77,7 @@ class CloneLanguageEntitiesJob extends UwaziJobHandler<Params> {
         await this.deps.settingsDS.update(settings);
       }
     } catch (e) {
-      if (isLastAttempt) {
+      if (JobFailure.isFinal(e, jobInfo)) {
         for (const { to } of params.pairs) {
           const settings = await this.deps.settingsDS.get();
           settings.setLanguageInstalling(to, false);

@@ -43,6 +43,19 @@ describe('RemoteCaptchaController integration', () => {
     expect(JSONRequest.get).toHaveBeenCalledWith('https://remote.uwazi.io/api/captcha');
   });
 
+  it('should answer 503 when the public form destination cannot be reached', async () => {
+    jest
+      .spyOn(JSONRequest, 'get')
+      .mockRejectedValue(
+        Object.assign(new TypeError('fetch failed'), { cause: { code: 'ECONNREFUSED' } })
+      );
+
+    const response = await request(app).get('/api/remotecaptcha');
+
+    expect(response).toHaveStatus(503);
+    expect(response.body.error).toBe('A dependent service is unavailable');
+  });
+
   it('should return 400 when publicFormDestination is not configured', async () => {
     const collection = testingEnvironment.db.getCollection('settings')!;
     const settings = (await collection.findOne({}))!;

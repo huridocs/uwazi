@@ -1,14 +1,18 @@
-import { DomainError } from '#api/core/domain/error/DomainError.js';
+import { ApplicationError } from '#errors';
 import { SegmentationStatus } from '../SegmentationStatus.js';
 
-class InvalidSegmentationTransition extends DomainError {
-  static readonly category = 'conflict';
-
+/** Job only. @untranslated */
+class InvalidSegmentationTransition extends ApplicationError<{
+  segmentationId: string;
+  action: string;
+  from: string;
+}> {
   constructor(segmentationId: string, from: SegmentationStatus, action: string) {
-    super(
-      `Segmentation "${segmentationId}" cannot ${action} while ${from}`,
-      'segmentation.invalid_transition'
-    );
+    super({
+      code: 'segmentation.invalid_transition',
+      template: 'Segmentation "{segmentationId}" cannot {action} while {from}',
+      params: { segmentationId, action, from },
+    });
   }
 }
 

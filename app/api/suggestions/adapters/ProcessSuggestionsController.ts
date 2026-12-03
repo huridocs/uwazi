@@ -9,6 +9,9 @@ import {
   AUTO_ACCEPT_SOURCES,
   OVERWRITE_MODES,
 } from '#api/suggestions/contracts/ProcessSuggestionsContracts.js';
+import { MapErrors } from '#api/core/infrastructure/express/decorators/MapErrors.js';
+import { ModelNotReadyError } from '#api/services/informationextraction/errors.js';
+import { IXValidationError } from '#api/services/informationextraction/IXValidationError.js';
 import { ProcessSuggestions } from '../useCases/ProcessSuggestions.js';
 
 type Dependencies = AbstractControllerDependencies<Request>;
@@ -70,6 +73,10 @@ class ProcessSuggestionsController extends AbstractController<Request> {
     super(dependencies);
   }
 
+  @MapErrors([
+    [ModelNotReadyError, 409],
+    [IXValidationError, 422],
+  ])
   async handle(): Promise<void> {
     const dto = RequestSchema.parse(this.request.body);
     this.ensureUser();

@@ -134,6 +134,10 @@ describe('AIAssistantRoutes', () => {
       .send({ message: 'Hello Bert', password: 'secret', context: { mode: 'auto', chips: [] } });
 
     expect(response.status).toBe(400);
+    expect(response.body).toMatchObject({
+      error: 'Session not found',
+      type: 'ai_assistant.session_not_found',
+    });
     expect(execute).not.toHaveBeenCalled();
   });
 });

@@ -1,11 +1,9 @@
-import { ValidationError as AJVValidationError } from 'ajv';
 import type { Request } from 'express';
 import { ObjectId } from 'mongodb';
 
 import { AbstractController } from '#api/common.v2/infrastructure/AbstractController.js';
 import { Authorize } from '#api/core/infrastructure/express/decorators/Authorize.js';
 import { ValidateRequest } from '#api/core/infrastructure/express/decorators/ValidateRequest.js';
-import { ValidationError } from '#api/core/domain/error/ValidationError.js';
 import { ExecutionContext } from '#api/core/libs/ExecutionContext.js';
 import { testingEnvironment } from '#api/utils/testingEnvironment.js';
 import { UserRole } from '#shared/types/userSchema.js';
@@ -13,6 +11,7 @@ import { UserRole } from '#shared/types/userSchema.js';
 import { ServerApiError } from '../../application/ServerApiError.js';
 import { ControllerInvoker } from '../ControllerInvoker.js';
 import { UnsupportedInSsrClientError } from '../UnsupportedInSsrClientError.js';
+import { ValidationError } from '#errors';
 
 const fixedDate = new Date('2026-01-02T03:04:05.000Z');
 const fixedId = new ObjectId();
@@ -37,18 +36,15 @@ class RichBodyController extends AbstractController {
 
 class ClientErrorController extends AbstractController {
   protected async handle() {
-    this.clientError('bad input');
+    this.response.status(400).json({ message: 'bad input' });
   }
 }
 
 class InvalidDomainInput extends ValidationError {
   constructor() {
-    super('invalid domain input', 'invalid_domain_input');
-  }
-
-  // eslint-disable-next-line class-methods-use-this
-  asAJV() {
-    return { keyword: 'invalid', instancePath: '/field', message: 'invalid domain input' };
+    super([{ pointer: '/field', code: 'invalid', template: 'invalid domain input' }], {
+      code: 'invalid_domain_input',
+    });
   }
 }
 
@@ -219,13 +215,13 @@ describe('ControllerInvoker', () => {
     );
 
     expect(error).not.toBeInstanceOf(ServerApiError);
-    expect(error).toMatchObject({ code: 400 });
+    expect(error).toBeInstanceOf(ValidationError);
   });
 
   it('should let a thrown domain validation error propagate as the controller threw it', async () => {
     const error = await rejectionOf(run(async () => invoke(DomainValidationController)));
 
-    expect(error).toBeInstanceOf(AJVValidationError);
+    expect(error).toBeInstanceOf(InvalidDomainInput);
   });
 
   it('should let an unknown error propagate as the controller threw it', async () => {

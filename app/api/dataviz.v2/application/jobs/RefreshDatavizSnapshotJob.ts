@@ -27,7 +27,7 @@ class RefreshDatavizSnapshotJob extends AbstractUseCase<Input, Output, Deps> {
     const dataviz = datavizResult.getDataOrThrow();
 
     if (dataviz.isManual) {
-      throw new DatavizInvalidQueryError('Manual data visualizations cannot be refreshed');
+      throw DatavizInvalidQueryError.manualCannotBeRefreshed();
     }
 
     await this.deps.datavizDS.setProcessing(datavizId, {

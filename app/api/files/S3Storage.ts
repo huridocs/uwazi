@@ -5,32 +5,11 @@ import {
   ListObjectsV2Command,
   PutObjectCommand,
   S3Client,
-  S3ServiceException,
   _Object,
 } from '@aws-sdk/client-s3';
 import { config } from '#api/config.js';
-
-class S3Error extends Error {
-  constructor(cause: S3ServiceException) {
-    super(cause.message, { cause });
-  }
-
-  get originalError() {
-    return this.cause as S3ServiceException;
-  }
-
-  get httpStatusCode() {
-    return this.originalError?.$metadata?.httpStatusCode || 503;
-  }
-}
-
-const catchS3Errors = async <T>(cb: () => Promise<T>): Promise<T> => {
-  try {
-    return await cb();
-  } catch (err) {
-    throw new S3Error(err);
-  }
-};
+import { S3Call } from './S3Call.js';
+import { S3Error } from './S3Error.js';
 
 export class S3Storage {
   private client: S3Client;
@@ -48,7 +27,7 @@ export class S3Storage {
   }
 
   async upload(key: string, body: Buffer) {
-    return catchS3Errors(async () =>
+    return S3Call.run(async () =>
       this.client.send(
         new PutObjectCommand({ Bucket: S3Storage.bucketName(), Key: key, Body: body })
       )
@@ -56,7 +35,7 @@ export class S3Storage {
   }
 
   async head(key: string) {
-    return catchS3Errors(async () =>
+    return S3Call.run(async () =>
       this.client.send(
         new HeadObjectCommand({
           Bucket: S3Storage.bucketName(),
@@ -67,7 +46,7 @@ export class S3Storage {
   }
 
   async get(key: string) {
-    return catchS3Errors(async () =>
+    return S3Call.run(async () =>
       this.client.send(
         new GetObjectCommand({
           Bucket: S3Storage.bucketName(),
@@ -92,7 +71,7 @@ export class S3Storage {
       return response.NextContinuationToken;
     };
 
-    return catchS3Errors(async () => {
+    return S3Call.run(async () => {
       let continuationToken = await requestNext();
       while (continuationToken) {
         // eslint-disable-next-line no-await-in-loop
@@ -103,7 +82,7 @@ export class S3Storage {
   }
 
   async delete(key: string) {
-    return catchS3Errors(async () =>
+    return S3Call.run(async () =>
       this.client.send(
         new DeleteObjectCommand({
           Bucket: S3Storage.bucketName(),

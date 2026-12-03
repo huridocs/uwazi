@@ -1,3 +1,4 @@
+import { ExternalServiceError } from '#errors';
 import { files, storage } from '#api/files/index.js';
 import { tenants } from '#api/tenants/index.js';
 import { testingDB } from '#api/utils/testing_db.js';
@@ -169,6 +170,19 @@ describe('tocService', () => {
         // eslint-disable-next-line no-throw-literal
         throw { code: 'ECONNREFUSED' };
       });
+      await tocService.processAllTenants();
+
+      await tenants.run(async () => {
+        const [fileProcessed] = await files.get({ filename: 'pdf1.pdf' });
+        expect(fileProcessed.toc).not.toBeDefined();
+        expect(fileProcessed.generatedToc).not.toBeDefined();
+      }, 'tenant1');
+    });
+
+    it('should not save anything when the storage is unavailable', async () => {
+      jest
+        .spyOn(storage, 'fileContents')
+        .mockRejectedValue(new ExternalServiceError('s3', { cause: new Error('SlowDown') }));
       await tocService.processAllTenants();
 
       await tenants.run(async () => {

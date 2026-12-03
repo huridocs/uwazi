@@ -1,3 +1,4 @@
+import { ExternalCall } from '#errors';
 import { HttpClient } from '#api/common.v2/contracts/HttpClient.js';
 import { HttpField } from '#api/common.v2/contracts/HttpField.js';
 import { LanguageISO6391 } from '#shared/types/commonTypes.js';
@@ -20,7 +21,9 @@ export class PXExternalExtractionService implements PXExtractionService {
   constructor(private dependencies: Dependencies) {}
 
   async getParagraphsResult(url: string): Promise<GetParagraphsResultOutput> {
-    const dto = await this.dependencies.httpClient.get<GetParagraphsResultDTO>({ url });
+    const dto = await ExternalCall.to('paragraph-extraction', async () =>
+      this.dependencies.httpClient.get<GetParagraphsResultDTO>({ url })
+    );
 
     return {
       availableLanguages: dto.available_languages as LanguageISO6391[],
@@ -41,14 +44,16 @@ export class PXExternalExtractionService implements PXExtractionService {
   async extractParagraphs(input: ExtractParagraphInput): Promise<void> {
     const dto = PXExtractionMapper.toDto(input);
 
-    await this.dependencies.httpClient.postFormData({
-      url: `${this.dependencies.url}/extract_paragraphs`,
-      files: {
-        xml_files: input.files,
-      },
-      fields: {
-        json_data: new HttpField(dto),
-      },
-    });
+    await ExternalCall.to('paragraph-extraction', async () =>
+      this.dependencies.httpClient.postFormData({
+        url: `${this.dependencies.url}/extract_paragraphs`,
+        files: {
+          xml_files: input.files,
+        },
+        fields: {
+          json_data: new HttpField(dto),
+        },
+      })
+    );
   }
 }

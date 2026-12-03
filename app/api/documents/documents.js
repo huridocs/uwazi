@@ -1,10 +1,10 @@
-import { createError } from '#api/utils/index.js';
 import { FilesDAOFactory } from '#api/core/infrastructure/factories/FilesDAOFactory.js';
+import { DocumentNotFound, DocumentPageNotFound } from './errors.js';
 
 const documents = {
   async page(_id, page) {
     if (!_id) {
-      throw createError('document does not exists', 404);
+      throw new DocumentNotFound();
     }
 
     const document = (
@@ -12,11 +12,11 @@ const documents = {
     ).getData(null);
 
     if (!document || !document.fullText) {
-      throw createError('document does not exists', 404);
+      throw new DocumentNotFound();
     }
 
     if (typeof document.fullText[page] === 'undefined') {
-      throw createError('page does not exists', 404);
+      throw new DocumentPageNotFound();
     }
 
     const pageNumberMatch = /\[\[(\d+)\]\]/g;
@@ -25,7 +25,7 @@ const documents = {
 
   async fullText(_id) {
     if (!_id) {
-      throw createError('document does not exists', 404);
+      throw new DocumentNotFound();
     }
 
     const document = (
@@ -33,7 +33,7 @@ const documents = {
     ).getData(null);
 
     if (!document || !document.fullText) {
-      throw createError('document does not exists', 404);
+      throw new DocumentNotFound();
     }
 
     const pageNumberMatch = /\[\[(\d+)\]\]/g;

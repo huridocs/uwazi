@@ -1,8 +1,12 @@
+import Ajv from 'ajv';
+import { z } from 'zod';
 import { ExecutionContext } from '#api/core/libs/ExecutionContext.js';
 import middleware from '../error_handling_middleware.js';
 import { legacyLogger } from '../../log.js';
 import { LoggerFactory } from '#api/core/infrastructure/factories/LoggerFactory.js';
 import { ClientAbortedRequestError } from '#api/common.v2/errors/ClientAbortedRequestError.js';
+import { ApplicationError, ExternalServiceError } from '#errors';
+import { HttpErrorStatus } from '#api/core/infrastructure/express/errors/HttpErrorStatus.js';
 
 describe('Error handling middleware', () => {
   let next;
@@ -42,6 +46,29 @@ describe('Error handling middleware', () => {
       })
     );
     expect(next).not.toHaveBeenCalled();
+  });
+
+  it('should answer an unexpected error as an opaque problem, next to the legacy fields', () => {
+    middleware(new Error('secret detail'), req, res, next);
+
+    expect(res.status).toHaveBeenCalledWith(500);
+    expect(res.json).toHaveBeenCalledWith(
+      expect.objectContaining({
+        error: 'A server side error has occurred',
+        prettyMessage: 'A server side error has occurred',
+        requestId: contextRequestId,
+        type: 'internal_error',
+        status: 500,
+        detail: 'A server side error has occurred',
+      })
+    );
+  });
+
+  it('should not call a legacy error below 500 an internal one', () => {
+    middleware(new URIError('bad uri'), req, res, next);
+
+    expect(res.status).toHaveBeenCalledWith(404);
+    expect(res.json.mock.calls[0][0]).not.toHaveProperty('type');
   });
 
   it('should log the url', () => {
@@ -188,6 +215,137 @@ describe('Error handling middleware', () => {
       expect(res.status).toHaveBeenCalled();
       expect(res.json).toHaveBeenCalled();
       expect(next).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('when the error belongs to the error contract', () => {
+    class LastAdmin extends ApplicationError {
+      constructor() {
+        super({ code: 'user.last_admin', template: 'Cannot remove the last remaining admin' });
+      }
+    }
+
+    beforeEach(() => {
+      res.set = jest.fn();
+      req.originalUrl = '/api/users';
+      legacyLogger.error.mockClear();
+    });
+
+    it('should answer with its status and problem details, keeping the legacy fields', () => {
+      middleware(new LastAdmin(), req, res, next);
+
+      expect(res.status).toHaveBeenCalledWith(400);
+      expect(res.set).toHaveBeenCalledWith({});
+      expect(res.json).toHaveBeenCalledWith({
+        error: 'Cannot remove the last remaining admin',
+        prettyMessage: 'Cannot remove the last remaining admin',
+        requestId: contextRequestId,
+        type: 'user.last_admin',
+        status: 400,
+        detail: 'Cannot remove the last remaining admin',
+        template: 'Cannot remove the last remaining admin',
+        params: {},
+      });
+      expect(next).not.toHaveBeenCalled();
+    });
+
+    it('should answer the status the endpoint assigned', () => {
+      const error = new LastAdmin();
+      HttpErrorStatus.assign(error, 409);
+
+      middleware(error, req, res, next);
+
+      expect(res.status).toHaveBeenCalledWith(409);
+    });
+
+    it('should log it at its level, never as an error', () => {
+      middleware(new LastAdmin(), req, res, next);
+
+      expect(mockLogger.debug).toHaveBeenCalledWith(
+        'LastAdmin: Cannot remove the last remaining admin',
+        expect.objectContaining({ requestId: contextRequestId, url: '/api/users', status: 400 })
+      );
+      expect(mockLogger.error).not.toHaveBeenCalled();
+      expect(legacyLogger.error).not.toHaveBeenCalled();
+    });
+
+    it('should log a dependency failure as a warning, with the service and the cause', () => {
+      const cause = new Error('ECONNREFUSED');
+
+      middleware(
+        new ExternalServiceError('segmentation', { cause, retryAfterMs: 1000 }),
+        req,
+        res,
+        next
+      );
+
+      expect(res.status).toHaveBeenCalledWith(503);
+      expect(res.set).toHaveBeenCalledWith({ 'Retry-After': '1' });
+      expect(mockLogger.warning).toHaveBeenCalledWith(
+        'ExternalServiceError: External service "segmentation" is unavailable',
+        expect.objectContaining({ cause: expect.stringContaining('ECONNREFUSED') })
+      );
+    });
+  });
+
+  describe('when a library rejects the request', () => {
+    beforeEach(() => {
+      res.set = jest.fn();
+    });
+
+    it('should answer a Zod error as a validation problem', () => {
+      const { error } = z.object({ title: z.string().min(1, 'Title is required') }).safeParse({
+        title: '',
+      });
+
+      middleware(error, req, res, next);
+
+      expect(res.status).toHaveBeenCalledWith(422);
+      expect(res.json).toHaveBeenCalledWith(
+        expect.objectContaining({
+          type: 'validation_error',
+          error: 'validation failed',
+          prettyMessage: 'validation failed\n/title: Title is required',
+          requestId: contextRequestId,
+        })
+      );
+    });
+
+    it('should answer an AJV error as a validation problem', () => {
+      const error = new Ajv.ValidationError([
+        { instancePath: '/title', keyword: 'type', params: {}, message: 'must be string' },
+      ]);
+
+      middleware(error, req, res, next);
+
+      expect(res.status).toHaveBeenCalledWith(422);
+      expect(res.json).toHaveBeenCalledWith(
+        expect.objectContaining({
+          type: 'validation_error',
+          error: 'validation failed',
+          validations: [{ instancePath: '/title', message: 'must be string', keyword: 'type' }],
+        })
+      );
+    });
+
+    it('should answer a body that is not JSON without exposing the stack trace', () => {
+      const error = Object.assign(new SyntaxError('Unexpected end of JSON input'), {
+        type: 'entity.parse.failed',
+      });
+
+      middleware(error, req, res, next);
+
+      expect(res.status).toHaveBeenCalledWith(400);
+      expect(res.json).toHaveBeenCalledWith({
+        error: 'The request body is not valid JSON',
+        prettyMessage: 'The request body is not valid JSON',
+        requestId: contextRequestId,
+        type: 'request.malformed_body',
+        status: 400,
+        detail: 'The request body is not valid JSON',
+        template: 'The request body is not valid JSON',
+        params: {},
+      });
     });
   });
 });

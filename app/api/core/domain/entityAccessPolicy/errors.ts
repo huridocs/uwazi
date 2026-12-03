@@ -1,17 +1,21 @@
 /* eslint-disable max-classes-per-file */
-import { DomainError } from '../error/DomainError.js';
+import { ApplicationError } from '#errors';
 
-export class DuplicateGrantError extends DomainError {
+export class DuplicateGrantError extends ApplicationError {
   constructor() {
-    super('Access grants must be unique per refId', 'entity_access_policy.duplicate_grant_error');
+    super({
+      code: 'entity_access_policy.duplicate_grant_error',
+      template: 'Access grants must be unique per refId',
+    });
   }
 }
 
-export class EntityAccessPolicyNotFoundError extends DomainError {
+export class EntityAccessPolicyNotFoundError extends ApplicationError<{ sharedId: string }> {
   constructor(sharedId: string) {
-    super(
-      `EntityAccessPolicy for sharedId '${sharedId}' does not exist.`,
-      'entity_access_policy.not_found_error'
-    );
+    super({
+      code: 'entity_access_policy.not_found_error',
+      template: "EntityAccessPolicy for sharedId '{sharedId}' does not exist.",
+      params: { sharedId },
+    });
   }
 }

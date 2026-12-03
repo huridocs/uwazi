@@ -1,8 +1,8 @@
+import { ExternalCall } from '#errors';
 import { WithId } from '#api/odm/index.js';
 import { SettingsDataSourceFactory } from '#api/core/infrastructure/factories/SettingsDataSourceFactory.js';
 import { SaveSettingsUseCaseFactory } from '#api/core/infrastructure/factories/SaveSettingsUseCaseFactory.js';
 import request from '#shared/JSONRequest.js';
-import createError from '#api/utils/Error.js';
 import { ThesaurusSchema } from '#shared/types/thesaurusType.js';
 import { User } from '#api/users/usersModel.js';
 import { PreserveConfig } from '#shared/types/settingsType.js';
@@ -10,6 +10,7 @@ import { ObjectIdSchema } from '#shared/types/commonTypes.js';
 import { PropertyTypeEnum } from '#api/core/domain/template/PropertyType.js';
 import { TemplateFacade } from '#api/core/infrastructure/facades/TemplateFacade.js';
 import { CreateThesaurusUseCaseFactory } from '#api/core/infrastructure/factories/CreateThesaurusUseCaseFactory.js';
+import { PreserveNotConfigured } from './PreserveNotConfigured.js';
 import { MongoThesaurusMapper } from '#api/core/infrastructure/mongodb/thesauri/MongoThesaurusMapper.js';
 
 export const Preserve = {
@@ -18,7 +19,7 @@ export const Preserve = {
     const preserve: PreserveConfig | undefined = currentSettings?.features?.preserve;
 
     if (!preserve) {
-      throw createError('Preserve configuration not found', 402);
+      throw new PreserveNotConfigured();
     }
 
     let userConfig = preserve.config?.find(conf => conf.user?.toString() === user._id.toString());
@@ -61,7 +62,9 @@ export const Preserve = {
   },
 
   async requestToken(host: string, headers: { [key: string]: string }) {
-    const resp = await request.post(`${host}/api/tokens`, {}, headers);
+    const resp = await ExternalCall.to('preserve', async () =>
+      request.post(`${host}/api/tokens`, {}, headers)
+    );
     return resp.json.data.token;
   },
 

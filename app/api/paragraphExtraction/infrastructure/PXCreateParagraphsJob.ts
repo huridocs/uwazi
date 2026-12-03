@@ -1,3 +1,4 @@
+import { JobFailure } from '#api/core/libs/queue/infrastructure/JobFailure.js';
 import { NonRetryableJobError } from '#api/core/libs/queue/infrastructure/errors.js';
 import {
   HeartbeatCallback,
@@ -38,7 +39,6 @@ class PXCreateParagraphsJob extends UwaziJobHandler<PXCreateParagraphsJobParams>
     params: PXCreateParagraphsJobParams,
     jobInfo: JobInfo
   ) {
-    const isRetriable = jobInfo.retryCount < jobInfo.maxRetries;
     try {
       if (!params.results.success) {
         throw new NonRetryableJobError(
@@ -58,7 +58,7 @@ class PXCreateParagraphsJob extends UwaziJobHandler<PXCreateParagraphsJobParams>
         onParagraphBatchCreated: heartBeatCallBack,
       });
     } catch (e) {
-      if (!isRetriable) {
+      if (JobFailure.isFinal(e, jobInfo)) {
         await this.dependencies.pxEntitiesStatusDS.markAsError(params.entityStatusId);
       }
       throw e;

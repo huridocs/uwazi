@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { pipeline } from 'stream/promises';
 import { AbstractController } from '#api/common.v2/infrastructure/AbstractController.js';
+import { MapErrors } from '#api/core/infrastructure/express/decorators/MapErrors.js';
 import {
   CsvImportDoesNotExistError,
   CsvImportFailedRowsCsvDoesNotExistError,
@@ -20,31 +21,16 @@ export class DownloadCsvImportFailedRowsCsvController extends AbstractController
     this.response.setHeader('Content-Type', 'text/csv; charset=UTF-8');
   }
 
-  private handleNotFoundError(error: Error): boolean {
-    if (
-      error instanceof CsvImportDoesNotExistError ||
-      error instanceof CsvImportFailedRowsCsvDoesNotExistError
-    ) {
-      this.response.status(404).json({ message: error.message });
-      return true;
-    }
-
-    return false;
-  }
-
+  @MapErrors([
+    [CsvImportDoesNotExistError, 404],
+    [CsvImportFailedRowsCsvDoesNotExistError, 404],
+  ])
   protected async handle(): Promise<void> {
     const { id } = ParamsSchema.parse(this.request.params || {});
     const useCase = CSVImportEntitiesFactories.downloadCsvImportFailedRowsCsvUseCaseDefault();
 
-    try {
-      const { fileContents, filename } = await useCase.execute({ id });
-      this.setDownloadHeaders(filename);
-      await pipeline(fileContents.read(), this.response);
-    } catch (error) {
-      if (error instanceof Error && this.handleNotFoundError(error)) {
-        return;
-      }
-      throw error;
-    }
+    const { fileContents, filename } = await useCase.execute({ id });
+    this.setDownloadHeaders(filename);
+    await pipeline(fileContents.read(), this.response);
   }
 }

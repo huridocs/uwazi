@@ -1,5 +1,3 @@
-
-
 Uwazi Logo
 
 Uwazi CI
@@ -24,13 +22,13 @@ Before anything else you will need to install the application dependencies:
 
 - **NodeJs 20.19.6** For ease of update, use [nvm](https://github.com/creationix/nvm).
 - **[ElasticSearch 8.18.0](https://www.elastic.co/downloads/past-releases/elasticsearch-8-18-0)** Please note that ElasticSearch requires Java. Follow the instructions to install the package manually, you also probably need to disable ml module in the ElasticSearch config file:
-`xpack.ml.enabled: false`
+  `xpack.ml.enabled: false`
 - **[ICU Analysis Plugin (recommended)](https://www.elastic.co/guide/en/elasticsearch/plugins/current/analysis-icu.html#analysis-icu)** Adds support for number sorting in texts and solves other language sorting nuances. This option is activated by setting the env var USE_ELASTIC_ICU=true before running the server (defaults to false/unset).
 - **[MongoDB 7.0.24](https://www.mongodb.com/docs/v5.0/installation/)** The MongoDB installation needs to be configured as a Replica Set. It can be a single-node replica set, but Replica Set must be [initialized](https://www.mongodb.com/docs/v6.0/tutorial/deploy-replica-set/). If you have a previous version installed, please follow the instructions on how to [upgrade here](https://www.mongodb.com/docs/manual/release-notes/5.0-upgrade-standalone/).
 - **[mongosh](https://www.mongodb.com/docs/mongodb-shell/)** The new mongosh dependency needs to be added.
 - **Yarn 4+** The project uses Yarn 4.13.0 (see `packageManager` in package.json). Run `corepack enable` before your first `yarn install` so Node uses the correct version. Alternatively, npm 10+ is supported if you prefer to switch.
 - **pdftotext (Poppler)** tested to work on version 22.12 but it's recommended to use the [latest available for your platform](https://poppler.freedesktop.org/). Make sure to **install libjpeg-dev** if you build from source.
-- **[thumbnail-generator](https://github.com/huridocs/thumbnail-generator)** For HEIC and BMP thumbnails. `yarn install` provides sharp, which thumbnails JPEG, PNG, WebP, GIF, AVIF, and TIFF. Point the queue worker at the service with `THUMBNAIL_GENERATOR_URL` (for example `http://localhost:6020`).
+- **libvips 8.18.7 or newer**, with HEIF load and ImageMagick load, and libheif with the libde265 plugin so iPhone photos decode for HEIC and BMP thumbnails. `vips` and `vipsheader` must be on `PATH`. If these are not found, Uwazi falls back to sharp, which is used when that libvips is missing or older. Sharp thumbnails JPEG, PNG, WebP, GIF, AVIF, and TIFF.
 
 # Production
 

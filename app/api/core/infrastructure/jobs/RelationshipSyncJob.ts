@@ -2,7 +2,6 @@ import { HeartbeatCallback } from '#api/core/libs/queue/application/contracts/Di
 import relationships from '#api/relationships/relationships.js';
 import { LanguageISO6391 } from '#shared/types/commonTypes.js';
 import { User } from '#api/users.v2/model/User.js';
-import { NonRetryableJobError } from '#api/core/libs/queue/infrastructure/errors.js';
 import { EntityNotFoundError } from '#api/core/domain/entity/errors.js';
 import { TemplatesDAOFactory } from '../factories/TemplatesDAOFactory.js';
 import { EntitiesDAOFactory } from '../factories/EntitiesDAOFactory.js';
@@ -35,7 +34,7 @@ class RelationshipSyncJob extends UwaziJobHandler<Params> {
     }).getBySharedId(params.sharedId, params.targetLanguage);
 
     if (!entity) {
-      throw new NonRetryableJobError(new EntityNotFoundError(params.sharedId));
+      throw new EntityNotFoundError(params.sharedId);
     }
 
     await this.deps.relationships.saveEntityBasedReferences(

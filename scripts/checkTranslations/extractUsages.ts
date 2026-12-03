@@ -1,6 +1,7 @@
 import { parse } from '@babel/parser';
 import _traverse from '@babel/traverse';
 
+import { extractErrorTemplate } from './errorTemplates.js';
 import { hasNoTranslate } from './extractHelpers.js';
 import {
   extractComposedTranslate,
@@ -62,6 +63,7 @@ const extractUsages = (source: string, file: string): ExtractedUsage[] => {
       }
     },
     ObjectProperty(path) {
+      results.push(...extractErrorTemplate(path, file));
       if (reactUi) {
         results.push(...extractObjectLabel(path, file));
       }

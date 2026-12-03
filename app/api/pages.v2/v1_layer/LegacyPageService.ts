@@ -1,4 +1,4 @@
-import Ajv from 'ajv';
+import { ValidationError } from '#errors';
 import { PageService } from '#api/core/domain/template/PageService.js';
 import { Template } from '#api/core/domain/template/Template.js';
 import { PagesDataSource } from '#api/pages.v2/application/contracts/PagesDataSource.js';
@@ -20,13 +20,11 @@ class LegacyPageService implements PageService {
     const result = await pagesDS.getBySharedId(template.entityViewPage);
 
     if (result.isError()) {
-      throw new Ajv.ValidationError([
+      throw new ValidationError([
         {
-          keyword: 'entityViewPageExists',
-          schemaPath: '',
-          params: { keyword: 'entityViewPageExists' },
-          message: 'The selected page does not exist',
-          instancePath: '.templates',
+          pointer: '.templates',
+          code: 'entityViewPageExists',
+          template: 'The selected page does not exist',
         },
       ]);
     }
@@ -34,13 +32,11 @@ class LegacyPageService implements PageService {
     const page = result.getDataOrThrow();
 
     if (!page.entityView) {
-      throw new Ajv.ValidationError([
+      throw new ValidationError([
         {
-          keyword: 'entityViewPageIsEnabled',
-          schemaPath: '',
-          params: { keyword: 'entityViewPageIsEnabled' },
-          message: 'The selected page is not enabled for entity view',
-          instancePath: '.templates',
+          pointer: '.templates',
+          code: 'entityViewPageIsEnabled',
+          template: 'The selected page is not enabled for entity view',
         },
       ]);
     }

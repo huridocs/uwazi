@@ -299,6 +299,10 @@
                 "message": "The activitylog package is private. Import its public contract from '#activitylog'."
               },
               {
+                "group": ["**/packages/errors/**", "#errors/**"],
+                "message": "The errors package is private. Import its public contract from '#errors'."
+              },
+              {
                 "group": ["**/packages/api-client/**", "#api-client/**"],
                 "allowTypeImports": true,
                 "message": "The api-client package is private. Import its public contract from '#api-client'; '#api-client/server' is only for the SSR entry points (app/react/server.ts, app/react/entry-server.tsx, app/react/V2/services/server/**)."
@@ -353,6 +357,10 @@
               {
                 "group": ["**/packages/activitylog/**", "#activitylog/**"],
                 "message": "The activitylog package is private. Import its public contract from '#activitylog'."
+              },
+              {
+                "group": ["**/packages/errors/**", "#errors/**"],
+                "message": "The errors package is private. Import its public contract from '#errors'."
               },
               {
                 "group": ["**/packages/api-client/**", "#api-client/**"],
@@ -418,6 +426,10 @@
               {
                 "group": ["**/packages/activitylog/**", "#activitylog/**"],
                 "message": "The activitylog package is private. Import its public contract from '#activitylog'."
+              },
+              {
+                "group": ["**/packages/errors/**", "#errors/**"],
+                "message": "The errors package is private. Import its public contract from '#errors'."
               },
               {
                 "group": ["**/packages/api-client/**", "#api-client/**", "!#api-client/server"],
@@ -617,6 +629,10 @@
                 "message": "The activitylog package is private. Import its public contract from '#activitylog'."
               },
               {
+                "group": ["**/packages/errors/**", "#errors/**"],
+                "message": "The errors package is private. Import its public contract from '#errors'."
+              },
+              {
                 "group": ["**/packages/api-client/**", "#api-client/**"],
                 "allowTypeImports": true,
                 "message": "The api-client package is private. Import its public contract from '#api-client'; '#api-client/server' is only for the SSR entry points (app/react/server.ts, app/react/entry-server.tsx, app/react/V2/services/server/**)."
@@ -657,6 +673,10 @@
               {
                 "group": ["**/packages/activitylog/**", "#activitylog/**"],
                 "message": "The activitylog package is private. Import its public contract from '#activitylog'."
+              },
+              {
+                "group": ["**/packages/errors/**", "#errors/**"],
+                "message": "The errors package is private. Import its public contract from '#errors'."
               },
               {
                 "group": ["**/packages/api-client/**", "#api-client/**"],
@@ -761,6 +781,10 @@
               {
                 "group": ["**/packages/activitylog/**", "#activitylog/**"],
                 "message": "The activitylog package is private. Import its public contract from '#activitylog'."
+              },
+              {
+                "group": ["**/packages/errors/**", "#errors/**"],
+                "message": "The errors package is private. Import its public contract from '#errors'."
               },
               {
                 "group": ["**/packages/api-client/**", "#api-client/**"],

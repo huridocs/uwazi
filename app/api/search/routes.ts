@@ -1,6 +1,6 @@
 import type { Application, Request, Response, NextFunction } from 'express';
 import { search } from '#api/search/index.js';
-import { OperationalError } from '#api/common.v2/errors/OperationalError.js';
+import { MalformedSearchQuery } from './errors.js';
 
 export default (app: Application) => {
   app.get(
@@ -30,7 +30,7 @@ export default (app: Application) => {
       try {
         query = JSON.parse(req.query.query);
       } catch (e) {
-        throw new OperationalError('Invalid Query', { cause: e });
+        throw new MalformedSearchQuery(e);
       }
       search
         .autocompleteAggregations(

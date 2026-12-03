@@ -17,6 +17,7 @@ import { DiskFile } from '#api/core/infrastructure/files/DiskFile.js';
 import { PDFDocument } from '#api/core/domain/files/PDFDocument.js';
 import { FileBuilder } from '#api/core/domain/files/specs/FileBuilder.js';
 import { FileContentsIO } from '#api/core/infrastructure/files/FileContentIO.js';
+import { ExternalServiceError } from '#errors';
 import { S3Error } from '#api/files/S3Storage.js';
 import { Tenant } from '#api/tenants/tenantContext.js';
 import { getFixturesFactory } from '#api/utils/fixturesFactory.js';
@@ -411,109 +412,60 @@ describe('S3FileStorage', () => {
   });
 
   describe('on Error', () => {
-    const expectedMetadata = {
-      requestId: 'mock-request-123',
-      cfId: 'mock-cf-456',
-      httpStatusCode: 500,
-      attempts: 3,
-      totalRetryDelay: 1000,
-    };
+    const storageFailingWith = (error: Error) =>
+      new S3FileStorage(
+        TestUtils.mockClass<S3Client>({
+          async send() {
+            throw error;
+          },
+        }),
+        new FileContentsIO(),
+        tenant
+      );
 
-    class MockS3Error extends Error {
-      $metadata = expectedMetadata;
+    const operations: [string, (storage: S3FileStorage) => Promise<any>][] = [
+      [
+        'getFile',
+        async storage =>
+          storage
+            .getFile({ type: 'document', filename: 'filename' })
+            .read()
+            [Symbol.asyncIterator]()
+            .next(),
+      ],
+      ['storeFile', async storage => storage.storeFile(FileBuilder.document('docId'))],
+      [
+        'storeContent',
+        async storage =>
+          storage.storeContent(FileBuilder.content('test content'), {
+            type: 'customPath',
+            destination: '/fake',
+            filename: 'path',
+          }),
+      ],
+      ['fileExists', async storage => storage.fileExists(FileBuilder.document('docId'))],
+      ['removeFile', async storage => storage.removeFile(FileBuilder.document('docId'))],
+      ['removeContent', async storage => storage.removeContent('/fake/path')],
+      ['list', async storage => storage.list()],
+    ];
 
-      constructor() {
-        super('Mock S3 Error');
-        this.name = 'S3ServiceError';
-      }
-    }
-    const mockS3Client = TestUtils.mockClass<S3Client>({
-      async send() {
-        throw new MockS3Error();
-      },
-    });
-    it('should wrap error with S3Error (getFile)', async () => {
-      s3fileStorage = new S3FileStorage(mockS3Client, new FileContentsIO(), tenant);
-      const fileContents = await s3fileStorage.getFile({ type: 'document', filename: 'filename' });
-      const iterable = fileContents.read()[Symbol.asyncIterator]();
-      try {
-        await iterable.next();
-        fail('Should have thrown an error');
-      } catch (error) {
+    describe.each(operations)('%s', (_name, operation) => {
+      it('should report S3 as unavailable when it fails on its side', async () => {
+        const cause = Object.assign(new Error('S3'), { $metadata: { httpStatusCode: 503 } });
+        const error = await operation(storageFailingWith(cause)).catch(e => e);
+
+        expect(error).toBeInstanceOf(ExternalServiceError);
+        expect(error.service).toBe('s3');
+        expect(error.cause).toBe(cause);
+      });
+
+      it('should keep the original error in an S3Error for anything else', async () => {
+        const cause = Object.assign(new Error('S3'), { $metadata: { httpStatusCode: 403 } });
+        const error = await operation(storageFailingWith(cause)).catch(e => e);
+
         expect(error).toBeInstanceOf(S3Error);
-        expect(error.originalError.$metadata).toEqual(expectedMetadata);
-        expect(error.httpStatusCode).toBe(500);
-      }
-    });
-
-    it('should wrap error with S3Error (storeFile)', async () => {
-      s3fileStorage = new S3FileStorage(mockS3Client, new FileContentsIO(), tenant);
-      try {
-        await s3fileStorage.storeFile(FileBuilder.document('docId'));
-      } catch (error) {
-        expect(error).toBeInstanceOf(S3Error);
-        expect(error.originalError.$metadata).toEqual(expectedMetadata);
-        expect(error.httpStatusCode).toBe(500);
-      }
-    });
-
-    it('should wrap error with S3Error (storeContent)', async () => {
-      s3fileStorage = new S3FileStorage(mockS3Client, new FileContentsIO(), tenant);
-      try {
-        await s3fileStorage.storeContent(FileBuilder.content('test content'), {
-          type: 'customPath',
-          destination: '/fake',
-          filename: 'path',
-        });
-      } catch (error) {
-        expect(error).toBeInstanceOf(S3Error);
-        expect(error.originalError.$metadata).toEqual(expectedMetadata);
-        expect(error.httpStatusCode).toBe(500);
-      }
-    });
-
-    it('should wrap error with S3Error (fileExists)', async () => {
-      s3fileStorage = new S3FileStorage(mockS3Client, new FileContentsIO(), tenant);
-      try {
-        await s3fileStorage.fileExists(FileBuilder.document('docId'));
-      } catch (error) {
-        expect(error).toBeInstanceOf(S3Error);
-        expect(error.originalError.$metadata).toEqual(expectedMetadata);
-        expect(error.httpStatusCode).toBe(500);
-      }
-    });
-
-    it('should wrap error with S3Error (removeFile)', async () => {
-      s3fileStorage = new S3FileStorage(mockS3Client, new FileContentsIO(), tenant);
-      try {
-        await s3fileStorage.removeFile(FileBuilder.document('docId'));
-      } catch (error) {
-        expect(error).toBeInstanceOf(S3Error);
-        expect(error.originalError.$metadata).toEqual(expectedMetadata);
-        expect(error.httpStatusCode).toBe(500);
-      }
-    });
-
-    it('should wrap error with S3Error (removeContent)', async () => {
-      s3fileStorage = new S3FileStorage(mockS3Client, new FileContentsIO(), tenant);
-      try {
-        await s3fileStorage.removeContent('/fake/path');
-      } catch (error) {
-        expect(error).toBeInstanceOf(S3Error);
-        expect(error.originalError.$metadata).toEqual(expectedMetadata);
-        expect(error.httpStatusCode).toBe(500);
-      }
-    });
-
-    it('should wrap error with S3Error (list)', async () => {
-      s3fileStorage = new S3FileStorage(mockS3Client, new FileContentsIO(), tenant);
-      try {
-        await s3fileStorage.list();
-      } catch (error) {
-        expect(error).toBeInstanceOf(S3Error);
-        expect(error.originalError.$metadata).toEqual(expectedMetadata);
-        expect(error.httpStatusCode).toBe(500);
-      }
+        expect(error.originalError).toBe(cause);
+      });
     });
   });
 });

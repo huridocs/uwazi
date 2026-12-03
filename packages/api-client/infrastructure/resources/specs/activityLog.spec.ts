@@ -4,6 +4,7 @@ import { testingEnvironment } from '#api/utils/testingEnvironment.js';
 
 import type { ActivityLogQuery } from '../../../application/contracts/ActivityLog.js';
 import { ParityHarness, callers } from './ParityHarness.js';
+import { ValidationError } from '#errors';
 
 const harness = new ParityHarness(ActivityLogComposition.registerRoutes);
 
@@ -65,6 +66,6 @@ describe('activity log client', () => {
       .client(async c => c.activityLog.list(query));
 
     expect(http.status).toBe(400);
-    await expect(failure).rejects.toMatchObject({ code: 400 });
+    await expect(failure).rejects.toBeInstanceOf(ValidationError);
   });
 });

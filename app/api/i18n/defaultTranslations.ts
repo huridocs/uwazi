@@ -2,6 +2,7 @@
 // eslint-disable-next-line no-restricted-imports
 import { readFile, readdir } from 'fs/promises';
 
+import { ApplicationError } from '#errors';
 import { CSVLoader } from '#api/csv/index.js';
 import { objectIndex } from '#shared/data_utils/objectIndex.js';
 import { availableLanguages } from '#shared/language/index.js';
@@ -12,10 +13,13 @@ const availableLanguagesByKey = objectIndex(
   l => l
 );
 
-export class UITranslationNotAvailable extends Error {
-  constructor(message: string) {
-    super(message);
-    this.name = 'UITranslationNotAvailable';
+export class UITranslationNotAvailable extends ApplicationError<{ locale: string }> {
+  constructor(locale: string) {
+    super({
+      code: 'translation.predefined_not_available',
+      template: 'Predefined translation for locale {locale} is not available',
+      params: { locale },
+    });
   }
 }
 
@@ -35,9 +39,7 @@ export class DefaultTranslations {
       return content;
     } catch (e) {
       if (e.code === 'ENOENT') {
-        throw new UITranslationNotAvailable(
-          `Predefined translation for locale ${locale} is not available`
-        );
+        throw new UITranslationNotAvailable(locale);
       }
       throw e;
     }
@@ -49,7 +51,7 @@ export class DefaultTranslations {
       return files.map(f => f.replace('.csv', ''));
     } catch (e) {
       if (e.code === 'ENOENT') {
-        throw new UITranslationNotAvailable('UI translations directory not found');
+        throw new Error('UI translations directory not found', { cause: e });
       }
       throw e;
     }

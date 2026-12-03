@@ -84,10 +84,7 @@ export class PostgresPXExtractorsDataSource
     const deletedIds = await this.table.where({ _id: extractorId }).delete();
 
     if (deletedIds.length === 0) {
-      throw new PXValidationError(
-        PXValidationError.codes.CANNOT_DELETE_EXTRACTOR_THAT_DOES_NOT_EXIST,
-        `Cannot delete an Extractor that does not exist. Id: ${extractorId}`
-      );
+      throw PXValidationError.extractorToDeleteNotFound(extractorId);
     }
 
     await this.table.raw('DELETE FROM px_entities_status WHERE "extractorId" = ?', [extractorId]);

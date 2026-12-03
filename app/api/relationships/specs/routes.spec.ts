@@ -53,11 +53,17 @@ describe('relationships routes', () => {
 
   describe('POST/bulk', () => {
     it('should validate connections', async () => {
-      const { body } = await request(app)
+      const { body, status } = await request(app)
         .post('/api/relationships/bulk')
         .send({ save: [{ notAllowedProperty: 'test' }], delete: [] });
 
-      expect(body.prettyMessage).toBe('validation failed\n/0: must NOT have additional properties');
+      expect(status).toBe(422);
+      expect(body).toMatchObject({
+        type: 'validation_error',
+        error: 'validation failed',
+        prettyMessage:
+          'validation failed\n/0: must NOT have additional properties: notAllowedProperty',
+      });
     });
 
     it('should throw an especial 500 error when selectionRectangles is sent empty', async () => {

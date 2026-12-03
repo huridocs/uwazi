@@ -179,7 +179,7 @@ describe('POST /api/users/new', () => {
       .send({ username: 'newguy2', role: 'editor', email: 'newguy2@test.com', ...body });
 
     expect(response.status).toBe(422);
-    expect(response.body.validations[0].instancePath).toBe(field);
+    expect(response.body.validations[0].instancePath).toBe(`/${field}`);
   });
 
   it('should return 400 when username already exists', async () => {

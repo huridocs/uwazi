@@ -1,8 +1,11 @@
-import { DomainError } from '#api/core/domain/error/DomainError.js';
+import { ApplicationError } from '#errors';
 
-class OcrServiceNotConfigured extends DomainError {
+class OcrServiceNotConfigured extends ApplicationError {
   constructor() {
-    super('The OCR feature has no service url configured', 'ocr.service_not_configured');
+    super({
+      code: 'ocr.service_not_configured',
+      template: 'The OCR feature has no service url configured',
+    });
   }
 }
 

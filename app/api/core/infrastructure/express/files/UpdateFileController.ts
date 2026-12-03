@@ -4,6 +4,8 @@ import { UpdateFileInput } from '#api/core/application/UpdateFile.js';
 import { UpdateFileUseCaseFactory } from '../../factories/UpdateFileUseCaseFactory.js';
 import { LanguageUtils } from '#shared/language/index.js';
 import { FileMappers } from '../../mongodb/files/FilesMappers.js';
+import { FileNotFound } from '#api/core/domain/files/errors.js';
+import { MapErrors } from '../decorators/MapErrors.js';
 
 const TocEntrySchema = z.object({
   label: z.string().optional(),
@@ -52,6 +54,7 @@ const RequestSchema = z.object({
 });
 
 class UpdateFileController extends AbstractController {
+  @MapErrors([[FileNotFound, 404]])
   protected async handle(): Promise<void> {
     const request = RequestSchema.parse(this.request.body);
 

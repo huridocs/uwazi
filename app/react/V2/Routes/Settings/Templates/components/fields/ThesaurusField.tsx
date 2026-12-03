@@ -10,9 +10,10 @@ import orderBy from 'lodash/orderBy.js';
 interface ThesaurusFieldProps {
   control: any;
   disabled?: boolean;
+  hasErrors?: boolean;
 }
 
-export const ThesaurusField = ({ control, disabled }: ThesaurusFieldProps) => {
+export const ThesaurusField = ({ control, disabled, hasErrors }: ThesaurusFieldProps) => {
   const thesauri = useAtomValue(thesauriAtom);
 
   const thesaurusOptions = useMemo(() => {
@@ -52,7 +53,12 @@ export const ThesaurusField = ({ control, disabled }: ThesaurusFieldProps) => {
           }
           options={thesaurusOptions}
           disabled={disabled}
-          {...field}
+          name={field.name}
+          value={field.value}
+          onChange={field.onChange}
+          onBlur={field.onBlur}
+          ref={field.ref}
+          hasErrors={hasErrors}
         />
       )}
     />

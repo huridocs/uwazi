@@ -109,7 +109,7 @@ export class PostgresFilesDataSource
   async getById<T extends BaseFile = BaseFile>(id: string): Promise<ResultType<T, FileNotFound>> {
     const row = await this.table.select(FILES_COLUMNS_WITHOUT_FULL_TEXT).where({ _id: id }).first();
     if (!row) {
-      return Result.fail(new FileNotFound(`file with id: ${id} not found`));
+      return Result.fail(FileNotFound.withId(id));
     }
     return Result.ok(this.toDomain(row) as unknown as T);
   }
@@ -129,7 +129,7 @@ export class PostgresFilesDataSource
     }
     const row = await query.first();
     if (!row) {
-      return Result.fail(new FileNotFound(`file: ${filename} not found`));
+      return Result.fail(FileNotFound.named(filename));
     }
     return Result.ok(this.toDomain(row));
   }
