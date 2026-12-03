@@ -288,7 +288,7 @@ export class MongoFilesDataSource extends MongoDataSource<FileDBO> implements Fi
       { projection: { fullText: 0 } }
     );
     if (!dbo) {
-      return Result.fail(new FileNotFound(`file: ${filename} not found`));
+      return Result.fail(FileNotFound.named(filename));
     }
 
     return Result.ok(this.toModel(dbo));
@@ -302,7 +302,7 @@ export class MongoFilesDataSource extends MongoDataSource<FileDBO> implements Fi
       { projection: { fullText: 0 } }
     );
     if (!dbo) {
-      return Result.fail(new FileNotFound(`file with id: ${id} not found`));
+      return Result.fail(FileNotFound.withId(id));
     }
 
     return Result.ok(this.toModel(dbo) as unknown as ReturnedFile);

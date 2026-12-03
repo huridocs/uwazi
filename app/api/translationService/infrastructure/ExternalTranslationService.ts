@@ -1,3 +1,4 @@
+import { ExternalServiceError, TransientFailure } from '#errors';
 import type { HttpClient } from '#api/common.v2/contracts/HttpClient.js';
 import type { TranslationService } from '../application/contracts/TranslationService.js';
 import type {
@@ -52,6 +53,14 @@ class ExternalTranslationService implements TranslationService {
         timeoutMs: TRANSLATION_TIMEOUT_MS,
       });
     } catch (error) {
+      if (TransientFailure.is(error)) {
+        throw new ExternalServiceError('translation', {
+          code: 'translationService.service_unavailable',
+          template: 'The translation service is unavailable',
+          cause: error,
+          retryAfterMs: TransientFailure.retryAfterMs(error),
+        });
+      }
       throw new TranslationServiceRequestError(error instanceof Error ? error : undefined);
     }
   }

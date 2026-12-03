@@ -1,3 +1,4 @@
+import { ExternalServiceError } from '#errors';
 import { storage } from '#api/files/index.js';
 import { FilesDAOFactory } from '#api/core/infrastructure/factories/FilesDAOFactory.js';
 import { prettifyError } from '#api/utils/handleError.js';
@@ -132,6 +133,7 @@ const generateToc = async (
 };
 
 const handleError = async (e: { code?: string; message: string }, file: FileType) => {
+  if (e instanceof ExternalServiceError) return;
   if (e?.code !== 'ECONNREFUSED' && e?.code !== 'ECONNRESET') {
     const toc = [fakeTocEntry('ERROR: Toc generation throwed an error'), fakeTocEntry(e.message)];
     await saveToc(file, toc);

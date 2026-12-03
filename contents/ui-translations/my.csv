@@ -1,25 +1,34 @@
 Key,Burmese
+"""{label}"" links to a different template than the property with the same name in ""{existingTemplateName}"". Properties with the same name must use the same relationship type and related template. Rename this property to save the template.","""{label}"" links to a different template than the property with the same name in ""{existingTemplateName}"". Properties with the same name must use the same relationship type and related template. Rename this property to save the template."
+"""{label}"" links to a different template than the property with the same name in another template. Properties with the same name must use the same relationship type and related template. Rename this property to save the template.","""{label}"" links to a different template than the property with the same name in another template. Properties with the same name must use the same relationship type and related template. Rename this property to save the template."
+"""{label}"" uses a different relationship type than the property with the same name in ""{existingTemplateName}"". Properties with the same name must use the same relationship type and related template. Rename this property to save the template.","""{label}"" uses a different relationship type than the property with the same name in ""{existingTemplateName}"". Properties with the same name must use the same relationship type and related template. Rename this property to save the template."
+"""{label}"" uses a different relationship type than the property with the same name in another template. Properties with the same name must use the same relationship type and related template. Rename this property to save the template.","""{label}"" uses a different relationship type than the property with the same name in another template. Properties with the same name must use the same relationship type and related template. Rename this property to save the template."
 """Costa Rica""","""ကိုစတာရီကာ"""
 """the status""~5","""ဥပဒေရေးရာ အခြေအနေ""~5"
-*please keep this key secret and don't share it.,*ဒီသော့ကို လျှို့ဝှက်ထားပြီး မမျှဝေပါနှင့်။
 *land,*လန်
+*please keep this key secret and don't share it.,*ဒီသော့ကို လျှို့ဝှက်ထားပြီး မမျှဝေပါနှင့်။
 + Add data source,+ ဒေတာရင်းမြစ် ထည့်ပါ
 + Add filter,+ စစ်ထုတ်မှု ထည့်ပါ
 + click to select multiple cards.,+ ကတ်များစွာကိုရွေးရန်နှိပ်ပါ။
 2FA,နှစ်ဆလုံခြုံရေး
 2FA Enabled,2FA ဖွင့်ထားသည်
 A → Z,A → Z
+"A dataviz named ""{name}"" already exists","A dataviz named ""{name}"" already exists"
 A default template cannot be deleted.,မူလပုံစံကို ဖျက်၍ မရပါ။
+"A default template is required, but none is configured in the system.","A default template is required, but none is configured in the system."
+A dependent service is unavailable,A dependent service is unavailable
 A friendly hand for serious work — I'll act in the context shown above.,အရေးကြီးသော အလုပ်များအတွက် မိတ်ဆွေတစ်ဦးလို ကူညီပေးမည့်သူ — အထက်တွင် ပြထားသည့် အကြောင်းအရာအရ ကျွန်ုပ် လုပ်ဆောင်ပါမည်။
 A generated ID will be the default title.,ထုတ်ပေးသည့် ID သည် ပုံသေမူလ ခေါင်းစဉ် ဖြစ်ပါမည်။
 A source template must,အရင်းအမြစ်ပုံစံသည်
 A target template needs to have the following properties,ပစ်မှတ်ပုံစံတစ်ခုတွင် အောက်ပါ အင်္ဂါရပ်များ ပါရှိရမည်။
+"A thesaurus with name ""{name}"" already exists","A thesaurus with name ""{name}"" already exists"
 A valid email is required,အီးမေးလ် လိုအပ်သည်
 About Uwazi,Uwazi အကြောင်း
 Accept,လက်ခံမည်
 Accept all,အားလုံးကိုလက်ခံပါ
 Accepted suggestion on entity,အဖွဲ့အစည်းဆိုင်ရာ အကြံပြုချက်ကို လက်ခံပါသည်။
 Accepting suggestions,အကြံပြုချက်များကို လက်ခံနေပါသည်
+Access grants must be unique per refId,Access grants must be unique per refId
 Accessibility checks need attention,ဝင်ရောက်နိုင်မှု စစ်ဆေးမှုများတွင် အာရုံစိုက်ရန် လိုအပ်သည်။
 Account,အကောင့်
 Account locked,အကောင့်ပိတ်ထားသည်
@@ -107,11 +116,13 @@ All data,ဒေတာအားလုံး
 All editing options will be disabled.,တည်းဖြတ်ခြင်းရွေးချယ်စရာများအားလုံးကို ပိတ်ထားမည်။
 All of the paragraphs will be deleted,အပိုဒ်အားလုံး ဖျက်ပစ်မည်။
 All of the previously created paragraphs will be deleted and recreated after the process.,ယခင်ဖန်တီးထားသော အပိုဒ်အားလုံးကို လုပ်ငန်းစဉ်ပြီးဆုံးပြီးနောက် ဖျက်ပြီး ပြန်လည်ဖန်တီးမည်။
+All suggestions must come from the same extractor,All suggestions must come from the same extractor
 Allow captcha bypass,Captcha ကျော်ခွင့်ပြုပါ
 Allow public embedding without login,ဝင်ရောက်ခြင်းမလိုဘဲ အများပြည်သူထည့်သွင်းခွင့်ပြုပါ။
 Already exists,ယခင်ကတည်းက ရှိပြီးသား
 already exists. Save selects it.,already exists. Save selects it.
 Already the same value.,ယခင်ကတည်းက တူညီသော တန်ဖိုးဖြစ်သည်။
+Always,အမြဲ
 Amount,ပမာဏ
 An admin needs to add relationship types before you can create a relationship.,ဆက်နွယ်မှုတစ်ခုကို ဖန်တီးနိုင်ရန် မတိုင်မီ အုပ်ချုပ်သူသည် ဆက်နွယ်မှုအမျိုးအစားများကို ထည့်သွင်းရမည်။
 An error has occured while deleting a language:,ဘာသာစကား ဖျက်နေစဉ် အမှားတစ်ခု ဖြစ်ပေါ်ခဲ့သည် -
@@ -121,6 +132,8 @@ An error has occurred during data export,ဒေတာထုတ်ပို့စ
 An error has occurred while installing languages:,ဘာသာစကားများ တပ်ဆင်နေစဉ် အမှားတစ်ခု ဖြစ်ပေါ်ခဲ့သည် -
 An error has occurred while uninstalling a language:,ဘာသာစကားတစ်ခုကို ဖျက်ထုတ်စဉ်တွင် အမှားတစ်ခု ဖြစ်ပေါ်ခဲ့သည် -
 An error occurred,အမှားတစ်ခု ဖြစ်ပေါ်ခဲ့သည်။
+an extractor must target at least one template,an extractor must target at least one template
+an extractor source must be either a pdf or a property,an extractor source must be either a pdf or a property
 Analytics,ခွဲခြမ်းစိတ်ဖြာခြင်း
 Analytics description,သင့်စုဆောင်းမှုလည်ပတ်မှုဆိုင်ရာ ခွဲခြမ်းစိတ်ဖြာချက်များကို လိုက်လံကြည့်ရှုလိုပါက၊ Uwazi သည် Google Analytics နှင့် Matomo နှစ်ခုလုံးကို ထောက်ပံ့ပေးပါသည်။
 AND OR NOT,AND OR NOT
@@ -128,6 +141,7 @@ Any,မည်သည့်
 Any entity,မည်သည့်အဖွဲ့အစည်းမဆို
 Any type,မည်သည့်အမျိုးအစားမဆို
 Anyone can see this entity,မည်သူမဆို ဤအရာကို မြင်နိုင်သည်။
+Anyone can view a published entity,ထုတ်ဝေထားသော မှတ်တမ်းကို မည်သူမဆို ကြည့်နိုင်သည်
 Appearance,ပုံသဏ္ဍာန်
 Apply,အသုံးချပါ
 Are you sure you want to continue?,ဆက်လက်လုပ်ဆောင်ချင်ပါသလား?
@@ -144,7 +158,11 @@ Are you sure you want to delete this visualization? This action cannot be undone
 Are you sure?,သေချာပါသလား?
 Ask Bert,Bert ကိုမေးပါ
 "Ask Bert anything, or describe a task…",Bert ကို မေးချင်တာမေးပါ သို့မဟုတ် တာဝန်တစ်ခု ဖော်ပြပါ…
+At least one data source is required,At least one data source is required
+At least one dimension is required for this measure,At least one dimension is required for this measure
+At least one measure is required,At least one measure is required
 Attachment,ပူးတွဲစာရွက်
+Attachment at index '{index}' was not found. {available},Attachment at index '{index}' was not found. {available}
 Attachment deleted,ပူးတွဲဖိုင် ဖျက်သွားပါပြီ။
 Attachment renamed,ပူးတွဲဖိုင် အမည်ပြောင်းထားသည်။
 Attachment uploaded,ပူးတွဲဖိုင် တင်ပြီးပါပြီ။
@@ -177,16 +195,40 @@ Browse files to upload,အပ်လုဒ်လုပ်ရန် ဖိုင�
 "by ids, methods, keywords, etc.",identifier များ၊ နည်းလမ်းများ၊ သော့ချက်စာလုံးများ စသည်ဖြင့်
 By logging in you accept the essential session cookie required to stay signed in.,ဝင်ရောက်ခြင်းဖြင့် သင်သည် လော့ဂ်အင်အခြေအနေကို ထိန်းသိမ်းရန် လိုအပ်သော အရေးကြီးသော စက်ဆက်ကွတ်ကီးကို သဘောတူလက်ခံပါသည်။
 Can edit,တည်းဖြတ်နိုင်သည်
+Can only compare with another {expectedType},Can only compare with another {expectedType}
 Can see,မြင်နိုင်သည်
 Can view,ကြည့်နိုင်သည်
+Can't change property types.,Can't change property types.
 Cancel,ပယ်ဖျက်ရန်
 cancel csv import,တင်သွင်းလုပ်ငန်းစဉ်ကို ဖျက်သိမ်းပါ။ ဤသည်က အဖွဲ့အစည်းအသစ်များ ဖန်တီးခြင်းကို ရပ်တန့်စေပါမည်။ ယခင်က ဖန်တီးပြီးသား အဖွဲ့အစည်းများတွင် သက်ရောက်မှု မရှိပါ။
 Canceling,ဖျက်ခြင်း
 Canceling...,ဖျက်နေသည်...
 Cancelled,ဖျက်သိမ်းပြီး
+Cannot change own role,Cannot change own role
+Cannot change status to '{status}' of a EntityStatus that does not exist. entityStatusId: {entityStatusId},Cannot change status to '{status}' of a EntityStatus that does not exist. entityStatusId: {entityStatusId}
+Cannot change the type of property {propertyName} from {currentType} to {newType},Cannot change the type of property {propertyName} from {currentType} to {newType}
 Cannot connect to server,ဆာဗာနှင့် ချိတ်ဆက်၍ မရပါ။
+Cannot create an Extractor with a Source relationship type that does not exist,Cannot create an Extractor with a Source relationship type that does not exist
+Cannot create an Extractor with a source template that already has an Extractor. sourceTemplateId: {sourceTemplateId},Cannot create an Extractor with a source template that already has an Extractor. sourceTemplateId: {sourceTemplateId}
+Cannot create an Extractor with a Target relationship type that does not exist,Cannot create an Extractor with a Target relationship type that does not exist
+Cannot create an Extractor with the same source and target relationship type: {id},Cannot create an Extractor with the same source and target relationship type: {id}
+Cannot create entity from non-PDF file.,Cannot create entity from non-PDF file.
+Cannot delete a template that has existing entities. Please remove the related entities first.,Cannot delete a template that has existing entities. Please remove the related entities first.
+Cannot delete an Extractor that does not exist. Id: {id},Cannot delete an Extractor that does not exist. Id: {id}
+Cannot delete last remaining user,Cannot delete last remaining user
+Cannot delete system users,Cannot delete system users
+Cannot delete the default language.,Cannot delete the default language.
+Cannot delete thesaurus with {templateCount} associated templates. Please remove the related templates first.,Cannot delete thesaurus with {templateCount} associated templates. Please remove the related templates first.
+Cannot delete type being used in relationship queries,Cannot delete type being used in relationship queries
+Cannot delete type being used in relationships,Cannot delete type being used in relationships
+Cannot delete type being used in templates: {templates},Cannot delete type being used in templates: {templates}
 Cannot find extractor,ထုတ်ယူသူကို မတွေ့နိုင်ပါ။
+Cannot modify system user,Cannot modify system user
+Cannot remove the last locale from a page,Cannot remove the last locale from a page
+Cannot remove the last remaining admin,Cannot remove the last remaining admin
+Cannot update denormalized property of a relationship property. The following properties try to do so: {properties},Cannot update denormalized property of a relationship property. The following properties try to do so: {properties}
 Captcha,ကက်ပ်ချာ
+"Captcha ""{id}"" not found","Captcha ""{id}"" not found"
 Captcha bypass,"ဤရွေးချယ်မှုကို ဖွင့်ထားခြင်းဖြင့် CAPTCHA ဖြည့်ရန် မလိုဘဲ အသုံးပြုသူများအား သင့်အဖြူစာရင်းဝင် ပုံစံများသို့ တင်သွင်းခွင့် ပြုနိုင်ပါသည်။
 ဖောင်သည် နောက်ဆုံးအသုံးပြုသူများအား captcha ကို ဆက်လက် ပြသနေမည်ဖြစ်သော်လည်း၊ ""Bypass-Captcha: true"" ဟူသော header ကို ပေးပို့ပါက API end-point သည် CAPTCHA အတည်ပြုချက် မပါဘဲ တင်သွင်းမှုများကို ခွင့်ပြုပါမည်။ ဤရွေးချယ်မှုသည် လုံခြုံမှု မရှိသဖြင့် သင့် instance ကို spam သို့မဟုတ် အန္တရာယ်ရှိသော အကြောင်းအရာများဖြင့် ဖြိုခွင်းရန် အသုံးချနိုင်ပါသည်။"
 Cards,ကတ်များ
@@ -380,7 +422,11 @@ Data sources,ဒေတာရင်းမြစ်များ
 Data visualizations,ဒေတာမြင်ကွင်းများ
 Data was updated recently. You can refresh again in a few seconds.,ဒေတာကို မကြာသေးမီက အပ်ဒိတ်လုပ်ပြီးပါပြီ။ အနည်းငယ် စက္ကန့်အတွင်း ထပ်မံ ပြန်လည်အသစ်ပြုနိုင်ပါသည်။
 Dataviz editor,ဒေတာမြင်ကွင်း တည်းဖြတ်
+Dataviz name is required,Dataviz name is required
+Dataviz not found: {datavizId},Dataviz not found: {datavizId}
 Dataviz preview,ဒေတာမြင်ကွင်း အကြိုကြည့်
+Dataviz query timed out,Dataviz query timed out
+Dataviz snapshot is being refreshed: {datavizId},Dataviz snapshot is being refreshed: {datavizId}
 Date,ရက်စွဲ
 Date added,ဒေတာ ထည့်ပြီး
 Date interval,ရက်စွဲ အကွာအဝေး
@@ -400,6 +446,7 @@ Default file,ပုံသေဖိုင်
 Default filter,မူလ စစ်ထုတ်စနစ်
 Default language,မူလဘာသာစကား
 Default language change success,ပုံသေမူလ ဘာသာစကား ပြောင်းလဲမှု အောင်မြင်ပါသည်
+Default language needs to be defined.,Default language needs to be defined.
 Default template,ပုံသေမူလ ပုံစံပြား
 Default template set successfully.,မူလပုံစံကို အောင်မြင်စွာ သတ်မှတ်ပြီးပါပြီ။
 Default View,မူလ ပြသမှု
@@ -448,6 +495,7 @@ Do you want to delete the following items?,အောက်ပါ အရာမျ
 Document,စာရွက်စာတမ်း
 Document contents,စာရွက်စာတမ်း မာတိကာ
 Document deleted,စာရွက်စာတမ်း ဖျက်ပြီး
+document does not exists,document does not exists
 Document OCR trigger,စာရွက်စာတမ်း OCR Trigger လုပ်ဆောင်ချက်
 Document Title,စာရွက်စာတမ်း ခေါင်းစဉ်
 Document updated,စာရွက်စာတမ်းကို အပ်ဒိတ်လုပ်ထားသည်။
@@ -469,6 +517,7 @@ Draft restored from release.,ထုတ်လွှင့်မှုမှ ပ�
 Drag and drop file in this window to upload,အပ်လုဒ်လုပ်ရန် ဖိုင်ကို ဤဝင်းဒိုးထဲသို့ ဆွဲချပါ
 Drag row,အတန်းကို ဆွဲရန်
 Drop your files here to upload or,သင့်ဖိုင်များကို အပ်လုဒ်လုပ်ရန် ဒီနေရာတွင် ချပါ သို့မဟုတ်
+Duplicate member ids: {memberIds},Duplicate member ids: {memberIds}
 Duplicate values not allowed.,တန်ဖိုးတူများကို ခွင့်မပြုပါ။
 Duplicated email,ပွားထားသော အီးမေးလ်
 Duplicated name,ပွားထားသော အမည်
@@ -523,6 +572,7 @@ entities,ဖြည့်သွင်းချက်များ
 entities · generated,အဖွဲ့အစည်းများ · ထုတ်လုပ်ထားသော
 Entities across all languages,ဘာသာစကားအားလုံးရှိ အဖွဲ့အစည်းများ
 Entities created,အဖွဲ့အစည်းများ ဖန်တီးခဲ့သည်။
+Entities reference non-existent templates: {templateIds},Entities reference non-existent templates: {templateIds}
 Entities updated,အဖွဲ့အစည်းများ အပ်ဒိတ်လုပ်ပြီးပါပြီ။
 Entity,ဖြည့်သွင်းချက်
 Entity creation stage completed.,အဖွဲ့အစည်းဖန်တီးခြင်းအဆင့်ပြီးစီးပါပြီ။
@@ -536,6 +586,9 @@ Entity type (template),အရာဝတ္ထု အမျိုးအစား (
 Entity types,ဖြည့်သွင်းချက် အမျိုးအစားများ
 Entity updated,အဖွဲ့အစည်းကို အပ်ဒိတ်လုပ်ခဲ့သည်။
 Entity view,Entity view
+Entity with shared ID '{sharedId}' does not exist.,Entity with shared ID '{sharedId}' does not exist.
+EntityAccessPolicy for sharedId '{sharedId}' does not exist.,EntityAccessPolicy for sharedId '{sharedId}' does not exist.
+entitySharedId and language are required,entitySharedId and language are required
 Error,ချွတ်ယွင်းချက်
 Error adding thesauri.,အဓိပ္ပာယ်တူစာရင်းများ ထည့်သွင်းရာတွင် အမှားဖြစ်ပါသည်။
 Error loading your image,သင့်ပုံကို တင်နေစဉ် အမှားဖြစ်နေပါသည်။
@@ -579,9 +632,12 @@ File details,ဖိုင်အသေးစိတ်
 File extraction completed successfully.,ဖိုင်ထုတ်ယူခြင်း အောင်မြင်စွာ ပြီးစီးပါပြီ။
 File language,ဖိုင် ဘာသာစကား
 File name,ဖိုင်အမည်
+file not found,file not found
 File preview unavailable,ဖိုင်ကြိုကြည့်ရှုခြင်း မရနိုင်ပါ။
 File updated,ဖိုင်ကို အပ်ဒိတ်လုပ်ပြီးပါပြီ။
 File usage,File usage
+file with id: {id} not found,file with id: {id} not found
+file: {filename} not found,file: {filename} not found
 Files,ဖိုင်များ
 files,ဖိုင်များ
 Files and database usage,ဖိုင်များနှင့် ဒေတာဘေ့စ် အသုံးပြုမှု
@@ -674,7 +730,9 @@ Hybrid,ပေါင်းစပ်
 Icon,အိုင်ကွန်
 Icons,သင်္ကေတများ
 ID,အိုင်ဒီ
+Id is invalid: {id} ({thesaurus}).,Id is invalid: {id} ({thesaurus}).
 ID:,အိုင်ဒီ:
+Ids are invalid: {ids} ({thesaurus}).,Ids are invalid: {ids} ({thesaurus}).
 "If an account exists with the email you provide, you will receive an email with your username and a link to reset your password.",သင်ပေးသော အီးမေးလ်ဖြင့် အကောင့်ရှိပါက အသုံးပြုသူ အမည်နှင့် စကားဝှက်ပြန်သတ်မှတ်ရန် လင့်ခ်ပါသော အီးမေးလ် ရရှိပါမည်။
 "If an account exists with the email you provided, you will receive an email
                         with instructions to reset your password.",သင်ပေးထားသော အီးမေးလ်ဖြင့် အကောင့်တစ်ခု ရှိနေပါက၊ သင့်စကားဝှက် ပြန်လည်သတ်မှတ်ရန် လမ်းညွှန်ချက်များပါဝင်သည့် အီးမေးလ်ကို လက်ခံရရှိမည်ဖြစ်သည်။
@@ -718,11 +776,16 @@ Installing languages,ဘာသာစကားများ တပ်ဆင်ခ�
 "Instructions on how to achieve this will vary according to the app used, please refer to the app's documentation.",ဤအရာကို မည်သို့ ပြုလုပ်ရမည်ဆိုသည်မှာ အသုံးပြုသော အက်ပ်အပေါ် မူတည်၍ ကွဲပြားပါမည်၊ အက်ပ်၏ လက်စွဲစာတမ်းကို ကိုးကားပါ။
 Instructions to reset password,ပေးထားသော အီးမေးလ်လိပ်စာ မှန်ကန်ပါက၊ စကားဝှက် ပြန်လည်သတ်မှတ်ရန် ညွှန်ကြားချက်များကို ပို့ပေးပါမည်။
 Instructions to reset the password were sent to the user,စကားဝှက် ပြန်လည်သတ်မှတ်ရန် ညွှန်ကြားချက်များကို အသုံးပြုသူထံ ပို့လိုက်ပါပြီ။
+Insufficient permissions to change the published status of this entity,Insufficient permissions to change the published status of this entity
 Invalid captcha,ကက်ပ်ချာ မှားနေသည်
 Invalid csv: all the values for a row must be either nested or non-nested,မမှန်ကန်သော CSV: တစ်ကြောင်းအတွင်းရှိ တန်ဖိုးအားလုံးသည် nested သို့မဟုတ် non-nested တစ်ခုဖြစ်ရမည်။
 Invalid csv: nested value need to be under a non-nested value,မမှန်ကန်သော CSV: ထပ်ထည့်ထားသော တန်ဖိုးသည် ထပ်ထည့်မထားသော တန်ဖိုးအောက်တွင် ရှိရမည်။
 Invalid form,ထည့်သွင်းချက် လိုအပ်နေသည် သို့မဟုတ် မှားယွင်းသော တန်ဖိုး ပါဝင်နေသည်။ ပြင်ဆင်ပြီး ထပ်မံကြိုးစားပါ။
+Invalid Query,Invalid Query
+Invalid search query,Invalid search query
 Invalid URL,မမှန်ကန်သော URL
+Invalid username or password,Invalid username or password
+Invalid username or unlock code,Invalid username or unlock code
 It could also very easily break the app. Only write code here if you know exactly what you are doing.,၎င်းသည် အက်ပ်ကိုလည်း အလွန်လွယ်ကူစွာ ဖျက်နိုင်သည်။ သင်ဘာလုပ်နေသည်ကို သေချာသိမှသာ ဤနေရာတွင် ကုဒ်ရေးပါ။
 it has been logged with request id #,တောင်းဆိုချက် ID # ဖြင့် မှတ်တမ်းတင်ထားပါသည်။
 Item,ပစ္စည်း
@@ -746,8 +809,10 @@ Uwazi ရှိ စစ်ထုတ်ထားသော မြင်ကွင်
 အရေးကြီးသည်- သင်သည် relative URL များကိုသာ အသုံးပြုရမည်ဖြစ်သည်။ ၎င်းတို့သည် ရှေ့သို့ ဆွဲထားသော အနားသတ် (/) ဖြင့် စတင်ပြီး ဒိုမိန်းအမည် မပါဝင်ပါ။ ဥပမာ- *https://yoursite.com/landingpage* ဟူသော လိပ်စာတွင် relative URL မှာ /landingpage ဖြစ်ပါသည်"
 Landscape,အလျားလိုက်
 Language,ဘာသာစကား
+"Language ""{language}"" is not installed.","Language ""{language}"" is not installed."
 Language Code,ဘာသာစကားကုဒ်
 Language deleted,ဘာသာစကား ဖျက်ပြီး
+Language not found: {key},Language not found: {key}
 Language reset success,ဘာသာစကား ပြန်လည်သတ်မှတ်ခြင်း အောင်မြင်ပါပြီ။
 Language uninstalled successfully,ဘာသာစကားကို အောင်မြင်စွာ ဖယ်ရှားပြီးပါပြီ။
 Language:,ဘာသာစကား:
@@ -782,6 +847,7 @@ List,စာရင်း
 List renders as a table. Use the options below to filter empty or zero values.,List ကို အတန်းပုံစံဖြင့် ပြသသည်။ အောက်ပါ ရွေးချယ်စရာများကို အသုံးပြု၍ အလွတ် သို့မဟုတ် သုည တန်ဖိုးများကို စစ်ထုတ်ပါ။
 Live (always up to date),တိုက်ရိုက် (အမြဲလတ်)
 Live preview,တိုက်ရိုက်ကြိုကြည့်
+Live refresh is not allowed for this configuration,Live refresh is not allowed for this configuration
 Live translate,တိုက်ရိုက်ဘာသာပြန်
 Live translate is on.,တိုက်ရိုက်ဘာသာပြန် ဖွင့်ထားသည်။
 Load,တင်ပါ
@@ -789,6 +855,7 @@ Load example,ဥပမာတင်ပါ
 Load more,ပိုမိုတင်ပါ
 Loading,တင်နေသည်
 Local time,ဒေသခံအချိန်
+"Locale ""{language}"" was not found on this page","Locale ""{language}"" was not found on this page"
 Log in,လော့ဂ်အင်ဝင်ရန်
 Logging in…,လော့ဂ်အင်ဝင်နေသည်…
 Login,လော့ဂ်အင်ဝင်ရန်
@@ -808,6 +875,7 @@ Manage site settings and configuration,ဝက်ဘ်ဆိုက် ဆက်�
 Manage types,အမျိုးအစားများကို စီမံခန့်ခွဲပါ
 Manual,ကိုယ်တိုင်
 Manual data,လက်စွဲဒေတာ
+Manual data visualizations cannot be refreshed,Manual data visualizations cannot be refreshed
 Manually set a color,အရောင်ကို လက်ဖြင့် သတ်မှတ်ပါ
 Map,မြေပုံ
 Map api key,မြေပုံ API ကီး
@@ -818,6 +886,7 @@ Map layers description,မြေပုံအလွှာများ ဖော�
 Map Provider,မြေပုံ ပံ့ပိုးသူ
 Map view,မြေပုံ မြင်ကွင်း
 Mapbox,မက်ပ်ဘော့စ်
+mapping conflict,mapping conflict
 Mapping conflict error,"သင့်စုစည်းမှုကို ပြန်လည်ညွှန်ပြရန် လိုအပ်ပါသည်။ အကြောင်းရင်းမှာ ပုံစံတစ်ခု၏ ပိုင်ဆိုင်မှုတွင် ပြုလုပ်သော ပြောင်းလဲမှုများမှသည်
         အဖွဲ့အစည်းများတစ်လျှောက် ဖြည့်သွင်းရမည့် ကွင်းအသစ်များအထိ
         အမျိုးမျိုးရှိနိုင်ပါသည်။
@@ -862,8 +931,10 @@ Minutes,မိနစ်
 Mismatch,မကိုက်ညီခြင်း
 mismatched passwords,စကားဝှက်များ မကိုက်ညီပါ။
 mismatching,မကိုက်ညီခြင်း
+Missing extractor.,Missing extractor.
 Mixed access,ရောထားသော ဝင်ရောက်သုံးစွဲမှု
 ML TOC,ML TOC
+Model for extractor with ID {extractorId} is not ready.,Model for extractor with ID {extractorId} is not ready.
 Modified,ပြင်ဆင်ထားသော
 Month,လ
 Monthly,လစဉ်
@@ -925,6 +996,7 @@ No context,အကြောင်းအရာမပါ
 No CSVs yet,CSV များ မရှိသေးပါ။
 No data,ဒေတာမရှိပါ
 NO DATA AVAILABLE,ဒေတာ မရရှိနိုင်ပါ
+no document without toc found,no document without toc found
 No entities found,အဖွဲ့အစည်းများ မတွေ့ရှိပါ။
 NO EXTRACTORS,ထုတ်ယူသူများ မရှိပါ
 No files available,ဖိုင်များ မရရှိနိုင်ပါ
@@ -958,6 +1030,7 @@ No relationships to graph,Graph ပြရန် ဆက်နွယ်မှု �
 No releases yet,ထွက်ရှိသေးခြင်းမရှိပါ။
 No results for the selected match types.,ရွေးထားသော ကိုက်ညီမှု အမျိုးအစားများအတွက် ရလဒ်မရှိပါ။
 No results found,ရလဒ် မတွေ့ပါ
+No snapshot available for public embed: {datavizId},No snapshot available for public embed: {datavizId}
 No supporting files yet. Add a file to get started.,ထောက်ခံဖိုင်များ မရှိသေးပါ။ စတင်ရန် ဖိုင်တစ်ခု ထည့်ပါ။
 No table of contents,မာတိကာ မရှိပါ
 No Table of contents,အကြောင်းအရာဇယား မရှိပါ
@@ -997,6 +1070,7 @@ OCR description tip 1,ဤသည် PDF စာရွက်စာတမ်းမ�
 OCR description tip 2,ဤကို ဖွင့်လိုက်ပါက အုပ်ချုပ်သူနှင့် တည်းဖြတ်သူ အသုံးပြုသူများသည် PDF စာရွက်စာတမ်းများကို OCR ဝန်ဆောင်မှုသို့ ပို့နိုင်မည်ဖြစ်သည်။
 OCR error,OCR အမှား
 OCR error tip,ဖော်မတ်မမှန်ကန်မှုကြောင့် OCR အင်ဂျင်သည် စာရွက်စာတမ်းကို ဖတ်ရှု၍ မရနိုင်ပါ။ နောက်ဆုံးအပ်ဒိတ်
+OCR is not enabled,OCR is not enabled
 OCR PDF,OCR PDF
 of,၏
 og:description,og:description
@@ -1004,6 +1078,7 @@ og:image,og:image
 og:title,og:title
 Ok,အိုကေ
 OK,အိုကေ
+"On document text, * matches the stem and leaves out common words without quotes. A quoted word still matches variants.",စာရွက်စာတမ်းစာသားတွင် * ကို ဝေါဟာရမြစ်နှင့် နှိုင်းပြီး ကိုးကားပုဒ်မပါသော သာမန်စကားလုံးများကို ချန်သည်။ ကိုးကားထားသော စကားလုံးသည် ဆင်တူပုံစံများကို ဆက်တွေ့သည်။
 On this entity,ဤအဖွဲ့အစည်းအပေါ်
 on this page,ဤစာမျက်နှာတွင်
 one character,အက္ခရာတစ်လုံး
@@ -1032,6 +1107,7 @@ or drag and drop PDF files here,သို့မဟုတ် PDF ဖိုင်�
 or drop your files here.,သို့မဟုတ် သင့်ဖိုင်များကို ဒီမှာ ချပါ။
 Or paste a URL,သို့မဟုတ် URL တစ်ခု ထည့်ပါ။
 Order,အစဉ်
+"order must be ""asc"" or ""desc""","order must be ""asc"" or ""desc"""
 Other,အခြား
 other,အခြား
 Other users will be affected by this action!,ဤ လှုပ်ရှားမှုကြောင့် အခြားအသုံးပြုသူများ ထိခိုက်ခံရမည်။
@@ -1041,11 +1117,14 @@ Outgoing,ထွက်သွားမည့်
 Overview,ခြုံငုံကြည့်ရှု
 p.,စာမျက်နှာ
 Page,စာမျက်နှာ
+page does not exists,page does not exists
 Page embed code,စာမျက်နှာ ထည့်သွင်းကုဒ်
 Page language,စာမျက်နှာ ဘာသာစကား
+Page must have a sharedId to publish,Page must have a sharedId to publish
 Page not found,စာမျက်နှာ မတွေ့ပါ
 Page published successfully.,စာမျက်နှာကို အောင်မြင်စွာ ထုတ်ဝေခဲ့သည်။
 Page title,စာမျက်နှာခေါင်းစဉ်
+"Page with sharedId ""{sharedId}"" was not found","Page with sharedId ""{sharedId}"" was not found"
 Pages,စာမျက်နှာများ
 Pagination,စာမျက်နှာခွဲ
 Paragrap number extraction property (numeric),ပိုဒ်နံပါတ်ထုတ်ယူခြင်း ဂုဏ်သတ္တိ (ဂဏန်း)
@@ -1056,6 +1135,7 @@ Paragraph extractor wizard,စာပိုဒ် ထုတ်ယူ လမ်း
 Paragraph text extraction property (rich text),ပိုဒ်စာသားထုတ်ယူခြင်း ဂုဏ်သတ္တိ (Rich Text)
 Paragraphs,အပိုဒ်များ
 Paragraphs deleted,ပိုဒ်များ ဖျက်ထားသည်။
+Partial acceptance is only allowed for multiselects or relationships.,Partial acceptance is only allowed for multiselects or relationships.
 parties,ပါဝင်သူများ
 Passages,ကောက်နုတ်ချက်များ
 Password,စကားဝှက်
@@ -1089,10 +1169,12 @@ Please type in,ကျေးဇူးပြု၍ ရိုက်ထည့်ပ�
 Please type in letters and numbers from the image to start the export.,ကျေးဇူးပြု၍ တင်ပို့မှုကို စတင်ရန် ရုပ်ပုံမှ စာလုံးများနှင့် ဂဏန်းများကို ရိုက်ထည့်ပါ။
 Portrait,ထောင်လိုက်
 Pre-filled from your selection. Edit as needed.,သင်ရွေးချယ်ထားသည့်အတိုင်း ကြိုဖြည့်ထားပါသည်။ လိုအပ်သလို တည်းဖြတ်နိုင်ပါသည်။
+Predefined translation for locale {locale} is not available,Predefined translation for locale {locale} is not available
 Preflight scan completed.,အစမှစစ်ဆေးမှု ပြီးစီးပါပြီ။
 Preparing required relationships.,လိုအပ်သော ဆက်နွယ်မှုများကို ပြင်ဆင်ခြင်း။
 Preparing required thesauri values.,လိုအပ်သော အဓိပ္ပာယ်တူစာရင်းတန်ဖိုးများကို ပြင်ဆင်နေပါသည်။
 Preserve,Preserve
+Preserve configuration not found,Preserve configuration not found
 Preserve Extension,Preserve Extension
 Preserve Setup Description,သင့် Uwazi URL နှင့် TOKEN ကို သိပြီးသားဖြစ်ပါက အောက်ပါ လင့်ခ်ကို နှိပ်ပြီး လိုအပ်သည့် အချက်အလက်များကို ဖြည့်ပါ။
 Press enter to add,ထည့်ရန် enter ကို နှိပ်ပါ
@@ -1121,10 +1203,17 @@ Processed rows,စိစစ်ပြီးစီးသော တန်းမျ�
 Processing,စီမံဆောင်ရွက်နေသည်
 Progress,တိုးတက်မှု
 Properties,ထူးခြားချက်များ
+Properties can not be deleted because are being inherited: [properties={properties}],Properties can not be deleted because are being inherited: [properties={properties}]
+Properties cannot swap names,Properties cannot swap names
 Properties from other templates in the collection using the same label,တူညီသော တံဆိပ်ကို သုံးထားသည့် စုစည်းမှုများရှိ အခြားပုံစံပြားများမှ ထူးခြားချက်များ
 Properties from other templates in the collection using the same label.,စုစည်းမှုအတွင်း တူညီသော တံဆိပ်ပါသော အခြားပုံစံများမှ အင်္ဂါရပ်များ
 "Properties marked as priority sorting will be used as default sorting criteria. If more than one property is marked as priority sorting the system will try to pick-up the best fit. When listing mixed template types, the system will pick-up the best combined priority sorting.",ဦးစားပေးစီစဉ်ရန် အမှတ်အသားပြုထားသော ဂုဏ်သတ္တိများကို မူလ စီစဉ်မှု စံနှုန်းအဖြစ် အသုံးပြုမည်။  ဦးစားပေးစီစဉ်ရန် အမှတ်အသားပြုထားသော ဂုဏ်သတ္တိများ တစ်ခုထက်ပိုပါရှိပါက စနစ်သည် အကောင်းဆုံး ကိုက်ညီသည့် ဂုဏ်သတ္တိကို ရွေးချယ်ရန် ကြိုးစားမည်။  ပေါင်းစပ်ပုံစံအမျိုးအစားများကို စာရင်းပြုလုပ်သည့်အခါ စနစ်သည် အကောင်းဆုံး ပေါင်းစပ် ဦးစားပေးစီစဉ်မှုကို ရွေးချယ်မည်။
 Property,ပိုင်ဆိုင်မှု
+"property ""{property}"" does not exist in template ""{templateId}""","property ""{property}"" does not exist in template ""{templateId}"""
+"Property ""{property}"" is not translatable; send it with the target language values, not under ""{language}"".","Property ""{property}"" is not translatable; send it with the target language values, not under ""{language}""."
+"Property ""{property}"" is required and cannot be empty in translation ""{language}"".","Property ""{property}"" is required and cannot be empty in translation ""{language}""."
+Property {property} not found,Property {property} not found
+Property {propertyName} does not exist in entity metadata,Property {propertyName} does not exist in entity metadata
 Property as filter description,ဤဂုဏ်သတ္တိကို စာကြည့်တိုက်ရလဒ်များကို စစ်ထုတ်ရန် အသုံးပြုမည်။ ဂုဏ်သတ္တိများသည် အမည်နှင့် ကွင်းအမျိုးအစားအရ အခြားအဖွဲ့အစည်းအမျိုးအစားများနှင့် ကိုက်ညီပါက၊ စစ်ထုတ်မှုအတွက် ပေါင်းစပ်အသုံးပြုမည်။
 property date,ရက်စွဲ
 property daterange,ရက်စွဲအကွာအဝေး
@@ -1143,6 +1232,15 @@ property relationship,ဆက်နွယ်မှု
 property select,ရွေးချယ်ခြင်း
 property text,စာသား
 Property type,ပိုင်ဆိုင်မှု အမျိုးအစား
+"property type ""{type}"" is not allowed","property type ""{type}"" is not allowed"
+Property type which store Paragraph is not of the rich text type,Property type which store Paragraph is not of the rich text type
+Property type which store Paragraph number is not of the number type,Property type which store Paragraph number is not of the number type
+Property with name {propertyName} not found in template {templateInfo},Property with name {propertyName} not found in template {templateInfo}
+"Property with the name ""{existingName}"" has a thesaurus mismatch. It must be linked to {existingContent} thesaurus, but a link to {attemptedContent} thesaurus was provided.","Property with the name ""{existingName}"" has a thesaurus mismatch. It must be linked to {existingContent} thesaurus, but a link to {attemptedContent} thesaurus was provided."
+"Property with the name ""{existingName}"" must have type ""{existingType}"", but type ""{attemptedType}"" was provided.","Property with the name ""{existingName}"" must have type ""{existingType}"", but type ""{attemptedType}"" was provided."
+"Property with the name ""{name}"" has an inheritance mismatch. It must inherit the property ""{existingType}"", but a configuration to inherit the property ""{attemptedType}"" was provided.","Property with the name ""{name}"" has an inheritance mismatch. It must inherit the property ""{existingType}"", but a configuration to inherit the property ""{attemptedType}"" was provided."
+"Property with the name ""{name}"" has an inheritance mismatch. It must inherit the property ""{existingType}"", but a configuration to not inherit any property was provided.","Property with the name ""{name}"" has an inheritance mismatch. It must inherit the property ""{existingType}"", but a configuration to not inherit any property was provided."
+"Property with the name ""{name}"" has an inheritance mismatch. It must not inherit any property, but a configuration to inherit the property ""{attemptedType}"" was provided.","Property with the name ""{name}"" has an inheritance mismatch. It must not inherit any property, but a configuration to inherit the property ""{attemptedType}"" was provided."
 Protection,ကာကွယ်မှု
 ProTip!,အထူးအကြံပြုချက်!
 "Provide chart-ready data as JSON. Each series needs id, label, and a points array with
@@ -1171,6 +1269,7 @@ Ready,ပြင်ဆင်ပြီး
 Receiving email,အီးမေးလ် လက်ခံခြင်း
 Receiving email description,သင့်မှာ ဆက်သွယ်ရန် ဖောင်တစ်ခုရှိပါက၊ ဤအီးမေးလ်လိပ်စာမှာ ဖောင်မှ ပေးပို့လာသော အချက်အလက်များအား လက်ခံရရှိပါမည်။
 Recommended,အကြံပြုထားသည်
+Recovery key not found,Recovery key not found
 Reference,ရည်ညွှန်းချက်
 References,ကိုးကားချက်များ
 references,ကိုးကားချက်များ
@@ -1184,6 +1283,9 @@ Related entities created,ဆက်စပ်အဖွဲ့အစည်းမျ�
 Relation type,ဆက်နွယ်မှုအမျိုးအစား
 Relationship,ဆက်နွှယ်မှု
 Relationship created,ဆက်နွယ်မှု ဖန်တီးခဲ့သည်။
+Relationship joins are not supported yet,Relationship joins are not supported yet
+"Relationship property ""{propertyName}"" expects template {expectedContent}, got: {wrongTemplate}","Relationship property ""{propertyName}"" expects template {expectedContent}, got: {wrongTemplate}"
+"Relationship property ""{propertyName}"" references non-existent entities: {missing}","Relationship property ""{propertyName}"" references non-existent entities: {missing}"
 Relationship Type,ဆက်နွယ်မှုအမျိုးအစား
 Relationship type,ဆက်နွယ်မှုအမျိုးအစား
 Relationship type created successfully.,ဆက်နွယ်မှုအမျိုးအစားကို အောင်မြင်စွာ ဖန်တီးပြီးပါပြီ။
@@ -1196,11 +1298,14 @@ Relationships saved,ဆက်နွယ်မှုများ သိမ်း�
 relationships? This action cannot be undone.,ဆက်နွယ်မှုများလား? ဤလုပ်ဆောင်ချက်ကို ပြန်လည်ပြုပြင်၍ မရပါ။
 RelationType saved,RelationType သိမ်းဆည်းပြီး
 Release message,ထုတ်ပြန်ချက်စာတို
+Release message is required,Release message is required
+"Release version {version} for page ""{pageId}"" was not found","Release version {version} for page ""{pageId}"" was not found"
 Relevance,သက်ဆိုင်မှု
 remaining,ကျန်ရှိနေခြင်း
 remaining files,ကျန်ရှိသော ဖိုင်များ
 Remember me,ကျွန်ုပ်ကို မှတ်ထားပါ
 Remember username,အသုံးပြုသူ အမည်ကို မှတ်ထားပါ
+Remote public form destination not configured,Remote public form destination not configured
 Remote Server Unreachable,အဝေးဆာဗာ မရောက်နိုင်ပါ
 Remove,ဖယ်ရှားရန်
 Remove data source,ဒေတာရင်းမြစ် ဖယ်ရန်
@@ -1345,6 +1450,7 @@ selected of,ရွေးချယ်ထားသည်
 Selected or suggested,ရွေးချယ်ထားသော သို့မဟုတ် အကြံပြုထားသော
 Selected templates,ရွေးချယ်ထားသော ပုံစံများ
 Selection,ရွေးချယ်မှု
+selectionRectangles should not be empty,selectionRectangles should not be empty
 Send,ပေးပို့ရန်
 Send message,မက်ဆေ့ချ် ပို့ရန်
 Send recovery email,ပြန်လည်ရယူရန်အတွက် အီးမေးလ် ပို့ရန်
@@ -1361,6 +1467,7 @@ SEO page title description,ဝဘ်ဆိုက်အတွက် ရှင်�
 Series,စီးရီး
 Server disconnected,ဆာဗာ ချိတ်ဆက်မှု ပြတ်
 Services,ဝန်ဆောင်မှုများ
+Session not found,Session not found
 Set a new password,စကားဝှက်အသစ် သတ်မှတ်ရန်
 Set as default,နဂိုမူလအဖြစ် သတ်မှတ်ရန်
 Set default language,မူလဘာသာစကား သတ်မှတ်ပါ
@@ -1410,6 +1517,9 @@ Size,အရွယ်အစား
 Skip to main content,အဓိကအကြောင်းအရာသို့ တိုက်ရိုက်သွားပါ
 Snapshot (manual),ရုပ်သံပုံ (ကိုယ်တိုင်)
 Snapshot (scheduled),ရုပ်သံပုံ (အချိန်ဇယား)
+Some of the accepted values do not exist in the suggestion: {values}. Cannot accept values that are not suggested.,Some of the accepted values do not exist in the suggestion: {values}. Cannot accept values that are not suggested.
+Some of the removed values exist in the suggestion: {values}. Cannot remove values that are suggested.,Some of the removed values exist in the suggestion: {values}. Cannot remove values that are suggested.
+Some Suggestions have an error.,Some Suggestions have an error.
 Some tasks may take a while. Bert will reply when it's done.,အချို့တာဝန်တွေက အချိန်ယူနိုင်ပါတယ်။ ပြီးသွားရင် Bert က ပြန်ဖြေကြားပါလိမ့်မယ်။
 "Some translations are still pending, saving would stop the translation process.",ဘာသာပြန်အချို့ မပြီးသေးပါ၊ သိမ်းဆည်းပါက ဘာသာပြန်လုပ်ငန်းစဉ် ရပ်တန့်မည်။
 Something went wrong,တစ်ခုခု မှားသွားသည်
@@ -1421,9 +1531,11 @@ sorted by,ဤသို့ အမျိုးအစားခွဲထားသည
 Source,အရင်းအမြစ်
 Source entity,အရင်းအမြစ်အဖွဲ့အစည်း
 Source page,အရင်းအမြစ်စာမျက်နှာ
+"source property ""{property}"" does not exist in template ""{templateId}""","source property ""{property}"" does not exist in template ""{templateId}"""
 Source relationship type,အရင်းအမြစ် ဆက်နွယ်မှု အမျိုးအစား
 Source template,အရင်းအမြစ် ပုံစံ
 Source Template,အရင်းအမြစ် ပုံစံ
+Source template with id {id} was not found,Source template with id {id} was not found
 Source's role in the relationship Source-Target.,Source-Target ဆက်နွယ်မှုတွင် Source ၏ အခန်းကဏ္ဍ။
 Stage,အဆင့်
 stat*,ဥပဒေ*
@@ -1445,6 +1557,7 @@ Success messages,အောင်မြင်မှုမက်ဆေ့ချ်
 "Success, Upload another?",အောင်မြင်ပါပြီ၊ နောက်တစ်ခု တင်မလား?
 Suggestion,အကြံပြုချက်
 Suggestion:,အကြံပြုချက်:
+Suggestion(s) not found.,Suggestion(s) not found.
 Suggestions,အကြံပြုချက်များ
 suggestions,အကြံပြုချက်များ
 Suggestions sent,အကြံပြုချက်များ ပို့ပြီးပါပြီ။
@@ -1466,21 +1579,30 @@ Table of Contents,မာတိကာ
 Table of contents,မာတိကာ
 Table of contents saved successfully,အကြောင်းအရာဇယားကို အောင်မြင်စွာ သိမ်းဆည်းပြီးပါပြီ။
 Table view,ဇယားမြင်ကွင်း
+Target and Source template cannot be the same,Target and Source template cannot be the same
 Target entity,ပစ်မှတ်အဖွဲ့အစည်း
 Target entity type,ပစ်မှတ်အဖွဲ့အစည်းအမျိုးအစား
 Target relationship type,ပစ်မှတ် ဆက်နွယ်မှု အမျိုးအစား
 Target Template,ပစ်မှတ်ပုံစံ
 Target template,ပစ်မှတ်ပုံစံ
+Target Template does not have a Property with the id {id},Target Template does not have a Property with the id {id}
+Target template with id {id} was not found,Target template with id {id} was not found
 Target:,ပစ်မှတ်:
 Target's role in the relationship Source-Target.,ဆက်နွယ်မှု Source-Target တွင် Target ၏ အခန်းကဏ္ဍ။
 Tasks,တာဝန်များ
 Template,ပုံစံပြား
+"template ""{id}"" does not exists","template ""{id}"" does not exists"
+Template (ID: {templateId}) is already the default.,Template (ID: {templateId}) is already the default.
 Template changes are being applied to all related entities.,ပုံစံ ပြောင်းလဲမှုများကို ဆက်စပ်အဖွဲ့အစည်းများအားလုံးတွင် အသုံးချနေပါသည်။
 Template color,ပုံစံ အရောင်
 Template colors,ပုံစံ အရောင်များ
 "Template colors apply when comparing data sources or when the dimension is entity
               type. Otherwise the chart palette is used as fallback.",ဒေတာရင်းမြစ်များကို နှိုင်းယှဉ်သည့်အခါ သို့မဟုတ် ဒိုင်မင်ရှင်းသည် entity type ဖြစ်သည့်အခါ တင်ပုံစံအရောင်များ သုံးစွဲသည်။ မဟုတ်ပါက ပြန်လည်အသုံးပြုရန် အဖြစ် ဂရပ်ဇယားအရောင်ပလိတ်ကို သုံးစွဲသည်။
 Template conflict,ပုံစံ ပဋိပက္ခ
+Template contains duplicate property name: [name={name}].,Template contains duplicate property name: [name={name}].
+"Template contains duplicate property name: [name={name}]. Conflicts: ""{conflictingLabel}"" ({conflictingType}) and ""{label}"" ({type}).","Template contains duplicate property name: [name={name}]. Conflicts: ""{conflictingLabel}"" ({conflictingType}) and ""{label}"" ({type})."
+Template has the missing Property. Type = {type},Template has the missing Property. Type = {type}
+template is being processed you can not update it yet,template is being processed you can not update it yet
 Template name,ပုံစံအမည်
 Template name already exists,ပုံစံအမည်သည် ရှိပြီးသားဖြစ်သည်။
 Template processing completed.,ပုံစံ ပြင်ဆင်ခြင်း ပြီးစီးပါပြီ။
@@ -1493,12 +1615,51 @@ Templates:,ပုံစံများ:
 Tertiary text,တတိယစာသား
 Text,စာသား
 Text references limit warning,စာသားရည်ညွှန်းချက်များကို ယာယီအနေဖြင့် အများဆုံး ၃၀၀ အထိသာ ကန့်သတ်ထားပါသည်။ ကျွန်ုပ်တို့သည် ဤပြဿနာအတွက် ပြင်ဆင်မှုကို လက်ရှိတွင် ဆောင်ရွက်နေပါသည်။
+"The content of the file ""{filename}"" is not in storage","The content of the file ""{filename}"" is not in storage"
+"The CSV Import with Id ""{importId}"" does not have a failed rows CSV report.","The CSV Import with Id ""{importId}"" does not have a failed rows CSV report."
+"The CSV Import with Id ""{importId}"" was not found.","The CSV Import with Id ""{importId}"" was not found."
+The default template cannot be deleted. Please set a different template as the default before deleting this one.,The default template cannot be deleted. Please set a different template as the default before deleting this one.
+"The email ""{email}"" already exists","The email ""{email}"" already exists"
+"The file ""{filename}"" already has an OCR task","The file ""{filename}"" already has an OCR task"
+"The file ""{filename}"" is not a document","The file ""{filename}"" is not a document"
+The file type is not supported for creation,The file type is not supported for creation
+The following field is required. Field = {fieldName},The following field is required. Field = {fieldName}
+The following Property was not found. PropertyName = {propertyName},The following Property was not found. PropertyName = {propertyName}
+The following PropertyName is not valid for CreationDateProperty. PropertyName = {name},The following PropertyName is not valid for CreationDateProperty. PropertyName = {name}
+The following PropertyName is not valid for TitleProperty. PropertyName = {name},The following PropertyName is not valid for TitleProperty. PropertyName = {name}
+The following sharedIds do not exist in the database: {sharedIds}.,The following sharedIds do not exist in the database: {sharedIds}.
+The following sharedIds do not match the content template in the relationship property: {sharedIds}.,The following sharedIds do not match the content template in the relationship property: {sharedIds}.
+The following style type is not valid for Image Property. Type = {type},The following style type is not valid for Image Property. Type = {type}
+The following Template has a used Name on the system. Name = {templateName},The following Template has a used Name on the system. Name = {templateName}
+The following Thesaurus does not exist. Thesaurus Id = {thesaurusId},The following Thesaurus does not exist. Thesaurus Id = {thesaurusId}
+The following type is incorrect for {serviceName}. Type = {actualType},The following type is incorrect for {serviceName}. Type = {actualType}
+The following type is not valid for {propertyName}. Type = {type},The following type is not valid for {propertyName}. Type = {type}
+The following type is not valid for CreationDateProperty. Type = {type},The following type is not valid for CreationDateProperty. Type = {type}
+The following type is not valid for ModifiedDateProperty. Type = {type},The following type is not valid for ModifiedDateProperty. Type = {type}
+The following type was not handled. Type = {type},The following type was not handled. Type = {type}
+"The group name ""{name}"" already exists","The group name ""{name}"" already exists"
+The nested Property type is not available for your organization {props},The nested Property type is not available for your organization {props}
+The OCR feature has no service url configured,The OCR feature has no service url configured
+"The OCR service does not support the language ""{language}""","The OCR service does not support the language ""{language}"""
+The OCR service is unavailable,The OCR service is unavailable
 "The process of extracting the paragraphs has successfully started. Check the Status
               column for updates on the process.",အပိုဒ်များထုတ်ယူခြင်းလုပ်ငန်းစဉ်ကို အောင်မြင်စွာ စတင်ပြီးပါပြီ။ လုပ်ငန်းစဉ်အခြေအနေများအတွက် Status ကော်လံကို စစ်ဆေးပါ။
+"The provided Target Property type ""{providedType}"" does not match with the Target Template type ""{existingType}""","The provided Target Property type ""{providedType}"" does not match with the Target Template type ""{existingType}"""
+"The provided Target Property with id ""{propertyId}"" was not found on Template with id ""{templateId}""","The provided Target Property with id ""{propertyId}"" was not found on Template with id ""{templateId}"""
+The provided template (ID: {templateId}) is not the current default.,The provided template (ID: {templateId}) is not the current default.
+"The Relationship Type with Id ""{relationType}"" was not found.","The Relationship Type with Id ""{relationType}"" was not found."
+The request body is not valid JSON,တောင်းဆိုချက်၏ အကြောင်းအရာသည် မှန်ကန်သော JSON မဟုတ်ပါ
 The request could not be processed.,တောင်းဆိုချက်ကို ဆောင်ရွက်၍ မရနိုင်ပါ။
+The selected page does not exist,The selected page does not exist
+The selected page is not enabled for entity view,The selected page is not enabled for entity view
 The source of this template is a sync.,ဤပုံစံ၏ မူလအရင်းအမြစ်မှာ စင်ခ်တစ်ခုဖြစ်သည်။
+"The Template with Id ""{templateId}"" was not found.","The Template with Id ""{templateId}"" was not found."
+"The Thesaurus with Id ""{thesaurusId}"" was not found","The Thesaurus with Id ""{thesaurusId}"" was not found"
 The token does not validate against the secret key,Token သည် လျှို့ဝှက်သော့ဖြင့် မအတည်ပြုနိုင်ပါ။
 The token does not validate against the secret key!,Token သည် လျှို့ဝှက်သော့ဖြင့် မအတည်ပြုနိုင်ပါ။
+The translation service is unavailable,The translation service is unavailable
+"The username ""{username}"" already exists","The username ""{username}"" already exists"
+"The value ""{value}"" does not exist in the referenced Thesaurus ""{thesaurusName}""","The value ""{value}"" does not exist in the referenced Thesaurus ""{thesaurusName}"""
 the words within 5 of each other,စကားလုံးများသည် တစ်ခုနှင့်တစ်ခု ၅ အတွင်းရှိသည်။
 Theme and branding,အသွင်အပြင်နှင့် အမှတ်တံဆိပ် ဖန်တီးမှု
 Theme colors,အသွင်အပြင် အရောင်များ
@@ -1550,6 +1711,7 @@ This import is waiting in queue.,ဤတင်သွင်းမှုသည် �
 This label already exists in this template,ဤပုံစံတွင် ဤအမှတ်တံဆိပ်သည် ရှိပြီးသားဖြစ်သည်။
 This link no longer works,ဤလင့်ခ် အလုပ်မလုပ်တော့ပါ
 This page does not need Markdown,ဤစာမျက်နှာတွင် Markdown မလိုအပ်ပါ။
+This page is in use by the following templates: {templateNames}. Remove the page from the templates before trying again.,This page is in use by the following templates: {templateNames}. Remove the page from the templates before trying again.
 "This page uses HTML only (Markdown is not processed). You can embed maps, charts, entity
           lists, and other components.",ဤစာမျက်နှာတွင် HTML ကိုသာ အသုံးပြုထားသည် (Markdown ကို မပြောင်းလဲဆောင်ရွက်ပါ)။ သင်သည် မြေပုံများ၊ ဂရပ်ဇယားများ၊ အဖွဲ့အစည်းစာရင်းများနှင့် အခြားအစိတ်အပိုင်းများကို ထည့်သွင်းနိုင်ပါသည်။
 This property can not be deleted,ဤပိုင်ဆိုင်မှုကို ဖျက်၍ မရပါ။
@@ -1603,14 +1765,22 @@ Training sample,လေ့ကျင့်မှုနမူနာ
 Translate,ဘာသာပြန်ရန်
 Translating,Translating
 Translation,ဘာသာပြန်ဆိုခြင်း
+"Translation ""{language}"" is missing the translatable property ""{property}"".","Translation ""{language}"" is missing the translatable property ""{property}""."
+Translation for language '{language}' does not exist. {availableLanguages},Translation for language '{language}' does not exist. {availableLanguages}
+"Translation language ""{language}"" is not installed.","Translation language ""{language}"" is not installed."
+Translation service did not return translated_text,Translation service did not return translated_text
 Translation service is unavailable,Translation service is unavailable
+Translation service request failed,Translation service request failed
 Translations,ဘာသာပြန်ဆိုချက်များ
+"Translations are missing the installed language ""{language}"".","Translations are missing the installed language ""{language}""."
 Translations are still pending,ဘာသာပြန်များ မပြီးသေးပါ
+"Translations cannot include ""{language}"": it is the target language of the request.","Translations cannot include ""{language}"": it is the target language of the request."
 Translations imported.,ဘာသာပြန်ချက်များ တင်သွင်းပြီးပါပြီ။
 Translations reset successfully,ဘာသာပြန်ချက်များကို အောင်မြင်စွာ ပြန်လည်သတ်မှတ်ပြီးပါပြီ။
 Translations saved,ဘာသာပြန်ဆိုချက်များ သိမ်းပြီး
 Tree,သစ်ပင်ပုံ
 Try a different search or clear filters.,ရှာဖွေမှုကို အခြားတစ်ခုဖြင့် ကြိုးစားပါ သို့မဟုတ် စစ်ထုတ်ကိရိယာများကို ဖျက်ပါ။
+Trying to compare different properties.,Trying to compare different properties.
 Turn off inline translation,အတွင်းတန်းဘာသာပြန်ဆိုမှုကို ပိတ်ပါ။
 Turn off live translate,တိုက်ရိုက်ဘာသာပြန်ကို ပိတ်ပါ
 "Two categorical dimensions enable stacked bar charts (e.g. country with sex
@@ -1618,6 +1788,7 @@ Turn off live translate,တိုက်ရိုက်ဘာသာပြန်�
 Two-Factor Authentication,နှစ်ဆအတည်ပြုခြင်း
 Two-factor authentication enabled,နှစ်ဆအတည်ပြုခြင်း ဖွင့်ထားသည်
 Two-factor authentication failed.,နှစ်ဆအတည်ပြုခြင်း မအောင်မြင်ပါ။
+Two-factor authentication is already enabled,Two-factor authentication is already enabled
 Two-factor authentication secret,နှစ်ဆအတည်ပြုခြင်း လျှို့ဝှက်ချက်
 Two-factor verification failed,နှစ်ဆင့်ခံ မှန်ကန်ကြောင်းစစ်ဆေးမှု မအောင်မြင်ပါ
 Two-factor verification failed. Check the code and try again.,အဆင့်နှစ်ဆင့် စိစစ်ခြင်း မအောင်မြင်ပါ။ ကုဒ်ကို စစ်ဆေးပြီး ထပ်စမ်းပါ။
@@ -1628,11 +1799,14 @@ Type to filter…,စစ်ထုတ်ရန် ရိုက်ပါ…
 U,ယူ
 "Unable to save, failed response",သိမ်းဆည်း၍ မရ၊ တုံ့ပြန်မှု မအောင်မြင်
 Unauthorized,ခွင့်ပြုချက် မရှိပါ
+Unauthorized _id property,Unauthorized _id property
+Unauthorized public template,Unauthorized public template
 Unexpected error,မမျှော်လင့်ထားသော အမှား
 Uninstall,ဖျက်ပစ်
 Uninstall language,ဘာသာစကား ဖျက်ခြင်း
 Uninstalling language,ဘာသာစကား ဖျက်ခြင်း
 Unknown entity,မသိသော အဖွဲ့အစည်း
+Unknown language keys: {keys},Unknown language keys: {keys}
 Unknown template,မသိသော ပုံစံ
 Unlink,ချိတ်ဆက်မှု ဖျက်ရန်
 Unlock account,အကောင့်ဖွင့်ရန်
@@ -1681,9 +1855,12 @@ Used in {n} refs — cannot delete,{n} ကိုးကားချက်မျ�
 Used in templates — cannot delete,ပုံစံများတွင် အသုံးပြုထားသည် — ဖျက်၍ မရနိုင်ပါ။
 Used in templates and {n} refs — cannot delete,ပုံစံများနှင့် {n} ကိုးကားချက်များတွင် အသုံးပြုသည် — ဖျက်၍ မရနိုင်ပါ။
 User,အသုံးပြုသူ
+User {id} not found,User {id} not found
 User Action,အသုံးပြုသူ လုပ်ဆောင်ချက်
+"User group ""{id}"" not found","User group ""{id}"" not found"
 User Role,အသုံးပြုသူ အခန်းကဏ္ဍ
 User updated,အသုံးပြုသူ ပြင်ဆင်ထားသည်
+User username not found,User username not found
 Username,အသုံးပြုသူ အမည်
 Username is required,အသုံးပြုသူ အမည် လိုအပ်သည်
 Username is too long,အသုံးပြုသူအမည် ရှည်လွန်းသည်
@@ -1692,6 +1869,7 @@ Username is too short,အသုံးပြုသူအမည် တိုလွ
 Usernames cannot have spaces,အသုံးပြုသူအမည်များတွင် အကွာအဝေးများ မထည့်နိုင်ပါ။
 Users,အသုံးပြုသူများ
 Users & Groups,အသုံးပြုသူများနှင့်အုပ်စုများ
+Users cannot delete themselves,Users cannot delete themselves
 Using Authenticator,Authenticator ကို အသုံးပြုခြင်း
 Using URLs,URL များကို အသုံးပြုခြင်း
 Uwazi,Uwazi
@@ -1746,6 +1924,8 @@ With great power comes great responsibility!,လုပ်ပိုင်ခွ�
 With your Uwazi username.,Uwazi အသုံးပြုသူ အမည်ဖြင့်။
 "words that end with these letters, such as England and Finland",လန် ဖြင့် ဆုံးသော စကားလုံးများ၊ အင်္ဂလန် နှင့် ဖင်လန် ကဲ့သို့
 words that start with these letters,ဤအက္ခရာများဖြင့် စသော စကားလုံးများ
+"words that start with these letters, such as jurisdiction and jurists",ဤအက္ခရာများဖြင့် စသော စကားလုံးများ၊ ဥပဒေ နှင့် ဥပဒေရေးရာ ကဲ့သို့
+"words together and in that order, unlike without quotes",စကားလုံးများ အစဉ်အတိုင်း အတူတကွ၊ ကိုးကားပုဒ်မပါလျှင် မတူ
 x,အက်စ်
 x less,x လျော့
 x more,x ပို
@@ -1757,6 +1937,7 @@ You can create metadata templates in,သင်သည် ဤနေရာတွင
 "You can delete at most 10,000 entities at once.","တစ်ကြိမ်တွင် ဖြည့်သွင်းချက် အများဆုံး 10,000 ခုသာ ဖျက်နိုင်ပါသည်။"
 "You can embed advanced components like maps, charts and entity lists in your page.",သင်သည် သင့်စာမျက်နှာတွင် မြေပုံများ၊ ဂရပ်ဇယားများနှင့် အဖွဲ့အစည်းစာရင်းများကဲ့သို့ တိုးတက်မြင့်မားသော အစိတ်အပိုင်းများကို ထည့်သွင်းနိုင်သည်။
 You do not have write permission on all entities,သင်တွင် အဖွဲ့အစည်းအားလုံးတွင် ရေးခွင့် မရှိပါ။
+You have tried to create a CommonProperty with wrong properties. isCommonProperty = false,You have tried to create a CommonProperty with wrong properties. isCommonProperty = false
 You have unsaved changes. Discard them? This action cannot be undone.,သင်တွင် သိမ်းဆည်းမထားသေးသော ပြင်ဆင်ချက်များ ရှိသည်။ ဖျက်ပစ်မလား။ ဤ လုပ်ဆောင်ချက်ကို ပြန်မလုပ်နိုင်ပါ။
 You have unsaved changes. Do you want to continue?,သင်တွင် သိမ်းဆည်းမထားသေးသော ပြောင်းလဲမှုများ ရှိနေပါသည်။ ဆက်လက်လိုပါသလား။
 You should activate this feature for enhanced account security,အကောင့် လုံခြုံရေး ပိုမိုကောင်းမွန်စေရန် ဤအပြင်အဆင်ကို သင် သက်ဝင်လုပ်ဆောင်သင့်သည်
@@ -1772,8 +1953,3 @@ Zoom in,ချုံ့သည်
 Zoom in library view,စာကြည့်တိုက် မြင်ကွင်းကို ချုံ့သည်
 Zoom out,ချဲ့သည်
 Zoom out library view,စာကြည့်တိုက် မြင်ကွင်းကို ချဲ့သည်
-Always,အမြဲ
-Anyone can view a published entity,ထုတ်ဝေထားသော မှတ်တမ်းကို မည်သူမဆို ကြည့်နိုင်သည်
-"On document text, * matches the stem and leaves out common words without quotes. A quoted word still matches variants.",စာရွက်စာတမ်းစာသားတွင် * ကို ဝေါဟာရမြစ်နှင့် နှိုင်းပြီး ကိုးကားပုဒ်မပါသော သာမန်စကားလုံးများကို ချန်သည်။ ကိုးကားထားသော စကားလုံးသည် ဆင်တူပုံစံများကို ဆက်တွေ့သည်။
-"words that start with these letters, such as jurisdiction and jurists",ဤအက္ခရာများဖြင့် စသော စကားလုံးများ၊ ဥပဒေ နှင့် ဥပဒေရေးရာ ကဲ့သို့
-"words together and in that order, unlike without quotes",စကားလုံးများ အစဉ်အတိုင်း အတူတကွ၊ ကိုးကားပုဒ်မပါလျှင် မတူ

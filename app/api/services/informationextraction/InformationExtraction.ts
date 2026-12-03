@@ -16,7 +16,9 @@ import { FilesDAOFactory } from '#api/core/infrastructure/factories/FilesDAOFact
 import { EntityDBO } from '#api/core/infrastructure/mongodb/entity/EntityDBO.js';
 import entities from '#api/entities/entities.js';
 import { SettingsDataSourceFactory } from '#api/core/infrastructure/factories/SettingsDataSourceFactory.js';
+import { ExternalCall, ExternalServiceError } from '#errors';
 import request from '#shared/JSONRequest.js';
+import { IX_SERVICE } from './serviceName.js';
 import { EntitySchema } from '#shared/types/entityType.js';
 import {
   PropertySelectionSchema,
@@ -237,16 +239,20 @@ class InformationExtraction {
     extractorId: ObjectIdSchema,
     type: string
   ) =>
-    retryWithBackoff(async () => {
-      try {
-        const fileContent = await storage.fileContents(xmlName, 'segmentation');
-        const endpoint = type === 'labeled_data' ? 'xml_to_train' : 'xml_to_predict';
-        const url = urljoin(serviceUrl, endpoint, tenants.current().name, extractorId.toString());
-        return await request.uploadFile(url, xmlName, fileContent);
-      } catch (error) {
-        throw descriptiveError(error);
-      }
-    });
+    // Outside the retries, which decide on the status and code of the original error.
+    ExternalCall.to(IX_SERVICE, async () =>
+      retryWithBackoff(async () => {
+        try {
+          const fileContent = await storage.fileContents(xmlName, 'segmentation');
+          const endpoint = type === 'labeled_data' ? 'xml_to_train' : 'xml_to_predict';
+          const url = urljoin(serviceUrl, endpoint, tenants.current().name, extractorId.toString());
+          return await request.uploadFile(url, xmlName, fileContent);
+        } catch (error) {
+          if (error instanceof ExternalServiceError) throw error;
+          throw descriptiveError(error);
+        }
+      })
+    );
 
   // eslint-disable-next-line max-params
   extendMaterialsWithLabeledData = (
@@ -336,7 +342,9 @@ class InformationExtraction {
           );
         }
 
-        await request.post(urljoin(serviceUrl, type), data);
+        await ExternalCall.to(IX_SERVICE, async () =>
+          request.post(urljoin(serviceUrl, type), data)
+        );
       })
     );
 
@@ -423,7 +431,7 @@ class InformationExtraction {
         }
       }
 
-      await request.post(urljoin(serviceUrl, type), data);
+      await ExternalCall.to(IX_SERVICE, async () => request.post(urljoin(serviceUrl, type), data));
     });
 
     if (type === 'prediction_data') {

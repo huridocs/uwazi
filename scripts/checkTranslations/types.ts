@@ -1,6 +1,7 @@
 export type UsageKind =
   | 't-call'
   | 'translate-jsx'
+  | 'error-template'
   | 'jsx-text'
   | 'attribute'
   | 'component-prop'

@@ -1,13 +1,12 @@
-import { DomainError } from '#api/core/domain/error/DomainError.js';
+import { ApplicationError } from '#errors';
 
-class OcrLanguageNotSupported extends DomainError {
-  static readonly category = 'validation';
-
+class OcrLanguageNotSupported extends ApplicationError<{ language: string }> {
   constructor(language: string | undefined) {
-    super(
-      `The OCR service does not support the language "${language ?? 'none'}"`,
-      'ocr.language_not_supported'
-    );
+    super({
+      code: 'ocr.language_not_supported',
+      template: 'The OCR service does not support the language "{language}"',
+      params: { language: language ?? 'none' },
+    });
   }
 }
 

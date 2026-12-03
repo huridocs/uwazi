@@ -184,7 +184,13 @@ describe('ocr routes', () => {
       await setUp();
       fetchMock.mock('http://ocr/info', 503, { overwriteRoutes: true });
 
-      await request(app).post('/api/files/scan.pdf/ocr').expect(503);
+      const { body } = await request(app).post('/api/files/scan.pdf/ocr').expect(503);
+      expect(body).toMatchObject({
+        type: 'service_unavailable',
+        error: 'The OCR service is unavailable',
+        template: 'The OCR service is unavailable',
+        retryable: true,
+      });
     });
   });
 });

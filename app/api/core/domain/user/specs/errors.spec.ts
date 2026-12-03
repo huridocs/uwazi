@@ -1,3 +1,4 @@
+import { ApplicationError } from '#errors';
 import {
   InvalidCredentials,
   AccountLocked,
@@ -9,13 +10,12 @@ import {
   IsDeleteOfLastUser,
   UpdateUserError,
 } from '../errors.js';
-import { DomainError } from '../../error/DomainError.js';
 
 describe('user errors', () => {
   it('should create InvalidCredentials', () => {
     const error = new InvalidCredentials();
 
-    expect(error).toBeInstanceOf(DomainError);
+    expect(error).toBeInstanceOf(ApplicationError);
     expect(error).toBeInstanceOf(InvalidCredentials);
     expect(error.message).toBe('Invalid username or password');
     expect(error.code).toBe('user.invalid_credentials');
@@ -24,22 +24,63 @@ describe('user errors', () => {
   it('should create AccountLocked', () => {
     const error = new AccountLocked();
 
-    expect(error).toBeInstanceOf(DomainError);
+    expect(error).toBeInstanceOf(ApplicationError);
     expect(error).toBeInstanceOf(AccountLocked);
     expect(error.message).toBe('Invalid username or password');
-    expect(error.code).toBe('user.account_locked');
+    expect(error.code).toBe('user.invalid_credentials');
   });
 
   it.each([
-    [new UsernameExists('bob'), 'conflict'],
-    [new EmailInUse('bob@test.com'), 'conflict'],
-    [new UserNotFound('an-id'), 'not_found'],
-    [new IsDeleteOfPublicUser(), 'rule_violation'],
-    [new IsDeletingSelf(), 'rule_violation'],
-    [new IsDeleteOfLastUser(), 'rule_violation'],
-    [new UpdateUserError('reason'), 'rule_violation'],
-  ])('should categorise %s', (error, category) => {
-    expect(error).toBeInstanceOf(DomainError);
-    expect(error.category).toBe(category);
+    {
+      error: new UsernameExists('bob'),
+      code: 'user.duplicated_user',
+      message: 'The username "bob" already exists',
+      params: { username: 'bob' },
+    },
+    {
+      error: new EmailInUse('bob@test.com'),
+      code: 'user.duplicated_email',
+      message: 'The email "bob@test.com" already exists',
+      params: { email: 'bob@test.com' },
+    },
+    {
+      error: new UserNotFound('an-id'),
+      code: 'user.not_found',
+      message: 'User an-id not found',
+      params: { id: 'an-id' },
+    },
+    {
+      error: new IsDeleteOfPublicUser(),
+      code: 'user.delete_system_user',
+      message: 'Cannot delete system users',
+      params: {},
+    },
+    {
+      error: new IsDeletingSelf(),
+      code: 'user.delete_self',
+      message: 'Users cannot delete themselves',
+      params: {},
+    },
+    {
+      error: new IsDeleteOfLastUser(),
+      code: 'user.last_user',
+      message: 'Cannot delete last remaining user',
+      params: {},
+    },
+    {
+      error: UpdateUserError.ofSystemUser(),
+      code: 'user.update',
+      message: 'Cannot modify system user',
+      params: {},
+    },
+    {
+      error: UpdateUserError.ofOwnRole(),
+      code: 'user.update',
+      message: 'Cannot change own role',
+      params: {},
+    },
+  ])('should describe $error.name ($message)', ({ error, code, message, params }) => {
+    expect(error).toBeInstanceOf(ApplicationError);
+    expect(error).toMatchObject({ code, message, params });
   });
 });

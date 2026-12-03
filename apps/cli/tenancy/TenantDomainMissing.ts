@@ -1,8 +1,12 @@
-import { DomainError } from '#api/core/domain/error/DomainError.js';
+import { ApplicationError } from '#errors';
 
-class TenantDomainMissing extends DomainError {
+class TenantDomainMissing extends ApplicationError<{ tenant: string }> {
   constructor(tenant: string) {
-    super(`Tenant "${tenant}" has no domain configured`, 'tenant.domain_missing');
+    super({
+      code: 'tenant.domain_missing',
+      template: 'Tenant "{tenant}" has no domain configured',
+      params: { tenant },
+    });
   }
 }
 

@@ -6,6 +6,7 @@ import {
 import { ExecutionContext } from '#api/core/libs/ExecutionContext.js';
 import { AIAssistantFactory } from '../AIAssistantFactory.js';
 import { buildUwaziCredentials } from './buildUwaziCredentials.js';
+import { SessionNotFound, UsernameNotFound } from './errors.js';
 
 type Dependencies = AbstractControllerDependencies<SendMessageRequestBody>;
 
@@ -39,14 +40,12 @@ class SendAIAssistantMessageController extends AbstractController<SendMessageReq
     this.ensureUser();
 
     if (!ExecutionContext.sessionId) {
-      this.clientError('Session not found');
-      return;
+      throw new SessionNotFound();
     }
 
     const credentials = buildUwaziCredentials(this.request, dto.password);
     if (!credentials) {
-      this.clientError('User username not found');
-      return;
+      throw new UsernameNotFound();
     }
 
     const useCase = AIAssistantFactory.createSendMessage();

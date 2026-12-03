@@ -5,11 +5,11 @@ const root = path.resolve(__dirname, '../../..');
 
 /**
  * `#templates` ships in the browser bundle. Everything its entry loads at runtime must be safe
- * there: the package itself, the template domain, shared code, and the npm packages below.
+ * there: the package itself, the error classes, the template domain, shared code, and the npm packages below.
  * Type-only imports are erased and do not count.
  */
 const allowed = {
-  directories: ['packages/templates/', 'app/api/core/domain/', 'app/shared/'],
+  directories: ['packages/templates/', 'packages/errors/', 'app/api/core/domain/', 'app/shared/'],
   files: ['app/api/common.v2/utils/Array.ts'],
   packages: ['zod'],
 };

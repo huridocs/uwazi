@@ -17,6 +17,10 @@ class RecoverPasswordRoute implements Route<RecoverPasswordCliInput, RecoveryReq
 
   readonly fieldMap = {};
 
+  readonly errors = new LazyModule(
+    async () => (await import('../UserErrors.js')).UserErrors.categories
+  );
+
   private readonly controller = new LazyModule(
     async () => import('../controllers/RecoverPasswordController.js')
   );

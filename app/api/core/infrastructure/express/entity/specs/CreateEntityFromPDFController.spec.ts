@@ -104,7 +104,7 @@ describe('CreateEntityFromPDFController', () => {
   });
 
   describe.each([
-    ['no file is provided', undefined],
+    ['no file is provided', undefined, 'File is required'],
     [
       'a non-PDF file is provided',
       new InputFile({
@@ -117,6 +117,7 @@ describe('CreateEntityFromPDFController', () => {
         path: '/tmp/document.txt',
         size: 512,
       }),
+      'Invalid file type. Only PDF files are allowed.',
     ],
     [
       'an image file is provided',
@@ -130,12 +131,15 @@ describe('CreateEntityFromPDFController', () => {
         path: '/tmp/photo.png',
         size: 2048,
       }),
+      'Invalid file type. Only PDF files are allowed.',
     ],
-  ])('when %s', (_description, file) => {
-    it('should throw a validation error matching snapshot', async () => {
+  ])('when %s', (_description, file, message) => {
+    it('should throw a validation error about the file', async () => {
       const { sut } = createSut({ body: { file: file as any } });
 
-      await expect(sut.handleAsync()).rejects.toMatchSnapshot();
+      await expect(sut.handleAsync()).rejects.toMatchObject({
+        errors: [{ pointer: '/file', message }],
+      });
     });
   });
 });

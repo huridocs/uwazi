@@ -1,10 +1,9 @@
-import { ValidationError as AJVValidationError } from 'ajv';
 import { ZodError } from 'zod';
 import type { Request, Response } from 'express';
 
 import { LanguageISO6391 } from '#shared/types/commonTypes.js';
 import { tenants } from '#api/tenants/index.js';
-import { ValidationError } from '#api/core/domain/error/ValidationError.js';
+import { ZodValidationError } from '#api/core/infrastructure/express/errors/ZodValidationError.js';
 import { User } from '#api/users.v2/model/User.js';
 
 export type Dependencies<RequestBody = any> = {
@@ -21,23 +20,7 @@ export abstract class AbstractController<RequestBody = any> {
     try {
       await this.handle();
     } catch (e) {
-      if (e instanceof ZodError) {
-        const error = new AJVValidationError(
-          e.errors.map(issue => ({
-            instancePath: issue.path.join('.'),
-            message: issue.message,
-          }))
-        );
-
-        error.message = e.message;
-
-        throw error;
-      }
-
-      if (e instanceof ValidationError) {
-        throw new AJVValidationError([e.asAJV()]);
-      }
-
+      if (e instanceof ZodError) throw ZodValidationError.from(e);
       throw e;
     }
   }
@@ -81,16 +64,6 @@ export abstract class AbstractController<RequestBody = any> {
     if (this.user.isAnonymous()) {
       throw new Error('User not found');
     }
-  }
-
-  protected serverError(error: Error) {
-    this.response.status(500).json({
-      message: error.message,
-    });
-  }
-
-  protected clientError(message: string) {
-    this.response.status(400).json({ message });
   }
 
   protected jsonResponse(body: any) {

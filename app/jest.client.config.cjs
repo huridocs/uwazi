@@ -15,6 +15,7 @@ module.exports = {
   },
   moduleNameMapper: {
     '\\.(css|scss)$': 'identity-obj-proxy',
+    '^#errors$': '<rootDir>/../packages/errors/index',
     '^#templates$': '<rootDir>/../packages/templates/index',
     '^#api-client$': '<rootDir>/../packages/api-client/index',
     '^#api-client/server$': '<rootDir>/../packages/api-client/server.browser',

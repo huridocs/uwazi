@@ -1,10 +1,8 @@
-import { DomainError } from '#api/core/domain/error/DomainError.js';
+import { ApplicationError } from '#errors';
 
-class OcrNotEnabled extends DomainError {
-  static readonly category = 'not_found';
-
+class OcrNotEnabled extends ApplicationError {
   constructor() {
-    super('OCR is not enabled', 'ocr.not_enabled');
+    super({ code: 'ocr.not_enabled', template: 'OCR is not enabled' });
   }
 }
 

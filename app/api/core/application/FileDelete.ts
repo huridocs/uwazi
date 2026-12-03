@@ -1,8 +1,8 @@
 import { z } from 'zod';
 import { FileDTO } from '#api/core/domain/files/domainTypes.js';
 import { EntitiesDataSource } from '#api/core/application/contracts/EntitiesDataSource.js';
-import { createError } from '#api/utils/index.js';
 import { EntityPermissionChecker } from '../domain/entityAccessPolicy/EntityPermissionChecker.js';
+import { FileNotFound } from '../domain/files/errors.js';
 import { PDFDocument } from '../domain/files/PDFDocument.js';
 import { AbstractUseCase } from '../libs/UseCase.js';
 import { FilesDataSource } from './contracts/FilesDataSource.js';
@@ -34,7 +34,7 @@ class FileDelete extends AbstractUseCase<Input, Output, Deps> {
     const file = (await this.deps.filesDS.getById(fileId)).getDataOrThrow();
 
     if (!(await this.deps.entityPermissions.checkWritePermission(file, this.getActor()))) {
-      throw createError('file not found', 404);
+      throw FileNotFound.undisclosed();
     }
 
     await this.transactionManager.run(async () => {

@@ -3,6 +3,7 @@ import { getFixturesFactory } from '#api/utils/fixturesFactory.js';
 import { testingEnvironment } from '#api/utils/testingEnvironment.js';
 
 import { ParityHarness, callers } from './ParityHarness.js';
+import { ValidationError } from '#errors';
 
 const translation = getFixturesFactory().v2.database.translationDBO;
 const harness = new ParityHarness(translationsRoutes);
@@ -65,7 +66,7 @@ describe('translations client', () => {
       .client(async c => c.translations.getLegacy({ locale: 'xx' }));
 
     expect(http.status).toBe(400);
-    await expect(failure).rejects.toMatchObject({ code: 400 });
+    await expect(failure).rejects.toBeInstanceOf(ValidationError);
   });
 
   it('getEntries should match GET /api/v2/translations', async () => {

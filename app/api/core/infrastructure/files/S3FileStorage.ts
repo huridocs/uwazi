@@ -16,7 +16,8 @@ import {
   FileLocation,
 } from '../../application/contracts/FileStorage.js';
 import { FileContentsIO } from '#api/core/infrastructure/files/FileContentIO.js';
-import { S3Error } from '#api/files/S3Storage.js';
+import { S3Call } from '#api/files/S3Call.js';
+import { S3Error } from '#api/files/S3Error.js';
 import { Tenant } from '#api/tenants/tenantContext.js';
 import path from 'path';
 import { Readable } from 'stream';
@@ -26,14 +27,6 @@ import { FileContents } from '../../domain/files/FileContents.js';
 import { StoredFile } from './StoredFile.js';
 import { URLAttachment } from '../../domain/files/URLAttachment.js';
 import { PathManager } from './PathManager.js';
-
-const catchS3Errors = async <T>(cb: () => Promise<T>): Promise<T> => {
-  try {
-    return await cb();
-  } catch (err) {
-    throw new S3Error(err);
-  }
-};
 
 export class S3FileStorage implements FileStorage {
   private bucket = config.s3.bucket;
@@ -54,7 +47,7 @@ export class S3FileStorage implements FileStorage {
   }
 
   async storeContent(content: FileContents, location: FileLocation): Promise<void> {
-    await catchS3Errors(async () =>
+    await S3Call.run(async () =>
       this.s3Client.send(
         new PutObjectCommand({
           Bucket: this.bucket,
@@ -66,7 +59,7 @@ export class S3FileStorage implements FileStorage {
   }
 
   async storeFile(file: FileWithContent) {
-    await catchS3Errors(async () =>
+    await S3Call.run(async () =>
       this.s3Client.send(
         new PutObjectCommand({
           Bucket: this.bucket,
@@ -78,7 +71,7 @@ export class S3FileStorage implements FileStorage {
   }
 
   async removeFile(file: FileWithContent) {
-    await catchS3Errors(async () =>
+    await S3Call.run(async () =>
       this.s3Client.send(
         new DeleteObjectCommand({
           Bucket: this.bucket,
@@ -89,7 +82,7 @@ export class S3FileStorage implements FileStorage {
   }
 
   async removeContent(filePath: string) {
-    await catchS3Errors(async () =>
+    await S3Call.run(async () =>
       this.s3Client.send(
         new DeleteObjectCommand({
           Bucket: this.bucket,
@@ -108,7 +101,7 @@ export class S3FileStorage implements FileStorage {
     const client = this.s3Client;
 
     const fileContents = new FileContents(async function* streamCallback() {
-      const stream = (await catchS3Errors(async () => client.send(command))).Body as Readable;
+      const stream = (await S3Call.run(async () => client.send(command))).Body as Readable;
 
       yield* stream;
     });
@@ -128,17 +121,19 @@ export class S3FileStorage implements FileStorage {
 
   private async keyExists(key: string) {
     try {
-      await this.s3Client.send(
-        new HeadObjectCommand({
-          Bucket: this.bucket,
-          Key: key,
-        })
+      await S3Call.run(async () =>
+        this.s3Client.send(
+          new HeadObjectCommand({
+            Bucket: this.bucket,
+            Key: key,
+          })
+        )
       );
     } catch (e) {
-      if (e instanceof NotFound) {
+      if (e instanceof S3Error && e.originalError instanceof NotFound) {
         return false;
       }
-      throw new S3Error(e);
+      throw e;
     }
     return true;
   }
@@ -159,7 +154,7 @@ export class S3FileStorage implements FileStorage {
   async list() {
     const objects: _Object[] = [];
     const requestNext = async (token?: string) => {
-      const response = await catchS3Errors(async () =>
+      const response = await S3Call.run(async () =>
         this.s3Client.send(
           new ListObjectsV2Command({
             Bucket: config.s3.bucket,

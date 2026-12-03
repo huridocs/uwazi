@@ -27,8 +27,6 @@ export async function validateManifest(
     );
   });
   if (malformed) {
-    throw new MalformedManifestError(
-      `Manifest columns for '${malformed.name}' do not match the schema.`
-    );
+    throw MalformedManifestError.withOtherColumns(malformed.name);
   }
 }

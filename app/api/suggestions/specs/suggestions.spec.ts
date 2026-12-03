@@ -303,12 +303,13 @@ describe('suggestions', () => {
 
         /**
          * `.toThrow(instance)` compares the message only and `.toThrow(Class)` only the type, so
-         * both are asserted: F18's fix is the class — it is what drives the 422 in `prettifyError`
+         * both are asserted: F18's fix is the class — it is what drives the 4xx in `handleError`
          * — and the message is what reaches the user over the websocket.
          */
         const expectAcceptanceError = async (promise: Promise<unknown>, message: string) => {
           await expect(promise).rejects.toThrow(SuggestionAcceptanceError);
           await expect(promise).rejects.toThrow(message);
+          await expect(promise).rejects.toMatchObject({ code: 'SUGGESTION_NOT_ACCEPTED' });
         };
 
         it('should require all suggestions to come from the same extractor', async () => {

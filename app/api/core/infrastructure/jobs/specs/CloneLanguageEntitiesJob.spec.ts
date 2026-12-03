@@ -1,4 +1,5 @@
 /* eslint-disable max-statements */
+import { EntityNotFoundError } from '#api/core/domain/entity/errors.js';
 import { ObjectId } from 'mongodb';
 import { getFixturesFactory } from '#api/utils/fixturesFactory.js';
 import { testingEnvironment } from '#api/utils/testingEnvironment.js';
@@ -300,6 +301,22 @@ describe('CloneLanguageEntitiesJob', () => {
           maxRetries: 3,
         })
       ).rejects.toThrow('index failed');
+
+      expect(settings.setLanguageInstalling).toHaveBeenCalledWith('ja', false);
+    });
+
+    it('should clear installing flag on the first attempt when the failure is permanent', async () => {
+      const { settings, ds } = createSettingsDSMock();
+      jest.spyOn(search, 'indexEntities').mockRejectedValue(new EntityNotFoundError('entity'));
+
+      const job = createSUT(mockWebSockets, new SyncDispatcherForTests({}), ds);
+      await expect(
+        job.handleDispatch(heartbeat, { pairs: [{ from: 'en', to: 'ja' }] } as any, {
+          namespace: tenants.current().name,
+          retryCount: 0,
+          maxRetries: 3,
+        })
+      ).rejects.toBeInstanceOf(EntityNotFoundError);
 
       expect(settings.setLanguageInstalling).toHaveBeenCalledWith('ja', false);
     });
