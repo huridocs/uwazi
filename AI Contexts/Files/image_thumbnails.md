@@ -147,7 +147,7 @@ Those files are decoded by system libvips. The runtime image installs it. A stan
 
 The renderer is chosen once per process. `vips --version` at 8.18.7 or newer selects `VipsImageThumbnailRenderer`. A missing binary, a version that cannot be read, or an older version selects `SharpImageThumbnailRenderer`.
 
-System vips thumbnails to a PNG inside 640 without enlarging, reads the band count, flattens 2-band and 4-band images onto white, and writes JPEG quality 60. A `vips` or `vipsheader` failure is `ImageThumbnailRejected`.
+System vips thumbnails to a PNG inside 640 without enlarging, reads the band count, flattens 2-band and 4-band images onto white, and writes JPEG quality 60. The source copy, the staged PNG, and the JPEG in the temp directory are deleted after that JPEG is stored. A failed render deletes whatever it created. A `vips` or `vipsheader` failure is `ImageThumbnailRejected`.
 
 sharp **0.35.5** is installed by `yarn install`. It decodes JPEG, PNG, WebP, GIF, AVIF, and TIFF. It rotates, flattens onto white, resizes inside 640 without enlarging, takes one page, and writes JPEG quality 60. A failed import is `ImageThumbnailUnavailable`. A decode failure is `ImageThumbnailRejected`.
 
