@@ -1,5 +1,5 @@
 /* eslint-disable max-lines */
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   useTable,
   ColumnDef,
@@ -32,6 +32,7 @@ import { NoDataRow } from './NoDataRow.js';
 import { DefaultNoDataMessage } from './DefaultNoDataMessage.js';
 import { Button } from '../Button.js';
 import { features, TableFeatures } from './tableFeatures.js';
+import { useTableInputState } from './useTableInputState.js';
 
 type TableRow<T> = {
   rowId: string;
@@ -85,26 +86,11 @@ const Table = <T extends TableRow<T>>({
   getRowClassName,
   selectAllCheckboxId = 'checkbox-header',
 }: TableProps<T>) => {
-  const [dataState, setDataState] = useState(data);
-  const externalSelectionKey = initialSelection
-    .map(item => item.rowId)
-    .sort()
-    .join(',');
-  const initialRowSelection = useMemo(
-    () => initialSelection.reduce((acc, item) => ({ ...acc, [item.rowId]: true }), {}),
-    [externalSelectionKey]
+  const { dataState, setDataState, rowSelection, setRowSelection } = useTableInputState(
+    data,
+    initialSelection
   );
-  const [rowSelection, setRowSelection] = useState<RowSelectionState>(initialRowSelection);
   const [sorting, setSorting] = useState<SortingState>(defaultSorting || []);
-
-  const selectionStateKey = useCallback(
-    (state: RowSelectionState) =>
-      Object.keys(state)
-        .filter(id => state[id])
-        .sort()
-        .join(','),
-    []
-  );
 
   const rowIds = useMemo(() => getRowIds(dataState), [dataState]);
   const { memoizedColumns, groupColumnIndex } = useMemo<{
@@ -161,16 +147,6 @@ const Table = <T extends TableRow<T>>({
     enableRowSelection: row => Boolean(enableSelections) && !row.original.disableRowSelection,
     onRowSelectionChange: setRowSelection,
   });
-
-  useEffect(() => {
-    setDataState(data);
-    setRowSelection(prev => {
-      if (selectionStateKey(prev) === selectionStateKey(initialRowSelection)) {
-        return prev;
-      }
-      return initialRowSelection;
-    });
-  }, [data, externalSelectionKey, initialRowSelection, selectionStateKey]);
 
   useEffect(() => {
     if (onSelect) {
