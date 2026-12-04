@@ -45,6 +45,20 @@ describe('libraryColumnWidthsAtom', () => {
     expect(readMountedWidths()).toEqual({ title: 320 });
   });
 
+  it('renders server defaults first and applies stored widths after hydration', async () => {
+    window.localStorage.setItem(LIBRARY_COLUMN_WIDTHS_STORAGE_KEY, JSON.stringify({ title: 320 }));
+    const renders: string[] = [];
+    await jest.isolateModulesAsync(async () => {
+      const { libraryColumnWidthsAtom: freshAtom } = await import('../libraryColumnWidthsAtom.js');
+      const RenderLog = () => {
+        renders.push(JSON.stringify(useAtomValue(freshAtom)));
+        return null;
+      };
+      render(createElement(Provider, { store: createStore() }, createElement(RenderLog)));
+    });
+    expect([renders[0], renders[renders.length - 1]]).toEqual(['{}', '{"title":320}']);
+  });
+
   it('starts empty when storage is invalid', () => {
     window.localStorage.setItem(LIBRARY_COLUMN_WIDTHS_STORAGE_KEY, '{not-json');
     expect(readMountedWidths()).toEqual({});

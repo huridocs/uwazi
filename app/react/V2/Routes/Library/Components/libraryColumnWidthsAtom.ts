@@ -23,8 +23,7 @@ const storage = createJSONStorage<LibraryColumnWidths>(() => {
 const libraryColumnWidthsAtom = atomWithStorage<LibraryColumnWidths>(
   LIBRARY_COLUMN_WIDTHS_STORAGE_KEY,
   {},
-  { ...storage, getItem: (key, initialValue) => parseWidths(storage.getItem(key, initialValue)) },
-  { getOnInit: true }
+  { ...storage, getItem: (key, initialValue) => parseWidths(storage.getItem(key, initialValue)) }
 );
 
 export { LIBRARY_COLUMN_WIDTHS_STORAGE_KEY, libraryColumnWidthsAtom };
