@@ -4,6 +4,7 @@
 import { mkdir, readFile, rm, writeFile } from 'fs/promises';
 import path from 'path';
 
+import { FileContents } from '#api/core/domain/files/FileContents.js';
 import { ExternalServiceError } from '#errors';
 import {
   ImageThumbnailRejected,
@@ -45,11 +46,19 @@ describe('CreateImageThumbnail', () => {
           originalname: 'other.png',
           mimetype: 'image/png',
         },
+        {
+          entity: 'entity',
+          type: 'attachment',
+          filename: 'cleanup.png',
+          originalname: 'cleanup.png',
+          mimetype: 'image/png',
+        },
       ],
     });
     await testingEnvironment.setupTenantTmpPaths([]);
     const uploads = tenants.current().uploadedDocuments;
     await writeFile(path.join(uploads, 'photo.png'), PNG);
+    await writeFile(path.join(uploads, 'cleanup.png'), PNG);
     await writeFile(path.join(uploads, 'broken.png'), Buffer.from('not an image'));
     await mkdir(path.join(uploads, 'thumbnails', '640'), { recursive: true });
   });
@@ -68,6 +77,28 @@ describe('CreateImageThumbnail', () => {
 
     const jpeg = await readFile(derivative('photo.png'));
     expect(jpeg.subarray(0, 2).toString('hex')).toBe('ffd8');
+  });
+
+  it('discards the renderer temp files after the thumbnail is saved', async () => {
+    let discardedAfterSave = false;
+    const useCase = testingEnvironment.runWithContext(() =>
+      CreateImageThumbnailFactory.default({
+        renderer: {
+          render: async () => ({
+            contents: new FileContents(async function* jpeg() {
+              yield Buffer.from([0xff, 0xd8]);
+            }),
+            discard: async () => {
+              discardedAfterSave = (await readFile(derivative('cleanup.png'))).byteLength > 0;
+            },
+          }),
+        },
+      })
+    );
+
+    await useCase.execute({ filename: 'cleanup.png' }, false);
+
+    expect(discardedAfterSave).toBe(true);
   });
 
   it('writes a skip marker when the file cannot be decoded', async () => {

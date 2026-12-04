@@ -8,7 +8,10 @@ const contents = () =>
 
 const renderer = (label: string) => ({
   label,
-  render: jest.fn(async () => contents()),
+  render: jest.fn(async () => ({
+    contents: contents(),
+    discard: async () => undefined,
+  })),
 });
 
 describe('PreferSystemVipsRenderer', () => {
