@@ -16,7 +16,11 @@ import { secondsToDate } from '#V2/shared/dateHelpers.js';
 import { normalizeTimestamp } from '#V2/Components/Metadata/display/formatMetadataTimestamp.js';
 import { TableViewer } from '../TableViewer.js';
 import { libraryColumnWidthsAtom } from '../../libraryColumnWidthsAtom.js';
-import { libraryTableColumns, type LibraryTableColumnDef } from '../../libraryTableColumns.js';
+import {
+  columnMatchKey,
+  libraryTableColumns,
+  type LibraryTableColumnDef,
+} from '../../libraryTableColumns.js';
 
 jest.mock('#UI/Icon/Icon.js', () => ({
   Icon: ({ icon }: { icon: string }) => <span data-testid="fa-icon">{icon}</span>,
@@ -278,5 +282,17 @@ describe('TableViewer column resize', () => {
     fireEvent.mouseUp(document, { clientX: 40 });
 
     expect(firstTrack()).toBe('340px');
+  });
+
+  it('keys property widths by template, not by property name alone', () => {
+    const typeKey = visibleColumns
+      .filter(column => column.id === 'type')
+      .map(columnMatchKey)
+      .join();
+    const headerTracks = (columnWidths: Record<string, number>) =>
+      renderTable({ columnWidths }).container.querySelector<HTMLElement>('.sticky')?.style
+        .gridTemplateColumns;
+    expect(headerTracks({ [`template1:${typeKey}`]: 321 })).toContain('321px');
+    expect(headerTracks({ [typeKey]: 321 })).not.toContain('321px');
   });
 });

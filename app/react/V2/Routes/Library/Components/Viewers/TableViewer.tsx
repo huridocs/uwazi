@@ -18,7 +18,7 @@ import { RestrictedMark } from '../RestrictedMark.js';
 import { LibraryTableCell } from '../LibraryTableCell.js';
 import { formatLibraryTableDate, libraryTableCellValue } from '../libraryTableCellValue.js';
 import { nextLibrarySort } from '../librarySort.js';
-import { columnMatchKey, type LibraryTableColumnDef } from '../libraryTableColumns.js';
+import { columnWidthKey, type LibraryTableColumnDef } from '../libraryTableColumns.js';
 import { libraryColumnWidthsAtom } from '../libraryColumnWidthsAtom.js';
 import type { LibraryViewerProps } from './types.js';
 
@@ -117,7 +117,7 @@ const TableViewer = ({
   const columns = useMemo<DataTableColumn<LibraryTableRow>[]>(
     () =>
       tableColumns.map(column => ({
-        id: columnMatchKey(column),
+        id: columnWidthKey(column),
         header: columnHeader(column),
         width: column.width,
         align: column.align,
