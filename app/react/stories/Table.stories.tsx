@@ -4,6 +4,7 @@ import preview from '#storybook/preview';
 import { storyExtend } from '#app/stories/storyExtend.js';
 import { action } from 'storybook/actions';
 import { Cell, createColumnHelper, SortingState } from '@tanstack/react-table';
+import type { TableFeatures } from '#V2/Components/UI/Table/tableFeatures.js';
 import { Button, Table } from '#V2/Components/UI/index.js';
 import { BasicData, DataWithGroups, basicData, dataWithGroups } from './table/fixtures.js';
 
@@ -18,13 +19,13 @@ type StoryProps = {
   focusedRowId?: string;
 };
 
-const CustomDateCell = ({ cell }: { cell: Cell<BasicData, number> }) => (
+const CustomDateCell = ({ cell }: { cell: Cell<TableFeatures, BasicData, number> }) => (
   <div className="text-white bg-alert-500">{cell.renderValue()}</div>
 );
 
 const ActionHeader = () => <span className="sr-only">Actions</span>;
 
-const ActionCell = ({ cell }: { cell: Cell<BasicData, any> }) => {
+const ActionCell = ({ cell }: { cell: Cell<TableFeatures, BasicData, any> }) => {
   const actionFn = cell.getContext().column.columnDef.meta?.action
     ? cell.getContext().column.columnDef.meta?.action!
     : () => {};
@@ -36,8 +37,8 @@ const ActionCell = ({ cell }: { cell: Cell<BasicData, any> }) => {
   );
 };
 
-const basicColumnHelper = createColumnHelper<BasicData>();
-const nestedColumnHelper = createColumnHelper<DataWithGroups>();
+const basicColumnHelper = createColumnHelper<TableFeatures, BasicData>();
+const nestedColumnHelper = createColumnHelper<TableFeatures, DataWithGroups>();
 
 const basicColumns = [
   basicColumnHelper.accessor('title', { header: 'Title' }),
@@ -59,7 +60,6 @@ const getCustomColums = (actionFn?: () => any) => [
   basicColumnHelper.accessor('description', {
     enableSorting: false,
     header: 'Description',
-    size: 200,
     meta: { headerClassName: 'bg-blue-700 text-white' },
   }),
   basicColumnHelper.accessor('created', { header: 'Date added', cell: CustomDateCell }),
@@ -67,8 +67,6 @@ const getCustomColums = (actionFn?: () => any) => [
     id: 'action',
     header: ActionHeader,
     cell: ActionCell,
-    minSize: 25,
-    size: 0,
     meta: { action: actionFn || action('accepted') },
   }),
 ];

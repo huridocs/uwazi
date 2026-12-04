@@ -2,6 +2,7 @@
 import React from 'react';
 import { Button } from '#V2/Components/UI/Button.js';
 import { ColumnDef, createColumnHelper, CellContext } from '@tanstack/react-table';
+import type { TableFeatures } from '#V2/Components/UI/Table/tableFeatures.js';
 import { PropertySchema } from '#shared/types/commonTypes.js';
 import { Translate } from '#app/I18N/Translate.js';
 import { propertyIcons } from '#V2/Components/UI/Icons.js';
@@ -17,11 +18,11 @@ type PropertyRow = PropertySchema & {
   disableRowSelection?: boolean;
 };
 
-const columnHelper = createColumnHelper<PropertyRow>();
+const columnHelper = createColumnHelper<TableFeatures, PropertyRow>();
 
 const LabelCell =
   (handleEditProperty: (property: PropertyRow) => void) =>
-  ({ cell }: CellContext<PropertyRow, string>) => {
+  ({ cell }: CellContext<TableFeatures, PropertyRow, string>) => {
     const property = cell.row.original;
     if (property.disableRowDnD) {
       return (
@@ -46,7 +47,7 @@ const LabelCell =
     );
   };
 
-const TypeCell = ({ cell }: CellContext<PropertyRow, string>) => (
+const TypeCell = ({ cell }: CellContext<TableFeatures, PropertyRow, PropertyRow['type']>) => (
   <div className="flex items-center gap-2">
     {propertyIcons[cell.getValue() as keyof typeof propertyIcons]}
     <Translate context="System" className="capitalize">
@@ -57,7 +58,7 @@ const TypeCell = ({ cell }: CellContext<PropertyRow, string>) => (
 
 const ActionsCell =
   (handleEditProperty: (property: PropertyRow) => void) =>
-  ({ cell }: CellContext<PropertyRow, any>) => (
+  ({ cell }: CellContext<TableFeatures, PropertyRow, any>) => (
     <Button size="small" variant="ghost" onClick={() => handleEditProperty(cell.row.original)}>
       <Translate>Edit</Translate>
     </Button>
@@ -69,7 +70,7 @@ const ActionsHeader = () => <Translate>Action</Translate>;
 const OptionsHeader = () => <Translate>Options</Translate>;
 
 // eslint-disable-next-line max-statements
-const OptionsCell = ({ row }: CellContext<PropertyRow, any>) => {
+const OptionsCell = ({ row }: CellContext<TableFeatures, PropertyRow, any>) => {
   const thesauri = useAtomValue(thesauriAtom);
   const templates = useAtomValue(templatesAtom);
   const relationTypes = useAtomValue(relationshipTypesAtom);
@@ -155,7 +156,7 @@ const OptionsCell = ({ row }: CellContext<PropertyRow, any>) => {
 
 const propertyColumns: (
   handleEditProperty: (property: PropertyRow) => void
-) => ColumnDef<PropertyRow, any>[] = handleEditProperty => [
+) => ColumnDef<TableFeatures, PropertyRow, any>[] = handleEditProperty => [
   columnHelper.accessor('label', {
     id: 'label',
     header: LabelHeader,

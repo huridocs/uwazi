@@ -1,14 +1,15 @@
 /* eslint-disable react/no-multi-comp */
 import React, { MouseEventHandler } from 'react';
 import { CellContext, createColumnHelper } from '@tanstack/react-table';
+import type { TableFeatures } from '#V2/Components/UI/Table/tableFeatures.js';
 import { LockClosedIcon } from '@heroicons/react/24/outline';
 import { Button, Pill } from '#app/V2/Components/UI/index.js';
 import { t, Translate } from '#app/I18N/index.js';
 import { Tooltip } from '#V2/Components/UI/Tooltip.js';
 import { User, Group } from '../types.js';
 
-const userColumns = createColumnHelper<User>();
-const groupColumns = createColumnHelper<Group>();
+const userColumns = createColumnHelper<TableFeatures, User>();
+const groupColumns = createColumnHelper<TableFeatures, Group>();
 
 const UsernameHeader = () => <Translate>Username</Translate>;
 const GroupNameHeader = () => <Translate>Name</Translate>;
@@ -18,7 +19,7 @@ const GroupsHeader = () => <Translate>Group</Translate>;
 const MembersHeader = () => <Translate>Members</Translate>;
 const ActionHeader = () => <Translate className="sr-only">Action</Translate>;
 
-const ProtectionPill = ({ cell }: CellContext<User, User['using2fa']>) => {
+const ProtectionPill = ({ cell }: CellContext<TableFeatures, User, User['using2fa']>) => {
   if (cell.getValue()) {
     return (
       <Pill color="green" className="whitespace-nowrap">
@@ -33,7 +34,7 @@ const ProtectionPill = ({ cell }: CellContext<User, User['using2fa']>) => {
   );
 };
 
-const RolePill = ({ cell }: CellContext<User, User['role']>) => {
+const RolePill = ({ cell }: CellContext<TableFeatures, User, User['role']>) => {
   const value = cell.getValue();
   return (
     <div className="whitespace-nowrap">
@@ -44,7 +45,7 @@ const RolePill = ({ cell }: CellContext<User, User['role']>) => {
   );
 };
 
-const MembersPill = ({ cell }: CellContext<Group, Group['members']>) => (
+const MembersPill = ({ cell }: CellContext<TableFeatures, Group, Group['members']>) => (
   <div className="flex flex-wrap gap-2">
     {cell.getValue().map(member => (
       <div key={member.username}>
@@ -54,7 +55,7 @@ const MembersPill = ({ cell }: CellContext<Group, Group['members']>) => (
   </div>
 );
 
-const GroupsPill = ({ cell }: CellContext<User, User['groups']>) => (
+const GroupsPill = ({ cell }: CellContext<TableFeatures, User, User['groups']>) => (
   <div className="flex flex-wrap gap-2">
     {cell.getValue()?.map(group => (
       <div key={cell.id + group._id}>
@@ -66,7 +67,7 @@ const GroupsPill = ({ cell }: CellContext<User, User['groups']>) => (
   </div>
 );
 
-const UsernameCell = ({ cell }: CellContext<User, User['username']>) => {
+const UsernameCell = ({ cell }: CellContext<TableFeatures, User, User['username']>) => {
   const userIsBlocked = cell.row.original.accountLocked;
   return (
     <div className="flex gap-1 items-start">
@@ -86,12 +87,12 @@ const EditButton = ({ onClick }: { onClick: MouseEventHandler }) => (
   </Button>
 );
 
-const EditUserButton = ({ cell }: CellContext<User, any>) => {
+const EditUserButton = ({ cell }: CellContext<TableFeatures, User, any>) => {
   const selectedUser = cell.row.original;
   return <EditButton onClick={() => cell.column.columnDef.meta?.action?.(selectedUser)} />;
 };
 
-const EditUserGroupButton = ({ cell }: CellContext<Group, any>) => {
+const EditUserGroupButton = ({ cell }: CellContext<TableFeatures, Group, any>) => {
   const selectedUserGroup = cell.row.original;
   return <EditButton onClick={() => cell.column.columnDef.meta?.action?.(selectedUserGroup)} />;
 };

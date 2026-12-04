@@ -1,5 +1,6 @@
 import { SetStateAction } from 'react';
 import { Row, RowSelectionState } from '@tanstack/react-table';
+import type { TableFeatures } from '#V2/Components/UI/Table/tableFeatures.js';
 import assign from 'lodash/assign.js';
 import isEqual from 'lodash/isEqual.js';
 import orderBy from 'lodash/orderBy.js';
@@ -75,7 +76,7 @@ const thesaurusAsRow = ({ values, ...item }: ClientThesaurusValue) =>
 
 interface ConfirmationCallback {
   callback: Function;
-  arg?: Row<ThesaurusRow>;
+  arg?: Row<TableFeatures, ThesaurusRow>;
 }
 
 const pushItemsIntoValues = (items: ThesaurusRow[], prev: ThesaurusRow[]) => {

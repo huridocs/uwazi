@@ -3,6 +3,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { IncomingHttpHeaders } from 'http';
 import { LoaderFunction, useLoaderData, useRevalidator, useBlocker } from 'react-router';
 import { Row, RowSelectionState } from '@tanstack/react-table';
+import type { TableFeatures } from '#V2/Components/UI/Table/tableFeatures.js';
 import cloneDeep from 'lodash/cloneDeep.js';
 import isEqual from 'lodash/isEqual.js';
 import { useSetAtom } from 'jotai';
@@ -56,7 +57,7 @@ const MenuConfig = () => {
 
   const blocker = useBlocker(!areEqual);
 
-  const edit = (row: Row<Link>) => {
+  const edit = (row: Row<TableFeatures, Link>) => {
     const parent = row.getParentRow();
     const link = row.original;
     setFormValues({ ...link, parentId: parent?.id });

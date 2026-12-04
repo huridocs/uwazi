@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import { useLoaderData, useRevalidator } from 'react-router';
 import { Row } from '@tanstack/react-table';
+import type { TableFeatures } from '#V2/Components/UI/Table/tableFeatures.js';
 import { useAtomValue, useSetAtom } from 'jotai';
 import { t, Translate } from '#app/I18N/index.js';
 import { Template } from '#app/apiResponseTypes.js';
@@ -69,7 +70,7 @@ const RelationshipTypes = () => {
     setRelationshipTypes(relationshipTypes);
   }, [relationshipTypes, setRelationshipTypes]);
 
-  const edit = (row: Row<Relationships>) => {
+  const edit = (row: Row<TableFeatures, Relationships>) => {
     setFormValues(row.original);
     setIsSidepanelOpen(true);
   };

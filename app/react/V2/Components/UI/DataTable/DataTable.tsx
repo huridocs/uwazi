@@ -3,10 +3,7 @@
 
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
-  useReactTable,
-  getCoreRowModel,
-  getSortedRowModel,
-  getExpandedRowModel,
+  useTable,
   flexRender,
   type CellContext,
   type ColumnDef,
@@ -43,6 +40,7 @@ import {
 import { Translate } from '#app/I18N/index.js';
 import { checkboxInputClassName } from '#V2/Components/Forms/Checkbox.js';
 import { RenderIfVisible } from '../RenderIfVisible.js';
+import { features, type TableFeatures } from '../Table/tableFeatures.js';
 import type {
   DataTableColumn,
   DataTableDensity,
@@ -158,7 +156,7 @@ const ExpandButton = ({ expanded, onToggle }: { expanded: boolean; onToggle: () 
 
 const DataTableSelectionHeader = <T extends { rowId: string }>({
   table,
-}: HeaderContext<T, unknown>) => (
+}: HeaderContext<TableFeatures, T, unknown>) => (
   <input
     type="checkbox"
     className={checkboxInputClassName}
@@ -171,7 +169,7 @@ const DataTableSelectionCell = <T extends { rowId: string }>({
   row,
   disableRow,
 }: {
-  row: Row<T>;
+  row: Row<TableFeatures, T>;
   disableRow?: (row: T) => boolean | string;
 }) => {
   const disabled = Boolean(disableRow?.(row.original));
@@ -188,13 +186,12 @@ const DataTableSelectionCell = <T extends { rowId: string }>({
 
 const createSelectionColumn = <T extends { rowId: string }>(
   disableRow?: (row: T) => boolean | string
-): ColumnDef<T> => ({
+): ColumnDef<TableFeatures, T> => ({
   id: '_select',
   header: DataTableSelectionHeader,
-  cell: (props: CellContext<T, unknown>) => (
+  cell: (props: CellContext<TableFeatures, T, unknown>) => (
     <DataTableSelectionCell row={props.row} disableRow={disableRow} />
   ),
-  size: 40,
   enableSorting: false,
 });
 
@@ -211,7 +208,7 @@ const SortableRow = <T extends { rowId: string }>({
   onRowClick,
   rowSelectId,
 }: {
-  row: import('@tanstack/react-table').Row<T>;
+  row: Row<TableFeatures, T>;
   gridTemplateColumns: string;
   columns: DataTableColumn<T>[];
   reorderEnabled: boolean;
@@ -298,7 +295,9 @@ const SortableRow = <T extends { rowId: string }>({
   );
 };
 
-const columnDef = <T extends { rowId: string }>(column: DataTableColumn<T>): ColumnDef<T> => ({
+const columnDef = <T extends { rowId: string }>(
+  column: DataTableColumn<T>
+): ColumnDef<TableFeatures, T> => ({
   id: column.id,
   accessorKey: column.sortKey ?? column.id,
   header: () => <>{column.header}</>,
@@ -399,7 +398,8 @@ const useDataTableView = <T extends { rowId: string }>(props: DataTableProps<T>)
     const defs = props.columns.map(column => columnDef(column));
     return selection ? [selectionColumn, ...defs] : defs;
   }, [props.columns, selection, selectionColumn]);
-  const table = useReactTable({
+  const table = useTable({
+    features,
     data: state.internalData,
     columns,
     state: {
@@ -410,13 +410,12 @@ const useDataTableView = <T extends { rowId: string }>(props: DataTableProps<T>)
     onSortingChange: state.setSorting,
     onRowSelectionChange: state.setRowSelection,
     onExpandedChange: state.setExpanded,
-    getCoreRowModel: getCoreRowModel(),
-    getSortedRowModel: getSortedRowModel(),
-    getExpandedRowModel: getExpandedRowModel(),
     getSubRows: tree ? row => tree.getSubRows(row) ?? undefined : undefined,
     getRowId: row => row.rowId,
     enableRowSelection: selection ? row => !selection.disableRow?.(row.original) : false,
     manualSorting: Boolean(onSort),
+    enableRowRangeSelection: false,
+    autoResetExpanded: false,
   });
   const drag = useRowDrag(props.reorder, state.setInternalData);
   return {

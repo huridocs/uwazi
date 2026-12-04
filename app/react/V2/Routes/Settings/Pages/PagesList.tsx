@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import { LoaderFunction, useLoaderData, useRevalidator } from 'react-router';
 import { createColumnHelper } from '@tanstack/react-table';
+import type { TableFeatures } from '#V2/Components/UI/Table/tableFeatures.js';
 import { IncomingHttpHeaders } from 'http';
 import { I18NLinkV2 as I18NLink, Translate, t } from '#app/I18N/index.js';
 import * as pagesAPI from '#V2/api/pages/index.js';
@@ -28,7 +29,7 @@ const pagesListLoader =
   async () =>
     (await pagesAPI.get(headers)).map(page => ({ ...page, rowId: page._id }));
 
-const columnHelper = createColumnHelper<TablePage>();
+const columnHelper = createColumnHelper<TableFeatures, TablePage>();
 
 const PagesList = () => {
   const [selectedPages, setSelectedPages] = useState<TablePage[]>([]);

@@ -1,6 +1,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router';
 import { Row } from '@tanstack/react-table';
+import type { TableFeatures } from '#V2/Components/UI/Table/tableFeatures.js';
 import { Translate } from '#app/I18N/index.js';
 import { Table } from '#V2/Components/UI/index.js';
 import { ClientThesaurus, Template } from '#app/apiResponseTypes.js';
@@ -19,7 +20,7 @@ interface ThesauriTableProps {
 
 const ThesauriTable = ({ currentThesauri, setSelectedThesauri }: ThesauriTableProps) => {
   const navigate = useNavigate();
-  const navigateToEditThesaurus = async (thesaurus: Row<ThesauriRow>) => {
+  const navigateToEditThesaurus = async (thesaurus: Row<TableFeatures, ThesauriRow>) => {
     await navigate(`./edit/${thesaurus.original._id}`);
   };
 
