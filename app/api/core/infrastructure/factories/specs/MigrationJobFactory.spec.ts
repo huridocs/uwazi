@@ -82,6 +82,7 @@ describe('MigrationJobFactory', () => {
       logger: createMockLogger(),
       dispatcher: fakeDispatcher,
       tenantsManager: tenantsManager as any,
+      syncSystemUITranslationsTenant: jest.fn(),
     });
 
     await job.handleDispatch(

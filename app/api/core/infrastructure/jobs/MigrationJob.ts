@@ -38,6 +38,7 @@ type MigrationJobDeps = {
   dispatcher: JobsDispatcher;
   reindexTenant: () => Promise<void>;
   tenantsManager: Tenants;
+  syncSystemUITranslationsTenant: (tenantName: string) => Promise<void>;
 };
 
 @QueueOptions({ lockWindow: 1000 * 60 * 60, maxRetries: 3, retryDelay: 1000 * 60 * 5 })
@@ -326,7 +327,28 @@ class MigrationJob implements Dispatchable {
 
     if (await this.dispatchIfNewWorkAppeared(jobParams, schemaVersion)) return;
 
+    await this.completeMigrationRun(jobParams, heartbeat);
+  }
+
+  private async completeMigrationRun(
+    jobParams: NormalizedParams,
+    heartbeat: HeartbeatCallback
+  ): Promise<void> {
+    await this.syncSystemUITranslations(heartbeat);
     this.logMigrationSummary(jobParams);
+  }
+
+  private async syncSystemUITranslations(heartbeat: HeartbeatCallback): Promise<void> {
+    const tenantNames = Object.keys(this.deps.tenantsManager.tenants);
+    this.deps.logger.info('Starting System UI translations sync', { tenants: tenantNames });
+
+    await tenantNames.reduce(async (previous, tenantName) => {
+      await previous;
+      await this.deps.syncSystemUITranslationsTenant(tenantName);
+      await heartbeat();
+    }, Promise.resolve());
+
+    this.deps.logger.info('System UI translations sync complete');
   }
 
   private logMigrationSummary(jobParams: NormalizedParams): void {

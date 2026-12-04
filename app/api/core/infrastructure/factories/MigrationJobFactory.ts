@@ -5,6 +5,8 @@ import { tenants } from '#api/tenants/index.js';
 import { TenantMigrationRunner } from '#api/core/infrastructure/mongodb/TenantMigrationRunner.js';
 import { TenantMigrationRunnerAdapter } from '#api/core/infrastructure/mongodb/TenantMigrationRunnerAdapter.js';
 import { migrator } from '#api/migrations/migrator.js';
+import { ExecutionContextFactory } from './ExecutionContextFactory.js';
+import { SyncSystemUITranslationsFactory } from './SyncSystemUITranslationsFactory.js';
 
 const createReindexTenant = () => async () => {
   const { reindexAll } = await import('#api/search/entitiesIndex.js');
@@ -12,6 +14,16 @@ const createReindexTenant = () => async () => {
   const templates = await import('#api/core/v1_layer/templates/index.js');
   const tmpls = await templates.default.get();
   await reindexAll(tmpls, searchIndex.search);
+};
+
+const syncSystemUITranslationsTenant = async (tenantName: string): Promise<void> => {
+  await ExecutionContextFactory.runForTenant(
+    tenantName,
+    { telemetry: { kind: 'queue_job' } },
+    async () => {
+      await SyncSystemUITranslationsFactory.default().execute();
+    }
+  );
 };
 
 class MigrationJobFactory {
@@ -28,6 +40,8 @@ class MigrationJobFactory {
       dispatcher: deps.dispatcher || ExecutionContext.jobsDispatcher,
       reindexTenant: deps.reindexTenant || createReindexTenant(),
       tenantsManager: deps.tenantsManager || tenants,
+      syncSystemUITranslationsTenant:
+        deps.syncSystemUITranslationsTenant || syncSystemUITranslationsTenant,
     });
   }
 }
