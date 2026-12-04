@@ -297,7 +297,7 @@ const UsedForTrainingCell = ({
   row,
   action,
 }: {
-  cell: Cell<TableFeatures, TableSuggestion, boolean | undefined>;
+  cell: Cell<TableFeatures, TableSuggestion, TableSuggestion['useForTraining']>;
   row: Row<TableFeatures, TableSuggestion>;
   action: (suggestions: string[], use: boolean) => Promise<void>;
 }) => {
