@@ -1,6 +1,7 @@
 /* eslint-disable react/no-multi-comp */
 import React from 'react';
 import { CellContext } from '@tanstack/react-table';
+import type { TableFeatures } from '#V2/Components/UI/Table/tableFeatures.js';
 import { Button, Pill } from '#app/V2/Components/UI/index.js';
 import { I18NLinkV2 as I18NLink, Translate } from '#app/I18N/index.js';
 import { TablePage } from '../PagesList.js';
@@ -11,7 +12,7 @@ const TitleHeader = () => <Translate>Title</Translate>;
 const UrlHeader = () => <Translate>URL</Translate>;
 const ActionHeader = () => <Translate className="sr-only">Action</Translate>;
 
-const ActionCell = ({ cell }: CellContext<TablePage, string>) => {
+const ActionCell = ({ cell }: CellContext<TableFeatures, TablePage, string>) => {
   const pageUrl = getPageUrl(cell.getValue(), cell.row.original.title ?? '');
   const isEntityView = cell.row.original.entityView;
 
@@ -31,7 +32,7 @@ const ActionCell = ({ cell }: CellContext<TablePage, string>) => {
   );
 };
 
-const YesNoPill = ({ cell }: CellContext<TablePage, boolean>) => {
+const YesNoPill = ({ cell }: CellContext<TableFeatures, TablePage, boolean>) => {
   const { color, label }: { color: 'primary' | 'gray'; label: React.ReactElement } = cell.getValue()
     ? { color: 'primary', label: <Translate>Yes</Translate> }
     : { color: 'gray', label: <Translate>No</Translate> };
@@ -39,7 +40,7 @@ const YesNoPill = ({ cell }: CellContext<TablePage, boolean>) => {
   return <Pill color={color}>{label}</Pill>;
 };
 
-const UrlCell = ({ cell }: CellContext<TablePage, string>) => {
+const UrlCell = ({ cell }: CellContext<TableFeatures, TablePage, string>) => {
   const url = `/${getPageUrl(cell.getValue(), cell.row.original.title ?? '')}`;
   return url;
 };

@@ -91,17 +91,15 @@ describe('sanitizeThesaurusValues', () => {
 
 describe('addSelection', () => {
   it('should push the item into selection if rowId is selected', () => {
-    const selectedRows = { item2: true };
     const selection: ThesaurusRow[] = [];
-    addSelection(selectedRows, selection)(thesaurusValues[1]);
+    addSelection({ item2: true }, selection)(thesaurusValues[1]);
     expect(selection).toHaveLength(1);
     expect(selection[0]).toEqual(thesaurusValues[1]);
   });
 
   it('should not push the item into selection if rowId is not selected ', () => {
-    const selectedRows = { item1: false };
     const selection: ThesaurusRow[] = [];
-    addSelection(selectedRows, selection)(thesaurusValues[1]);
+    addSelection({ item1: true }, selection)(thesaurusValues[1]);
     expect(selection).toHaveLength(0);
   });
 });

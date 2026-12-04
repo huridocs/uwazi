@@ -1,11 +1,16 @@
 import React from 'react';
 import { CellContext } from '@tanstack/react-table';
+import type { TableFeatures } from '#V2/Components/UI/Table/tableFeatures.js';
 import { TablePXEntityParagraphRow } from '#V2/shared/ParagraphExtractionTypes.js';
 import { Truncate } from '#app/V2/Components/UI/index.js';
 
 const TextCell = ({
   cell,
-}: CellContext<TablePXEntityParagraphRow, TablePXEntityParagraphRow['paragraphText']>) => {
+}: CellContext<
+  TableFeatures,
+  TablePXEntityParagraphRow,
+  TablePXEntityParagraphRow['paragraphText']
+>) => {
   const text = cell.getValue();
 
   return (

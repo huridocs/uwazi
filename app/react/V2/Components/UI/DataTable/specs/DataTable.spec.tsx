@@ -2,7 +2,7 @@
  * @jest-environment jsdom
  */
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import { DataTable } from '../DataTable.js';
 
 describe('DataTable density', () => {
@@ -95,5 +95,25 @@ describe('DataTable virtualize', () => {
     );
     expect(screen.getByText('Row 0')).toBeInTheDocument();
     expect(screen.getByText('Row 40')).toBeInTheDocument();
+  });
+});
+
+describe('DataTable tree', () => {
+  type TreeRow = { rowId: string; name: string; children?: TreeRow[] };
+  const treeData: TreeRow[] = [
+    { rowId: 'parent', name: 'Parent', children: [{ rowId: 'child', name: 'Child' }] },
+  ];
+  const treeColumns = [{ id: 'name', header: 'Name', cell: (row: TreeRow) => row.name }];
+  const tree = { getSubRows: (row: TreeRow) => row.children };
+
+  it('keeps expanded rows open when data is replaced', async () => {
+    const { rerender } = render(<DataTable columns={treeColumns} data={treeData} tree={tree} />);
+    fireEvent.click(screen.getByRole('button'));
+    expect(screen.getByText('Child')).toBeInTheDocument();
+
+    rerender(<DataTable columns={treeColumns} data={[...treeData]} tree={tree} />);
+    await act(async () => Promise.resolve());
+
+    expect(screen.getByText('Child')).toBeInTheDocument();
   });
 });

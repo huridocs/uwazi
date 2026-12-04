@@ -2,10 +2,11 @@
 import React from 'react';
 import { Translate } from '#app/I18N/index.js';
 import { CellContext, createColumnHelper } from '@tanstack/react-table';
+import type { TableFeatures } from '#V2/Components/UI/Table/tableFeatures.js';
 import { Button } from '#V2/Components/UI/index.js';
 import { Link } from '../shared.js';
 
-const EditButton = ({ cell, column }: CellContext<Link, string>) => (
+const EditButton = ({ cell, column }: CellContext<TableFeatures, Link, string>) => (
   <Button
     variant="ghost"
     onClick={() => column.columnDef.meta?.action?.(cell.row)}
@@ -15,7 +16,7 @@ const EditButton = ({ cell, column }: CellContext<Link, string>) => (
   </Button>
 );
 
-const TitleCell = ({ getValue }: CellContext<Link, string>) => (
+const TitleCell = ({ getValue }: CellContext<TableFeatures, Link, string>) => (
   <div className="flex gap-2 items-center">
     <Translate context="Menu">{getValue()}</Translate>
   </div>
@@ -25,7 +26,7 @@ const TitleHeader = () => <Translate>Label</Translate>;
 const URLHeader = () => <Translate>URL</Translate>;
 const ActionHeader = () => <Translate className="sr-only">Action</Translate>;
 
-const columnHelper = createColumnHelper<any>();
+const columnHelper = createColumnHelper<TableFeatures, any>();
 const columns = (actions: { edit: Function }) => [
   columnHelper.accessor('title', {
     id: 'title',

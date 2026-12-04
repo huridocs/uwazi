@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import { useLoaderData, useLocation, useSearchParams } from 'react-router';
 import { Row, SortingState } from '@tanstack/react-table';
+import type { TableFeatures } from '#V2/Components/UI/Table/tableFeatures.js';
 import { FunnelIcon } from '@heroicons/react/24/outline';
 
 import { Translate } from '#app/I18N/index.js';
@@ -32,7 +33,10 @@ const getDefaultSorting = (searchParams: URLSearchParams): SortingState => {
 
 // eslint-disable-next-line max-statements
 const ActivityLog = () => {
-  const [selectedEntry, setSelectedEntry] = useState<Row<ActivityLogEntryType> | null>(null);
+  const [selectedEntry, setSelectedEntry] = useState<Row<
+    TableFeatures,
+    ActivityLogEntryType
+  > | null>(null);
   const [showFilters, setShowFilters] = useState(false);
   const location = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();

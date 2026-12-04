@@ -1,13 +1,10 @@
 /* eslint-disable max-lines */
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
-  useReactTable,
-  getCoreRowModel,
+  useTable,
   ColumnDef,
   flexRender,
-  getExpandedRowModel,
   SortingState,
-  getSortedRowModel,
   RowSelectionState,
 } from '@tanstack/react-table';
 import {
@@ -34,6 +31,7 @@ import { GroupCell, GroupHeader } from './GroupComponents.js';
 import { NoDataRow } from './NoDataRow.js';
 import { DefaultNoDataMessage } from './DefaultNoDataMessage.js';
 import { Button } from '../Button.js';
+import { features, TableFeatures } from './tableFeatures.js';
 
 type TableRow<T> = {
   rowId: string;
@@ -43,7 +41,7 @@ type TableRow<T> = {
 };
 
 type TableProps<T extends TableRow<T>> = {
-  columns: ColumnDef<T, any>[];
+  columns: ColumnDef<TableFeatures, T, any>[];
   data: T[];
   onSelect?: (args: { rows: T[]; selectedRows: RowSelectionState }) => void;
   onSort?: (args: { rows: T[]; sortingState: SortingState }) => void;
@@ -110,7 +108,7 @@ const Table = <T extends TableRow<T>>({
 
   const rowIds = useMemo(() => getRowIds(dataState), [dataState]);
   const { memoizedColumns, groupColumnIndex } = useMemo<{
-    memoizedColumns: ColumnDef<T, any>[];
+    memoizedColumns: ColumnDef<TableFeatures, T, any>[];
     groupColumnIndex: number;
     // eslint-disable-next-line max-statements
   }>(() => {
@@ -148,24 +146,20 @@ const Table = <T extends TableRow<T>>({
     return { memoizedColumns: tableColumns, groupColumnIndex: calculatedIndex };
   }, [columns, data, enableSelections, dnd, selectAllCheckboxId]);
 
-  const table = useReactTable({
+  const table = useTable({
+    features,
     data: dataState,
     columns: memoizedColumns,
-    state: {
-      sorting,
-      ...(rowSelection && { rowSelection }),
-    },
-    getCoreRowModel: getCoreRowModel(),
-    getSortedRowModel: getSortedRowModel(),
-    getExpandedRowModel: getExpandedRowModel(),
+    state: { sorting, rowSelection },
     manualSorting,
     onSortingChange: setSorting,
     getRowId: row => row.rowId,
     getSubRows: row => row.subRows || undefined,
-    ...(enableSelections && {
-      enableRowSelection: (row: any) => !row.original.disableRowSelection,
-      onRowSelectionChange: setRowSelection,
-    }),
+    getRowCanExpand: row => Boolean(row.original.subRows),
+    enableRowRangeSelection: false,
+    autoResetExpanded: false,
+    enableRowSelection: row => Boolean(enableSelections) && !row.original.disableRowSelection,
+    onRowSelectionChange: setRowSelection,
   });
 
   useEffect(() => {

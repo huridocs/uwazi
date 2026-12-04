@@ -2,6 +2,7 @@
 import React from 'react';
 import { Translate } from '#app/I18N/index.js';
 import { CellContext, createColumnHelper } from '@tanstack/react-table';
+import type { TableFeatures } from '#V2/Components/UI/Table/tableFeatures.js';
 import { Button, Pill } from '#app/V2/Components/UI/index.js';
 import { ClientRelationshipType, Template } from '#app/apiResponseTypes.js';
 
@@ -13,7 +14,10 @@ interface TableRelationshipType extends Relationships {
   translation: string;
 }
 
-const EditButton = ({ cell, column }: CellContext<TableRelationshipType, string>) => (
+const EditButton = ({
+  cell,
+  column,
+}: CellContext<TableFeatures, TableRelationshipType, string>) => (
   <Button
     variant="ghost"
     onClick={() => column.columnDef.meta?.action?.(cell.row)}
@@ -23,7 +27,10 @@ const EditButton = ({ cell, column }: CellContext<TableRelationshipType, string>
   </Button>
 );
 
-const TitleCell = ({ cell, getValue }: CellContext<TableRelationshipType, string>) => (
+const TitleCell = ({
+  cell,
+  getValue,
+}: CellContext<TableFeatures, TableRelationshipType, string>) => (
   <div className="flex gap-2 items-center">
     <span className="text-indigo-800">{cell.row.original.translation}</span>({getValue()})
   </div>
@@ -31,7 +38,7 @@ const TitleCell = ({ cell, getValue }: CellContext<TableRelationshipType, string
 
 const templatesCells = ({
   cell,
-}: CellContext<TableRelationshipType, TableRelationshipType['templates']>) => (
+}: CellContext<TableFeatures, TableRelationshipType, TableRelationshipType['templates']>) => (
   <div className="flex flex-wrap gap-2">
     {cell.getValue()?.map(template => (
       <div key={cell.id + template._id}>
@@ -47,7 +54,7 @@ const TitleHeader = () => <Translate>Label</Translate>;
 const ActionHeader = () => <Translate>Action</Translate>;
 const TemplateHeader = () => <Translate>Templates</Translate>;
 
-const columnHelper = createColumnHelper<TableRelationshipType>();
+const columnHelper = createColumnHelper<TableFeatures, TableRelationshipType>();
 const columns = (actions: { edit: Function }) => [
   columnHelper.accessor('name', {
     id: 'name',

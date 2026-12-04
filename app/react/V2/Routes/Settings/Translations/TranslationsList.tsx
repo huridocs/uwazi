@@ -2,6 +2,7 @@ import React from 'react';
 import { IncomingHttpHeaders } from 'http';
 import { useLoaderData, LoaderFunction } from 'react-router';
 import { createColumnHelper } from '@tanstack/react-table';
+import type { TableFeatures } from '#V2/Components/UI/Table/tableFeatures.js';
 import { Translate } from '#app/I18N/index.js';
 import { ClientTranslationContextSchema, ClientTranslationSchema } from '#app/istore.js';
 import { Table } from '#V2/Components/UI/index.js';
@@ -17,7 +18,7 @@ import {
 
 type TranslationContext = ClientTranslationContextSchema & { rowId: string };
 
-const columnHelper = createColumnHelper<TranslationContext>();
+const columnHelper = createColumnHelper<TableFeatures, TranslationContext>();
 
 const translationsListLoader =
   (headers?: IncomingHttpHeaders): LoaderFunction =>
