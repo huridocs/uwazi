@@ -206,7 +206,8 @@ describe('library loader', () => {
   describe('saved default view', () => {
     it('searches the map when the saved default is map and the URL has no view', async () => {
       getStore().set(settingsAtom, { defaultLibraryView: 'map' });
-      await runLoader('http://localhost/en/libraryv2');
+      const result = await runLoader('http://localhost/en/libraryv2');
+      expect(result).toMatchObject({ urlState: { view: 'map' } });
       expect(searchLibrary).toHaveBeenCalledWith(
         expect.objectContaining({ geolocation: true, from: 0, limit: 9999 }),
         expect.anything()
