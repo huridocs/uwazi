@@ -1,0 +1,52 @@
+/**
+ * @jest-environment jsdom
+ */
+import { createElement } from 'react';
+import { createStore, Provider, useAtomValue } from 'jotai';
+import { cleanup, render, screen } from '@testing-library/react';
+import {
+  LIBRARY_COLUMN_WIDTHS_STORAGE_KEY,
+  libraryColumnWidthsAtom,
+} from '../libraryColumnWidthsAtom.js';
+
+const WidthsProbe = () =>
+  createElement(
+    'span',
+    { 'data-testid': 'widths' },
+    JSON.stringify(useAtomValue(libraryColumnWidthsAtom))
+  );
+
+const readMountedWidths = () => {
+  cleanup();
+  render(createElement(Provider, { store: createStore() }, createElement(WidthsProbe)));
+  return JSON.parse(screen.getByTestId('widths').textContent || '');
+};
+
+describe('libraryColumnWidthsAtom', () => {
+  beforeEach(() => {
+    window.localStorage.clear();
+    cleanup();
+  });
+
+  it('persists the resized widths', () => {
+    createStore().set(libraryColumnWidthsAtom, { title: 320, country: 140 });
+
+    expect(
+      JSON.parse(window.localStorage.getItem(LIBRARY_COLUMN_WIDTHS_STORAGE_KEY) || '')
+    ).toEqual({ title: 320, country: 140 });
+    expect(readMountedWidths()).toEqual({ title: 320, country: 140 });
+  });
+
+  it('keeps only positive numeric widths from storage', () => {
+    window.localStorage.setItem(
+      LIBRARY_COLUMN_WIDTHS_STORAGE_KEY,
+      JSON.stringify({ title: 320, country: 'wide', date: -5, year: null })
+    );
+    expect(readMountedWidths()).toEqual({ title: 320 });
+  });
+
+  it('starts empty when storage is invalid', () => {
+    window.localStorage.setItem(LIBRARY_COLUMN_WIDTHS_STORAGE_KEY, '{not-json');
+    expect(readMountedWidths()).toEqual({});
+  });
+});

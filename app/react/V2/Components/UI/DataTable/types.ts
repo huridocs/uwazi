@@ -30,6 +30,12 @@ export interface DataTableReorder<T> {
   onReorder: (rows: T[]) => void;
 }
 
+export interface DataTableColumnResize {
+  /** Resized column widths in px, keyed by column id. Columns not listed keep their `width`. */
+  widths: Record<string, number>;
+  onChange: (widths: Record<string, number>) => void;
+}
+
 export interface DataTableTree<T> {
   getSubRows: (row: T) => T[] | undefined;
 }

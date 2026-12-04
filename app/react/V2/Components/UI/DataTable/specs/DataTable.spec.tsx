@@ -117,3 +117,94 @@ describe('DataTable tree', () => {
     expect(screen.getByText('Child')).toBeInTheDocument();
   });
 });
+
+describe('DataTable column resize', () => {
+  type Person = { rowId: string; name: string; city: string };
+  const people: Person[] = [{ rowId: '1', name: 'Ana', city: 'Lima' }];
+  const peopleColumns = [
+    { id: 'name', header: 'Name', cell: (row: Person) => row.name, width: 'minmax(8rem, 1fr)' },
+    { id: 'city', header: 'City', cell: (row: Person) => row.city, width: '6rem' },
+  ];
+  const gridTracks = (container: HTMLElement) =>
+    Array.from(container.querySelectorAll<HTMLElement>('.grid')).map(
+      element => element.style.gridTemplateColumns
+    );
+
+  it('renders no resize handles unless enabled', () => {
+    render(<DataTable columns={peopleColumns} data={people} />);
+    expect(screen.queryAllByRole('separator')).toHaveLength(0);
+  });
+
+  it('applies stored widths to the header and the rows', () => {
+    const { container } = render(
+      <DataTable
+        columns={peopleColumns}
+        data={people}
+        columnResize={{ widths: { name: 240 }, onChange: jest.fn() }}
+      />
+    );
+    expect(screen.getAllByRole('separator')).toHaveLength(2);
+    expect(gridTracks(container)).toEqual(['240px 6rem', '240px 6rem']);
+  });
+
+  it('widens the scroll area by the resized widths', () => {
+    const { container } = render(
+      <DataTable
+        columns={peopleColumns}
+        data={people}
+        columnResize={{ widths: { name: 240 }, onChange: jest.fn() }}
+      />
+    );
+    expect(container.querySelector<HTMLElement>('.w-full')?.style.minWidth).toBe(
+      'calc(8.75rem + 240px)'
+    );
+  });
+
+  it('reports the new width while dragging a handle', () => {
+    const onChange = jest.fn();
+    render(
+      <DataTable
+        columns={peopleColumns}
+        data={people}
+        columnResize={{ widths: { name: 200 }, onChange }}
+      />
+    );
+    fireEvent.mouseDown(screen.getAllByRole('separator')[0], { clientX: 100 });
+    fireEvent.mouseMove(document, { clientX: 150 });
+    fireEvent.mouseUp(document, { clientX: 150 });
+    expect(onChange).toHaveBeenLastCalledWith({ name: 250 });
+  });
+
+  it('restores the default width on double click', () => {
+    const onChange = jest.fn();
+    render(
+      <DataTable
+        columns={peopleColumns}
+        data={people}
+        columnResize={{ widths: { name: 200, city: 90 }, onChange }}
+      />
+    );
+    fireEvent.doubleClick(screen.getAllByRole('separator')[0]);
+    expect(onChange).toHaveBeenLastCalledWith({ city: 90 });
+  });
+
+  it.each([
+    ['ArrowRight', 200, 216],
+    ['ArrowLeft', 200, 184],
+    ['ArrowLeft', 50, 48],
+  ])('resizes with %s from %ipx to %ipx', (key, from, to) => {
+    const onChange = jest.fn();
+    render(
+      <DataTable
+        columns={peopleColumns}
+        data={people}
+        columnResize={{ widths: { name: from }, onChange }}
+      />
+    );
+    const [handle] = screen.getAllByRole('separator');
+    expect(handle).toHaveAttribute('tabindex', '0');
+    expect(handle).toHaveAttribute('aria-valuenow', String(from));
+    fireEvent.keyDown(handle, { key });
+    expect(onChange).toHaveBeenLastCalledWith({ name: to });
+  });
+});
