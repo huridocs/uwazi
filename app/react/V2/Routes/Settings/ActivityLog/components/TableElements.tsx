@@ -2,6 +2,7 @@
 import React from 'react';
 import { DateTime } from 'luxon';
 import { CellContext, createColumnHelper } from '@tanstack/react-table';
+import type { TableFeatures } from '#V2/Components/UI/Table/tableFeatures.js';
 
 import { Pill, Button, Tooltip } from '#V2/Components/UI/index.js';
 import type { PillColor } from '#V2/Components/UI/index.js';
@@ -14,7 +15,7 @@ const UserHeader = () => <Translate>User</Translate>;
 const DescriptionHeader = () => <Translate>Description</Translate>;
 const TimeHeader = () => <Translate>Timestamp</Translate>;
 
-const columnHelper = createColumnHelper<LogEntry>();
+const columnHelper = createColumnHelper<TableFeatures, LogEntry>();
 type Methods = 'CREATE' | 'UPDATE' | 'DELETE' | 'RAW' | 'MIGRATE' | 'WARNING';
 
 const methodColors: Map<Methods, PillColor> = new Map([
@@ -34,15 +35,17 @@ const ActionPill = ({ action, className = '' }: { action: string; className?: st
     </Pill>
   );
 };
-const ActionCell = ({ cell }: CellContext<LogEntry, string>) => (
+const ActionCell = ({ cell }: CellContext<TableFeatures, LogEntry, LogEntry['method']>) => (
   <ActionPill action={cell.row.original.semantic.action} />
 );
 
-const UserCell = ({ cell }: CellContext<LogEntry, string>) => (
+const UserCell = ({ cell }: CellContext<TableFeatures, LogEntry, string>) => (
   <span className="text-ink">{cell.getValue()}</span>
 );
 
-const DescriptionCell = ({ cell }: CellContext<LogEntry, ActivityLogSemanticType>) => {
+const DescriptionCell = ({
+  cell,
+}: CellContext<TableFeatures, LogEntry, ActivityLogSemanticType>) => {
   const semanticData = cell.getValue();
 
   return (
@@ -88,7 +91,7 @@ const DescriptionCell = ({ cell }: CellContext<LogEntry, ActivityLogSemanticType
 
 const TimeCell =
   () =>
-  ({ cell }: CellContext<LogEntry, number>) => {
+  ({ cell }: CellContext<TableFeatures, LogEntry, number>) => {
     const date = DateTime.fromMillis(cell.getValue());
     // Use locale user format for date
     const daysFormat = date.toLocaleString(DateTime.DATE_MED);
@@ -101,7 +104,7 @@ const TimeCell =
     );
   };
 
-const ViewCell = ({ cell, column }: CellContext<LogEntry, string>) => (
+const ViewCell = ({ cell, column }: CellContext<TableFeatures, LogEntry, string>) => (
   <Button
     variant="ghost"
     className="leading-4"

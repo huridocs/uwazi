@@ -3,6 +3,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useLoaderData, useRevalidator } from 'react-router';
 import { CellContext, createColumnHelper } from '@tanstack/react-table';
+import type { TableFeatures } from '#V2/Components/UI/Table/tableFeatures.js';
 import { useAtomValue } from 'jotai';
 import throttle from 'lodash/throttle.js';
 import { DocumentIcon } from '@heroicons/react/24/outline';
@@ -55,7 +56,7 @@ const consolidateStatus = (status: CsvImportStatus): ConsolidatedStatus => {
   }
 };
 
-const columnHelper = createColumnHelper<TableData>();
+const columnHelper = createColumnHelper<TableFeatures, TableData>();
 
 const StatusHeader = () => <Translate>Status</Translate>;
 const FileHeader = () => <Translate>File</Translate>;
@@ -67,7 +68,7 @@ const FailedHeader = () => <Translate>Failed</Translate>;
 const DateHeader = () => <Translate>Date</Translate>;
 const ActionHeader = () => <Translate>Action</Translate>;
 
-const StatusCell = ({ cell }: CellContext<TableData, TableData['status']>) => {
+const StatusCell = ({ cell }: CellContext<TableFeatures, TableData, TableData['status']>) => {
   const status = cell.getValue();
   const hasFailed = Boolean(cell.row.original.stats?.rowsFailed);
 
@@ -78,10 +79,10 @@ const StatusCell = ({ cell }: CellContext<TableData, TableData['status']>) => {
   return <span>{statusMessages[status].title}</span>;
 };
 
-const FileCell = ({ cell }: CellContext<TableData, TableData['file']>) =>
+const FileCell = ({ cell }: CellContext<TableFeatures, TableData, TableData['file']>) =>
   cell.getValue().originalName;
 
-const ProgressCell = ({ cell }: CellContext<TableData, TableData['progress']>) => {
+const ProgressCell = ({ cell }: CellContext<TableFeatures, TableData, TableData['progress']>) => {
   const { totalRows, processedRows } = cell.getValue() || {
     totalRows: 0,
     processedRows: 0,
@@ -97,12 +98,12 @@ const ProgressCell = ({ cell }: CellContext<TableData, TableData['progress']>) =
   );
 };
 
-const DateCell = ({ cell }: CellContext<TableData, TableData['createdAt']>) => {
+const DateCell = ({ cell }: CellContext<TableFeatures, TableData, TableData['createdAt']>) => {
   const createdAt = cell.getValue();
   return <DateDisplay value={createdAt} />;
 };
 
-const ActionCell = ({ cell }: CellContext<TableData, TableData['id']>) => (
+const ActionCell = ({ cell }: CellContext<TableFeatures, TableData, TableData['id']>) => (
   <Link to={cell.getValue()}>
     <Button variant="ghost">
       <Translate>View</Translate>
@@ -110,9 +111,10 @@ const ActionCell = ({ cell }: CellContext<TableData, TableData['id']>) => (
   </Link>
 );
 
-const NumericValueCell = ({ cell }: CellContext<TableData, number>) => cell.getValue() || 0;
+const NumericValueCell = ({ cell }: CellContext<TableFeatures, TableData, number>) =>
+  cell.getValue() || 0;
 
-const TemplateCell = ({ cell }: CellContext<TableData, TableData['templateName']>) =>
+const TemplateCell = ({ cell }: CellContext<TableFeatures, TableData, TableData['templateName']>) =>
   t(cell.row.original.templateId, cell.getValue(), null, false);
 
 const columns = [

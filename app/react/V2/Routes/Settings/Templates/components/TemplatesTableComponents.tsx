@@ -1,6 +1,7 @@
 /* eslint-disable react/no-multi-comp */
 import React from 'react';
 import { CellContext, ColumnDef, createColumnHelper } from '@tanstack/react-table';
+import type { TableFeatures } from '#V2/Components/UI/Table/tableFeatures.js';
 import { StarIcon } from '@heroicons/react/20/solid';
 import { Button, Pill } from '#V2/Components/UI/index.js';
 
@@ -8,9 +9,9 @@ import { Translate, I18NLinkV2 as I18NLink } from '#app/I18N/index.js';
 import { Tooltip } from '#V2/Components/UI/Tooltip.js';
 import { TemplateRow } from '../types.js';
 
-const columnHelper = createColumnHelper<TemplateRow>();
+const columnHelper = createColumnHelper<TableFeatures, TemplateRow>();
 
-const NameCell = ({ cell }: CellContext<TemplateRow, string>) => (
+const NameCell = ({ cell }: CellContext<TableFeatures, TemplateRow, string>) => (
   <div className="flex items-center gap-2">
     {cell.row.original.synced ? (
       <span className="text-ink cursor-not-allowed">{cell.getValue()}</span>
@@ -30,7 +31,7 @@ const NameCell = ({ cell }: CellContext<TemplateRow, string>) => (
   </div>
 );
 
-const TranslationCell = ({ cell }: CellContext<TemplateRow, string>) => (
+const TranslationCell = ({ cell }: CellContext<TableFeatures, TemplateRow, string>) => (
   <Translate context={cell.row.original._id}>{cell.getValue()}</Translate>
 );
 
@@ -44,13 +45,13 @@ function formatNumberShort(value: number): string {
   return value.toString();
 }
 
-const EntityCountCell = ({ cell }: CellContext<TemplateRow, number>) => (
+const EntityCountCell = ({ cell }: CellContext<TableFeatures, TemplateRow, number>) => (
   <span>{formatNumberShort(cell.getValue())}</span>
 );
 
 const DefaultButton =
   (handleSetDefault: (row: TemplateRow) => void) =>
-  ({ cell }: CellContext<TemplateRow, boolean>) => (
+  ({ cell }: CellContext<TableFeatures, TemplateRow, boolean>) => (
     <Button
       variant={cell.row.original.default ? 'primary' : 'secondary'}
       onClick={() => handleSetDefault(cell.row.original)}
@@ -68,7 +69,7 @@ const DefaultButton =
     </Button>
   );
 
-const EditButton = ({ cell }: CellContext<TemplateRow, string>) => (
+const EditButton = ({ cell }: CellContext<TableFeatures, TemplateRow, string>) => (
   <I18NLink to={`/settings/templates/edit/${cell.row.original._id}`} className="px-3 py-1">
     <Button variant="ghost" disabled={cell.row.original.synced} className="leading-4">
       <Translate>Edit</Translate>
@@ -82,7 +83,7 @@ const EntityCountHeader = () => <Translate>Entities</Translate>;
 const DefaultHeader = () => <Translate className="keep-all">Set as default</Translate>;
 const ActionHeader = () => <Translate>Action</Translate>;
 
-const SyncedTemplateCell = ({ cell }: CellContext<TemplateRow, boolean>) =>
+const SyncedTemplateCell = ({ cell }: CellContext<TableFeatures, TemplateRow, boolean>) =>
   cell.getValue() ? (
     <Tooltip
       content={
@@ -103,8 +104,8 @@ const SyncedTemplateHeader = () => <Translate>Synced Template</Translate>;
 const columns = (
   handleSetDefault: (row: TemplateRow) => void,
   hasSyncedTemplates = false
-): ColumnDef<TemplateRow, any>[] => {
-  const cols: ColumnDef<TemplateRow, any>[] = [
+): ColumnDef<TableFeatures, TemplateRow, any>[] => {
+  const cols: ColumnDef<TableFeatures, TemplateRow, any>[] = [
     columnHelper.accessor('name', {
       id: 'name',
       header: NameHeader,

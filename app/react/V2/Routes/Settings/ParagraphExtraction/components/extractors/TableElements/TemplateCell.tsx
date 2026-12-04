@@ -1,11 +1,12 @@
 import React from 'react';
 import { CellContext } from '@tanstack/react-table';
+import type { TableFeatures } from '#V2/Components/UI/Table/tableFeatures.js';
 import { DisplayPill } from '../../DisplayPills.js';
 import { PXTable } from '../../../types.js';
 
 const TemplateCell = ({
   cell,
-}: CellContext<PXTable, PXTable['targetTemplate'] | PXTable['sourceTemplate']>) => (
+}: CellContext<TableFeatures, PXTable, PXTable['targetTemplate'] | PXTable['sourceTemplate']>) => (
   <div className="flex flex-wrap gap-2">
     <div className="whitespace-nowrap">
       <DisplayPill color={cell.getValue().color}>

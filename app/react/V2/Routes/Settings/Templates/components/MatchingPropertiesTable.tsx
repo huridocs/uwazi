@@ -1,6 +1,7 @@
 import React, { useMemo } from 'react';
 import { useAtomValue } from 'jotai';
 import { CellContext, createColumnHelper } from '@tanstack/react-table';
+import type { TableFeatures } from '#V2/Components/UI/Table/tableFeatures.js';
 import { templatesAtom, thesauriAtom, relationshipTypesAtom } from '#V2/atoms/index.js';
 import { Table } from '#V2/Components/UI/index.js';
 import { propertyIconsSmall } from '#V2/Components/UI/Icons.js';
@@ -41,7 +42,7 @@ type MatchingLookups = {
   currentTemplateId: string;
 };
 
-const columnHelper = createColumnHelper<MatchingPropRow>();
+const columnHelper = createColumnHelper<TableFeatures, MatchingPropRow>();
 
 const conflictClass = (conflicts: PropertyConflict[], code: PropertyConflict) =>
   conflicts.includes(code) ? 'text-error-600' : '';
@@ -55,7 +56,7 @@ const typeIcon = (type: string) =>
   hasKey(propertyIconsSmall, type) ? propertyIconsSmall[type] : null;
 
 const templateNameCell =
-  (currentTemplateId: string) => (cell: CellContext<MatchingPropRow, string>) => {
+  (currentTemplateId: string) => (cell: CellContext<TableFeatures, MatchingPropRow, string>) => {
     const { templateId, templateName } = cell.row.original;
     const suffix =
       currentTemplateId === templateId ? ` (${t('System', 'this template', null, false)})` : '';
@@ -70,7 +71,7 @@ const templateNameCell =
     );
   };
 
-const typeCell = (cell: CellContext<MatchingPropRow, PropertyTypeSchema>) => {
+const typeCell = (cell: CellContext<TableFeatures, MatchingPropRow, PropertyTypeSchema>) => {
   const value = cell.getValue();
 
   return (
@@ -84,7 +85,8 @@ const typeCell = (cell: CellContext<MatchingPropRow, PropertyTypeSchema>) => {
 };
 
 const thesauriCell =
-  (thesauri: ClientThesaurus[]) => (cell: CellContext<MatchingPropRow, string | undefined>) => {
+  (thesauri: ClientThesaurus[]) =>
+  (cell: CellContext<TableFeatures, MatchingPropRow, string | undefined>) => {
     const value = cell.getValue();
     const name = thesauri.find(item => item._id === value)?.name ?? value;
 
@@ -97,7 +99,7 @@ const thesauriCell =
 
 const entitiesCell =
   (templates: ClientTemplateSchema[]) =>
-  (cell: CellContext<MatchingPropRow, string | undefined>) => {
+  (cell: CellContext<TableFeatures, MatchingPropRow, string | undefined>) => {
     const value = cell.getValue();
     const foundTemplate = templates.find(template => template._id === value);
     const displayValue = foundTemplate ? (
@@ -115,7 +117,7 @@ const entitiesCell =
 
 const relationTypeCell =
   (relationshipTypes: ClientRelationshipType[]) =>
-  (cell: CellContext<MatchingPropRow, string | undefined>) => {
+  (cell: CellContext<TableFeatures, MatchingPropRow, string | undefined>) => {
     const name = relationshipTypes.find(item => item._id === cell.getValue())?.name;
 
     return (
@@ -125,7 +127,9 @@ const relationTypeCell =
     );
   };
 
-const inheritTypeCell = (cell: CellContext<MatchingPropRow, MatchingPropRow['inherit']>) => {
+const inheritTypeCell = (
+  cell: CellContext<TableFeatures, MatchingPropRow, MatchingPropRow['inherit']>
+) => {
   const inheritType = cell.getValue()?.type;
 
   return (

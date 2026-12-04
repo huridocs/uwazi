@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import { LoaderFunction, useLoaderData, useRevalidator } from 'react-router';
 import { createColumnHelper } from '@tanstack/react-table';
+import type { TableFeatures } from '#V2/Components/UI/Table/tableFeatures.js';
 import { IncomingHttpHeaders } from 'http';
 import { I18NLinkV2 as I18NLink, Translate, t } from '#app/I18N/index.js';
 import * as datavizAPI from '#V2/api/dataviz/index.js';
@@ -34,7 +35,7 @@ const datavizListLoader =
     return rows.map(row => ({ ...row, rowId: row.id }));
   };
 
-const columnHelper = createColumnHelper<DatavizRow>();
+const columnHelper = createColumnHelper<TableFeatures, DatavizRow>();
 
 const DatavizList = () => {
   const rows = useLoaderData() as DatavizRow[];

@@ -1,4 +1,5 @@
 import { createColumnHelper } from '@tanstack/react-table';
+import type { TableFeatures } from '#V2/Components/UI/Table/tableFeatures.js';
 import { TablePXEntityParagraphRow } from '#V2/shared/ParagraphExtractionTypes.js';
 import { generateTableHeader } from '../../../utils/generateTableHeader.js';
 import { LanguagesCell } from './LanguagesCell.js';
@@ -6,7 +7,7 @@ import { ParagraphCountCell } from './ParagraphCountCell.js';
 import { ActionCell } from './ActionCell.js';
 import { TextCell } from './TextCell.js';
 
-const pxColumnHelper = createColumnHelper<TablePXEntityParagraphRow>();
+const pxColumnHelper = createColumnHelper<TableFeatures, TablePXEntityParagraphRow>();
 
 const tableBuilder = ({ onViewAction }: { onViewAction: (paragraphId: string) => void }) => [
   pxColumnHelper.accessor('paragraphNumber', {

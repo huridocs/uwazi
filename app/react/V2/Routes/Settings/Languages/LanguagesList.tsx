@@ -4,6 +4,7 @@ import { IncomingHttpHeaders } from 'http';
 import { useLoaderData, LoaderFunction } from 'react-router';
 import { useAtomValue } from 'jotai';
 import { Row, createColumnHelper } from '@tanstack/react-table';
+import type { TableFeatures } from '#V2/Components/UI/Table/tableFeatures.js';
 import { Translate, I18NApi, t } from '#app/I18N/index.js';
 import { RequestParams } from '#app/utils/RequestParams.js';
 import { FetchResponseError } from '#shared/JSONRequest.js';
@@ -26,7 +27,7 @@ import {
   LanguageLabel,
 } from './components/TableComponents.js';
 
-const columnHelper = createColumnHelper<TableLanguages>();
+const columnHelper = createColumnHelper<TableFeatures, TableLanguages>();
 
 const languagesListLoader =
   (headers?: IncomingHttpHeaders): LoaderFunction =>
@@ -84,7 +85,7 @@ const LanguagesList = () => {
     setShowModal(true);
   };
 
-  const resetModal = (row: Row<LanguageSchema>) => {
+  const resetModal = (row: Row<TableFeatures, LanguageSchema>) => {
     confirmAction(
       'You are about to reset a language.',
       'Reset',
@@ -97,7 +98,7 @@ const LanguagesList = () => {
     );
   };
 
-  const setDefaultLanguage = async (row: Row<LanguageSchema>) => {
+  const setDefaultLanguage = async (row: Row<TableFeatures, LanguageSchema>) => {
     await handleAction(
       t('System', 'Default language change success', null, false),
       I18NApi.setDefaultLanguage,
@@ -106,7 +107,7 @@ const LanguagesList = () => {
     )();
   };
 
-  const uninstallModal = (row: Row<LanguageSchema>) => {
+  const uninstallModal = (row: Row<TableFeatures, LanguageSchema>) => {
     confirmAction('You are about to uninstall a language.', 'Uninstall', async () => {
       setShowModal(false);
       const language = row.original as LanguageSchema;

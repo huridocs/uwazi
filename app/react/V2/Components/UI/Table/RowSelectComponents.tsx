@@ -1,6 +1,7 @@
 /* eslint-disable react/no-multi-comp */
 import React, { useEffect, useRef } from 'react';
-import { Row, Table, HeaderContext } from '@tanstack/react-table';
+import { Row, Table, HeaderContext, RowData } from '@tanstack/react-table';
+import type { TableFeatures } from './tableFeatures.js';
 import { Translate } from '#app/I18N/index.js';
 import { checkboxInputClassName } from '#V2/Components/Forms/Checkbox.js';
 import { Tooltip } from '#V2/Components/UI/Tooltip.js';
@@ -10,7 +11,7 @@ const IndeterminateCheckboxRow = <
 >({
   row,
 }: {
-  row: Row<T>;
+  row: Row<TableFeatures, T>;
 }) => {
   const ref = useRef<HTMLInputElement>(null!);
   const checked = row.getIsSelected();
@@ -45,12 +46,11 @@ const IndeterminateCheckboxRow = <
   );
 };
 
-// eslint-disable-next-line comma-spacing
-const IndeterminateCheckboxHeader = <T,>({
+const IndeterminateCheckboxHeader = <T extends RowData>({
   table,
   checkboxId = 'checkbox-header',
 }: {
-  table: Table<T>;
+  table: Table<TableFeatures, T>;
   checkboxId?: string;
 }) => {
   const ref = useRef<HTMLInputElement>(null!);
@@ -80,13 +80,11 @@ const IndeterminateCheckboxHeader = <T,>({
   );
 };
 
-const IndeterminateCheckboxHeaderCell = <T extends unknown>({
+const IndeterminateCheckboxHeaderCell = <T extends RowData>({
   table,
   column,
-}: HeaderContext<T, unknown>) => {
-  const checkboxId =
-    (column.columnDef.meta as { selectAllCheckboxId?: string } | undefined)?.selectAllCheckboxId ??
-    'checkbox-header';
+}: HeaderContext<TableFeatures, T, unknown>) => {
+  const checkboxId = column.columnDef.meta?.selectAllCheckboxId ?? 'checkbox-header';
 
   return <IndeterminateCheckboxHeader table={table} checkboxId={checkboxId} />;
 };
