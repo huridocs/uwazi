@@ -196,6 +196,64 @@ describe('LibraryController applied filters', () => {
   });
 });
 
+describe('LibraryController saved view', () => {
+  const chooseView = (name: string) => {
+    fireEvent.click(screen.getByRole('button', { name: 'View' }));
+    fireEvent.click(screen.getByRole('option', { name }));
+  };
+
+  it('drops the view param when the chosen mode is the saved map and keeps cards', async () => {
+    window.history.replaceState(null, '', '/en/library?view=table');
+    const router = createBrowserRouter([
+      {
+        path: '/en/library',
+        loader: () => ({
+          rows: [{ ...alpha, metadata: {} }],
+          totalRows: 1,
+          aggregations,
+        }),
+        Component: () => (
+          <NuqsAdapter>
+            <LibraryController />
+          </NuqsAdapter>
+        ),
+      },
+    ]);
+
+    render(
+      <TestAtomStoreProvider
+        initialValues={[
+          [localeAtom, 'en'],
+          [templatesAtom, [{ _id: 't1', name: 'Doc', properties: [], color: '#000' }]],
+          [translationsAtom, translations],
+          [
+            settingsAtom,
+            {
+              defaultLibraryView: 'map',
+              languages: [{ key: 'en', label: 'English', default: true }],
+              features: {},
+            },
+          ],
+          [userAtom, { _id: 'admin1', role: 'admin', username: 'admin', email: 'a@b.c' }],
+        ]}
+      >
+        <RouterProvider router={router} />
+      </TestAtomStoreProvider>
+    );
+
+    expect(await screen.findByText('Alpha')).toBeInTheDocument();
+    chooseView('Cards');
+    await waitFor(() => {
+      expect(window.location.search).toBe('?view=cards');
+    });
+    chooseView('Map');
+    await waitFor(() => {
+      expect(window.location.search).toBe('');
+    });
+    router.dispose();
+  });
+});
+
 describe('LibraryController created rows', () => {
   it('selects the uploaded entity and lists it until the loader contains that shared id', async () => {
     const upload = stubUpload();

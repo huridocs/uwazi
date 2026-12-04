@@ -180,5 +180,24 @@ describe('libraryUrlState', () => {
       expect(parseLibrarySearchParams(new URLSearchParams('view=timeline')).view).toBe('cards');
       expect(parseLibrarySearchParams(new URLSearchParams('view=bogus')).view).toBe('cards');
     });
+
+    describe('saved view', () => {
+      it('opens the saved map when the URL has no view and keeps an explicit table', () => {
+        expect(parseLibrarySearchParams(new URLSearchParams(), 'map').view).toBe('map');
+        expect(parseLibrarySearchParams(new URLSearchParams('view=table'), 'map').view).toBe(
+          'table'
+        );
+        expect(parseLibrarySearchParams(new URLSearchParams('view=bogus'), 'map').view).toBe('map');
+      });
+
+      it('omits the saved map from the URL and keeps an explicit cards view', () => {
+        expect(
+          serializeLibrarySearchString({ ...DEFAULT_LIBRARY_URL_STATE, view: 'map' }, 'map')
+        ).toBe('');
+        expect(
+          serializeLibrarySearchString({ ...DEFAULT_LIBRARY_URL_STATE, view: 'cards' }, 'map')
+        ).toBe('view=cards');
+      });
+    });
   });
 });
