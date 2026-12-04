@@ -77,8 +77,6 @@ import { SendPasswordRecoveryEmailHandler } from '#api/core/infrastructure/jobs/
 import { EmailSenderFactory } from '#api/core/infrastructure/factories/EmailSenderFactory.js';
 import { MigrationJob } from '#api/core/infrastructure/jobs/MigrationJob.js';
 import { MigrationJobFactory } from '#api/core/infrastructure/factories/MigrationJobFactory.js';
-import { SyncSystemUITranslationsJob } from '#api/core/infrastructure/jobs/SyncSystemUITranslationsJob.js';
-import { SyncSystemUITranslationsJobFactory } from '#api/core/infrastructure/factories/SyncSystemUITranslationsJobFactory.js';
 import { CleanupExpiredPasswordRecoveriesJob } from '#api/core/infrastructure/jobs/cleanupExpiredPasswordRecoveriesJob/CleanupExpiredPasswordRecoveriesJob.js';
 import { CleanupExpiredCaptchasJob } from '#api/core/infrastructure/jobs/cleanupExpiredCaptchasJob/CleanupExpiredCaptchasJob.js';
 import { PostgresDB } from '#api/infrastructure/PostgresDB.js';
@@ -346,15 +344,6 @@ export function registerJobs(register: Register) {
     MigrationJobFactory.create({
       logger: LoggerFactory.systemLogger(
         withFeature(StandardJSONWriter, 'migration'),
-        ExecutionContext.correlationId
-      ),
-    })
-  );
-
-  register(SyncSystemUITranslationsJob, async () =>
-    SyncSystemUITranslationsJobFactory.create({
-      logger: LoggerFactory.systemLogger(
-        withFeature(StandardJSONWriter, 'translation-sync'),
         ExecutionContext.correlationId
       ),
     })
