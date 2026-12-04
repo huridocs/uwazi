@@ -1,5 +1,8 @@
 import { FileContents } from '#api/core/domain/files/FileContents.js';
-import { ImageThumbnailRenderer } from '../../application/contracts/ImageThumbnailRenderer.js';
+import {
+  ImageThumbnailRenderer,
+  RenderedImageThumbnail,
+} from '../../application/contracts/ImageThumbnailRenderer.js';
 import { libvipsVersionIsUsable } from './libvipsVersion.js';
 
 type VersionReader = () => Promise<string | undefined>;
@@ -13,7 +16,7 @@ class PreferSystemVipsRenderer implements ImageThumbnailRenderer {
     private basic: ImageThumbnailRenderer
   ) {}
 
-  async render(content: FileContents): Promise<FileContents> {
+  async render(content: FileContents): Promise<RenderedImageThumbnail> {
     return (await this.renderer()).render(content);
   }
 
