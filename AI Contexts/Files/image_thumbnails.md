@@ -119,7 +119,7 @@ The extension is compared in lowercase. The stored filename, and the object key,
 
 ### Feature flag
 
-`FEATURE_FLAG_IMAGE_THUMBNAILS` gates enqueueing only. Missing or any value other than `true` means do not enqueue. Cards and compact metadata use `/files/thumbnails/` either way. If the JPEG is missing, that route streams the original. That is the same bytes as today, so the route change needs no flag.
+`FEATURE_FLAG_IMAGE_THUMBNAILS` gates enqueueing only. The runtime image sets it to `true`. A value passed into the container overrides that. Missing or any value other than `true` means do not enqueue. Cards and compact metadata use `/files/thumbnails/` either way. If the JPEG is missing, that route streams the original. That is the same bytes as today, so the route change needs no flag.
 
 The flag gates both places that enqueue: file creation (upload, entity save, CSV, preserve sync) and the missing-thumbnail request. Off, neither enqueues. The route still falls back to the original. On, both enqueue.
 

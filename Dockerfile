@@ -87,6 +87,8 @@ FROM debian:forky-slim AS runtime
 
 ENV DEBIAN_FRONTEND=noninteractive
 ENV NODE_ENV=production
+# Image thumbnail default. A value passed into the container still wins.
+ENV FEATURE_FLAG_IMAGE_THUMBNAILS=true
 
 ARG NODE_VERSION
 ARG TARGETARCH
