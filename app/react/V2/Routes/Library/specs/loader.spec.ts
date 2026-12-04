@@ -1,20 +1,29 @@
+/**
+ * @jest-environment ./jestJsdomWithFetchEnvironment.cjs
+ */
 import { ApiError } from '#shared/apiClient/index.js';
 import { getStore } from '#shared/atomStore/index.js';
-import { localeAtom } from '#V2/atoms/index.js';
+import { localeAtom, settingsAtom } from '#V2/atoms/index.js';
 import { createLibraryLoader } from '../loader.js';
+import type { TemplatesService } from '#V2/services/contracts/TemplatesService.js';
 import { createTestServices } from '#V2/testing/createTestServices.js';
 
 const searchLibrary = jest.fn();
 
+const requestArgs = (url: string) =>
+  ({ request: new Request(url), params: {}, context: undefined }) as never;
+
 const runLoader = (url: string, headers?: { 'content-language': string }) =>
-  createLibraryLoader(createTestServices({ search: { searchLibrary } }))(headers)({
-    request: new Request(url),
-    params: {},
-    context: undefined,
-  } as never);
+  createLibraryLoader(createTestServices({ search: { searchLibrary } }))(headers)(requestArgs(url));
+
+const runTemplated = (url: string, getAll: TemplatesService['getAll']) =>
+  createLibraryLoader(createTestServices({ search: { searchLibrary }, templates: { getAll } }))()(
+    requestArgs(url)
+  );
 
 beforeEach(() => {
   getStore().set(localeAtom, '');
+  getStore().set(settingsAtom, { defaultLibraryView: 'cards' });
   searchLibrary.mockReset();
   searchLibrary.mockResolvedValue([
     {
@@ -41,20 +50,10 @@ describe('library loader', () => {
         },
       ],
     ]);
-    const loader = createLibraryLoader(
-      createTestServices({
-        search: { searchLibrary },
-        templates: { getAll: templates },
-      })
-    )();
-
-    const result = await loader({
-      request: new Request(
-        'http://localhost/en/libraryv2?filters=(type:(contractors),contracting:(services))&andFilters=(contracting)'
-      ),
-      params: {},
-      context: undefined,
-    } as never);
+    const result = await runTemplated(
+      'http://localhost/en/libraryv2?filters=(type:(contractors),contracting:(services))&andFilters=(contracting)',
+      templates
+    );
 
     expect(searchLibrary).not.toHaveBeenCalled();
     expect(result).toBeInstanceOf(Response);
@@ -68,41 +67,21 @@ describe('library loader', () => {
       const templates = jest
         .fn()
         .mockResolvedValue([undefined, new ApiError('fail', { kind: 'http', status: 500 })]);
-      const loader = createLibraryLoader(
-        createTestServices({
-          search: { searchLibrary },
-          templates: { getAll: templates },
-        })
-      )();
-
       await expect(
-        loader({
-          request: new Request(
-            'http://localhost/en/libraryv2?filters=(type:(contractors),contracting:(services))'
-          ),
-          params: {},
-          context: undefined,
-        } as never)
+        runTemplated(
+          'http://localhost/en/libraryv2?filters=(type:(contractors),contracting:(services))',
+          templates
+        )
       ).rejects.toBeTruthy();
       expect(searchLibrary).not.toHaveBeenCalled();
     });
 
     it('redirects a property filter when the collection has no templates', async () => {
       const templates = jest.fn().mockResolvedValue([[]]);
-      const loader = createLibraryLoader(
-        createTestServices({
-          search: { searchLibrary },
-          templates: { getAll: templates },
-        })
-      )();
-
-      const result = await loader({
-        request: new Request(
-          'http://localhost/en/libraryv2?filters=(type:(contractors),contracting:(services))'
-        ),
-        params: {},
-        context: undefined,
-      } as never);
+      const result = await runTemplated(
+        'http://localhost/en/libraryv2?filters=(type:(contractors),contracting:(services))',
+        templates
+      );
 
       expect(searchLibrary).not.toHaveBeenCalled();
       expect((result as Response).headers.get('Location')).toBe(
@@ -199,13 +178,6 @@ describe('library loader', () => {
         },
       ],
     ]);
-    const loader = createLibraryLoader(
-      createTestServices({
-        search: { searchLibrary },
-        templates: { getAll: templates },
-      })
-    )();
-
     searchLibrary.mockResolvedValueOnce([
       {
         rows: [],
@@ -217,13 +189,10 @@ describe('library loader', () => {
         },
       },
     ]);
-    await loader({
-      request: new Request(
-        'http://localhost/en/libraryv2?filters=(descriptores:(d1,d2))&andFilters=(descriptores)'
-      ),
-      params: {},
-      context: undefined,
-    } as never);
+    await runTemplated(
+      'http://localhost/en/libraryv2?filters=(descriptores:(d1,d2))&andFilters=(descriptores)',
+      templates
+    );
 
     expect(searchLibrary).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -232,6 +201,28 @@ describe('library loader', () => {
       }),
       expect.anything()
     );
+  });
+
+  describe('saved default view', () => {
+    it('searches the map when the saved default is map and the URL has no view', async () => {
+      getStore().set(settingsAtom, { defaultLibraryView: 'map' });
+      const result = await runLoader('http://localhost/en/libraryv2');
+      expect(result).toMatchObject({ urlState: { view: 'map' } });
+      expect(searchLibrary).toHaveBeenCalledWith(
+        expect.objectContaining({ geolocation: true, from: 0, limit: 9999 }),
+        expect.anything()
+      );
+    });
+
+    it('keeps cards when the URL asks for cards and the saved default is map', async () => {
+      getStore().set(settingsAtom, { defaultLibraryView: 'map' });
+      await runLoader('http://localhost/en/libraryv2?view=cards');
+      expect(searchLibrary).toHaveBeenCalledTimes(1);
+      expect(searchLibrary).toHaveBeenCalledWith(
+        expect.not.objectContaining({ geolocation: true }),
+        expect.anything()
+      );
+    });
   });
 
   it('fetches geolocation rows for map view while keeping list aggregations', async () => {

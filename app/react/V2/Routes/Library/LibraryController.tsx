@@ -130,7 +130,7 @@ const useLibrarySelection = (rows: readonly LibrarySearchHit[], totalRows: numbe
 
 const LibraryController = () => {
   const data = useLoaderData() as LoaderResponse;
-  const { urlState, updateUrl } = useLibraryUrlState();
+  const { urlState, updateUrl, viewFallback } = useLibraryUrlState();
   const settings = useAtomValue(settingsAtom);
   const templates = useAtomValue(templatesAtom);
   const thesauri = useAtomValue(thesauriAtom);
@@ -168,9 +168,7 @@ const LibraryController = () => {
       onSearchChange={setSearchInput}
       onSearchSubmit={commitSearchNow}
       view={urlState.view}
-      onViewChange={view => {
-        updateUrl({ view: view === DEFAULT_LIBRARY_URL_STATE.view ? null : view });
-      }}
+      onViewChange={view => updateUrl({ view: view === viewFallback ? null : view })}
       sort={urlState.sort}
       order={urlState.order}
       onSortChange={(nextSort, nextOrder) => {

@@ -15,6 +15,12 @@ type LibraryViewMode = (typeof LIBRARY_VIEW_MODES)[number];
 
 const isLibraryViewMode = (value: string | null | undefined): value is LibraryViewMode =>
   Boolean(value && (LIBRARY_VIEW_MODES as readonly string[]).includes(value));
+
+const libraryViewFallback = (
+  value: string | null | undefined,
+  fallback: LibraryViewMode = 'cards'
+): LibraryViewMode => (isLibraryViewMode(value) ? value : fallback);
+
 type LibrarySortOrder = 'asc' | 'desc';
 
 type LibraryUrlState = {
@@ -64,11 +70,13 @@ const parsePage = (params: URLSearchParams, limit: number): number => {
   return from > 0 ? Math.floor(from / limit) + 1 : DEFAULT_LIBRARY_URL_STATE.page;
 };
 
-const parseLibrarySearchParams = (params: URLSearchParams): LibraryUrlState => {
+const parseLibrarySearchParams = (
+  params: URLSearchParams,
+  fallback: LibraryViewMode = DEFAULT_LIBRARY_URL_STATE.view
+): LibraryUrlState => {
   const filters = parseCompactFilters(params.get('filters') || '') ?? {};
   const order = params.get('order') === 'asc' ? 'asc' : DEFAULT_LIBRARY_URL_STATE.order;
-  const viewParam = params.get('view');
-  const view = isLibraryViewMode(viewParam) ? viewParam : DEFAULT_LIBRARY_URL_STATE.view;
+  const view = libraryViewFallback(params.get('view'), fallback);
   const limit =
     parsePositiveInt(params.get('limit'), DEFAULT_LIBRARY_URL_STATE.limit) ||
     DEFAULT_LIBRARY_URL_STATE.limit;
@@ -95,7 +103,11 @@ const setParam = (params: URLSearchParams, key: string, value: string | undefine
   }
 };
 
-const appendPaging = (params: URLSearchParams, state: Partial<LibraryUrlState>) => {
+const appendPaging = (
+  params: URLSearchParams,
+  state: Partial<LibraryUrlState>,
+  fallback: LibraryViewMode
+) => {
   if (state.limit && state.limit !== DEFAULT_LIBRARY_URL_STATE.limit) {
     params.set('limit', String(state.limit));
   }
@@ -106,12 +118,15 @@ const appendPaging = (params: URLSearchParams, state: Partial<LibraryUrlState>) 
   if (state.order && state.order !== DEFAULT_LIBRARY_URL_STATE.order) {
     params.set('order', state.order);
   }
-  if (state.view && state.view !== DEFAULT_LIBRARY_URL_STATE.view) {
+  if (state.view && state.view !== fallback) {
     params.set('view', state.view);
   }
 };
 
-const serializeLibrarySearchParams = (state: Partial<LibraryUrlState>): URLSearchParams => {
+const serializeLibrarySearchParams = (
+  state: Partial<LibraryUrlState>,
+  fallback: LibraryViewMode = DEFAULT_LIBRARY_URL_STATE.view
+): URLSearchParams => {
   const params = new URLSearchParams();
   setParam(params, 'filters', serializeCompactFilters(normalizeFilters(state.filters ?? {})));
   setParam(params, 'andFilters', serializeAndFilters(state.andFilters ?? []));
@@ -120,7 +135,7 @@ const serializeLibrarySearchParams = (state: Partial<LibraryUrlState>): URLSearc
     params.set('permissionsAnd', '1');
   }
   setParam(params, 'search', state.search);
-  appendPaging(params, state);
+  appendPaging(params, state, fallback);
   return params;
 };
 
@@ -136,8 +151,11 @@ const encodeLibraryQueryValue = (key: string, value: string): string => {
   return encodeURIComponent(value).replace(/%20/g, '+');
 };
 
-const serializeLibrarySearchString = (state: Partial<LibraryUrlState>): string => {
-  const params = serializeLibrarySearchParams(state);
+const serializeLibrarySearchString = (
+  state: Partial<LibraryUrlState>,
+  fallback: LibraryViewMode = DEFAULT_LIBRARY_URL_STATE.view
+): string => {
+  const params = serializeLibrarySearchParams(state, fallback);
   const parts: string[] = [];
   params.forEach((value, key) => {
     parts.push(`${key}=${encodeLibraryQueryValue(key, value)}`);
@@ -162,6 +180,7 @@ export {
   DEFAULT_LIBRARY_URL_STATE,
   LIBRARY_VIEW_MODES,
   isLibraryViewMode,
+  libraryViewFallback,
   parseCompactFilters,
   serializeCompactFilters,
   parseAndFilters,

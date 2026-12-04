@@ -2,13 +2,14 @@ import { IncomingHttpHeaders } from 'http';
 import { LoaderFunction, redirect } from 'react-router';
 import { getStore } from '#shared/atomStore/index.js';
 import type { ApiError } from '#shared/apiClient/index.js';
-import { localeAtom, userAtom } from '#V2/atoms/index.js';
+import { localeAtom, settingsAtom, userAtom } from '#V2/atoms/index.js';
 import type { LibrarySearchQuery, LibrarySearchResult } from '#shared/types/librarySearch.js';
 import { UserRole } from '#shared/types/userSchema.js';
 import { throwApiError } from '#V2/shared/errorUtils.js';
 import type { V2Services } from '#V2/services/types.js';
 import { httpServices } from '#V2/services/http/index.js';
 import {
+  libraryViewFallback,
   parseLibrarySearchParams,
   publishedStatusFromFilters,
   serializeLibrarySearchString,
@@ -137,8 +138,10 @@ const loadLibraryResult = async (
   return { ...list, rows: geo.rows, totalRows: geo.totalRows };
 };
 
+const savedLibraryView = () => libraryViewFallback(getStore().get(settingsAtom).defaultLibraryView);
+
 const redirectResponse = (url: URL, state: LibraryUrlState) => {
-  const next = serializeLibrarySearchString(state);
+  const next = serializeLibrarySearchString(state, savedLibraryView());
   return redirect(`${url.pathname}${next ? `?${next}` : ''}`);
 };
 
@@ -163,7 +166,7 @@ const libraryResponse = async (
   url: URL,
   headers?: IncomingHttpHeaders
 ): Promise<LoaderResponse | Response> => {
-  const requested = parseLibrarySearchParams(url.searchParams);
+  const requested = parseLibrarySearchParams(url.searchParams, savedLibraryView());
   const requestOptions = searchOptions(headers);
   const prepared = await withPrunedFilters(services, requested, requestOptions);
   if (url.searchParams.has('from') || !sameLibraryFilterCriteria(requested, prepared.urlState)) {
