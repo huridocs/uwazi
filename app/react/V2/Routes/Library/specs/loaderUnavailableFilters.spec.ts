@@ -41,7 +41,7 @@ describe('library loader unavailable filters', () => {
 
     expect(searchLibrary).toHaveBeenCalled();
     expect((result as Response).headers.get('Location')).toBe(
-      '/en/libraryv2?filters=(type:(contractors))'
+      '/en/libraryv2?filters=(type:(contractors))&sort=creationDate&order=desc'
     );
   });
 });
