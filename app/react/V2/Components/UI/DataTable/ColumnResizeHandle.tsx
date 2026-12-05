@@ -9,21 +9,23 @@ const KEY_STEP_PX: Record<string, number> = { ArrowRight: 16, ArrowLeft: -16 };
 interface ColumnResizeHandleProps<T extends RowData> {
   header: Header<DataTableFeatures, T, unknown>;
   width: number | undefined;
-  onResize: (width: number) => void;
 }
 
-const ColumnResizeHandle = <T extends RowData>({
-  header,
-  width,
-  onResize,
-}: ColumnResizeHandleProps<T>) => {
+const ColumnResizeHandle = <T extends RowData>({ header, width }: ColumnResizeHandleProps<T>) => {
   const currentWidth = (handle: HTMLElement) =>
     width ?? Math.round(handle.parentElement?.getBoundingClientRect().width ?? 0);
+
+  const setColumnWidth = (nextWidth: number) => {
+    header.getContext().table.setColumnSizing(prev => ({
+      ...prev,
+      [header.column.id]: nextWidth,
+    }));
+  };
 
   const startResize = (
     event: React.MouseEvent<HTMLDivElement> | React.TouchEvent<HTMLDivElement>
   ) => {
-    if (width === undefined) flushSync(() => onResize(currentWidth(event.currentTarget)));
+    if (width === undefined) flushSync(() => setColumnWidth(currentWidth(event.currentTarget)));
     header.getResizeHandler()(event);
   };
 
@@ -32,7 +34,7 @@ const ColumnResizeHandle = <T extends RowData>({
     if (!step) return;
     event.preventDefault();
     const direction = header.getContext().table.options.columnResizeDirection === 'rtl' ? -1 : 1;
-    onResize(
+    setColumnWidth(
       Math.max(
         header.column.columnDef.minSize ?? 0,
         currentWidth(event.currentTarget) + step * direction

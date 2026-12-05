@@ -76,6 +76,11 @@ const TABLE_EAGER_COUNT = 40;
 const MIN_COLUMN_PX = 48;
 const NO_WIDTHS: Record<string, number> = {};
 
+const clampColumnWidths = (widths: Record<string, number>) =>
+  Object.fromEntries(
+    Object.entries(widths).map(([id, px]) => [id, Math.max(MIN_COLUMN_PX, Math.round(px))])
+  );
+
 const resizeDirection = () =>
   typeof document !== 'undefined' && document.documentElement.dir === 'rtl' ? 'rtl' : 'ltr';
 const TABLE_VISIBLE_OFFSET = 600;
@@ -387,7 +392,7 @@ const tableLayout = <T extends { rowId: string }>(props: DataTableProps<T>) => {
     hasSelection ? '2.5rem' : null,
     ...props.columns.map(column => {
       const px = props.columnResize?.widths[column.id];
-      return px === undefined ? (column.width ?? '1fr') : `${px}px`;
+      return px === undefined ? (column.width ?? '1fr') : `${Math.max(MIN_COLUMN_PX, px)}px`;
     }),
   ]
     .filter(Boolean)
@@ -432,7 +437,8 @@ const useDataTableView = <T extends { rowId: string }>(props: DataTableProps<T>)
     onExpandedChange: state.setExpanded,
     getSubRows: tree ? row => tree.getSubRows(row) ?? undefined : undefined,
     getRowId: row => row.rowId,
-    onColumnSizingChange: updater => columnResize?.onChange(functionalUpdate(updater, widths)),
+    onColumnSizingChange: updater =>
+      columnResize?.onChange(prev => clampColumnWidths(functionalUpdate(updater, prev))),
     enableColumnResizing: Boolean(columnResize),
     columnResizeMode: 'onChange',
     columnResizeDirection: resizeDirection(),
@@ -499,7 +505,9 @@ const DataTable = <T extends { rowId: string }>(props: DataTableProps<T>) => {
     minWidth,
     rows,
   } = useDataTableView(props);
-  const leafHeaders = table.getHeaderGroups()[0].headers;
+  const [headerGroup] = table.getHeaderGroups();
+  const headersById = new Map(headerGroup.headers.map(header => [header.id, header]));
+  const [selectionHeader] = headerGroup.headers;
 
   return (
     <DndContext
@@ -524,18 +532,15 @@ const DataTable = <T extends { rowId: string }>(props: DataTableProps<T>) => {
           >
             {reorderEnabled && <span />}
             {treeEnabled && <span />}
-            {selection && (
+            {selection && selectionHeader && (
               <div className="flex items-center">
-                {flexRender(
-                  table.getHeaderGroups()[0].headers[0].column.columnDef.header,
-                  table.getHeaderGroups()[0].headers[0].getContext()
-                )}
+                {flexRender(selectionHeader.column.columnDef.header, selectionHeader.getContext())}
               </div>
             )}
             {columns.map(col => {
               const sortable = Boolean(col.sortKey && onSort);
               const active = sortable && sort?.key === col.sortKey;
-              const header = leafHeaders.find(({ id }) => id === col.id);
+              const header = headersById.get(col.id);
               return (
                 <div
                   key={col.id}
@@ -554,13 +559,7 @@ const DataTable = <T extends { rowId: string }>(props: DataTableProps<T>) => {
                     <span className="truncate">{col.header}</span>
                   )}
                   {columnResize && header && (
-                    <ColumnResizeHandle
-                      header={header}
-                      width={columnResize.widths[col.id]}
-                      onResize={width =>
-                        columnResize.onChange({ ...columnResize.widths, [col.id]: width })
-                      }
-                    />
+                    <ColumnResizeHandle header={header} width={columnResize.widths[col.id]} />
                   )}
                 </div>
               );

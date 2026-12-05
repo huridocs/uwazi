@@ -30,10 +30,15 @@ export interface DataTableReorder<T> {
   onReorder: (rows: T[]) => void;
 }
 
+export type DataTableColumnWidths = Record<string, number>;
+
+export type DataTableColumnWidthsUpdate =
+  DataTableColumnWidths | ((prev: DataTableColumnWidths) => DataTableColumnWidths);
+
 export interface DataTableColumnResize {
   /** Resized column widths in px, keyed by column id. Columns not listed keep their `width`. */
-  widths: Record<string, number>;
-  onChange: (widths: Record<string, number>) => void;
+  widths: DataTableColumnWidths;
+  onChange: (update: DataTableColumnWidthsUpdate) => void;
 }
 
 export interface DataTableTree<T> {

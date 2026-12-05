@@ -63,4 +63,16 @@ describe('libraryColumnWidthsAtom', () => {
     window.localStorage.setItem(LIBRARY_COLUMN_WIDTHS_STORAGE_KEY, '{not-json');
     expect(readMountedWidths()).toEqual({});
   });
+
+  it('keeps other stored widths when writing before hydration', () => {
+    window.localStorage.setItem(
+      LIBRARY_COLUMN_WIDTHS_STORAGE_KEY,
+      JSON.stringify({ title: 320, country: 140 })
+    );
+    const store = createStore();
+    store.set(libraryColumnWidthsAtom, prev => ({ ...prev, title: 280 }));
+    expect(
+      JSON.parse(window.localStorage.getItem(LIBRARY_COLUMN_WIDTHS_STORAGE_KEY) || '')
+    ).toEqual({ title: 280, country: 140 });
+  });
 });

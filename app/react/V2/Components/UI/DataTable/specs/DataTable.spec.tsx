@@ -118,40 +118,60 @@ describe('DataTable tree', () => {
   });
 });
 
-describe('DataTable column resize', () => {
-  type Person = { rowId: string; name: string; city: string };
-  const people: Person[] = [{ rowId: '1', name: 'Ana', city: 'Lima' }];
-  const peopleColumns = [
-    { id: 'name', header: 'Name', cell: (row: Person) => row.name, width: 'minmax(8rem, 1fr)' },
-    { id: 'city', header: 'City', cell: (row: Person) => row.city, width: '6rem' },
-  ];
-  const gridTracks = (container: HTMLElement) =>
-    Array.from(container.querySelectorAll<HTMLElement>('.grid')).map(
-      element => element.style.gridTemplateColumns
-    );
+type ResizePerson = { rowId: string; name: string; city: string };
+const resizePeople: ResizePerson[] = [{ rowId: '1', name: 'Ana', city: 'Lima' }];
+const resizePeopleColumns = [
+  {
+    id: 'name',
+    header: 'Name',
+    cell: (row: ResizePerson) => row.name,
+    width: 'minmax(8rem, 1fr)',
+  },
+  { id: 'city', header: 'City', cell: (row: ResizePerson) => row.city, width: '6rem' },
+];
+const resizeGridTracks = (container: HTMLElement) =>
+  Array.from(container.querySelectorAll<HTMLElement>('.grid')).map(
+    element => element.style.gridTemplateColumns
+  );
+const lastResizeWidths = (onChange: jest.Mock, prev: Record<string, number>) => {
+  const update = onChange.mock.calls.at(-1)?.[0];
+  return typeof update === 'function' ? update(prev) : update;
+};
 
+describe('DataTable column resize', () => {
   it('renders no resize handles unless enabled', () => {
-    render(<DataTable columns={peopleColumns} data={people} />);
+    render(<DataTable columns={resizePeopleColumns} data={resizePeople} />);
     expect(screen.queryAllByRole('separator')).toHaveLength(0);
   });
 
   it('applies stored widths to the header and the rows', () => {
     const { container } = render(
       <DataTable
-        columns={peopleColumns}
-        data={people}
+        columns={resizePeopleColumns}
+        data={resizePeople}
         columnResize={{ widths: { name: 240 }, onChange: jest.fn() }}
       />
     );
     expect(screen.getAllByRole('separator')).toHaveLength(2);
-    expect(gridTracks(container)).toEqual(['240px 6rem', '240px 6rem']);
+    expect(resizeGridTracks(container)).toEqual(['240px 6rem', '240px 6rem']);
+  });
+
+  it('clamps stored widths below the minimum when laying out tracks', () => {
+    const { container } = render(
+      <DataTable
+        columns={resizePeopleColumns}
+        data={resizePeople}
+        columnResize={{ widths: { name: 12 }, onChange: jest.fn() }}
+      />
+    );
+    expect(resizeGridTracks(container)).toEqual(['48px 6rem', '48px 6rem']);
   });
 
   it('widens the scroll area by the resized widths', () => {
     const { container } = render(
       <DataTable
-        columns={peopleColumns}
-        data={people}
+        columns={resizePeopleColumns}
+        data={resizePeople}
         columnResize={{ widths: { name: 240 }, onChange: jest.fn() }}
       />
     );
@@ -164,28 +184,43 @@ describe('DataTable column resize', () => {
     const onChange = jest.fn();
     render(
       <DataTable
-        columns={peopleColumns}
-        data={people}
+        columns={resizePeopleColumns}
+        data={resizePeople}
         columnResize={{ widths: { name: 200 }, onChange }}
       />
     );
     fireEvent.mouseDown(screen.getAllByRole('separator')[0], { clientX: 100 });
     fireEvent.mouseMove(document, { clientX: 150 });
     fireEvent.mouseUp(document, { clientX: 150 });
-    expect(onChange).toHaveBeenLastCalledWith({ name: 250 });
+    expect(lastResizeWidths(onChange, { name: 200 })).toEqual({ name: 250 });
+  });
+
+  it('clamps dragged widths to the minimum column size', () => {
+    const onChange = jest.fn();
+    render(
+      <DataTable
+        columns={resizePeopleColumns}
+        data={resizePeople}
+        columnResize={{ widths: { name: 80 }, onChange }}
+      />
+    );
+    fireEvent.mouseDown(screen.getAllByRole('separator')[0], { clientX: 100 });
+    fireEvent.mouseMove(document, { clientX: 20 });
+    fireEvent.mouseUp(document, { clientX: 20 });
+    expect(lastResizeWidths(onChange, { name: 80 })).toEqual({ name: 48 });
   });
 
   it('restores the default width on double click', () => {
     const onChange = jest.fn();
     render(
       <DataTable
-        columns={peopleColumns}
-        data={people}
+        columns={resizePeopleColumns}
+        data={resizePeople}
         columnResize={{ widths: { name: 200, city: 90 }, onChange }}
       />
     );
     fireEvent.doubleClick(screen.getAllByRole('separator')[0]);
-    expect(onChange).toHaveBeenLastCalledWith({ city: 90 });
+    expect(lastResizeWidths(onChange, { name: 200, city: 90 })).toEqual({ city: 90 });
   });
 
   it.each([
@@ -196,8 +231,8 @@ describe('DataTable column resize', () => {
     const onChange = jest.fn();
     render(
       <DataTable
-        columns={peopleColumns}
-        data={people}
+        columns={resizePeopleColumns}
+        data={resizePeople}
         columnResize={{ widths: { name: from }, onChange }}
       />
     );
@@ -205,6 +240,6 @@ describe('DataTable column resize', () => {
     expect(handle).toHaveAttribute('tabindex', '0');
     expect(handle).toHaveAttribute('aria-valuenow', String(from));
     fireEvent.keyDown(handle, { key });
-    expect(onChange).toHaveBeenLastCalledWith({ name: to });
+    expect(lastResizeWidths(onChange, { name: from })).toEqual({ name: to });
   });
 });
