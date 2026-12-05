@@ -1,4 +1,4 @@
-import type { LibrarySortOrder } from '../libraryUrlState.js';
+import { DEFAULT_LIBRARY_URL_STATE, type LibrarySortOrder } from '../libraryUrlState.js';
 import type { LibraryTableColumnDef } from './libraryTableColumns.js';
 
 type LibrarySortOption = {
@@ -7,17 +7,32 @@ type LibrarySortOption = {
   translationContext: string;
 };
 
-const effectiveLibrarySort = (sort: string | undefined) => sort || 'creationDate';
+type LibrarySortPropertyType = LibraryTableColumnDef['type'];
+
+const effectiveLibrarySort = (sort: string | undefined) => sort || DEFAULT_LIBRARY_URL_STATE.sort;
+
+const defaultLibrarySortOrder = (
+  sortKey: string,
+  propertyType?: LibrarySortPropertyType
+): LibrarySortOrder => {
+  let type: string = 'number';
+  if (propertyType && propertyType !== 'builtin') {
+    type = propertyType;
+  } else if (sortKey === 'title') {
+    type = 'text';
+  }
+  return type === 'text' || type === 'select' ? 'asc' : 'desc';
+};
 
 const nextLibrarySort = (
   currentSort: string,
   currentOrder: LibrarySortOrder,
-  nextSort: string
+  next: { sort: string; propertyType?: LibrarySortPropertyType }
 ): { sort: string; order: LibrarySortOrder } => {
-  if (nextSort === effectiveLibrarySort(currentSort)) {
-    return { sort: nextSort, order: currentOrder === 'asc' ? 'desc' : 'asc' };
+  if (next.sort === effectiveLibrarySort(currentSort)) {
+    return { sort: next.sort, order: currentOrder === 'asc' ? 'desc' : 'asc' };
   }
-  return { sort: nextSort, order: 'asc' };
+  return { sort: next.sort, order: defaultLibrarySortOrder(next.sort, next.propertyType) };
 };
 
 const librarySortOptions = (

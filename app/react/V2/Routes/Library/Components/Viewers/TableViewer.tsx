@@ -166,7 +166,11 @@ const TableViewer = ({
         onSort={
           onSortChange
             ? key => {
-                const next = nextLibrarySort(sort || '', order, key);
+                const column = tableColumns.find(entry => entry.sortKey === key);
+                const next = nextLibrarySort(sort || '', order, {
+                  sort: key,
+                  propertyType: column?.type,
+                });
                 onSortChange(next.sort, next.order);
               }
             : undefined

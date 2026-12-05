@@ -58,7 +58,7 @@ describe('library loader', () => {
     expect(searchLibrary).not.toHaveBeenCalled();
     expect(result).toBeInstanceOf(Response);
     expect((result as Response).headers.get('Location')).toBe(
-      '/en/libraryv2?filters=(type:(contractors))'
+      '/en/libraryv2?filters=(type:(contractors))&sort=creationDate&order=desc'
     );
   });
 
@@ -85,7 +85,7 @@ describe('library loader', () => {
 
       expect(searchLibrary).not.toHaveBeenCalled();
       expect((result as Response).headers.get('Location')).toBe(
-        '/en/libraryv2?filters=(type:(contractors))'
+        '/en/libraryv2?filters=(type:(contractors))&sort=creationDate&order=desc'
       );
     });
   });
@@ -138,7 +138,9 @@ describe('library loader', () => {
 
     const redirected = await runLoader('http://localhost/en/libraryv2?from=60&limit=30');
     expect(redirected).toBeInstanceOf(Response);
-    expect((redirected as Response).headers.get('Location')).toBe('/en/libraryv2?limit=30&page=3');
+    expect((redirected as Response).headers.get('Location')).toBe(
+      '/en/libraryv2?limit=30&page=3&sort=creationDate&order=desc'
+    );
     expect(searchLibrary).toHaveBeenCalledTimes(1);
   });
 
@@ -164,7 +166,7 @@ describe('library loader', () => {
     expect(result).toBeInstanceOf(Response);
     const location = (result as Response).headers.get('Location');
     expect(location).toBe(
-      '/en/library?filters=(status:(published))&search=arroz&limit=30&sort=_score'
+      '/en/library?filters=(status:(published))&search=arroz&limit=30&sort=_score&order=desc'
     );
     expect(searchLibrary).not.toHaveBeenCalled();
   });

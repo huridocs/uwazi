@@ -87,12 +87,36 @@ describe('libraryUrlState', () => {
         search: 'batman',
         limit: 50,
         page: 1,
-        sort: '',
+        sort: 'creationDate',
         order: 'desc' as const,
         view: 'cards' as const,
       };
-      expect(serializeLibrarySearchString(state)).toBe('filters=(type:(abc))&search=batman');
+      expect(serializeLibrarySearchString(state)).toBe(
+        'filters=(type:(abc))&search=batman&sort=creationDate&order=desc'
+      );
       expect(parseLibrarySearchParams(serializeLibrarySearchParams(state))).toEqual(state);
+    });
+
+    describe('sort and order', () => {
+      it('encodes default sort and order in the URL like V1', () => {
+        expect(DEFAULT_LIBRARY_URL_STATE.sort).toBe('creationDate');
+        expect(DEFAULT_LIBRARY_URL_STATE.order).toBe('desc');
+        expect(serializeLibrarySearchString(DEFAULT_LIBRARY_URL_STATE)).toBe(
+          'sort=creationDate&order=desc'
+        );
+        expect(parseLibrarySearchParams(new URLSearchParams())).toMatchObject({
+          sort: 'creationDate',
+          order: 'desc',
+        });
+      });
+
+      it('loads compact URLs without sort as creationDate desc', () => {
+        expect(parseLibrarySearchParams(new URLSearchParams('search=batman'))).toMatchObject({
+          search: 'batman',
+          sort: 'creationDate',
+          order: 'desc',
+        });
+      });
     });
 
     it('keeps non-default pagination and sort', () => {
@@ -123,7 +147,7 @@ describe('libraryUrlState', () => {
         permissionsAnd: true,
       };
       expect(serializeLibrarySearchString(state)).toBe(
-        'permissionFilters=(read:(user1),write:(group1))&permissionsAnd=1'
+        'permissionFilters=(read:(user1),write:(group1))&permissionsAnd=1&sort=creationDate&order=desc'
       );
       expect(parseLibrarySearchParams(serializeLibrarySearchParams(state))).toEqual(state);
     });
@@ -135,7 +159,7 @@ describe('libraryUrlState', () => {
         andFilters: ['descriptores'],
       };
       expect(serializeLibrarySearchString(state)).toBe(
-        'filters=(descriptores:(d1,d2))&andFilters=(descriptores)'
+        'filters=(descriptores:(d1,d2))&andFilters=(descriptores)&sort=creationDate&order=desc'
       );
       expect(parseLibrarySearchParams(serializeLibrarySearchParams(state))).toEqual(state);
     });
@@ -149,18 +173,22 @@ describe('libraryUrlState', () => {
       expect(serializeAndFilters([])).toBe('');
     });
 
-    it('reads a leftover from offset as a page and does not write it back', () => {
-      const parsed = parseLibrarySearchParams(new URLSearchParams('from=100&limit=50'));
-      expect(parsed.page).toBe(3);
-      expect(parsed.limit).toBe(50);
-      expect(serializeLibrarySearchString(parsed)).toBe('page=3');
-    });
+    describe('from offset', () => {
+      it('reads a leftover from offset as a page and does not write it back', () => {
+        const parsed = parseLibrarySearchParams(new URLSearchParams('from=100&limit=50'));
+        expect(parsed.page).toBe(3);
+        expect(parsed.limit).toBe(50);
+        expect(serializeLibrarySearchString(parsed)).toBe('page=3&sort=creationDate&order=desc');
+      });
 
-    it('keeps a non-default page size when rewriting a leftover from offset', () => {
-      const parsed = parseLibrarySearchParams(new URLSearchParams('from=60&limit=30'));
-      expect(parsed.page).toBe(3);
-      expect(parsed.limit).toBe(30);
-      expect(serializeLibrarySearchString(parsed)).toBe('limit=30&page=3');
+      it('keeps a non-default page size when rewriting a leftover from offset', () => {
+        const parsed = parseLibrarySearchParams(new URLSearchParams('from=60&limit=30'));
+        expect(parsed.page).toBe(3);
+        expect(parsed.limit).toBe(30);
+        expect(serializeLibrarySearchString(parsed)).toBe(
+          'limit=30&page=3&sort=creationDate&order=desc'
+        );
+      });
     });
 
     it('keeps existing view params and falls back to cards when none is set', () => {
@@ -193,10 +221,10 @@ describe('libraryUrlState', () => {
       it('omits the saved map from the URL and keeps an explicit cards view', () => {
         expect(
           serializeLibrarySearchString({ ...DEFAULT_LIBRARY_URL_STATE, view: 'map' }, 'map')
-        ).toBe('');
+        ).toBe('sort=creationDate&order=desc');
         expect(
           serializeLibrarySearchString({ ...DEFAULT_LIBRARY_URL_STATE, view: 'cards' }, 'map')
-        ).toBe('view=cards');
+        ).toBe('sort=creationDate&order=desc&view=cards');
       });
     });
   });

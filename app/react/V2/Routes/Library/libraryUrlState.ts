@@ -47,7 +47,7 @@ const DEFAULT_LIBRARY_URL_STATE: LibraryUrlState = {
   search: '',
   limit: 50,
   page: 1,
-  sort: '',
+  sort: 'creationDate',
   order: 'desc',
   view: 'cards',
 };
@@ -91,7 +91,7 @@ const parseLibrarySearchParams = (
     search: params.get('search') || '',
     limit,
     page: parsePage(params, limit),
-    sort: params.get('sort') || '',
+    sort: params.get('sort') || DEFAULT_LIBRARY_URL_STATE.sort,
     order,
     view,
   };
@@ -114,10 +114,8 @@ const appendPaging = (
   if (state.page && state.page !== DEFAULT_LIBRARY_URL_STATE.page) {
     params.set('page', String(state.page));
   }
-  setParam(params, 'sort', state.sort);
-  if (state.order && state.order !== DEFAULT_LIBRARY_URL_STATE.order) {
-    params.set('order', state.order);
-  }
+  params.set('sort', state.sort || DEFAULT_LIBRARY_URL_STATE.sort);
+  params.set('order', state.order || DEFAULT_LIBRARY_URL_STATE.order);
   if (state.view && state.view !== fallback) {
     params.set('view', state.view);
   }
