@@ -17,7 +17,7 @@ import { LibraryLinks } from '../LibraryLinks.js';
 import { RestrictedMark } from '../RestrictedMark.js';
 import { LibraryTableCell } from '../LibraryTableCell.js';
 import { formatLibraryTableDate, libraryTableCellValue } from '../libraryTableCellValue.js';
-import { nextLibrarySort } from '../librarySort.js';
+import { effectiveLibrarySort, nextLibrarySort } from '../librarySort.js';
 import { columnWidthKey, type LibraryTableColumnDef } from '../libraryTableColumns.js';
 import { libraryColumnWidthsAtom } from '../libraryColumnWidthsAtom.js';
 import type { LibraryViewerProps } from './types.js';
@@ -127,7 +127,7 @@ const TableViewer = ({
     [displayContext, onFocusProperty, tableColumns]
   );
 
-  const sortState = { key: sort || 'creationDate', dir: order };
+  const sortState = { key: effectiveLibrarySort(sort), dir: order };
 
   if (rows.length === 0) {
     return (

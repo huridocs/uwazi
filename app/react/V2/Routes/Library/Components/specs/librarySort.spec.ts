@@ -84,8 +84,9 @@ describe('nextLibrarySort', () => {
     expect(nextLibrarySort('title', 'desc', 'title')).toEqual({ sort: 'title', order: 'asc' });
   });
 
-  it('treats an empty sort as creation date', () => {
+  it('treats an empty or missing sort as creation date', () => {
     expect(effectiveLibrarySort('')).toBe('creationDate');
+    expect(effectiveLibrarySort(undefined)).toBe('creationDate');
     expect(nextLibrarySort('', 'desc', 'creationDate')).toEqual({
       sort: 'creationDate',
       order: 'asc',

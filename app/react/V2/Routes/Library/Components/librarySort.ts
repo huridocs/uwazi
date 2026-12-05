@@ -7,7 +7,7 @@ type LibrarySortOption = {
   translationContext: string;
 };
 
-const effectiveLibrarySort = (sort: string) => sort || 'creationDate';
+const effectiveLibrarySort = (sort: string | undefined) => sort || 'creationDate';
 
 const nextLibrarySort = (
   currentSort: string,
