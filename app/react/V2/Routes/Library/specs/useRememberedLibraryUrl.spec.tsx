@@ -55,7 +55,7 @@ describe('remembered Library URL hydration', () => {
 
     expect(container.querySelector('a')).toHaveAttribute(
       'href',
-      '/library/table?filters=(type:(tpl-saved))&andFilters=(type)'
+      '/library/table?filters=(type:(tpl-saved))&andFilters=(type)&sort=creationDate&order=desc'
     );
     expect(onRecoverableError).not.toHaveBeenCalled();
     await act(async () => root.unmount());

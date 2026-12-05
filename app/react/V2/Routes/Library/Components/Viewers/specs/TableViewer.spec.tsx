@@ -213,10 +213,10 @@ describe('TableViewer', () => {
     renderTable({ onSortChange, sort: 'title', order: 'desc' });
 
     fireEvent.click(screen.getByRole('button', { name: 'Creation date' }));
-    expect(onSortChange).toHaveBeenCalledWith('creationDate', 'asc');
+    expect(onSortChange).toHaveBeenCalledWith('creationDate', 'desc');
 
     fireEvent.click(screen.getByRole('button', { name: 'Edit date' }));
-    expect(onSortChange).toHaveBeenCalledWith('editDate', 'asc');
+    expect(onSortChange).toHaveBeenCalledWith('editDate', 'desc');
   });
 
   it('toggles the same column from ascending to descending', () => {

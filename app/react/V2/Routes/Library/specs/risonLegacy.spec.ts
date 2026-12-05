@@ -52,7 +52,7 @@ describe('risonLegacy', () => {
   it('turns a V1 from offset into a page', () => {
     expect(legacyRisonToLibraryUrlState('(from:60,limit:30)').page).toBe(3);
     expect(serializeLibrarySearchString(legacyRisonToLibraryUrlState('(from:60,limit:30)'))).toBe(
-      'limit=30&page=3'
+      'limit=30&page=3&sort=creationDate&order=desc'
     );
   });
 
@@ -112,16 +112,20 @@ describe('risonLegacy', () => {
     });
   });
 
-  it('keeps an invalid percent-encoded search term instead of throwing', () => {
-    expect(legacyRisonToLibraryUrlState("(searchTerm:'100%')").search).toBe('100%');
-  });
+  describe('edge cases', () => {
+    it('keeps an invalid percent-encoded search term instead of throwing', () => {
+      expect(legacyRisonToLibraryUrlState("(searchTerm:'100%')").search).toBe('100%');
+    });
 
-  it('coerces a single type id and ignores a non-object blob', () => {
-    expect(legacyRisonToLibraryUrlState('(types:decision)').filters.type).toEqual(['decision']);
-    expect(legacyRisonToLibraryUrlState("'hello'").search).toBe('');
-  });
+    it('coerces a single type id and ignores a non-object blob', () => {
+      expect(legacyRisonToLibraryUrlState('(types:decision)').filters.type).toEqual(['decision']);
+      expect(legacyRisonToLibraryUrlState("'hello'").search).toBe('');
+    });
 
-  it('falls back to the canonical library path instead of throwing', () => {
-    expect(legacyLibraryRedirectUrl(new URL('http://localhost/library?q=(%%%'))).toBe('/library');
+    it('falls back to the canonical library path instead of throwing', () => {
+      expect(legacyLibraryRedirectUrl(new URL('http://localhost/library?q=(%%%'))).toBe(
+        '/library?sort=creationDate&order=desc'
+      );
+    });
   });
 });

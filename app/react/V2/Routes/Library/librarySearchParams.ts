@@ -58,10 +58,12 @@ const librarySearchParams = (fallback: LibraryViewMode) => ({
   search: parseAsString.withDefault(DEFAULT_LIBRARY_URL_STATE.search).withOptions(notifyLoader),
   limit: parseAsInteger.withDefault(DEFAULT_LIBRARY_URL_STATE.limit).withOptions(notifyLoader),
   page: parseAsInteger.withDefault(DEFAULT_LIBRARY_URL_STATE.page).withOptions(notifyLoader),
-  sort: parseAsString.withDefault(DEFAULT_LIBRARY_URL_STATE.sort).withOptions(notifyLoader),
+  sort: parseAsString
+    .withDefault(DEFAULT_LIBRARY_URL_STATE.sort)
+    .withOptions({ ...notifyLoader, clearOnDefault: false }),
   order: parseAsStringLiteral(['asc', 'desc'])
     .withDefault(DEFAULT_LIBRARY_URL_STATE.order)
-    .withOptions(notifyLoader),
+    .withOptions({ ...notifyLoader, clearOnDefault: false }),
   view: parseAsStringLiteral(LIBRARY_VIEW_MODES).withDefault(fallback),
 });
 
