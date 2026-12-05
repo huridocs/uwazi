@@ -12,6 +12,7 @@ type LibraryTableDisplayState = {
 type LibraryTableColumnDef = {
   id: string;
   matchKey?: string;
+  templateId?: string;
   label: string;
   translationContext?: string;
   type: 'builtin' | PropertyTypeSchema;
@@ -81,6 +82,9 @@ const propertyMatchKey = (property: MatchableProperty): string =>
 const columnMatchKey = (column: Pick<LibraryTableColumnDef, 'id' | 'matchKey'>): string =>
   column.matchKey ?? column.id;
 
+const columnWidthKey = (column: Pick<LibraryTableColumnDef, 'id' | 'matchKey' | 'templateId'>) =>
+  column.templateId ? `${column.templateId}:${columnMatchKey(column)}` : columnMatchKey(column);
+
 const scopedTemplates = (templates: Template[], selectedTemplateIds: string[]): Template[] => {
   const selected = selectedTemplateIds.filter(Boolean);
   if (!selected.length) {
@@ -119,6 +123,7 @@ const propertyColumnWidth = (type?: PropertyTypeSchema): string =>
 const propertyToColumn = (property: PropertySchema, templateId: string): LibraryTableColumnDef => ({
   id: property.name,
   matchKey: propertyMatchKey(property),
+  templateId,
   label: property.label,
   translationContext: templateId,
   type: property.type,
@@ -206,6 +211,7 @@ export {
   DEFAULT_LIBRARY_TABLE_DISPLAY,
   DEFAULT_VISIBLE_COLUMN_IDS,
   columnMatchKey,
+  columnWidthKey,
   isColumnVisible,
   libraryTableColumnGroups,
   libraryTableColumns,
