@@ -5,6 +5,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   useTable,
   flexRender,
+  functionalUpdate,
   type CellContext,
   type ColumnDef,
   type HeaderContext,
@@ -40,9 +41,12 @@ import {
 import { Translate } from '#app/I18N/index.js';
 import { checkboxInputClassName } from '#V2/Components/Forms/Checkbox.js';
 import { RenderIfVisible } from '../RenderIfVisible.js';
-import { features, type TableFeatures } from '../Table/tableFeatures.js';
+import { dataTableFeatures, type DataTableFeatures } from './dataTableFeatures.js';
+import { ColumnResizeHandle } from './ColumnResizeHandle.js';
+import { resizedTableMinWidth } from './tableMinWidthRem.js';
 import type {
   DataTableColumn,
+  DataTableColumnResize,
   DataTableDensity,
   DataTableReorder,
   DataTableSelection,
@@ -69,6 +73,16 @@ const ROW_DENSITY: Record<DataTableDensity, string> = {
 };
 
 const TABLE_EAGER_COUNT = 40;
+const MIN_COLUMN_PX = 48;
+const NO_WIDTHS: Record<string, number> = {};
+
+const clampColumnWidths = (widths: Record<string, number>) =>
+  Object.fromEntries(
+    Object.entries(widths).map(([id, px]) => [id, Math.max(MIN_COLUMN_PX, Math.round(px))])
+  );
+
+const resizeDirection = () =>
+  typeof document !== 'undefined' && document.documentElement.dir === 'rtl' ? 'rtl' : 'ltr';
 const TABLE_VISIBLE_OFFSET = 600;
 const TABLE_ROW_HEIGHT: Record<DataTableDensity, number> = {
   comfortable: 44,
@@ -101,6 +115,8 @@ interface DataTableProps<T extends { rowId: string }> {
   /** Mounts only the rows near the viewport. Ignored while reordering or tree rows are on. */
   virtualize?: boolean;
   stickyHeader?: boolean;
+  /** Enables drag handles on the column headers. Widths are owned by the caller. */
+  columnResize?: DataTableColumnResize;
 }
 
 const SortIcon = ({ sortKey, sort }: { sortKey: string; sort?: DataTableSort }) => {
@@ -156,7 +172,7 @@ const ExpandButton = ({ expanded, onToggle }: { expanded: boolean; onToggle: () 
 
 const DataTableSelectionHeader = <T extends { rowId: string }>({
   table,
-}: HeaderContext<TableFeatures, T, unknown>) => (
+}: HeaderContext<DataTableFeatures, T, unknown>) => (
   <input
     type="checkbox"
     className={checkboxInputClassName}
@@ -169,7 +185,7 @@ const DataTableSelectionCell = <T extends { rowId: string }>({
   row,
   disableRow,
 }: {
-  row: Row<TableFeatures, T>;
+  row: Row<DataTableFeatures, T>;
   disableRow?: (row: T) => boolean | string;
 }) => {
   const disabled = Boolean(disableRow?.(row.original));
@@ -186,10 +202,10 @@ const DataTableSelectionCell = <T extends { rowId: string }>({
 
 const createSelectionColumn = <T extends { rowId: string }>(
   disableRow?: (row: T) => boolean | string
-): ColumnDef<TableFeatures, T> => ({
+): ColumnDef<DataTableFeatures, T> => ({
   id: '_select',
   header: DataTableSelectionHeader,
-  cell: (props: CellContext<TableFeatures, T, unknown>) => (
+  cell: (props: CellContext<DataTableFeatures, T, unknown>) => (
     <DataTableSelectionCell row={props.row} disableRow={disableRow} />
   ),
   enableSorting: false,
@@ -208,7 +224,7 @@ const SortableRow = <T extends { rowId: string }>({
   onRowClick,
   rowSelectId,
 }: {
-  row: Row<TableFeatures, T>;
+  row: Row<DataTableFeatures, T>;
   gridTemplateColumns: string;
   columns: DataTableColumn<T>[];
   reorderEnabled: boolean;
@@ -297,12 +313,13 @@ const SortableRow = <T extends { rowId: string }>({
 
 const columnDef = <T extends { rowId: string }>(
   column: DataTableColumn<T>
-): ColumnDef<TableFeatures, T> => ({
+): ColumnDef<DataTableFeatures, T> => ({
   id: column.id,
   accessorKey: column.sortKey ?? column.id,
   header: () => <>{column.header}</>,
   cell: ({ row }) => <>{column.cell(row.original, row.index)}</>,
   enableSorting: Boolean(column.sortKey),
+  minSize: MIN_COLUMN_PX,
 });
 
 const useTableState = <T extends { rowId: string }>(props: DataTableProps<T>) => {
@@ -373,7 +390,10 @@ const tableLayout = <T extends { rowId: string }>(props: DataTableProps<T>) => {
     reorderEnabled ? '2rem' : null,
     treeEnabled ? '1.75rem' : null,
     hasSelection ? '2.5rem' : null,
-    ...props.columns.map(column => column.width ?? '1fr'),
+    ...props.columns.map(column => {
+      const px = props.columnResize?.widths[column.id];
+      return px === undefined ? (column.width ?? '1fr') : `${Math.max(MIN_COLUMN_PX, px)}px`;
+    }),
   ]
     .filter(Boolean)
     .join(' ');
@@ -383,13 +403,17 @@ const tableLayout = <T extends { rowId: string }>(props: DataTableProps<T>) => {
     deferOffscreen: Boolean(props.virtualize) && !reorderEnabled && !treeEnabled,
     isClickable: Boolean(props.onRowClick),
     gridTemplateColumns,
-    scrolls: props.minWidthRem !== undefined,
+    scrolls: props.minWidthRem !== undefined || Boolean(props.columnResize),
+    minWidth: props.columnResize
+      ? resizedTableMinWidth(props.columns, props.columnResize.widths)
+      : `${props.minWidthRem}rem`,
   };
 };
 
 const useDataTableView = <T extends { rowId: string }>(props: DataTableProps<T>) => {
   const state = useTableState(props);
-  const { selection, tree, onSort } = props;
+  const { selection, tree, onSort, columnResize } = props;
+  const widths = columnResize?.widths ?? NO_WIDTHS;
   const selectionColumn = useMemo(
     () => createSelectionColumn<T>(selection?.disableRow),
     [selection]
@@ -399,19 +423,25 @@ const useDataTableView = <T extends { rowId: string }>(props: DataTableProps<T>)
     return selection ? [selectionColumn, ...defs] : defs;
   }, [props.columns, selection, selectionColumn]);
   const table = useTable({
-    features,
+    features: dataTableFeatures,
     data: state.internalData,
     columns,
     state: {
       sorting: state.sorting,
       rowSelection: state.rowSelection,
       expanded: state.expanded,
+      columnSizing: widths,
     },
     onSortingChange: state.setSorting,
     onRowSelectionChange: state.setRowSelection,
     onExpandedChange: state.setExpanded,
     getSubRows: tree ? row => tree.getSubRows(row) ?? undefined : undefined,
     getRowId: row => row.rowId,
+    onColumnSizingChange: updater =>
+      columnResize?.onChange(prev => clampColumnWidths(functionalUpdate(updater, prev))),
+    enableColumnResizing: Boolean(columnResize),
+    columnResizeMode: 'onChange',
+    columnResizeDirection: resizeDirection(),
     enableRowSelection: selection ? row => !selection.disableRow?.(row.original) : false,
     manualSorting: Boolean(onSort),
     enableRowRangeSelection: false,
@@ -461,8 +491,8 @@ const DataTable = <T extends { rowId: string }>(props: DataTableProps<T>) => {
     selectedRowIds,
     selection,
     density,
-    minWidthRem,
     stickyHeader,
+    columnResize,
     table,
     sensors,
     handleDragEnd,
@@ -472,8 +502,12 @@ const DataTable = <T extends { rowId: string }>(props: DataTableProps<T>) => {
     isClickable,
     gridTemplateColumns,
     scrolls,
+    minWidth,
     rows,
   } = useDataTableView(props);
+  const [headerGroup] = table.getHeaderGroups();
+  const headersById = new Map(headerGroup.headers.map(header => [header.id, header]));
+  const [selectionHeader] = headerGroup.headers;
 
   return (
     <DndContext
@@ -486,7 +520,7 @@ const DataTable = <T extends { rowId: string }>(props: DataTableProps<T>) => {
         className={`bg-paper ${tableScrollClass(stickyHeader, scrolls)}`}
         style={{ boxShadow: CARD_SHADOW, borderRadius: CARD_RADIUS }}
       >
-        <div className="w-full" style={scrolls ? { minWidth: `${minWidthRem}rem` } : undefined}>
+        <div className="w-full" style={scrolls ? { minWidth } : undefined}>
           {/* Header strip */}
           <div
             className={`grid items-center gap-3 px-4 h-10 text-[11px] font-semibold text-ink-tertiary uppercase tracking-wider shrink-0 ${stickyHeader ? 'sticky top-0 z-10' : ''}`}
@@ -498,21 +532,19 @@ const DataTable = <T extends { rowId: string }>(props: DataTableProps<T>) => {
           >
             {reorderEnabled && <span />}
             {treeEnabled && <span />}
-            {selection && (
+            {selection && selectionHeader && (
               <div className="flex items-center">
-                {flexRender(
-                  table.getHeaderGroups()[0].headers[0].column.columnDef.header,
-                  table.getHeaderGroups()[0].headers[0].getContext()
-                )}
+                {flexRender(selectionHeader.column.columnDef.header, selectionHeader.getContext())}
               </div>
             )}
             {columns.map(col => {
               const sortable = Boolean(col.sortKey && onSort);
               const active = sortable && sort?.key === col.sortKey;
+              const header = headersById.get(col.id);
               return (
                 <div
                   key={col.id}
-                  className={`flex items-center min-w-0 ${alignClass[col.align ?? 'left']}`}
+                  className={`relative flex items-center min-w-0 ${alignClass[col.align ?? 'left']}`}
                 >
                   {sortable ? (
                     <button
@@ -525,6 +557,9 @@ const DataTable = <T extends { rowId: string }>(props: DataTableProps<T>) => {
                     </button>
                   ) : (
                     <span className="truncate">{col.header}</span>
+                  )}
+                  {columnResize && header && (
+                    <ColumnResizeHandle header={header} width={columnResize.widths[col.id]} />
                   )}
                 </div>
               );

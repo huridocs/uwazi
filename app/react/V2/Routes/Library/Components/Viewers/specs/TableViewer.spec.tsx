@@ -15,7 +15,12 @@ import type { LibrarySearchHit } from '#shared/types/librarySearch.js';
 import { secondsToDate } from '#V2/shared/dateHelpers.js';
 import { normalizeTimestamp } from '#V2/Components/Metadata/display/formatMetadataTimestamp.js';
 import { TableViewer } from '../TableViewer.js';
-import { libraryTableColumns, type LibraryTableColumnDef } from '../../libraryTableColumns.js';
+import { libraryColumnWidthsAtom } from '../../libraryColumnWidthsAtom.js';
+import {
+  columnMatchKey,
+  libraryTableColumns,
+  type LibraryTableColumnDef,
+} from '../../libraryTableColumns.js';
 
 jest.mock('#UI/Icon/Icon.js', () => ({
   Icon: ({ icon }: { icon: string }) => <span data-testid="fa-icon">{icon}</span>,
@@ -64,6 +69,7 @@ const renderTable = (
     tableDensity?: 'comfortable' | 'compact';
     rows?: LibrarySearchHit[];
     tableColumns?: LibraryTableColumnDef[];
+    columnWidths?: Record<string, number>;
   } = {}
 ) =>
   render(
@@ -73,6 +79,7 @@ const renderTable = (
           [localeAtom, 'en'],
           [templatesAtom, templates],
           [translationsAtom, translations],
+          [libraryColumnWidthsAtom, overrides.columnWidths ?? {}],
         ]}
       >
         <TableViewer
@@ -253,5 +260,39 @@ describe('TableViewer', () => {
     expect(screen.queryByRole('button', { name: 'Video' })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Template' })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Connections' })).not.toBeInTheDocument();
+  });
+});
+
+describe('TableViewer column resize', () => {
+  beforeEach(() => window.localStorage.clear());
+
+  it('offers a resize handle on every column', () => {
+    renderTable();
+    expect(screen.getAllByRole('separator')).toHaveLength(visibleColumns.length);
+  });
+
+  it('lays out the stored width and keeps the dragged one', () => {
+    const { container } = renderTable({ columnWidths: { title: 300 } });
+    const firstTrack = () =>
+      container.querySelector<HTMLElement>('.sticky')?.style.gridTemplateColumns.split(' ')[0];
+    expect(firstTrack()).toBe('300px');
+
+    fireEvent.mouseDown(screen.getAllByRole('separator')[0], { clientX: 0 });
+    fireEvent.mouseMove(document, { clientX: 40 });
+    fireEvent.mouseUp(document, { clientX: 40 });
+
+    expect(firstTrack()).toBe('340px');
+  });
+
+  it('keys property widths by template, not by property name alone', () => {
+    const typeKey = visibleColumns
+      .filter(column => column.id === 'type')
+      .map(columnMatchKey)
+      .join();
+    const headerTracks = (columnWidths: Record<string, number>) =>
+      renderTable({ columnWidths }).container.querySelector<HTMLElement>('.sticky')?.style
+        .gridTemplateColumns;
+    expect(headerTracks({ [`template1:${typeKey}`]: 321 })).toContain('321px');
+    expect(headerTracks({ [typeKey]: 321 })).not.toContain('321px');
   });
 });
