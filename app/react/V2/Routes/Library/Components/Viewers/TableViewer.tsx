@@ -171,11 +171,7 @@ const TableViewer = ({
               }
             : undefined
         }
-        columnResize={{
-          widths: columnWidths,
-          onChange: update =>
-            setColumnWidths(prev => (typeof update === 'function' ? update(prev) : update)),
-        }}
+        columnResize={{ widths: columnWidths, onChange: setColumnWidths }}
         virtualize
         stickyHeader
       />
