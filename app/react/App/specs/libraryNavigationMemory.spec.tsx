@@ -76,7 +76,7 @@ describe.each([
     await waitFor(() =>
       expect(screen.getByRole('link', { name: 'Library' })).toHaveAttribute(
         'href',
-        `${path}?filters=(type:(tpl-saved))&andFilters=(type)`
+        `${path}?filters=(type:(tpl-saved))&andFilters=(type)&sort=creationDate&order=desc`
       )
     );
   });
@@ -88,7 +88,7 @@ describe.each([
     );
     expect(screen.getByRole('link', { name: 'Library' })).toHaveAttribute(
       'href',
-      `${path}?filters=(type:(tpl-next))`
+      `${path}?filters=(type:(tpl-next))&sort=creationDate&order=desc`
     );
     await act(async () => writeStoredLibraryFilters({ filters: {}, andFilters: [] }));
 

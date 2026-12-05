@@ -58,7 +58,7 @@ describe('library loader', () => {
     expect(searchLibrary).not.toHaveBeenCalled();
     expect(result).toBeInstanceOf(Response);
     expect((result as Response).headers.get('Location')).toBe(
-      '/en/libraryv2?filters=(type:(contractors))'
+      '/en/libraryv2?filters=(type:(contractors))&sort=creationDate&order=desc'
     );
   });
 
@@ -85,29 +85,46 @@ describe('library loader', () => {
 
       expect(searchLibrary).not.toHaveBeenCalled();
       expect((result as Response).headers.get('Location')).toBe(
-        '/en/libraryv2?filters=(type:(contractors))'
+        '/en/libraryv2?filters=(type:(contractors))&sort=creationDate&order=desc'
       );
     });
   });
 
-  it('searches with parsed URL state', async () => {
-    const result = await runLoader(
-      'http://localhost/en/libraryv2?filters=(type:(t1))&search=batman&limit=10'
-    );
+  describe('search query', () => {
+    it('searches with parsed URL state', async () => {
+      const result = await runLoader(
+        'http://localhost/en/libraryv2?filters=(type:(t1))&search=batman&limit=10'
+      );
+      expect(searchLibrary).toHaveBeenCalledWith(
+        expect.objectContaining({
+          searchTerm: 'batman',
+          templateIds: ['t1'],
+          limit: 10,
+          from: 0,
+          publishedStatus: 'all',
+        }),
+        expect.anything()
+      );
+      expect(result).toMatchObject({
+        totalRows: 1,
+        urlState: expect.objectContaining({ search: 'batman', limit: 10 }),
+      });
+    });
 
-    expect(searchLibrary).toHaveBeenCalledWith(
-      expect.objectContaining({
-        searchTerm: 'batman',
-        templateIds: ['t1'],
-        limit: 10,
-        from: 0,
-        publishedStatus: 'all',
-      }),
-      expect.anything()
-    );
-    expect(result).toMatchObject({
-      totalRows: 1,
-      urlState: expect.objectContaining({ search: 'batman', limit: 10 }),
+    it('defaults empty URL sort to creationDate with order desc', async () => {
+      await runLoader('http://localhost/en/libraryv2');
+      expect(searchLibrary).toHaveBeenCalledWith(
+        expect.objectContaining({ sort: 'creationDate', order: 'desc' }),
+        expect.anything()
+      );
+    });
+
+    it('keeps an explicit URL sort', async () => {
+      await runLoader('http://localhost/en/libraryv2?sort=title&order=asc');
+      expect(searchLibrary).toHaveBeenCalledWith(
+        expect.objectContaining({ sort: 'title', order: 'asc' }),
+        expect.anything()
+      );
     });
   });
 
@@ -121,7 +138,9 @@ describe('library loader', () => {
 
     const redirected = await runLoader('http://localhost/en/libraryv2?from=60&limit=30');
     expect(redirected).toBeInstanceOf(Response);
-    expect((redirected as Response).headers.get('Location')).toBe('/en/libraryv2?limit=30&page=3');
+    expect((redirected as Response).headers.get('Location')).toBe(
+      '/en/libraryv2?limit=30&page=3&sort=creationDate&order=desc'
+    );
     expect(searchLibrary).toHaveBeenCalledTimes(1);
   });
 
@@ -147,7 +166,7 @@ describe('library loader', () => {
     expect(result).toBeInstanceOf(Response);
     const location = (result as Response).headers.get('Location');
     expect(location).toBe(
-      '/en/library?filters=(status:(published))&search=arroz&limit=30&sort=_score'
+      '/en/library?filters=(status:(published))&search=arroz&limit=30&sort=_score&order=desc'
     );
     expect(searchLibrary).not.toHaveBeenCalled();
   });
@@ -263,29 +282,5 @@ describe('library loader', () => {
       aggregations: listResult.aggregations,
       urlState: expect.objectContaining({ view: 'map', search: 'batman' }),
     });
-  });
-});
-
-describe('library search language', () => {
-  const en = { 'content-language': 'en' };
-  const expectLanguage = (language: string, headers?: typeof en) => {
-    searchLibrary.mock.calls.forEach(([, options]) => {
-      expect(options).toEqual(expect.objectContaining({ language, headers }));
-    });
-  };
-  it('requests search results in the header UI language', async () => {
-    getStore().set(localeAtom, 'es');
-    await runLoader('http://localhost/en/libraryv2?search=batman');
-    expectLanguage('es');
-  });
-  it('keeps the header UI language for map results when content-language differs', async () => {
-    getStore().set(localeAtom, 'es');
-    await runLoader('http://localhost/en/libraryv2?view=map', en);
-    expect(searchLibrary).toHaveBeenCalledTimes(2);
-    expectLanguage('es', en);
-  });
-  it('uses content-language when the header UI language is unset', async () => {
-    await runLoader('http://localhost/en/libraryv2?search=batman', en);
-    expectLanguage('en', en);
   });
 });

@@ -173,8 +173,8 @@ const LibraryController = () => {
       order={urlState.order}
       onSortChange={(nextSort, nextOrder) => {
         updateUrl({
-          sort: nextSort || null,
-          order: nextOrder === DEFAULT_LIBRARY_URL_STATE.order ? null : nextOrder,
+          sort: nextSort || DEFAULT_LIBRARY_URL_STATE.sort,
+          order: nextOrder,
           page: null,
         });
       }}

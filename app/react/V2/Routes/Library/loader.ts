@@ -15,6 +15,7 @@ import {
   serializeLibrarySearchString,
   type LibraryUrlState,
 } from './libraryUrlState.js';
+import { effectiveLibrarySort } from './Components/librarySort.js';
 import { legacyLibraryRedirectUrl } from './risonLegacy.js';
 import {
   pruneLibraryFilters,
@@ -49,7 +50,7 @@ const toSearchQuery = (urlState: LibraryUrlState, range: SearchRange): LibrarySe
     publishedStatus: publishedStatusFromFilters(status),
     from: range.from,
     limit: range.limit,
-    sort: urlState.sort || undefined,
+    sort: effectiveLibrarySort(urlState.sort),
     order: urlState.order,
     ...(range.geolocation ? { geolocation: true } : {}),
     ...(admin ? { aggregatePermissionsByUsers: true } : {}),
