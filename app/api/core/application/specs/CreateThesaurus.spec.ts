@@ -164,6 +164,33 @@ describe('CreateThesaurusUseCase', () => {
         });
       });
 
+      it('should reject creating a thesaurus with duplicated labels at root level', async () => {
+        const { sut } = createSut();
+
+        await expect(
+          sut.execute({
+            name: 'Duplicated Root',
+            values: [{ label: 'Duplicate' }, { label: 'Duplicate' }],
+          })
+        ).rejects.toThrow('has duplicated labels');
+      });
+
+      it('should reject creating a thesaurus with duplicated labels within a group', async () => {
+        const { sut } = createSut();
+
+        await expect(
+          sut.execute({
+            name: 'Duplicated Group',
+            values: [
+              {
+                label: 'Group',
+                values: [{ label: 'Duplicate' }, { label: 'Duplicate' }],
+              },
+            ],
+          })
+        ).rejects.toThrow('has duplicated labels');
+      });
+
       it('should create translations for the new thesaurus', async () => {
         const { sut } = createSut();
 
