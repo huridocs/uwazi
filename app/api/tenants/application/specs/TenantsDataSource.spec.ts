@@ -4,6 +4,7 @@ import { testingEnvironment } from '#api/utils/testingEnvironment.js';
 import type { TenantsBackend } from '#api/config.js';
 import type { TenantsDataSource } from '../contracts/TenantsDataSource.js';
 import { TenantsDataSourceFactory } from '../../infrastructure/TenantsDataSourceFactory.js';
+import { TenantVersionConflict } from '../TenantVersionConflict.js';
 
 const names = ['ds-tenant-a', 'ds-tenant-b', 'ds-tenant-c'];
 
@@ -177,7 +178,7 @@ describe('TenantsDataSource', () => {
       it('should insert a tenant that does not exist', async () => {
         const result = await sut.upsert('ds-tenant-c', newTenant);
 
-        expect(result).toEqual({ name: 'ds-tenant-c', ...newTenant });
+        expect(result).toEqual({ name: 'ds-tenant-c', ...newTenant, version: 1 });
         expect(await store.read('ds-tenant-c')).toMatchObject({
           name: 'ds-tenant-c',
           dbName: 'ds-tenant-c',
@@ -187,7 +188,7 @@ describe('TenantsDataSource', () => {
       it('should change only the fields sent', async () => {
         const result = await sut.upsert('ds-tenant-b', { domain: 'changed.uwazi.io' });
 
-        expect(result).toEqual({ ...stored[0], domain: 'changed.uwazi.io' });
+        expect(result).toEqual({ ...stored[0], domain: 'changed.uwazi.io', version: 1 });
       });
 
       it('should remove a top level field sent as null', async () => {
@@ -264,6 +265,7 @@ describe('TenantsDataSource', () => {
           stats,
           healthChecks,
           metadata: { orgName: 'Acme', notes: 'first', status: 'active' },
+          version: 1,
         });
       });
 
@@ -298,7 +300,82 @@ describe('TenantsDataSource', () => {
       it('should ignore fields sent as undefined', async () => {
         const result = await sut.upsert('ds-tenant-b', { domain: undefined });
 
-        expect(result).toEqual(stored[0]);
+        expect(result).toEqual({ ...stored[0], version: 1 });
+      });
+    });
+
+    describe('version', () => {
+      it('should start at 1 on the first write to a tenant stored without one', async () => {
+        const result = await sut.upsert('ds-tenant-b', { domain: 'changed.uwazi.io' });
+
+        expect(result.version).toBe(1);
+        expect(Number((await store.read('ds-tenant-b'))?.version)).toBe(1);
+      });
+
+      it('should store 1 on a tenant it inserts', async () => {
+        const result = await sut.upsert('ds-tenant-c', newTenant);
+
+        expect(result.version).toBe(1);
+        expect(Number((await store.read('ds-tenant-c'))?.version)).toBe(1);
+      });
+
+      it('should increment on every write', async () => {
+        await sut.upsert('ds-tenant-b', { domain: 'one.uwazi.io' });
+        const result = await sut.upsert('ds-tenant-b', { featureFlags: { sync: true } });
+
+        expect(result.version).toBe(2);
+        expect((await sut.getByName('ds-tenant-b'))?.version).toBe(2);
+      });
+
+      it('should not let a patch set the version', async () => {
+        const result = await sut.upsert('ds-tenant-b', {
+          domain: 'changed.uwazi.io',
+          version: 40,
+        } as Parameters<TenantsDataSource['upsert']>[1]);
+
+        expect(result.version).toBe(1);
+      });
+
+      it('should write when the expected version is the stored one', async () => {
+        await store.write([{ name: 'ds-tenant-c', ...newTenant, version: 3 }]);
+
+        const result = await sut.upsert(
+          'ds-tenant-c',
+          { domain: 'c.uwazi.io' },
+          { expectedVersion: 3 }
+        );
+
+        expect(result).toMatchObject({ domain: 'c.uwazi.io', version: 4 });
+      });
+
+      it('should take a tenant stored without a version as version 0', async () => {
+        const result = await sut.upsert(
+          'ds-tenant-b',
+          { domain: 'changed.uwazi.io' },
+          { expectedVersion: 0 }
+        );
+
+        expect(result).toMatchObject({ domain: 'changed.uwazi.io', version: 1 });
+      });
+
+      it('should refuse a stale expected version and leave the tenant as it was', async () => {
+        await store.write([{ name: 'ds-tenant-c', ...newTenant, version: 3 }]);
+
+        await expect(
+          sut.upsert('ds-tenant-c', { domain: 'c.uwazi.io' }, { expectedVersion: 2 })
+        ).rejects.toEqual(new TenantVersionConflict('ds-tenant-c', 2));
+
+        const row = await store.read('ds-tenant-c');
+        expect(row?.domain ?? undefined).toBeUndefined();
+        expect(Number(row?.version)).toBe(3);
+      });
+
+      it('should refuse an expected version for a tenant that does not exist', async () => {
+        await expect(sut.upsert('ds-tenant-c', newTenant, { expectedVersion: 0 })).rejects.toEqual(
+          new TenantVersionConflict('ds-tenant-c', 0)
+        );
+
+        expect(await store.read('ds-tenant-c')).toBeUndefined();
       });
     });
 

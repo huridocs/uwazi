@@ -58,6 +58,7 @@ describe('tenant registry use cases', () => {
         attachments: 'uc-tenant-new/documents',
         customUploads: 'uc-tenant-new/custom_uploads',
         activityLogs: 'uc-tenant-new/log',
+        version: 1,
       });
     });
 
