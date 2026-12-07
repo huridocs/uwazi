@@ -381,6 +381,95 @@ describe('UpdateThesaurusUseCase', () => {
       ).rejects.toThrow(ThesaurusNotFoundError);
     });
 
+    it('should reject updating a thesaurus to have duplicated labels', async () => {
+      const { sut } = createSut();
+
+      const thesauri = await getThesauri();
+      const existing = thesauri.find((t: any) => t.name === 'Countries')! as any;
+
+      await expect(
+        sut.execute({
+          id: existing._id.toString(),
+          name: existing.name,
+          values: [{ label: 'Duplicate' }, { label: 'Duplicate' }],
+        })
+      ).rejects.toThrow('has duplicated labels');
+    });
+
+    it('should reject updating a thesaurus to have duplicated labels within a group', async () => {
+      const { sut } = createSut();
+
+      const thesauri = await getThesauri();
+      const existing = thesauri.find((t: any) => t.name === 'Countries')! as any;
+
+      await expect(
+        sut.execute({
+          id: existing._id.toString(),
+          name: existing.name,
+          values: [
+            {
+              label: 'Group',
+              values: [{ label: 'Duplicate' }, { label: 'Duplicate' }],
+            },
+          ],
+        })
+      ).rejects.toThrow('has duplicated labels');
+    });
+
+    it('should allow fixing a thesaurus that already has duplicated labels', async () => {
+      const { sut } = createSut();
+
+      await sut.execute({
+        id: factory.id('duplicatedCountries').toString(),
+        name: 'Duplicated Countries',
+        values: [
+          { id: 'dup-1', label: 'Unique One' },
+          { id: 'dup-2', label: 'Unique Two' },
+        ],
+      });
+
+      const thesauri = await getThesauri();
+      const fixed = thesauri.find((t: any) => t.name === 'Duplicated Countries')! as any;
+
+      expect(fixed.values).toEqual([
+        { id: 'dup-1', label: 'Unique One' },
+        { id: 'dup-2', label: 'Unique Two' },
+      ]);
+    });
+
+    it('should allow fixing a thesaurus with duplicated group values', async () => {
+      const { sut } = createSut();
+
+      await sut.execute({
+        id: factory.id('duplicatedGroup').toString(),
+        name: 'Duplicated Group',
+        values: [
+          {
+            id: 'group-1',
+            label: 'Group',
+            values: [
+              { id: 'group-item-1', label: 'Unique One' },
+              { id: 'group-item-2', label: 'Unique Two' },
+            ],
+          },
+        ],
+      });
+
+      const thesauri = await getThesauri();
+      const fixed = thesauri.find((t: any) => t.name === 'Duplicated Group')! as any;
+
+      expect(fixed.values).toEqual([
+        {
+          id: 'group-1',
+          label: 'Group',
+          values: [
+            { id: 'group-item-1', label: 'Unique One' },
+            { id: 'group-item-2', label: 'Unique Two' },
+          ],
+        },
+      ]);
+    });
+
     it('should delete and re-dispatch denormalization jobs for the updated thesaurus', async () => {
       await testingEnvironment.jobs.insert(
         [

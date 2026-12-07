@@ -26,14 +26,17 @@ export class PostgresThesaurusMapper {
   }
 
   static toDomain(row: ThesaurusRow): Thesaurus {
-    return new Thesaurus({
-      id: row._id,
-      name: row.name,
-      values: row.values.map(v => ({
-        id: v.id,
-        label: v.label,
-        values: v.values?.map(sv => ({ id: sv.id, label: sv.label })),
-      })),
-    });
+    return new Thesaurus(
+      {
+        id: row._id,
+        name: row.name,
+        values: row.values.map(v => ({
+          id: v.id,
+          label: v.label,
+          values: v.values?.map(sv => ({ id: sv.id, label: sv.label })),
+        })),
+      },
+      false
+    );
   }
 }
