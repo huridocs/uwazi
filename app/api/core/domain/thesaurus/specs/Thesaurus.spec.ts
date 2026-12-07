@@ -331,5 +331,36 @@ describe('Thesaurus', () => {
         before: expect.any(Object),
       });
     });
+
+    it('should reject duplicate labels at root level', () => {
+      const thesaurus = Thesaurus.create({
+        name: 'Countries',
+        values: [{ label: 'USA' }],
+      });
+
+      expect(() =>
+        thesaurus.update({
+          values: [{ label: 'Duplicate' }, { label: 'Duplicate' }],
+        })
+      ).toThrow('has duplicated labels');
+    });
+
+    it('should reject duplicate labels within a group', () => {
+      const thesaurus = Thesaurus.create({
+        name: 'Countries',
+        values: [{ label: 'USA' }],
+      });
+
+      expect(() =>
+        thesaurus.update({
+          values: [
+            {
+              label: 'Group',
+              values: [{ label: 'Duplicate' }, { label: 'Duplicate' }],
+            },
+          ],
+        })
+      ).toThrow('has duplicated labels');
+    });
   });
 });

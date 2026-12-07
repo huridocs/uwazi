@@ -176,5 +176,27 @@ export const fixtures: DBFixture = {
         { id: randomUUID(), label: 'Banana' },
       ],
     },
+    {
+      _id: factory.id('duplicatedCountries'),
+      name: 'Duplicated Countries',
+      values: [
+        { id: 'dup-1', label: 'Duplicate' },
+        { id: 'dup-2', label: 'Duplicate' },
+      ],
+    },
+    {
+      _id: factory.id('duplicatedGroup'),
+      name: 'Duplicated Group',
+      values: [
+        {
+          id: 'group-1',
+          label: 'Group',
+          values: [
+            { id: 'group-item-1', label: 'Duplicate' },
+            { id: 'group-item-2', label: 'Duplicate' },
+          ],
+        },
+      ],
+    },
   ],
 };
