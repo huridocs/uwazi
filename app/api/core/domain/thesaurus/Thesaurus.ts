@@ -214,14 +214,11 @@ class Thesaurus {
   }
 
   private clone(props: Partial<Props>): Thesaurus {
-    const after = new Thesaurus(
-      {
-        id: this.id,
-        name: props.name ?? this.name,
-        values: props.values ?? structuredClone(this.values),
-      },
-      false
-    );
+    const after = new Thesaurus({
+      id: this.id,
+      name: props.name ?? this.name,
+      values: props.values ?? structuredClone(this.values),
+    });
 
     after.before = this;
 
