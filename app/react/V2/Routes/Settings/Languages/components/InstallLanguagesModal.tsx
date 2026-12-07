@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { Translate, I18NApi, t } from '#app/I18N/index.js';
+import { Translate, t } from '#app/I18N/index.js';
 import { Button, Modal } from '#app/V2/Components/UI/index.js';
 import {
   defaultSearch,
@@ -7,8 +7,7 @@ import {
   MultiselectListOption,
 } from '#app/V2/Components/Forms/index.js';
 import { LanguageSchema } from '#shared/types/commonTypes.js';
-import { RequestParams } from '#app/utils/RequestParams.js';
-import { FetchResponseError } from '#shared/JSONRequest.js';
+import { useServices } from '#V2/services/index.js';
 import { registerTask, notify as bridgeNotify } from '#V2/utils/notifyBridge.js';
 
 type InstallLanguagesModalProps = {
@@ -17,6 +16,7 @@ type InstallLanguagesModalProps = {
 };
 
 const InstallLanguagesModal = ({ setShowModal, languages }: InstallLanguagesModalProps) => {
+  const { languages: languagesService } = useServices();
   const [selected, setSelected] = useState<string[]>([]);
 
   const items = useMemo(
@@ -33,13 +33,16 @@ const InstallLanguagesModal = ({ setShowModal, languages }: InstallLanguagesModa
 
   const install = async () => {
     setShowModal(false);
-    const response = await I18NApi.addLanguage(
-      new RequestParams(
-        languages.filter(l => selected.includes(l.key)).map(l => ({ key: l.key, label: l.label }))
-      )
-    );
-    if (response instanceof FetchResponseError) {
-      bridgeNotify(t('System', 'An error occurred', null, false), 'error', response.message);
+    const payload = languages
+      .filter(l => selected.includes(l.key))
+      .map(l => ({ key: l.key, label: l.label }));
+    const [, error] = await languagesService.addLanguage(payload);
+    if (error) {
+      bridgeNotify(
+        t('System', 'An error occurred', null, false),
+        'error',
+        error.detail ?? error.message
+      );
     } else {
       registerTask('language-install', t('System', 'Installing languages', null, false));
     }

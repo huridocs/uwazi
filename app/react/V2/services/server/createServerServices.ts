@@ -2,6 +2,7 @@ import type { Request as ExpressRequest } from 'express';
 import type { UserSchema } from '#shared/types/userType.js';
 import { httpServices } from '../http/index.js';
 import type { V2Services } from '../types.js';
+import { createServerLanguagesService } from './ServerLanguagesService.js';
 import { createServerRelationshipTypesService } from './ServerRelationshipTypesService.js';
 import { createServerSearchService } from './ServerSearchService.js';
 import { createServerTemplatesService } from './ServerTemplatesService.js';
@@ -29,6 +30,7 @@ const createServerServices = (req: ExpressRequest): V2Services => {
     userGroups: createServerUserGroupsService(ctx),
     relationshipTypes: createServerRelationshipTypesService(ctx),
     search: createServerSearchService(ctx),
+    languages: createServerLanguagesService(ctx),
   };
 };
 
