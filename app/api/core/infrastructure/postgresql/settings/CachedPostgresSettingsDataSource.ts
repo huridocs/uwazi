@@ -1,4 +1,5 @@
 import { Settings } from '#api/core/domain/settings/Settings.js';
+import type { SettingsUpdateOptions } from '#api/core/application/contracts/SettingsDataSource.js';
 import { PostgresTransactionManager } from '../common/PostgresTransactionManager.js';
 import { PostgresSettingsDataSource } from './PostgresSettingsDataSource.js';
 import { SettingsRow } from './PostgresSettingsMapper.js';
@@ -38,10 +39,10 @@ export class CachedPostgresSettingsDataSource extends PostgresSettingsDataSource
     ) as SettingsRow;
   }
 
-  override async update(settings: Settings): Promise<Settings> {
+  override async update(settings: Settings, options?: SettingsUpdateOptions): Promise<Settings> {
     this.row = undefined;
     try {
-      return await super.update(settings);
+      return await super.update(settings, options);
     } finally {
       this.row = undefined;
     }

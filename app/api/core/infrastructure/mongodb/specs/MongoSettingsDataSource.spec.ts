@@ -2,6 +2,7 @@ import { ObjectId } from 'mongodb';
 import { Settings } from '#api/core/domain/settings/Settings.js';
 import { testingEnvironment } from '#api/utils/testingEnvironment.js';
 import { DBFixture } from '#api/utils/testing_db.js';
+import { SettingsVersionConflict } from '#api/core/application/settings/SettingsVersionConflict.js';
 import { SettingsDataSourceFactory } from '../../factories/SettingsDataSourceFactory.js';
 
 const fixtures: DBFixture = {
@@ -122,6 +123,51 @@ describe('MongoSettingsDataSource', () => {
       const stored = await sut.get();
       expect(stored._id).toBeInstanceOf(ObjectId);
       expect(stored.site_name).toBe('Minted');
+    });
+  });
+
+  describe('version', () => {
+    const storedDocument = async () => testingEnvironment.db.getCollection('settings')!.findOne({});
+
+    const rename = async (siteName: string, expectedVersion?: number) => {
+      const sut = createSut();
+      const settings = await sut.get();
+      settings.apply({ site_name: siteName }, () => 'unused');
+      return sut.update(settings, { expectedVersion });
+    };
+
+    it('should start at 1 on the first write to a document stored without one', async () => {
+      await rename('First');
+
+      expect(await storedDocument()).toMatchObject({ site_name: 'First', version: 1 });
+    });
+
+    it('should increment on every write, whatever version the model carries', async () => {
+      await rename('First');
+      const sut = createSut();
+      await sut.update(new Settings({ site_name: 'Second', version: 40 } as never));
+
+      expect(await storedDocument()).toMatchObject({ site_name: 'Second', version: 2 });
+    });
+
+    it('should return the version with the document', async () => {
+      await rename('First');
+
+      expect((await createSut().get()).toState()).toMatchObject({ version: 1 });
+    });
+
+    it('should write when the expected version is the stored one, 0 for none', async () => {
+      await rename('First', 0);
+      await rename('Second', 1);
+
+      expect(await storedDocument()).toMatchObject({ site_name: 'Second', version: 2 });
+    });
+
+    it('should refuse a stale expected version and leave the document as it was', async () => {
+      await rename('First');
+
+      await expect(rename('Second', 0)).rejects.toEqual(new SettingsVersionConflict(0));
+      expect(await storedDocument()).toMatchObject({ site_name: 'First', version: 1 });
     });
   });
 
