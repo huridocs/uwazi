@@ -154,6 +154,11 @@ const SaveSettingsInputSchema = z
   .object({
     _id: objectIdValue.optional(),
     __v: z.number().optional(),
+    /**
+     * The version of the document the caller read. When sent, the save is refused if the stored
+     * document has changed since; it is never stored as sent.
+     */
+    version: z.number().int().nonnegative().optional(),
     project: z.string().optional(),
     site_name: z.string().optional(),
     seo: z

@@ -1,4 +1,5 @@
 import { ZodError } from 'zod';
+import { SettingsVersionConflict } from '#api/core/application/settings/SettingsVersionConflict.js';
 import { EventEmitterFactory } from '#api/core/libs/eventEmitter/EventEmitterFactory.js';
 import { ListenerRegistration } from '#api/ListenerRegistration.js';
 import { testingEnvironment } from '#api/utils/testingEnvironment.js';
@@ -60,6 +61,25 @@ describe.each(ControllerSpecs.backends)('UpdateSettingsController ($name)', ({ p
     const printed = await ControllerSpecs.asCli(async () => GetSettingsController.handle());
 
     await expect(update(printed as UpdateSettingsCliInput)).resolves.toMatchObject(printed);
+  });
+
+  it('should check the version settings get printed, and print the next one', async () => {
+    await update({ site_name: 'First' });
+    const printed = await ControllerSpecs.asCli(async () => GetSettingsController.handle());
+    expect(printed).toMatchObject({ version: 1 });
+
+    const output = await update({ ...printed, site_name: 'Second' } as UpdateSettingsCliInput);
+
+    expect(output).toMatchObject({ site_name: 'Second', version: 2 });
+  });
+
+  it('should refuse a stale version, writing nothing', async () => {
+    await update({ site_name: 'First' });
+
+    await expect(update({ site_name: 'Stale', version: 0 })).rejects.toEqual(
+      new SettingsVersionConflict(0)
+    );
+    expect(await storedSettings()).toMatchObject({ site_name: 'First' });
   });
 
   it('should reject a field the settings schema does not know, writing nothing', async () => {

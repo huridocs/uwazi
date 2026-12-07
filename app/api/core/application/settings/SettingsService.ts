@@ -1,4 +1,7 @@
-import { SettingsDataSource } from '#api/core/application/contracts/SettingsDataSource.js';
+import {
+  SettingsDataSource,
+  SettingsUpdateOptions,
+} from '#api/core/application/contracts/SettingsDataSource.js';
 import { IdGenerator } from '#api/core/application/contracts/IdGenerator.js';
 import { TransactionManager } from '#api/core/application/contracts/TransactionManager.js';
 import { SettingsChangedEvent } from '#api/core/domain/settings/events/SettingsChangedEvent.js';
@@ -26,12 +29,12 @@ class SettingsService {
     }
   }
 
-  async save(incoming: SettingsType, current: Settings) {
+  async save(incoming: SettingsType, current: Settings, options?: SettingsUpdateOptions) {
     this.ensureTransaction();
     const before = current.toState();
     await this.deps.translations.reconcile(incoming, before);
     current.apply(incoming, () => this.deps.idGenerator.generate());
-    const saved = await this.deps.settingsDS.update(current);
+    const saved = await this.deps.settingsDS.update(current, options);
     await this.emitChanged(before, current);
     return saved;
   }

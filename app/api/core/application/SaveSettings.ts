@@ -15,11 +15,11 @@ class SaveSettingsUseCase extends AbstractUseCase<Input, void, Deps> {
   static InputSchema = SaveSettingsInputSchema;
 
   async execute(raw: Input): Promise<void> {
-    const incoming = SaveSettingsUseCase.InputSchema.parse(raw);
+    const { version, ...incoming } = SaveSettingsUseCase.InputSchema.parse(raw);
     const current = await this.deps.settingsDS.get();
 
     await this.transactionManager.run(async () =>
-      this.deps.settingsService.save(incoming, current)
+      this.deps.settingsService.save(incoming, current, { expectedVersion: version })
     );
   }
 }
