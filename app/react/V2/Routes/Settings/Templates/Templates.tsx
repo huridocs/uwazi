@@ -5,6 +5,7 @@ import { Table } from '#V2/Components/UI/Table/Table.js';
 import { Button } from '#V2/Components/UI/Button.js';
 import { SettingsContent } from '#V2/Components/Layouts/SettingsContent.js';
 import { ColumnDef } from '@tanstack/react-table';
+import type { TableFeatures } from '#V2/Components/UI/Table/tableFeatures.js';
 import { useServices } from '#V2/services/index.js';
 import { useRequestStatus } from '#V2/atoms/requestStatusAtom.js';
 import { columns } from './components/TemplatesTableComponents.js';
@@ -70,7 +71,13 @@ const Templates = () => {
         <SettingsContent.Header title="Templates" />
         <SettingsContent.Body>
           <Table
-            columns={columns(handleSetDefault, hasSyncedTemplates) as ColumnDef<TemplateRow, any>[]}
+            columns={
+              columns(handleSetDefault, hasSyncedTemplates) as ColumnDef<
+                TableFeatures,
+                TemplateRow,
+                any
+              >[]
+            }
             data={templates}
             enableSelections
             onSelect={({ selectedRows }) => {

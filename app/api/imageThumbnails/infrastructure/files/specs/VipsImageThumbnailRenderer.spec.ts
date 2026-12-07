@@ -1,4 +1,10 @@
 /* eslint-disable max-statements */
+// The spec owns these temp paths and checks they are removed.
+// eslint-disable-next-line no-restricted-imports
+import { mkdtemp, readFile, rm, writeFile } from 'fs/promises';
+import { tmpdir } from 'os';
+import path from 'path';
+
 import { Result } from '#api/core/libs/Result.js';
 import { DiskFile } from '#api/core/infrastructure/files/DiskFile.js';
 import { FileContents } from '#api/core/domain/files/FileContents.js';
@@ -90,5 +96,63 @@ describe('VipsImageThumbnailRenderer', () => {
 
     await expect(renderer.render(contents())).rejects.toBeInstanceOf(ImageThumbnailRejected);
     expect(execute.mock.calls.map(([command]) => command)).toEqual(['vipsheader', 'vipsheader']);
+  });
+
+  it('keeps the temp files until the saved jpeg is discarded', async () => {
+    const directory = await mkdtemp(path.join(tmpdir(), 'image-thumbnail-spec-'));
+    const sourcePath = path.join(directory, 'source.png');
+    await writeFile(sourcePath, 'source');
+    const execute = jest.fn(async (command: string, args: string[]) => {
+      if (command === 'vips') {
+        const [, , target] = args;
+        await writeFile(target.split('[')[0], 'rendered');
+      }
+      if (command === 'vipsheader' && args[1] === 'bands') {
+        return Result.ok('3\n');
+      }
+      if (command === 'vipsheader') {
+        return Result.ok('10\n');
+      }
+      return Result.ok('');
+    });
+    const renderer = new VipsImageThumbnailRenderer(
+      { execute },
+      { toDisk: async () => new DiskFile(sourcePath) }
+    );
+
+    const rendered = await renderer.render(contents());
+    for await (const chunk of rendered.contents.read()) {
+      expect(chunk.byteLength).toBeGreaterThan(0);
+    }
+    await expect(readFile(sourcePath)).resolves.toBeDefined();
+
+    await rendered.discard();
+
+    const outputs = execute.mock.calls
+      .filter(([command]) => command === 'vips')
+      .map(([, args]) => args[2].split('[')[0]);
+    await expect(readFile(sourcePath)).rejects.toMatchObject({ code: 'ENOENT' });
+    await Promise.all(
+      outputs.map(async output =>
+        expect(readFile(output)).rejects.toMatchObject({ code: 'ENOENT' })
+      )
+    );
+    await rm(directory, { recursive: true });
+  });
+
+  it('removes the source copy when the image is rejected', async () => {
+    const directory = await mkdtemp(path.join(tmpdir(), 'image-thumbnail-spec-'));
+    const sourcePath = path.join(directory, 'source.png');
+    await writeFile(sourcePath, 'source');
+    const execute = jest.fn(async () => Result.ok('20000\n'));
+    const renderer = new VipsImageThumbnailRenderer(
+      { execute },
+      { toDisk: async () => new DiskFile(sourcePath) }
+    );
+
+    await expect(renderer.render(contents())).rejects.toBeInstanceOf(ImageThumbnailRejected);
+
+    await expect(readFile(sourcePath)).rejects.toMatchObject({ code: 'ENOENT' });
+    await rm(directory, { recursive: true });
   });
 });

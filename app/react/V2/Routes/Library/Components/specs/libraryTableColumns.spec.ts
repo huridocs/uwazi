@@ -3,7 +3,9 @@
  */
 import type { Template } from '#app/apiResponseTypes.js';
 import {
+  BUILTIN_COLUMN_IDS,
   DEFAULT_VISIBLE_COLUMN_IDS,
+  columnWidthKey,
   isColumnVisible,
   libraryTableColumns,
   propertyMatchKey,
@@ -275,5 +277,22 @@ describe('libraryTableColumns', () => {
       role: 'metadata.role',
       linked_date: 'metadata.linked_date.inheritedValue',
     });
+  });
+});
+
+describe('columnWidthKey', () => {
+  const widthKeys = (templateIds: string[]) =>
+    libraryTableColumns(templates, templateIds).map(columnWidthKey);
+
+  it('keys built-ins by id and properties by their template', () => {
+    expect(widthKeys(['tpl-person'])).toEqual([
+      ...BUILTIN_COLUMN_IDS,
+      `tpl-person:${propertyMatchKey({ name: 'country', type: 'select', content: 'thesaurus-countries' })}`,
+      `tpl-person:${propertyMatchKey({ name: 'role', type: 'text' })}`,
+    ]);
+  });
+
+  it('keeps separate widths for an equal property in each template', () => {
+    expect(widthKeys(['tpl-org'])).not.toContain(widthKeys(['tpl-person'])[4]);
   });
 });

@@ -1,11 +1,12 @@
 import { createColumnHelper } from '@tanstack/react-table';
+import type { TableFeatures } from '#V2/Components/UI/Table/tableFeatures.js';
 import { TemplateCell } from './TemplateCell.js';
 import { EntityCountCell } from './EntityCountCell.js';
 import { ActionCell } from './ActionCell.js';
 import { generateTableHeader } from '../../../utils/generateTableHeader.js';
 import { PXTable } from '../../../types.js';
 
-const extractorColumnHelper = createColumnHelper<PXTable>();
+const extractorColumnHelper = createColumnHelper<TableFeatures, PXTable>();
 
 const columns = [
   extractorColumnHelper.accessor('sourceTemplate', {

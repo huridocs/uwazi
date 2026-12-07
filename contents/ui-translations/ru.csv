@@ -19,6 +19,7 @@ A default template cannot be deleted.,Шаблон по умолчанию уд�
 A dependent service is unavailable,A dependent service is unavailable
 A friendly hand for serious work — I'll act in the context shown above.,Дружеская помощь в серьезном деле — я буду действовать в соответствии с приведенным выше контекстом.
 A generated ID will be the default title.,Сгенерированный идентификатор будет назначен заголовком по умолчанию
+A label like this already exists in this template,A label like this already exists in this template
 A source template must,Шаблон источника должен
 A target template needs to have the following properties,Шаблон цели должен обладать следующими свойствами
 "A thesaurus with name ""{name}"" already exists","A thesaurus with name ""{name}"" already exists"
@@ -1349,6 +1350,7 @@ Reset language,Сбросить язык
 Reset Password,Сбросить пароль
 Reset passwords,Сброс паролей
 Reset Search input,Сбросить поиск
+Resize column,Изменить ширину столбца
 Resize panels,Изменение размера панелей
 "Resting fill of language, library and settings","Фон кнопок языка, библиотеки и настроек"
 Restore,Восстановить
@@ -1372,6 +1374,7 @@ Row actions,Действия строки
 Row density,Плотность строк
 Rows failed,Строки с ошибками
 Rows processed,Обработанные строки
+same property name,same property name
 Sample,Образец
 Satellite,Спутник
 Save,Сохранить

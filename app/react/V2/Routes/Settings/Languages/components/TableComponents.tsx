@@ -2,11 +2,12 @@
 import React from 'react';
 import { StarIcon } from '@heroicons/react/20/solid';
 import { CellContext } from '@tanstack/react-table';
+import type { TableFeatures } from '#V2/Components/UI/Table/tableFeatures.js';
 import { Translate } from '#app/I18N/index.js';
 import { Button } from '#V2/Components/UI/Button.js';
 import { TableLanguages } from '../LanguagesList.js';
 
-const DefaultButton = ({ cell, column }: CellContext<TableLanguages, boolean>) => (
+const DefaultButton = ({ cell, column }: CellContext<TableFeatures, TableLanguages, boolean>) => (
   <Button
     variant={cell.row.original.default ? 'primary' : 'secondary'}
     onClick={async () => column.columnDef.meta?.action?.(cell.row)}
@@ -23,7 +24,7 @@ const DefaultButton = ({ cell, column }: CellContext<TableLanguages, boolean>) =
   </Button>
 );
 
-const UninstallButton = ({ cell, column }: CellContext<TableLanguages, string>) =>
+const UninstallButton = ({ cell, column }: CellContext<TableFeatures, TableLanguages, string>) =>
   !cell.row.original.default ? (
     <Button
       variant="ghost"
@@ -36,7 +37,10 @@ const UninstallButton = ({ cell, column }: CellContext<TableLanguages, string>) 
     <> </>
   );
 
-const ResetButton = ({ cell, column }: CellContext<TableLanguages, string>) =>
+const ResetButton = ({
+  cell,
+  column,
+}: CellContext<TableFeatures, TableLanguages, TableLanguages['key']>) =>
   cell.row.original.translationAvailable ? (
     <Button
       variant="ghost"

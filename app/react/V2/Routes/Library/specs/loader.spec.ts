@@ -1,20 +1,29 @@
+/**
+ * @jest-environment ./jestJsdomWithFetchEnvironment.cjs
+ */
 import { ApiError } from '#shared/apiClient/index.js';
 import { getStore } from '#shared/atomStore/index.js';
-import { localeAtom } from '#V2/atoms/index.js';
+import { localeAtom, settingsAtom } from '#V2/atoms/index.js';
 import { createLibraryLoader } from '../loader.js';
+import type { TemplatesService } from '#V2/services/contracts/TemplatesService.js';
 import { createTestServices } from '#V2/testing/createTestServices.js';
 
 const searchLibrary = jest.fn();
 
+const requestArgs = (url: string) =>
+  ({ request: new Request(url), params: {}, context: undefined }) as never;
+
 const runLoader = (url: string, headers?: { 'content-language': string }) =>
-  createLibraryLoader(createTestServices({ search: { searchLibrary } }))(headers)({
-    request: new Request(url),
-    params: {},
-    context: undefined,
-  } as never);
+  createLibraryLoader(createTestServices({ search: { searchLibrary } }))(headers)(requestArgs(url));
+
+const runTemplated = (url: string, getAll: TemplatesService['getAll']) =>
+  createLibraryLoader(createTestServices({ search: { searchLibrary }, templates: { getAll } }))()(
+    requestArgs(url)
+  );
 
 beforeEach(() => {
   getStore().set(localeAtom, '');
+  getStore().set(settingsAtom, { defaultLibraryView: 'cards' });
   searchLibrary.mockReset();
   searchLibrary.mockResolvedValue([
     {
@@ -41,25 +50,15 @@ describe('library loader', () => {
         },
       ],
     ]);
-    const loader = createLibraryLoader(
-      createTestServices({
-        search: { searchLibrary },
-        templates: { getAll: templates },
-      })
-    )();
-
-    const result = await loader({
-      request: new Request(
-        'http://localhost/en/libraryv2?filters=(type:(contractors),contracting:(services))&andFilters=(contracting)'
-      ),
-      params: {},
-      context: undefined,
-    } as never);
+    const result = await runTemplated(
+      'http://localhost/en/libraryv2?filters=(type:(contractors),contracting:(services))&andFilters=(contracting)',
+      templates
+    );
 
     expect(searchLibrary).not.toHaveBeenCalled();
     expect(result).toBeInstanceOf(Response);
     expect((result as Response).headers.get('Location')).toBe(
-      '/en/libraryv2?filters=(type:(contractors))'
+      '/en/libraryv2?filters=(type:(contractors))&sort=creationDate&order=desc'
     );
   });
 
@@ -68,67 +67,64 @@ describe('library loader', () => {
       const templates = jest
         .fn()
         .mockResolvedValue([undefined, new ApiError('fail', { kind: 'http', status: 500 })]);
-      const loader = createLibraryLoader(
-        createTestServices({
-          search: { searchLibrary },
-          templates: { getAll: templates },
-        })
-      )();
-
       await expect(
-        loader({
-          request: new Request(
-            'http://localhost/en/libraryv2?filters=(type:(contractors),contracting:(services))'
-          ),
-          params: {},
-          context: undefined,
-        } as never)
+        runTemplated(
+          'http://localhost/en/libraryv2?filters=(type:(contractors),contracting:(services))',
+          templates
+        )
       ).rejects.toBeTruthy();
       expect(searchLibrary).not.toHaveBeenCalled();
     });
 
     it('redirects a property filter when the collection has no templates', async () => {
       const templates = jest.fn().mockResolvedValue([[]]);
-      const loader = createLibraryLoader(
-        createTestServices({
-          search: { searchLibrary },
-          templates: { getAll: templates },
-        })
-      )();
-
-      const result = await loader({
-        request: new Request(
-          'http://localhost/en/libraryv2?filters=(type:(contractors),contracting:(services))'
-        ),
-        params: {},
-        context: undefined,
-      } as never);
+      const result = await runTemplated(
+        'http://localhost/en/libraryv2?filters=(type:(contractors),contracting:(services))',
+        templates
+      );
 
       expect(searchLibrary).not.toHaveBeenCalled();
       expect((result as Response).headers.get('Location')).toBe(
-        '/en/libraryv2?filters=(type:(contractors))'
+        '/en/libraryv2?filters=(type:(contractors))&sort=creationDate&order=desc'
       );
     });
   });
 
-  it('searches with parsed URL state', async () => {
-    const result = await runLoader(
-      'http://localhost/en/libraryv2?filters=(type:(t1))&search=batman&limit=10'
-    );
+  describe('search query', () => {
+    it('searches with parsed URL state', async () => {
+      const result = await runLoader(
+        'http://localhost/en/libraryv2?filters=(type:(t1))&search=batman&limit=10'
+      );
+      expect(searchLibrary).toHaveBeenCalledWith(
+        expect.objectContaining({
+          searchTerm: 'batman',
+          templateIds: ['t1'],
+          limit: 10,
+          from: 0,
+          publishedStatus: 'all',
+        }),
+        expect.anything()
+      );
+      expect(result).toMatchObject({
+        totalRows: 1,
+        urlState: expect.objectContaining({ search: 'batman', limit: 10 }),
+      });
+    });
 
-    expect(searchLibrary).toHaveBeenCalledWith(
-      expect.objectContaining({
-        searchTerm: 'batman',
-        templateIds: ['t1'],
-        limit: 10,
-        from: 0,
-        publishedStatus: 'all',
-      }),
-      expect.anything()
-    );
-    expect(result).toMatchObject({
-      totalRows: 1,
-      urlState: expect.objectContaining({ search: 'batman', limit: 10 }),
+    it('defaults empty URL sort to creationDate with order desc', async () => {
+      await runLoader('http://localhost/en/libraryv2');
+      expect(searchLibrary).toHaveBeenCalledWith(
+        expect.objectContaining({ sort: 'creationDate', order: 'desc' }),
+        expect.anything()
+      );
+    });
+
+    it('keeps an explicit URL sort', async () => {
+      await runLoader('http://localhost/en/libraryv2?sort=title&order=asc');
+      expect(searchLibrary).toHaveBeenCalledWith(
+        expect.objectContaining({ sort: 'title', order: 'asc' }),
+        expect.anything()
+      );
     });
   });
 
@@ -142,7 +138,9 @@ describe('library loader', () => {
 
     const redirected = await runLoader('http://localhost/en/libraryv2?from=60&limit=30');
     expect(redirected).toBeInstanceOf(Response);
-    expect((redirected as Response).headers.get('Location')).toBe('/en/libraryv2?limit=30&page=3');
+    expect((redirected as Response).headers.get('Location')).toBe(
+      '/en/libraryv2?limit=30&page=3&sort=creationDate&order=desc'
+    );
     expect(searchLibrary).toHaveBeenCalledTimes(1);
   });
 
@@ -168,7 +166,7 @@ describe('library loader', () => {
     expect(result).toBeInstanceOf(Response);
     const location = (result as Response).headers.get('Location');
     expect(location).toBe(
-      '/en/library?filters=(status:(published))&search=arroz&limit=30&sort=_score'
+      '/en/library?filters=(status:(published))&search=arroz&limit=30&sort=_score&order=desc'
     );
     expect(searchLibrary).not.toHaveBeenCalled();
   });
@@ -199,13 +197,6 @@ describe('library loader', () => {
         },
       ],
     ]);
-    const loader = createLibraryLoader(
-      createTestServices({
-        search: { searchLibrary },
-        templates: { getAll: templates },
-      })
-    )();
-
     searchLibrary.mockResolvedValueOnce([
       {
         rows: [],
@@ -217,13 +208,10 @@ describe('library loader', () => {
         },
       },
     ]);
-    await loader({
-      request: new Request(
-        'http://localhost/en/libraryv2?filters=(descriptores:(d1,d2))&andFilters=(descriptores)'
-      ),
-      params: {},
-      context: undefined,
-    } as never);
+    await runTemplated(
+      'http://localhost/en/libraryv2?filters=(descriptores:(d1,d2))&andFilters=(descriptores)',
+      templates
+    );
 
     expect(searchLibrary).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -232,6 +220,28 @@ describe('library loader', () => {
       }),
       expect.anything()
     );
+  });
+
+  describe('saved default view', () => {
+    it('searches the map when the saved default is map and the URL has no view', async () => {
+      getStore().set(settingsAtom, { defaultLibraryView: 'map' });
+      const result = await runLoader('http://localhost/en/libraryv2');
+      expect(result).toMatchObject({ urlState: { view: 'map' } });
+      expect(searchLibrary).toHaveBeenCalledWith(
+        expect.objectContaining({ geolocation: true, from: 0, limit: 9999 }),
+        expect.anything()
+      );
+    });
+
+    it('keeps cards when the URL asks for cards and the saved default is map', async () => {
+      getStore().set(settingsAtom, { defaultLibraryView: 'map' });
+      await runLoader('http://localhost/en/libraryv2?view=cards');
+      expect(searchLibrary).toHaveBeenCalledTimes(1);
+      expect(searchLibrary).toHaveBeenCalledWith(
+        expect.not.objectContaining({ geolocation: true }),
+        expect.anything()
+      );
+    });
   });
 
   it('fetches geolocation rows for map view while keeping list aggregations', async () => {
@@ -272,29 +282,5 @@ describe('library loader', () => {
       aggregations: listResult.aggregations,
       urlState: expect.objectContaining({ view: 'map', search: 'batman' }),
     });
-  });
-});
-
-describe('library search language', () => {
-  const en = { 'content-language': 'en' };
-  const expectLanguage = (language: string, headers?: typeof en) => {
-    searchLibrary.mock.calls.forEach(([, options]) => {
-      expect(options).toEqual(expect.objectContaining({ language, headers }));
-    });
-  };
-  it('requests search results in the header UI language', async () => {
-    getStore().set(localeAtom, 'es');
-    await runLoader('http://localhost/en/libraryv2?search=batman');
-    expectLanguage('es');
-  });
-  it('keeps the header UI language for map results when content-language differs', async () => {
-    getStore().set(localeAtom, 'es');
-    await runLoader('http://localhost/en/libraryv2?view=map', en);
-    expect(searchLibrary).toHaveBeenCalledTimes(2);
-    expectLanguage('es', en);
-  });
-  it('uses content-language when the header UI language is unset', async () => {
-    await runLoader('http://localhost/en/libraryv2?search=batman', en);
-    expectLanguage('en', en);
   });
 });

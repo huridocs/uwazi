@@ -19,6 +19,7 @@ A default template cannot be deleted.,A default template cannot be deleted.
 A dependent service is unavailable,A dependent service is unavailable
 A friendly hand for serious work — I'll act in the context shown above.,A friendly hand for serious work — I'll act in the context shown above.
 A generated ID will be the default title.,A generated ID will be the default title.
+A label like this already exists in this template,A label like this already exists in this template
 A source template must,A source template must
 A target template needs to have the following properties,A target template needs to have the following properties
 "A thesaurus with name ""{name}"" already exists","A thesaurus with name ""{name}"" already exists"
@@ -1353,6 +1354,7 @@ Reset language,Reset language
 Reset Password,Reset Password
 Reset passwords,Reset passwords
 Reset Search input,Reset Search input
+Resize column,Resize column
 Resize panels,Resize panels
 "Resting fill of language, library and settings","Resting fill of language, library and settings"
 Restore,Restore
@@ -1376,6 +1378,7 @@ Row actions,Row actions
 Row density,Row density
 Rows failed,Rows failed
 Rows processed,Rows processed
+same property name,same property name
 Sample,Sample
 Satellite,Satellite
 Save,Save

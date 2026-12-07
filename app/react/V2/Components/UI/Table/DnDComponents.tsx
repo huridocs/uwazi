@@ -4,6 +4,7 @@ import React, { CSSProperties, useEffect, useState } from 'react';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { flexRender, Row } from '@tanstack/react-table';
+import type { TableFeatures } from './tableFeatures.js';
 import { Translate } from '#app/I18N/index.js';
 import { TableRow } from './Table.js';
 
@@ -35,7 +36,7 @@ const getSytles = (expanded: boolean, isOver: boolean, isDndDisable: boolean) =>
   return `${expandedGroupStyles} ${dndHoverStyles}`;
 };
 
-const RowDragHandleCell = <T extends TableRow<T>>({ row }: { row: Row<T> }) => {
+const RowDragHandleCell = <T extends TableRow<T>>({ row }: { row: Row<TableFeatures, T> }) => {
   const { attributes, listeners, isDragging } = useSortable({
     id: row.id,
   });
@@ -87,7 +88,7 @@ const DraggableRow = <T extends TableRow<T>>({
   dndEnabled,
   rowClassName = '',
 }: {
-  row: Row<T>;
+  row: Row<TableFeatures, T>;
   colSpan: number;
   groupColumnIndex: number;
   dndEnabled: boolean;
@@ -135,7 +136,7 @@ const DraggableRow = <T extends TableRow<T>>({
           borderColor: 'color-mix(in srgb, var(--color-theme-border-default) 40%, transparent)',
         }}
       >
-        {row.getVisibleCells().map((cell, index) => (
+        {row.getAllCells().map((cell, index) => (
           <td
             key={cell.id}
             className={`relative px-4 py-2 ${cell.column.columnDef.meta?.contentClassName || ''} ${isChild && groupColumnIndex === index ? childIndicatorClass : ''}`}

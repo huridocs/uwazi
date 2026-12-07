@@ -11,6 +11,7 @@ import {
   serializePermissionFilters,
   normalizeFilters,
   type LibraryFiltersState,
+  type LibraryViewMode,
 } from './libraryUrlState.js';
 
 /** Search params the loader reads. nuqs defaults to shallow URL updates (no RR navigation),
@@ -49,7 +50,7 @@ const parseAsPermissionsAnd = createParser({
   .withDefault(false)
   .withOptions(notifyLoader);
 
-const librarySearchParams = {
+const librarySearchParams = (fallback: LibraryViewMode) => ({
   filters: parseAsCompactFilters,
   andFilters: parseAsAndFilters,
   permissionFilters: parseAsPermissionFilters,
@@ -57,11 +58,13 @@ const librarySearchParams = {
   search: parseAsString.withDefault(DEFAULT_LIBRARY_URL_STATE.search).withOptions(notifyLoader),
   limit: parseAsInteger.withDefault(DEFAULT_LIBRARY_URL_STATE.limit).withOptions(notifyLoader),
   page: parseAsInteger.withDefault(DEFAULT_LIBRARY_URL_STATE.page).withOptions(notifyLoader),
-  sort: parseAsString.withDefault(DEFAULT_LIBRARY_URL_STATE.sort).withOptions(notifyLoader),
+  sort: parseAsString
+    .withDefault(DEFAULT_LIBRARY_URL_STATE.sort)
+    .withOptions({ ...notifyLoader, clearOnDefault: false }),
   order: parseAsStringLiteral(['asc', 'desc'])
     .withDefault(DEFAULT_LIBRARY_URL_STATE.order)
-    .withOptions(notifyLoader),
-  view: parseAsStringLiteral(LIBRARY_VIEW_MODES).withDefault(DEFAULT_LIBRARY_URL_STATE.view),
-};
+    .withOptions({ ...notifyLoader, clearOnDefault: false }),
+  view: parseAsStringLiteral(LIBRARY_VIEW_MODES).withDefault(fallback),
+});
 
 export { librarySearchParams, parseAsCompactFilters, parseAsAndFilters };

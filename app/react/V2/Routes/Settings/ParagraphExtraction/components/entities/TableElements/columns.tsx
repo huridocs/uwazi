@@ -1,4 +1,5 @@
 import { createColumnHelper } from '@tanstack/react-table';
+import type { TableFeatures } from '#V2/Components/UI/Table/tableFeatures.js';
 import { TablePXEntityRow } from '#V2/shared/ParagraphExtractionTypes.js';
 import { DisplayCell } from './DisplayCell.js';
 import { LanguagesCell } from './LanguagesCell.js';
@@ -6,7 +7,7 @@ import { StatusCell } from './StatusCell.js';
 import { generateTableHeader } from '../../../utils/generateTableHeader.js';
 import { ActionCell } from './ActionCell.js';
 
-const pxColumnHelper = createColumnHelper<TablePXEntityRow>();
+const pxColumnHelper = createColumnHelper<TableFeatures, TablePXEntityRow>();
 
 const columns = [
   pxColumnHelper.accessor('entity.title', {

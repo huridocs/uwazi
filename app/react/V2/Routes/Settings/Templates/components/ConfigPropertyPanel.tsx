@@ -1,13 +1,13 @@
 /* eslint-disable max-lines, max-statements */
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useForm, FormProvider } from 'react-hook-form';
 import { Sidepanel } from '#V2/Components/UI/Sidepanel.js';
 import { t, Translate } from '#app/I18N/index.js';
 import { Button } from '#V2/Components/UI/Button.js';
-import { PropertyTypeSchema } from '#shared/types/commonTypes.js';
 import { ClientTemplateSchema, ClientProperty } from '#V2/shared/types.js';
 import { propertyIcons } from '#V2/Components/UI/Icons.js';
 import { useAtomValue } from 'jotai';
+import type { PropertyConflict } from '#templates';
 import { templatesAtom } from '#V2/atoms/index.js';
 import {
   PropertyTypeField,
@@ -24,7 +24,8 @@ import {
 import { ThesaurusField } from './fields/ThesaurusField.js';
 import { RelationshipFields } from './fields/RelationshipFields.js';
 import { MatchingPropertiesTable } from './MatchingPropertiesTable.js';
-import { optionalIdMatches, relationshipConfigMatches, translationsKeys } from '../helpers.js';
+import { translationsKeys } from '../helpers.js';
+import { propertyMatchingForForm } from '../propertyMatchingForForm.js';
 import { PropertyRow } from '../types.js';
 import { GeneratedIdField } from './fields/GeneratedIdField.js';
 
@@ -79,6 +80,7 @@ export const ConfigPropertyPanel: React.FC<ConfigPropertyPanelProps> = ({
   propertyToEdit,
 }) => {
   const templates = useAtomValue(templatesAtom);
+  const [revealConflicts, setRevealConflicts] = useState(false);
   const form = useForm<ClientProperty>({
     defaultValues: propertyToEdit
       ? {
@@ -139,6 +141,7 @@ export const ConfigPropertyPanel: React.FC<ConfigPropertyPanelProps> = ({
   useEffect(() => {
     if (!isOpen) {
       reset(emptyProperty);
+      setRevealConflicts(false);
     }
   }, [reset, isOpen]);
 
@@ -149,56 +152,39 @@ export const ConfigPropertyPanel: React.FC<ConfigPropertyPanelProps> = ({
     }
   }, [filter, setValue, isCommonProperty]);
 
-  // eslint-disable-next-line max-statements
-  const validateMatchingProperties = () => {
-    const lowerLabel = label.trim().toLowerCase();
-
-    const matchingProperties = templates.flatMap((templ: ClientTemplateSchema) =>
-      [...(templ.properties || [])]
-        .filter((prop: ClientProperty) => prop.label?.trim().toLowerCase() === lowerLabel)
-        .filter((prop: ClientProperty) => prop._id !== propertyToEdit?._id)
-    );
-
-    if (matchingProperties.length === 0) {
-      return true;
-    }
-
-    const hasTypeMismatch = matchingProperties.some((prop: ClientProperty) => prop.type !== type);
-    if (hasTypeMismatch) {
-      return false;
-    }
-
-    if (type === 'select' || type === 'multiselect') {
-      const hasContentMismatch = matchingProperties.some(
-        (prop: ClientProperty) => !optionalIdMatches(prop.content, content)
-      );
-      if (hasContentMismatch) {
-        return false;
-      }
-    }
-
-    if (type === 'relationship') {
-      const hasRelationshipMismatch = matchingProperties.some(
-        (prop: ClientProperty) =>
-          !relationshipConfigMatches(prop, { content, relationType, inherit })
-      );
-      if (hasRelationshipMismatch) {
-        return false;
-      }
-    }
-
-    return true;
-  };
+  const editingPropertyId =
+    propertyToEdit?._id ??
+    propertyToEdit?.rowId ??
+    (propertyToEdit?.isCommonProperty ? propertyToEdit.name : undefined);
+  const { duplicate, matches } = propertyMatchingForForm({
+    candidate: {
+      _id: editingPropertyId ?? 'candidate',
+      label,
+      name: '',
+      type,
+      content,
+      relationType,
+      inherit,
+    },
+    template,
+    templates,
+    editingPropertyId,
+  });
+  const conflictCodes = new Set(matches.flatMap(match => match.conflicts));
+  const conflictShown = (code: PropertyConflict) => revealConflicts && conflictCodes.has(code);
 
   const submitForm = (data: ClientProperty) => {
-    if (Object.keys(errors).length > 0) {
+    if (Object.keys(errors).length > 0 || duplicate !== undefined) {
       return;
     }
 
-    if (validateMatchingProperties()) {
-      onSubmit(data);
-      onClose();
+    if (conflictCodes.size > 0) {
+      setRevealConflicts(true);
+      return;
     }
+
+    onSubmit(data);
+    onClose();
   };
 
   return (
@@ -224,7 +210,13 @@ export const ConfigPropertyPanel: React.FC<ConfigPropertyPanelProps> = ({
                     <p className="text-sm font-medium text-ink-secondary">
                       <Translate>Type</Translate>
                     </p>
-                    <div className="flex w-full items-center gap-2 rounded-lg px-4 py-2 bg-(--color-theme-surface-muted)">
+                    <div
+                      className={`flex w-full items-center gap-2 rounded-lg px-4 py-2 bg-(--color-theme-surface-muted) ${
+                        conflictShown('type')
+                          ? 'border border-(--color-theme-control-border-error)'
+                          : ''
+                      }`}
+                    >
                       <span className="h-5 w-5 text-ink-muted">
                         {propertyIcons[type as keyof typeof propertyIcons]}
                       </span>
@@ -239,19 +231,29 @@ export const ConfigPropertyPanel: React.FC<ConfigPropertyPanelProps> = ({
                     </div>
                   </div>
                 ) : (
-                  <PropertyTypeField control={control} />
+                  <PropertyTypeField control={control} hasErrors={conflictShown('type')} />
                 )}
                 <LabelField
                   register={register}
                   errors={errors}
-                  template={template}
+                  duplicate={duplicate}
                   propertyToEdit={propertyToEdit}
                 />
                 {fullWidthTypes.includes(type) && <StyleField control={control} />}
 
-                {isSelectOrMultiselect && <ThesaurusField control={control} />}
+                {isSelectOrMultiselect && (
+                  <ThesaurusField control={control} hasErrors={conflictShown('content')} />
+                )}
                 {isRelationship && (
-                  <RelationshipFields control={control} templateId={template._id} />
+                  <RelationshipFields
+                    control={control}
+                    templateId={template._id}
+                    fieldErrors={{
+                      relationType: conflictShown('relationType'),
+                      content: conflictShown('content'),
+                      inheritType: conflictShown('inheritType'),
+                    }}
+                  />
                 )}
                 <div className="flex flex-col gap-2 mt-2">
                   {fullWidthTypes.includes(type) && <FullWidthField control={control} />}
@@ -276,22 +278,16 @@ export const ConfigPropertyPanel: React.FC<ConfigPropertyPanelProps> = ({
                 </div>
               </div>
               {!isCommonProperty && (
-                <div>
-                  <h3 className="mb-2 text-sm font-semibold text-ink-secondary">
-                    <Translate>
-                      Properties from other templates in the collection using the same label.
-                    </Translate>
-                  </h3>
-                  <MatchingPropertiesTable
-                    label={label}
-                    type={type as PropertyTypeSchema}
-                    template={template}
-                    content={content}
-                    relationType={relationType}
-                    inherit={inherit}
-                    _id={propertyToEdit?._id}
-                  />
-                </div>
+                <MatchingPropertiesTable
+                  label={label}
+                  type={type}
+                  template={template}
+                  content={content}
+                  relationType={relationType}
+                  inherit={inherit}
+                  _id={editingPropertyId}
+                  revealConflicts={revealConflicts}
+                />
               )}
             </div>
           </Sidepanel.Body>
@@ -299,7 +295,7 @@ export const ConfigPropertyPanel: React.FC<ConfigPropertyPanelProps> = ({
             <Button type="button" variant="secondary" onClick={onClose}>
               <Translate>Cancel</Translate>
             </Button>
-            <Button type="submit" variant="success" disabled={!validateMatchingProperties()}>
+            <Button type="submit" variant="success" disabled={duplicate !== undefined}>
               <Translate>{propertyToEdit ? 'Save' : 'Add property'}</Translate>
             </Button>
           </Sidepanel.Footer>

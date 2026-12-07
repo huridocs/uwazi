@@ -3,6 +3,7 @@ import React from 'react';
 import { useNavigate, useRevalidator } from 'react-router';
 import { SubmitHandler, UseFormReturn } from 'react-hook-form';
 import { Row } from '@tanstack/react-table';
+import type { TableFeatures } from '#V2/Components/UI/Table/tableFeatures.js';
 import { t } from '#app/I18N/index.js';
 import { ClientThesaurus } from '#app/apiResponseTypes.js';
 import { useServices } from '#V2/services/index.js';
@@ -16,7 +17,7 @@ interface ThesaurusFormProps {
   thesaurus: ClientThesaurus;
   thesaurusValues: ThesaurusRow[];
   form: UseFormReturn<ClientThesaurus>;
-  edit: (row: Row<ThesaurusRow>) => void;
+  edit: (row: Row<TableFeatures, ThesaurusRow>) => void;
   setThesaurusValues: React.Dispatch<React.SetStateAction<ThesaurusRow[]>>;
   setSelectedThesaurusValue: React.Dispatch<React.SetStateAction<ThesaurusRow[]>>;
 }

@@ -1,6 +1,7 @@
 /* eslint-disable react/no-multi-comp */
 import React from 'react';
 import { CellContext, createColumnHelper } from '@tanstack/react-table';
+import type { TableFeatures } from '#V2/Components/UI/Table/tableFeatures.js';
 import { t, Translate } from '#app/I18N/index.js';
 import { Button, Pill } from '#V2/Components/UI/index.js';
 import { ClientThesaurus, ClientThesaurusValue } from '#app/apiResponseTypes.js';
@@ -35,7 +36,10 @@ const ThesaurusLabel = ({ cell }: any) => {
 
 const ActionHeader = () => <Translate>Action</Translate>;
 
-const ThesaurusValueLabel = ({ getValue, cell }: CellContext<ThesaurusRow, string>) => {
+const ThesaurusValueLabel = ({
+  getValue,
+  cell,
+}: CellContext<TableFeatures, ThesaurusRow, string>) => {
   const { thesaurus } = cell.getContext().column.columnDef.meta!.data;
   const label = getValue();
   const translated = thesaurus?._id && t(thesaurus._id, label, label, false);
@@ -61,7 +65,7 @@ const ThesaurusValueLabel = ({ getValue, cell }: CellContext<ThesaurusRow, strin
   );
 };
 
-const templatesCells = ({ cell }: CellContext<ThesauriRow, any>) => (
+const templatesCells = ({ cell }: CellContext<TableFeatures, ThesauriRow, any>) => (
   <div className="flex flex-wrap gap-2">
     {cell.getValue()?.map((template: any) => (
       <div key={cell.id + template._id}>
@@ -76,7 +80,9 @@ const templatesCells = ({ cell }: CellContext<ThesauriRow, any>) => (
 const EditButton = ({
   cell,
   column,
-}: CellContext<ThesauriRow, string> | CellContext<ThesaurusRow, string>) => (
+}:
+  | CellContext<TableFeatures, ThesauriRow, string>
+  | CellContext<TableFeatures, ThesaurusRow, string>) => (
   <Button
     variant="ghost"
     onClick={() => column.columnDef.meta?.action?.(cell.row)}
@@ -105,7 +111,7 @@ interface ThesaurusRow extends Omit<ClientThesaurusValue, 'values'> {
   groupId?: string;
 }
 
-const columnHelperThesaurus = createColumnHelper<ThesaurusRow>();
+const columnHelperThesaurus = createColumnHelper<TableFeatures, ThesaurusRow>();
 const columnsThesaurus = (actions: { edit?: Function }, thesaurus: ClientThesaurus) => [
   columnHelperThesaurus.accessor('label', {
     id: 'label',
@@ -123,7 +129,7 @@ const columnsThesaurus = (actions: { edit?: Function }, thesaurus: ClientThesaur
   }),
 ];
 
-const columnHelperThesauri = createColumnHelper<ThesauriRow>();
+const columnHelperThesauri = createColumnHelper<TableFeatures, ThesauriRow>();
 const columnsThesauri = ({ edit }: { edit: Function }) => [
   columnHelperThesauri.accessor('name', {
     id: 'name',

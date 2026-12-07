@@ -19,6 +19,7 @@ A default template cannot be deleted.,ไม่สามารถลบแม่
 A dependent service is unavailable,A dependent service is unavailable
 A friendly hand for serious work — I'll act in the context shown above.,มือที่อบอุ่นสำหรับงานที่จริงจัง — ฉันจะดำเนินการตามบริบทที่แสดงไว้ข้างต้น
 A generated ID will be the default title.,ID ที่สร้างขึ้นจะเป็นชื่อเริ่มต้น
+A label like this already exists in this template,A label like this already exists in this template
 A source template must,แม่แบบต้นแบบต้อง
 A target template needs to have the following properties,แม่แบบเป้าหมายต้องมีคุณสมบัติต่อไปนี้
 "A thesaurus with name ""{name}"" already exists","A thesaurus with name ""{name}"" already exists"
@@ -1353,6 +1354,7 @@ Reset language,ตั้งภาษาใหม่
 Reset Password,สร้าง รหัสผ่าน ใหม่
 Reset passwords,ตั้งรหัสผ่านใหม่
 Reset Search input,รีเซ็ตการค้นหา
+Resize column,ปรับขนาดคอลัมน์
 Resize panels,ปรับขนาดแผง
 "Resting fill of language, library and settings",พื้นปุ่มภาษา คลัง และการตั้งค่า
 Restore,กู้คืน
@@ -1376,6 +1378,7 @@ Row actions,การทำงานของแถว
 Row density,ความหนาแน่นของแถว
 Rows failed,แถวไม่ผ่าน
 Rows processed,จำนวนแถวที่ประมวลผลแล้ว
+same property name,same property name
 Sample,ตัวอย่าง
 Satellite,ดาวเทียม
 Save,บันทึก

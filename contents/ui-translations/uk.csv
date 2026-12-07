@@ -19,6 +19,7 @@ A default template cannot be deleted.,Шаблон за замовчування
 A dependent service is unavailable,A dependent service is unavailable
 A friendly hand for serious work — I'll act in the context shown above.,Допомога у серйозній роботі — я діятиму відповідно до наведеного вище контексту.
 A generated ID will be the default title.,Згенерований ідентифікатор буде призначено заголовком за замовчуванням
+A label like this already exists in this template,A label like this already exists in this template
 A source template must,Вихідний шаблон повинен
 A target template needs to have the following properties,Цільовий шаблон повинен мати такі властивості
 "A thesaurus with name ""{name}"" already exists","A thesaurus with name ""{name}"" already exists"
@@ -1353,6 +1354,7 @@ Reset language,Скинути мову
 Reset Password,Скинути пароль
 Reset passwords,Скидання паролів
 Reset Search input,Скинути пошук
+Resize column,Змінити ширину стовпця
 Resize panels,Змінити розмір панелей
 "Resting fill of language, library and settings","Тло кнопок мови, бібліотеки й налаштувань"
 Restore,Відновити
@@ -1376,6 +1378,7 @@ Row actions,Дії рядка
 Row density,Щільність рядів
 Rows failed,Помилки в рядках
 Rows processed,Кількість оброблених рядків
+same property name,same property name
 Sample,Зразок
 Satellite,Супутник
 Save,Зберегти
