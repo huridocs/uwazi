@@ -1,4 +1,5 @@
 import type { Request as ExpressRequest } from 'express';
+import { createServerApiClient } from '#api-client/server';
 import type { UserSchema } from '#shared/types/userType.js';
 import { httpServices } from '../http/index.js';
 import type { V2Services } from '../types.js';
@@ -22,15 +23,16 @@ const buildContextFromRequest = (req: ExpressRequest): ServerServiceContext => {
 
 const createServerServices = (req: ExpressRequest): V2Services => {
   const ctx = buildContextFromRequest(req);
+  const api = createServerApiClient(req);
   return {
     ...httpServices,
-    thesauri: createServerThesaurusService(ctx),
-    templates: createServerTemplatesService(ctx),
-    users: createServerUsersService(ctx),
-    userGroups: createServerUserGroupsService(ctx),
-    relationshipTypes: createServerRelationshipTypesService(ctx),
+    thesauri: createServerThesaurusService(api),
+    templates: createServerTemplatesService(api, ctx),
+    users: createServerUsersService(api),
+    userGroups: createServerUserGroupsService(api),
+    relationshipTypes: createServerRelationshipTypesService(api),
     search: createServerSearchService(ctx),
-    languages: createServerLanguagesService(ctx),
+    languages: createServerLanguagesService(api),
   };
 };
 

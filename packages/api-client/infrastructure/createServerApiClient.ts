@@ -5,6 +5,7 @@ import { ControllerInvoker } from './ControllerInvoker.js';
 import { ActivityLogClient } from './resources/ActivityLogClient.js';
 import { DatavizClient } from './resources/DatavizClient.js';
 import { EntitiesClient } from './resources/EntitiesClient.js';
+import { LanguagesClient } from './resources/LanguagesClient.js';
 import { PagesClient } from './resources/PagesClient.js';
 import { ParagraphExtractionClient } from './resources/ParagraphExtractionClient.js';
 import { RelationshipsClient } from './resources/RelationshipsClient.js';
@@ -34,6 +35,7 @@ function createServerApiClient(pageRequest: Request): ServerApiClient {
     dataviz: new DatavizClient(invoker),
     paragraphExtraction: new ParagraphExtractionClient(invoker),
     activityLog: new ActivityLogClient(invoker),
+    languages: new LanguagesClient(invoker),
   };
 }
 

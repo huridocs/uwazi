@@ -1,30 +1,46 @@
+import type { ServerApiClient } from '#api-client';
 import { TemplatesDAOFactory } from '#api/core/infrastructure/factories/TemplatesDAOFactory.js';
 import { EntitiesQueryServiceFactory } from '#api/core/infrastructure/factories/EntitiesQueryServiceFactory.js';
 import { createServerTemplatesService } from '../ServerTemplatesService.js';
 
+const getAll = jest.fn();
+const api = { templates: { getAll } } as unknown as ServerApiClient;
 const ctx = { headers: { cookie: 'session=1' } };
-const service = createServerTemplatesService(ctx);
+const service = createServerTemplatesService(api, ctx);
 
 describe('ServerTemplatesService', () => {
   afterEach(() => {
     jest.restoreAllMocks();
+    jest.clearAllMocks();
   });
 
-  it('getAll returns rows with string _id', async () => {
-    jest.spyOn(TemplatesDAOFactory, 'default').mockReturnValue({
-      get: async () => [
-        { _id: { toString: () => 'tmpl1' }, name: 'Document' },
-        { _id: { toString: () => 'tmpl2' }, name: 'Case' },
+  it('getAll returns rows from the SSR API client', async () => {
+    getAll.mockResolvedValue({
+      rows: [
+        { _id: 'tmpl1', name: 'Document' },
+        { _id: 'tmpl2', name: 'Case' },
       ],
-    } as never);
+    });
 
     const [data, error] = await service.getAll();
 
+    expect(getAll).toHaveBeenCalledWith();
     expect(error).toBeUndefined();
     expect(data).toEqual([
       { _id: 'tmpl1', name: 'Document' },
       { _id: 'tmpl2', name: 'Case' },
     ]);
+  });
+
+  it('getById still uses the templates DAO (not on the SSR client)', async () => {
+    jest.spyOn(TemplatesDAOFactory, 'default').mockReturnValue({
+      get: async () => [{ _id: { toString: () => 'tmpl1' }, name: 'Document' }],
+    } as never);
+
+    const [data, error] = await service.getById('tmpl1');
+
+    expect(error).toBeUndefined();
+    expect(data).toEqual({ _id: 'tmpl1', name: 'Document' });
   });
 
   it('checkEntityCounts returns every template count', async () => {

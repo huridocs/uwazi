@@ -1,12 +1,13 @@
+import type { ServerApiClient } from '#api-client';
 import { EntitiesQueryServiceFactory } from '#api/core/infrastructure/factories/EntitiesQueryServiceFactory.js';
 import { TemplatesDAOFactory } from '#api/core/infrastructure/factories/TemplatesDAOFactory.js';
 import { User } from '#api/users.v2/model/User.js';
 import type { Template } from '#shared/contracts/Template.js';
-import { toApiError } from '#shared/apiClient/index.js';
 import type { ApiResponse } from '#V2/api/ApiResponse.js';
 import type { TemplatesService } from '../contracts/TemplatesService.js';
 import type { ServiceRequestOptions } from '../contracts/ServiceRequestOptions.js';
 import { notImplemented } from './notImplemented.js';
+import { toServiceError } from './toServiceError.js';
 import type { ServerServiceContext } from './types.js';
 
 /** Mongo ObjectIds → strings, matching HTTP JSON serialization. */
@@ -24,18 +25,20 @@ const serializeTemplates = (
   rows: Array<{ _id: { toString(): string } } & Record<string, unknown>>
 ): Template[] => rows.map(serializeTemplate);
 
-const createServerTemplatesService = (ctx: ServerServiceContext): TemplatesService => ({
+/**
+ * Templates reads available on `createServerApiClient` use the client.
+ * `getById` / entity-count helpers are not on the client yet — keep the factories.
+ */
+const createServerTemplatesService = (
+  api: ServerApiClient,
+  ctx: ServerServiceContext
+): TemplatesService => ({
   getAll: async (_options?: ServiceRequestOptions): Promise<ApiResponse<Template[]>> => {
     try {
-      const rows = await TemplatesDAOFactory.default().get();
-      return [
-        serializeTemplates(
-          rows as Array<{ _id: { toString(): string } } & Record<string, unknown>>
-        ),
-        undefined,
-      ];
+      const { rows } = await api.templates.getAll();
+      return [rows as Template[], undefined];
     } catch (e) {
-      return [undefined as never, toApiError(e)];
+      return [undefined as never, toServiceError(e)];
     }
   },
 
@@ -50,7 +53,7 @@ const createServerTemplatesService = (ctx: ServerServiceContext): TemplatesServi
       );
       return [serialized, undefined];
     } catch (e) {
-      return [undefined, toApiError(e)];
+      return [undefined, toServiceError(e)];
     }
   },
 
@@ -64,7 +67,7 @@ const createServerTemplatesService = (ctx: ServerServiceContext): TemplatesServi
         ).countByTemplates(),
       ];
     } catch (e) {
-      return [undefined as never, toApiError(e)];
+      return [undefined as never, toServiceError(e)];
     }
   },
 
@@ -79,7 +82,7 @@ const createServerTemplatesService = (ctx: ServerServiceContext): TemplatesServi
         ).countByTemplate({ templateId }),
       ];
     } catch (e) {
-      return [undefined as never, toApiError(e)];
+      return [undefined as never, toServiceError(e)];
     }
   },
 

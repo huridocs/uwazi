@@ -1,6 +1,7 @@
 import type { ActivityLogQuery, ActivityLogResponse } from './contracts/ActivityLog.js';
 import type { DatavizDefinitionResponse, DatavizListResponse } from './contracts/Dataviz.js';
 import type { EntitiesResponse, EntityQuery } from './contracts/Entities.js';
+import type { LanguagesResponse } from './contracts/Languages.js';
 import type { PageQuery, PageResponse, PagesQuery, PagesResponse } from './contracts/Pages.js';
 import type {
   PXEntityParagraphsQuery,
@@ -87,6 +88,10 @@ interface ActivityLogResource {
   list(query?: ActivityLogQuery): Promise<ActivityLogResponse>;
 }
 
+interface LanguagesResource {
+  getAll(): Promise<LanguagesResponse>;
+}
+
 /**
  * Typed, resource-grouped access to the API from server-side rendering. Every method answers what
  * the matching GET endpoint would send over HTTP, as the page's user, and rejects with a
@@ -106,6 +111,7 @@ interface ServerApiClient {
   dataviz: DatavizResource;
   paragraphExtraction: ParagraphExtractionResource;
   activityLog: ActivityLogResource;
+  languages: LanguagesResource;
 }
 
 export type {
@@ -123,4 +129,5 @@ export type {
   DatavizResource,
   ParagraphExtractionResource,
   ActivityLogResource,
+  LanguagesResource,
 };

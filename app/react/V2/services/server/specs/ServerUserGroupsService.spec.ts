@@ -1,8 +1,9 @@
-import { UserGroupsQueryServiceFactory } from '#api/core/infrastructure/factories/UserGroupsQueryServiceFactory.js';
+import type { ServerApiClient } from '#api-client';
 import { createServerUserGroupsService } from '../ServerUserGroupsService.js';
 
-const ctx = { headers: { cookie: 'session=1' } };
-const service = createServerUserGroupsService(ctx);
+const getAll = jest.fn();
+const api = { userGroups: { getAll } } as unknown as ServerApiClient;
+const service = createServerUserGroupsService(api);
 
 const groups = [
   {
@@ -16,39 +17,22 @@ const groups = [
 ];
 
 describe('ServerUserGroupsService', () => {
-  afterEach(() => {
-    jest.restoreAllMocks();
+  beforeEach(() => {
+    jest.clearAllMocks();
   });
 
-  /**
-   * The server-rendered first paint and a client-side revalidate feed the same screen from
-   * different transports, so they have to resolve the same contract. This asserts the SSR path
-   * goes through UserGroupsQueryService — before, it called the v1 getter, which always read
-   * Mongo and returned raw documents.
-   */
-  it('getAll should return the query service rows unchanged', async () => {
-    const listUserGroups = jest.fn().mockResolvedValue(groups);
-    jest
-      .spyOn(UserGroupsQueryServiceFactory, 'default')
-      .mockReturnValue({ listUserGroups } as never);
+  it('getAll should return the SSR API client rows unchanged', async () => {
+    getAll.mockResolvedValue(groups);
 
     const [data, error] = await service.getAll();
 
     expect(error).toBeUndefined();
     expect(data).toEqual(groups);
-    expect(listUserGroups).toHaveBeenCalledWith();
+    expect(getAll).toHaveBeenCalledWith();
   });
 
-  // `toApiError` converts recognized transport failures and rethrows anything else, so a
-  // read that blows up reaches the SSR error boundary rather than being swallowed into an
-  // empty group list. Unchanged by the move off the v1 getter — pinned because it is the
-  // difference between a visible failure and a screen that silently renders no groups.
   it('getAll should let an unrecognized read failure propagate', async () => {
-    jest.spyOn(UserGroupsQueryServiceFactory, 'default').mockReturnValue({
-      listUserGroups: async () => {
-        throw new Error('boom');
-      },
-    } as never);
+    getAll.mockRejectedValue(new Error('boom'));
 
     await expect(service.getAll()).rejects.toThrow('boom');
   });
