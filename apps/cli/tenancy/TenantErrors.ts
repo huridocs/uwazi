@@ -1,5 +1,6 @@
 import { TenantConflict } from '#api/tenants/application/TenantConflict.js';
 import { TenantStorageTaken } from '#api/tenants/application/TenantStorageTaken.js';
+import { TenantVersionConflict } from '#api/tenants/application/TenantVersionConflict.js';
 import { TenantNotFound } from '#api/tenants/application/errors.js';
 import type { ErrorCategoryMappings } from '../errors/ErrorMapper.js';
 
@@ -9,6 +10,7 @@ class TenantErrors {
     [TenantNotFound, 'not_found'],
     [TenantConflict, 'conflict'],
     [TenantStorageTaken, 'conflict'],
+    [TenantVersionConflict, 'conflict'],
   ];
 }
 

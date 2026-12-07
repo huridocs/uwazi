@@ -9,6 +9,7 @@ import { TenantAlreadyHasDataError } from '#api/infrastructure/tenant_backup/Ten
 import { UnknownTableInManifestError } from '#api/infrastructure/tenant_backup/UnknownTableInManifestError.js';
 import { TenantConflict } from '#api/tenants/application/TenantConflict.js';
 import { TenantStorageTaken } from '#api/tenants/application/TenantStorageTaken.js';
+import { TenantVersionConflict } from '#api/tenants/application/TenantVersionConflict.js';
 import { TenantNotFound } from '#api/tenants/application/errors.js';
 import { CliApplication } from '../CliApplication.js';
 import { ExitCode } from '../errors/ExitCode.js';
@@ -50,6 +51,7 @@ describe('CLI error categories', () => {
     [new TenantNotFound('a'), undefined, 'not_found', ExitCode.NotFound],
     [new TenantConflict('a'), undefined, 'conflict', ExitCode.Conflict],
     [new TenantStorageTaken('index', 'a', 'b'), undefined, 'conflict', ExitCode.Conflict],
+    [new TenantVersionConflict('a', 1), undefined, 'conflict', ExitCode.Conflict],
     [new UserNotFound('a'), users, 'not_found', ExitCode.NotFound],
     [new UsernameExists('a'), users, 'conflict', ExitCode.Conflict],
     [new EmailInUse('a'), users, 'conflict', ExitCode.Conflict],

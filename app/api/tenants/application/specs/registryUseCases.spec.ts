@@ -4,6 +4,7 @@ import { testingDB } from '#api/utils/testing_db.js';
 import { TenantUseCasesFactory } from '../../infrastructure/TenantUseCasesFactory.js';
 import { TenantNotFound } from '../errors.js';
 import { TenantStorageTaken } from '../TenantStorageTaken.js';
+import { TenantVersionConflict } from '../TenantVersionConflict.js';
 
 const names = ['uc-tenant-a', 'uc-tenant-b', 'uc-tenant-custom', 'uc-tenant-new'];
 
@@ -197,6 +198,28 @@ describe('tenant registry use cases', () => {
       await expect(
         sut().execute({ name: 'uc-tenant-new', domain: 'nope.uwazi.io' })
       ).rejects.toThrow(TenantNotFound);
+    });
+
+    it('should write when sent the version it read, taking a row without one as 0', async () => {
+      const result = await sut().execute({
+        name: 'uc-tenant-a',
+        domain: 'changed.uwazi.io',
+        version: 0,
+      });
+
+      expect(result).toMatchObject({ domain: 'changed.uwazi.io', version: 1 });
+    });
+
+    it('should refuse a stale version and change nothing', async () => {
+      await sut().execute({ name: 'uc-tenant-a', domain: 'first.uwazi.io' });
+
+      await expect(
+        sut().execute({ name: 'uc-tenant-a', domain: 'second.uwazi.io', version: 0 })
+      ).rejects.toEqual(new TenantVersionConflict('uc-tenant-a', 0));
+      expect(await db.collection('tenants').findOne({ name: 'uc-tenant-a' })).toMatchObject({
+        domain: 'first.uwazi.io',
+        version: 1,
+      });
     });
   });
 
