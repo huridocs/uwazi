@@ -41,7 +41,7 @@ class PostgresEntityPermissionChecker implements EntityPermissionChecker {
     if (sharedIds.length === 0) return [];
     if (permissionSpec.isWriteLevel && permissionSpec.isAnonymous()) return [];
 
-    let query = this.tableFor(permissionSpec).whereIn('sharedId', sharedIds);
+    let query = this.tableFor(permissionSpec).whereRaw('?? = ANY(?)', ['sharedId', sharedIds]);
 
     if (permissionSpec.isWriteLevel && !permissionSpec.isPrivileged()) {
       query = query.whereRaw('_perm_write_refs && ?', [permissionSpec.refIds]);

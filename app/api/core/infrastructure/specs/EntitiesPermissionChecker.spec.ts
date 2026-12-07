@@ -219,6 +219,16 @@ describe('EntitiesPermissionChecker', () => {
         const result = await sut.filterEntities(['entity_1', 'entity_2'], readSpec(anonymousUser));
         expect(result).toEqual(['entity_1']);
       });
+
+      it('large input beyond the Postgres protocol parameter limit: returns the accessible subset without throwing', async () => {
+        const sut = createSut();
+        const manyMissingIds = Array.from({ length: 70_000 }, (_, i) => `missing_${i}`);
+        const result = await sut.filterEntities(
+          [...manyMissingIds, 'entity_1', 'entity_2'],
+          readSpec(anonymousUser)
+        );
+        expect(result.sort()).toEqual(['entity_1']);
+      });
     });
 
     describe('filterEntities() — Write spec', () => {
