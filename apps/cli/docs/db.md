@@ -18,7 +18,8 @@ These commands run in one tenant, so they take `--tenant` — except `db upgrade
 none (see below). They write through the
 admin/migrator pool (which bypasses row-level security), and therefore need `POSTGRES_USER` and
 `POSTGRES_PASSWORD` in addition to the usual environment. They fail with
-`tenant_backup.not_postgres` (exit 4) when the tenant is not running on Postgres. They never
+`tenant_backup.not_postgres` (exit 4) when the tenant is not running on Postgres — except
+`db clear`, which clears the tenant's PostgreSQL rows regardless of its feature flag. They never
 touch the registry row, and they only move PostgreSQL rows — files stored on disk or S3 and the
 Elasticsearch index are not part of the backup.
 
@@ -29,6 +30,8 @@ version and tables) followed by one `COPY` text section per tenant data table.
 
 ```sh
 yarn uwazi db clear --tenant acme
+# clear without touching the Elasticsearch index:
+yarn uwazi db clear --tenant acme --no-reindex
 ```
 
 Deletes every PostgreSQL row of the tenant, across every tenant-scoped table (in-flight
@@ -44,7 +47,12 @@ Prints:
 `tables` is every tenant-scoped table touched, sorted; `deletedRows` is the total rows deleted.
 
 `clear` deletes PostgreSQL rows, then reindexes the now-empty tenant so Elasticsearch drops the
-deleted documents (the reindex deletes and recreates the tenant's index from PostgreSQL).
+deleted documents (the reindex deletes and recreates the tenant's index from PostgreSQL). Pass
+`--no-reindex` to leave Elasticsearch untouched.
+
+Unlike the other `db` commands, `clear` does not require the tenant's `postgresCore` feature
+flag: it clears the tenant's PostgreSQL rows whether or not the tenant is currently running on
+Postgres.
 
 ## db export
 
