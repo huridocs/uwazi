@@ -1,12 +1,9 @@
 /* eslint-disable max-statements */
-// eslint-disable-next-line no-restricted-imports
-import * as fs from 'fs';
 
 import { testingEnvironment, SettingsDSWithContext } from '#api/utils/testingEnvironment.js';
 import { testingTenants } from '#api/utils/testingTenants.js';
 
 import entities from '#api/entities/index.js';
-import { importPredefinedTranslations } from '#api/core/application/translation/ImportPredefinedTranslationsService.js';
 import { TranslationsDataSource } from '#api/core/application/contracts/TranslationsDataSource.js';
 import { LocaleTranslationInput } from '#api/core/application/translation/localeTranslationDto.js';
 import { TranslationsService } from '#api/core/application/translation/TranslationsService.js';
@@ -23,7 +20,6 @@ import { UpdateEntriesByContextUseCaseFactory } from '#api/core/infrastructure/f
 import * as setupSockets from '#api/socketio/setupSockets.js';
 import { ContextType } from '#shared/translationSchema.js';
 import { LanguageISO6391, LanguageSchema } from '#shared/types/commonTypes.js';
-import { UITranslationNotAvailable } from '#api/i18n/defaultTranslations.js';
 
 import { fixtures, dictionaryId } from './fixtures.js';
 import { sortByLocale } from './sortByLocale.js';
@@ -83,9 +79,6 @@ const createHelpers = (postgresCore: boolean) => {
       SaveTranslationEntriesUseCaseFactory.default().execute({ translations })
     );
 
-  const importPredefined = async (locale: string) =>
-    withContext(async () => importPredefinedTranslations(locale));
-
   const getTranslationsByContext = async (context: string) =>
     withContext(async () => TranslationsQueryServiceFactory.default().getLegacy({ context }));
 
@@ -101,7 +94,6 @@ const createHelpers = (postgresCore: boolean) => {
     saveLocaleTranslations,
     updateEntriesByContext,
     saveTranslationEntries,
-    importPredefined,
     getTranslationsByContext,
     addLanguage,
   };
@@ -127,7 +119,6 @@ describe('translations', () => {
       saveLocaleTranslations,
       updateEntriesByContext,
       saveTranslationEntries,
-      importPredefined,
       getTranslationsByContext,
       addLanguage,
     } = createHelpers(postgresCore);
@@ -536,45 +527,6 @@ describe('translations', () => {
           { locale: 'en' },
           { locale: 'zh' },
         ]);
-      });
-    });
-
-    describe('import predefined translation csv', () => {
-      it('should download a translations csv based on iso key and import it when translation is available', async () => {
-        const readFileMock = jest.spyOn(fs.promises, 'readFile').mockResolvedValue(
-          Buffer.from(`Key, Español
-        Password, Password traducida
-        Account, Account traducida
-        Age, Age traducida`)
-        );
-
-        await importPredefined('es');
-
-        const result = await getLegacyTranslations();
-        const ESTranslations =
-          (result.find(t => t.locale === 'es')?.contexts || []).find(c => c.label === 'System')
-            ?.values || {};
-
-        expect(ESTranslations.Password).toBe('Password traducida');
-        expect(ESTranslations.Account).toBe('Account traducida');
-        expect(ESTranslations.Age).toBe('Age traducida');
-
-        readFileMock.mockRestore();
-      });
-
-      it('should throw error when translation is not available', async () => {
-        await expect(importPredefined('non-existent')).rejects.toBeInstanceOf(
-          UITranslationNotAvailable
-        );
-
-        const result = await getLegacyTranslations();
-        const ZHTranslations =
-          (result.find(t => t.locale === 'zh')?.contexts || []).find(c => c.label === 'System')
-            ?.values || {};
-
-        expect(ZHTranslations.Password).toBe('Password');
-        expect(ZHTranslations.Account).toBe('Account');
-        expect(ZHTranslations.Age).toBe('Age');
       });
     });
   });

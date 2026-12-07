@@ -11,7 +11,8 @@ import { LanguageAddedEvent } from '#api/core/domain/language/events/LanguageAdd
 import { EventEmitterFactory } from '#api/core/libs/eventEmitter/EventEmitterFactory.js';
 import { search } from '#api/search/index.js';
 import { Dispatcher } from '#api/core/application/contracts/Dispatcher.js';
-import { ImportPredefinedTranslations } from '#api/core/application/translation/ImportPredefinedTranslationsService.js';
+import { PredefinedUITranslations } from '#api/core/application/contracts/PredefinedUITranslations.js';
+import { SystemUITranslationsServiceFactory } from '#api/core/infrastructure/factories/SystemUITranslationsServiceFactory.js';
 import { TranslationsDataSourceFactory } from '#api/core/infrastructure/factories/TranslationsDataSourceFactory.js';
 import { SettingsDataSourceFactory } from '#api/core/infrastructure/factories/SettingsDataSourceFactory.js';
 import { SettingsQueryServiceFactory } from '#api/core/infrastructure/factories/SettingsQueryServiceFactory.js';
@@ -57,10 +58,14 @@ const mockDispatcher = {
   cloneLanguageEntities: cloneLanguageEntitiesSpy,
 } as unknown as Dispatcher;
 
-const importPredefinedSpy = jest.fn().mockResolvedValue(undefined);
-const mockImportPredefinedTranslations: ImportPredefinedTranslations = {
-  execute: importPredefinedSpy,
+const spanishCsv = { Search: 'Buscar', Filters: 'Filtros' };
+const getPredefinedValuesSpy = jest.fn();
+const predefinedTranslations: PredefinedUITranslations = {
+  getAvailableLanguages: async () => ['es'],
+  getValues: getPredefinedValuesSpy,
 };
+const createSystemUITranslations = () =>
+  SystemUITranslationsServiceFactory.default({ predefinedTranslations });
 
 const testConfigs = [
   { name: 'Mongo', postgresCore: false },
@@ -97,18 +102,24 @@ describe('AddLanguage use case', () => {
       withFlag(() =>
         AddLanguageUseCaseFactory.default({
           dispatcher: mockDispatcher,
-          importPredefinedTranslations: mockImportPredefinedTranslations,
+          systemUITranslations: createSystemUITranslations(),
           ...overrides,
         })
       );
 
     beforeEach(async () => {
       cloneLanguageEntitiesSpy.mockClear();
-      importPredefinedSpy.mockClear();
+      getPredefinedValuesSpy.mockReset().mockResolvedValue(spanishCsv);
       jest.spyOn(search, 'indexEntities').mockResolvedValue(undefined as any);
       await testingEnvironment.setUp(fixtures, {
         postgres: true,
       });
+      if (postgresCore) {
+        testingTenants.changeCurrentTenant({
+          ...testingTenants.current(),
+          featureFlags: { postgresCore: true },
+        });
+      }
     });
 
     afterEach(() => {
@@ -195,7 +206,16 @@ describe('AddLanguage use case', () => {
         expect(zhCount).toBe(2);
       });
 
-      it('should import predefined translations for each new language', async () => {
+      const systemValuesFor = async (locale: string) => {
+        const rows = await testingEnvironment.db.getAllFrom('translationsV2');
+        return Object.fromEntries(
+          rows
+            .filter(row => row.language === locale && row.context?.id === 'System')
+            .map(row => [row.key, row.value])
+        );
+      };
+
+      it('should apply the predefined translations, keeping the cloned ones for languages without them', async () => {
         await createSut().execute({
           languages: [
             { key: 'es', label: 'Spanish' },
@@ -203,29 +223,46 @@ describe('AddLanguage use case', () => {
           ],
         });
 
-        expect(importPredefinedSpy).toHaveBeenCalledWith('es');
-        expect(importPredefinedSpy).toHaveBeenCalledWith('zh');
+        expect(await systemValuesFor('es')).toEqual(spanishCsv);
+        expect(await systemValuesFor('zh')).toEqual({ Search: 'Search', Filters: 'Filters' });
       });
 
-      it('should import predefined translations after the transaction commits', async () => {
+      it('should add predefined keys missing in the default language to every language', async () => {
+        getPredefinedValuesSpy.mockResolvedValue({ ...spanishCsv, New: 'Nuevo' });
+
+        await createSut().execute({ languages: [{ key: 'es', label: 'Spanish' }] });
+
+        expect(await systemValuesFor('es')).toEqual({ ...spanishCsv, New: 'Nuevo' });
+        expect(await systemValuesFor('en')).toEqual({
+          Search: 'Search',
+          Filters: 'Filters',
+          New: 'New',
+        });
+      });
+
+      it('should apply predefined translations after the transaction commits', async () => {
         const callOrder: string[] = [];
         const trackingDispatcher = {
           cloneLanguageEntities: jest.fn().mockImplementation(async () => {
             callOrder.push('cloneLanguageEntities dispatched');
           }),
         } as unknown as Dispatcher;
-        const trackingImportPredefined: ImportPredefinedTranslations = {
-          execute: jest.fn().mockImplementation(async () => {
-            callOrder.push('importPredefined called');
-          }),
-        };
+        let installedWhenApplying: string[] = [];
+        getPredefinedValuesSpy.mockImplementation(async () => {
+          callOrder.push('predefined translations read');
+          installedWhenApplying = (await readLanguages()).map(language => language.key);
+          return spanishCsv;
+        });
 
-        await createSut({
-          dispatcher: trackingDispatcher,
-          importPredefinedTranslations: trackingImportPredefined,
-        }).execute({ languages: [{ key: 'es', label: 'Spanish' }] });
+        await createSut({ dispatcher: trackingDispatcher }).execute({
+          languages: [{ key: 'es', label: 'Spanish' }],
+        });
 
-        expect(callOrder).toEqual(['cloneLanguageEntities dispatched', 'importPredefined called']);
+        expect(callOrder).toEqual([
+          'cloneLanguageEntities dispatched',
+          'predefined translations read',
+        ]);
+        expect(installedWhenApplying).toEqual(['en', 'es']);
       });
 
       it('should dispatch CloneLanguageEntities job with all new-language pairs', async () => {
@@ -250,7 +287,7 @@ describe('AddLanguage use case', () => {
         await withFlag(async () => {
           await AddLanguageUseCaseFactory.default({
             dispatcher: mockDispatcher,
-            importPredefinedTranslations: mockImportPredefinedTranslations,
+            systemUITranslations: createSystemUITranslations(),
             eventEmitter: EventEmitterFactory.default(),
           }).execute({ languages: [{ key: 'es', label: 'Spanish' }] });
         });
@@ -315,9 +352,9 @@ describe('AddLanguage use case', () => {
           pairs: [{ from: 'en', to: 'es' }],
         });
 
-        // importPredefined called only for the new language
-        expect(importPredefinedSpy).toHaveBeenCalledTimes(1);
-        expect(importPredefinedSpy).toHaveBeenCalledWith('es');
+        // predefined translations read only for the new language
+        expect(getPredefinedValuesSpy).toHaveBeenCalledTimes(1);
+        expect(getPredefinedValuesSpy).toHaveBeenCalledWith('es');
 
         // 'en' entry in settings unchanged (no duplicate)
         const enEntries = (await readLanguages()).filter(language => language.key === 'en');
@@ -332,7 +369,7 @@ describe('AddLanguage use case', () => {
 
         expect(emitSpy).not.toHaveBeenCalled();
         expect(cloneLanguageEntitiesSpy).not.toHaveBeenCalled();
-        expect(importPredefinedSpy).not.toHaveBeenCalled();
+        expect(getPredefinedValuesSpy).not.toHaveBeenCalled();
       });
 
       it('should return only the newly added languages, not already-installed ones', async () => {
@@ -373,7 +410,7 @@ describe('AddLanguage use case', () => {
           await expect(
             AddLanguageUseCaseFactory.default({
               dispatcher: mockDispatcher,
-              importPredefinedTranslations: mockImportPredefinedTranslations,
+              systemUITranslations: createSystemUITranslations(),
               translationsDS,
             }).execute({ languages: [{ key: 'es', label: 'Spanish' }] })
           ).rejects.toThrow('clone failed');
@@ -410,9 +447,9 @@ describe('AddLanguage use case', () => {
           pairs: [{ from: 'en', to: 'es' }],
         });
 
-        // importPredefined called once
-        expect(importPredefinedSpy).toHaveBeenCalledTimes(1);
-        expect(importPredefinedSpy).toHaveBeenCalledWith('es');
+        // predefined translations read once
+        expect(getPredefinedValuesSpy).toHaveBeenCalledTimes(1);
+        expect(getPredefinedValuesSpy).toHaveBeenCalledWith('es');
 
         // Only one 'es' entry in settings
         const esEntries = (await readLanguages()).filter(language => language.key === 'es');
