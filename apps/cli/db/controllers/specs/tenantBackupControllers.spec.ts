@@ -2,7 +2,6 @@ import { Readable, Writable } from 'stream';
 import type { Pool } from 'pg';
 import { testingEnvironment } from '#api/utils/testingEnvironment.js';
 import type { Tenant } from '#api/tenants/tenantContext.js';
-import { NotPostgresTenantError } from '#api/infrastructure/tenant_backup/NotPostgresTenantError.js';
 import { ClearTenantController } from '../ClearTenantController.js';
 import { ExportTenantController } from '../ExportTenantController.js';
 import { ImportTenantController } from '../ImportTenantController.js';
@@ -71,12 +70,22 @@ describe('tenant backup controllers', () => {
     await clear(pool);
   });
 
-  it('rejects a tenant that is not running on Postgres', async () => {
-    await expect(
-      testingEnvironment.runWithContext(async () => ClearTenantController.handle({ pool }), {
-        tenant: tenantFor(SOURCE_TENANT, false),
-      })
-    ).rejects.toBeInstanceOf(NotPostgresTenantError);
+  it('clears a tenant even when the postgresCore flag is off', async () => {
+    await seed(pool, SOURCE_TENANT);
+
+    const reindex = jest.fn(async () => undefined);
+    const output = await testingEnvironment.runWithContext(
+      async () => ClearTenantController.handle({}, { pool, reindex }),
+      { tenant: tenantFor(SOURCE_TENANT, false) }
+    );
+
+    expect(output.deletedRows).toBe(2);
+    expect(reindex).toHaveBeenCalledWith(SOURCE_TENANT);
+
+    const rows = await pool.query('SELECT 1 FROM templates WHERE "tenant_id" = $1', [
+      SOURCE_TENANT,
+    ]);
+    expect(rows.rowCount).toBe(0);
   });
 
   it('clean deletes the current tenant data and reindexes it', async () => {
@@ -84,13 +93,31 @@ describe('tenant backup controllers', () => {
 
     const reindex = jest.fn(async () => undefined);
     const output = await testingEnvironment.runWithContext(
-      async () => ClearTenantController.handle({ pool, reindex }),
+      async () => ClearTenantController.handle({}, { pool, reindex }),
       { tenant: tenantFor(SOURCE_TENANT) }
     );
 
     expect(output.tables).toContain('templates');
     expect(output.deletedRows).toBe(2);
     expect(reindex).toHaveBeenCalledWith(SOURCE_TENANT);
+
+    const rows = await pool.query('SELECT 1 FROM templates WHERE "tenant_id" = $1', [
+      SOURCE_TENANT,
+    ]);
+    expect(rows.rowCount).toBe(0);
+  });
+
+  it('clean skips reindexing when reindex is false', async () => {
+    await seed(pool, SOURCE_TENANT);
+
+    const reindex = jest.fn(async () => undefined);
+    const output = await testingEnvironment.runWithContext(
+      async () => ClearTenantController.handle({ reindex: false }, { pool, reindex }),
+      { tenant: tenantFor(SOURCE_TENANT) }
+    );
+
+    expect(output.deletedRows).toBe(2);
+    expect(reindex).not.toHaveBeenCalled();
 
     const rows = await pool.query('SELECT 1 FROM templates WHERE "tenant_id" = $1', [
       SOURCE_TENANT,
@@ -107,7 +134,7 @@ describe('tenant backup controllers', () => {
 
     await expect(
       testingEnvironment.runWithContext(
-        async () => ClearTenantController.handle({ pool, reindex }),
+        async () => ClearTenantController.handle({}, { pool, reindex }),
         { tenant: tenantFor(SOURCE_TENANT) }
       )
     ).rejects.toThrow('reindex boom');
