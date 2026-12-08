@@ -42,7 +42,7 @@ const ThemedBeacon = ({
       onClick={onClick}
       controlsId={controlsId}
       popKey={popKey}
-      flashLock={display.showFlash}
+      showFlash={display.showFlash}
       boxStyle={{
         width: 'max-content',
         minWidth: collapsedWidth,
@@ -50,8 +50,6 @@ const ThemedBeacon = ({
         transitionProperty: 'max-width, box-shadow',
         transitionDuration: '0.42s',
       }}
-      pillClassName=""
-      buttonClassName=""
       leftVeil={
         showChrome ? (
           <div

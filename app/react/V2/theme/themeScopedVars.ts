@@ -30,7 +30,7 @@ const getScopedThemeVars = (
     ...getBannerThemeVars(presetId, resolved, roles),
     ...getTypographyThemeVars(),
     ...getLayoutThemeVars(presetId),
-    '--header-chip-hover': 'var(--color-theme-surface-parchment)',
+    '--header-chip-hover': 'var(--color-theme-surface-parchment, var(--color-theme-bg-primary))',
     '--beacon-pill-rest': 'var(--color-theme-surface-warm, var(--color-theme-bg-warm))',
     '--beacon-pill-open': 'var(--color-theme-surface-muted, var(--color-theme-bg-muted))',
   };

@@ -58,7 +58,6 @@ const LegacyBeacon = ({
         transitionProperty: 'max-width, box-shadow',
         transitionDuration: '0.42s',
       }}
-      pillClassName=""
       buttonClassName="bg-transparent hover:bg-transparent"
       leftVeil={
         showChrome ? (

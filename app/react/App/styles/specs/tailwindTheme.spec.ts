@@ -39,7 +39,8 @@ describe('tailwind @theme carbon', () => {
   });
 
   it('paints utility chips with warm rest, parchment hover, and a focus ring', () => {
-    const chip = headerBlock().slice(headerBlock().indexOf('.header-bar-button,'));
+    const header = headerBlock();
+    const chip = header.slice(header.indexOf('.header-bar-button,'));
     expect(chip).toContain('var(--color-theme-chrome-app-bar-hover, var(--color-theme-bg-warm))');
     expect(chip).toContain('var(--header-chip-hover)');
     expect(chip).toContain('--color-theme-chrome-app-bar-active');

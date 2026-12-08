@@ -193,9 +193,12 @@ describe('mergeScopedThemeAndChrome', () => {
     expect(merged['--beacon-pill-open']).toBe('var(--color-theme-chrome-app-bar-active)');
   });
 
-  it('uses parchment chip hover without stored header chrome', () => {
+  it('leaves default chip hover vars when no header chrome is stored', () => {
     const merged = mergeScopedThemeAndChrome(
-      { '--color-theme-surface-parchment': '#F5F0E8' },
+      {
+        '--header-chip-hover': 'var(--color-theme-surface-parchment)',
+        '--beacon-pill-rest': 'var(--color-theme-surface-warm, var(--color-theme-bg-warm))',
+      },
       {},
       appliedTheme({}, 'light', true)
     );
