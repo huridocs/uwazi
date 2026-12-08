@@ -44,10 +44,15 @@ const COMPACT_HEIGHT_REM = 2.5;
 const isHeaderLayout = (value: unknown): value is HeaderLayout =>
   HEADER_LAYOUT_IDS.some(id => id === value);
 
-const headerLayoutFrom = (value: unknown): HeaderLayout => {
-  if (isHeaderLayout(value)) return value;
-  if (value === 'centred') return 'menu-centred';
-  return 'standard';
+const headerLayoutFrom = (value: unknown): HeaderLayout =>
+  isHeaderLayout(value) ? value : 'standard';
+
+type MenuAlign = 'start' | 'center' | 'end';
+
+const menuAlignOf = (layout: HeaderLayout): MenuAlign => {
+  if (layout === 'menu-centred') return 'center';
+  if (layout === 'menu-end') return 'end';
+  return 'start';
 };
 
 const headerLayoutOf = (vars: Record<string, string | undefined> | undefined): HeaderLayout =>
@@ -77,9 +82,6 @@ const withHeaderHeight = <T extends Record<string, string | undefined>>(
   return height === 'default' ? next : { ...next, [HEADER_HEIGHT_KEY]: height };
 };
 
-const drawnHeaderHeight = (layout: HeaderLayout, height: HeaderHeight): HeaderHeight =>
-  layout === 'compact' ? 'default' : height;
-
 const headerHeightRem = (layout: HeaderLayout, height: HeaderHeight): number =>
   layout === 'compact'
     ? COMPACT_HEIGHT_REM
@@ -95,11 +97,11 @@ export {
   COMPACT_HEIGHT_REM,
   headerLayoutFrom,
   headerLayoutOf,
+  menuAlignOf,
   withHeaderLayout,
   headerHeightFrom,
   headerHeightOf,
   withHeaderHeight,
-  drawnHeaderHeight,
   headerHeightRem,
 };
-export type { HeaderLayout, HeaderHeight };
+export type { HeaderLayout, HeaderHeight, MenuAlign };

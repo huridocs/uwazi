@@ -119,11 +119,18 @@ const readableFill = (fill: string, fg: string, mid?: string) => {
   for (let step = 1; step <= 20; step += 1) {
     const next = mixHex(fill, target, step / 20);
     if (midL !== undefined && crossesMidLuminance(fillL, getRelativeLuminanceFromHex(next), midL)) {
-      return fill;
+      break;
     }
     if (passesOn([next], fg)) return next;
   }
-  return fill;
+  return passesOn([target], fg) ? target : fill;
+};
+
+const restFillForInk = (rest: string, bar: string, fg: string) => {
+  if (passesOn([rest], fg)) return rest;
+  const adjusted = readableFill(rest, fg);
+  if (passesOn([adjusted], fg)) return adjusted;
+  return passesOn([bar], fg) ? bar : adjusted;
 };
 
 const designedSecondary = (emphasis: string) => {
@@ -141,16 +148,17 @@ const headerRestInk = (bar: string, emphasis: string) => {
 };
 
 const headerCompanionsFromBar = (bar: string) => {
-  const { rest, mid, open } = headerChipFillsFromBar(bar);
-  const emphasis = headerInk([bar, rest, mid, open]);
+  const fills = headerChipFillsFromBar(bar);
+  const emphasis = headerInk([bar, fills.rest, fills.mid, fills.open]);
   const fg = headerRestInk(bar, emphasis);
-  const midFill = readableFill(mid, emphasis);
+  const rest = restFillForInk(fills.rest, bar, fg);
+  const midFill = readableFill(fills.mid, emphasis);
   return {
     '--color-theme-chrome-app-bar-fg': fg,
     '--color-theme-chrome-app-bar-fg-hover': emphasis,
-    '--color-theme-chrome-app-bar-hover': readableFill(rest, emphasis, midFill),
+    '--color-theme-chrome-app-bar-hover': rest,
     '--header-chip-hover': midFill,
-    '--color-theme-chrome-app-bar-active': readableFill(open, emphasis, midFill),
+    '--color-theme-chrome-app-bar-active': readableFill(fills.open, emphasis, midFill),
     '--color-theme-chrome-app-bar-separator': mixHex(bar, emphasis, 0.28),
   };
 };

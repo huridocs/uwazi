@@ -50,6 +50,29 @@ const moveMenuFocus = ({
   else stops[Math.min(next, stops.length - 1)]?.focus();
 };
 
+const panelClassName = (isOpen: boolean, align: 'left' | 'right') =>
+  isOpen
+    ? `header-bar-panel absolute top-full z-50 mt-1.5 min-w-max rounded-lg ${
+        align === 'right' ? 'right-0' : 'left-0'
+      }`
+    : 'absolute left-[-9999px] top-0 h-0 w-0 overflow-hidden';
+
+const withTriggerToggle = (
+  trigger: ReactNode,
+  isOpen: boolean,
+  setOpen: (next: boolean) => void
+): ReactNode => {
+  if (!React.isValidElement<{ onClick?: (event: React.MouseEvent) => void }>(trigger)) {
+    return trigger;
+  }
+  return React.cloneElement(trigger, {
+    onClick: (event: React.MouseEvent): void => {
+      trigger.props.onClick?.(event);
+      if (!event.defaultPrevented) setOpen(!isOpen);
+    },
+  });
+};
+
 const BaseDropdown = ({
   trigger,
   children,
@@ -74,7 +97,8 @@ const BaseDropdown = ({
     [controlledIsOpen, onToggle]
   );
 
-  useOnClickOutsideElement<HTMLDivElement>(dropdownRef, () => setOpen(false));
+  const onClickOutside = useCallback(() => setOpen(false), [setOpen]);
+  useOnClickOutsideElement<HTMLDivElement>(dropdownRef, onClickOutside);
 
   useEffect(() => {
     if (!isOpen || !focusEnd.current) return;
@@ -102,23 +126,14 @@ const BaseDropdown = ({
     });
   };
 
-  const panelClass = isOpen
-    ? `header-bar-panel absolute top-full z-50 mt-1.5 min-w-max rounded-lg ${
-        align === 'right' ? 'right-0' : 'left-0'
-      }`
-    : 'absolute left-[-9999px] top-0 h-0 w-0 overflow-hidden';
-
   return (
     <div className={`relative ${className}`} ref={dropdownRef} onKeyDown={onKeyDown}>
-      {React.isValidElement<{ onClick?: (event: React.MouseEvent) => void }>(trigger)
-        ? React.cloneElement(trigger, {
-            onClick: (event: React.MouseEvent) => {
-              trigger.props.onClick?.(event);
-              if (!event.defaultPrevented) setOpen(!isOpen);
-            },
-          })
-        : trigger}
-      <ul className={`${dropdownClassName} ${panelClass}`} aria-hidden={!isOpen} role="menu">
+      {withTriggerToggle(trigger, isOpen, setOpen)}
+      <ul
+        className={`${dropdownClassName} ${panelClassName(isOpen, align)}`}
+        aria-hidden={!isOpen}
+        role="menu"
+      >
         {children}
       </ul>
     </div>

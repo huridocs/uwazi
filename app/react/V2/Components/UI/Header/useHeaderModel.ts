@@ -7,14 +7,8 @@ import { buildLibraryUrl } from './buildLibraryUrl.js';
 import { useRememberedLibraryUrl } from '#V2/Routes/Library/useRememberedLibraryUrl.js';
 import { useCompactBar } from './useCompactBar.js';
 import type { MobileMenuAction } from './MobileMenuDropdown.js';
-import type { MenuAlign } from './menuFit.js';
 import type { HeaderLink } from './menuLinkHelpers.js';
-import {
-  drawnHeaderHeight,
-  headerHeightOf,
-  headerLayoutOf,
-  type HeaderLayout,
-} from '#V2/theme/headerLayout.js';
+import { headerHeightOf, headerLayoutOf, type HeaderLayout } from '#V2/theme/headerLayout.js';
 
 type LibrarySearch = IStore['library']['search'];
 type LibraryFilters = IStore['library']['filters'];
@@ -51,12 +45,6 @@ const splitMobileActions = (entries: MobileMenuAction[], authenticatedUser: bool
   };
 };
 
-const menuAlignOf = (layout: HeaderLayout): MenuAlign => {
-  if (layout === 'menu-centred') return 'center';
-  if (layout === 'menu-end') return 'end';
-  return 'start';
-};
-
 const useLibraryUrl = (librarySearch: LibrarySearch, libraryFilters: LibraryFilters) => {
   const settings = useAtomValue(settingsAtom);
   const location = useLocation();
@@ -88,9 +76,7 @@ const useHeaderModel = ({
   const settings = useAtomValue(settingsAtom);
   const { barRef, isMobile } = useCompactBar();
   const layout: HeaderLayout = isMobile ? 'standard' : headerLayoutOf(settings.themeVars);
-  const barHeight = isMobile
-    ? 'default'
-    : drawnHeaderHeight(layout, headerHeightOf(settings.themeVars));
+  const barHeight = isMobile ? 'default' : headerHeightOf(settings.themeVars);
   const libraryUrl = useLibraryUrl(librarySearch, libraryFilters);
   const shouldShowLibrary = !settings.private || authenticatedUser;
   const mobile = splitMobileActions(
@@ -111,4 +97,4 @@ const useHeaderModel = ({
   };
 };
 
-export { useHeaderModel, menuAlignOf };
+export { useHeaderModel };

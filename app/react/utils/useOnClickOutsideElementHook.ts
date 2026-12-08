@@ -15,7 +15,7 @@ export function useOnClickOutsideElement<T extends HTMLElement>(
 
     document.addEventListener('click', onClickHandler, { capture: true });
     return () => {
-      document.removeEventListener('click', onClickHandler);
+      document.removeEventListener('click', onClickHandler, { capture: true });
     };
   }, [ref, cb]);
 }

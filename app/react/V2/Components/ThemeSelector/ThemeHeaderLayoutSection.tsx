@@ -13,7 +13,11 @@ import {
   type HeaderLayout,
 } from '#V2/theme/headerLayout.js';
 import type { ThemeVarsChange } from './themeTokenFocus.js';
-import { themeChoiceCardClass, themeChoiceIdleBorder } from './themeChoiceChrome.js';
+import {
+  themeChoiceCardClass,
+  themeChoiceCardStyle,
+  themeChoiceIdleBorder,
+} from './themeChoiceChrome.js';
 
 type ThemeVars = Record<string, string | undefined>;
 
@@ -148,14 +152,14 @@ const ThemeHeaderLayoutSection = ({
                 aria-pressed={on}
                 title={t('System', layout.description, null, false)}
                 data-layout={layout.id}
-                onClick={() => onChange(current => withHeaderLayout(current, layout.id))}
-                className={`flex min-w-0 flex-1 flex-col gap-2 rounded-lg border p-2 text-left transition-colors ${themeChoiceCardClass(on)}${
-                  on ? ' bg-[color-mix(in_srgb,var(--color-theme-bg-muted)_55%,transparent)]' : ''
-                }`}
-                style={{
-                  borderColor: on ? undefined : themeChoiceIdleBorder,
-                  color: 'var(--color-theme-text-primary)',
-                }}
+                onClick={() =>
+                  onChange(current => {
+                    const next = withHeaderLayout(current, layout.id);
+                    return layout.id === 'compact' ? withHeaderHeight(next, 'default') : next;
+                  })
+                }
+                className={`flex-1 transition-colors ${themeChoiceCardClass(on, true)}`}
+                style={themeChoiceCardStyle(on)}
               >
                 {thumbFor(layout.id, colors)}
                 <span className="flex min-w-0 items-center gap-1.5">

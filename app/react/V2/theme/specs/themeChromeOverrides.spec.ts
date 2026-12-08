@@ -41,5 +41,7 @@ describe('headerCompanionsFromBar chip fills', () => {
     expect(chips['--color-theme-chrome-app-bar-active']).toBe('#747474');
     expect(chips['--color-theme-chrome-app-bar-hover']).not.toBe(chips['--header-chip-hover']);
     expect(chips['--color-theme-chrome-app-bar-active']).not.toBe(chips['--header-chip-hover']);
+    const fg = chips['--color-theme-chrome-app-bar-fg'];
+    expect(checkContrast(chips['--color-theme-chrome-app-bar-hover'], fg).passesAA).toBe(true);
   });
 });

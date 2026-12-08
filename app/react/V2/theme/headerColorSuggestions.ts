@@ -1,4 +1,4 @@
-import { checkContrast } from '#shared/utils/contrast.js';
+import { checkContrast, getContrastTextColor } from '#shared/utils/contrast.js';
 import { colorPaletteFromHex } from './colorPaletteFromHex.js';
 import {
   HEADER_ACCENT_KEY,
@@ -11,10 +11,7 @@ import { isValidHex, sameHex } from './themePaletteSort.js';
 import { themeStorageKey } from './themeStorageKey.js';
 import type { ThemeMode } from './tokens.js';
 
-const inkFor = (background: string) =>
-  checkContrast(background, '#1A1A1A').ratio >= checkContrast(background, '#FFFFFF').ratio
-    ? '#1A1A1A'
-    : '#FFFFFF';
+const inkFor = getContrastTextColor;
 
 const contrastRatio = (swatch: string, against: string, swatchIsBackground: boolean) =>
   checkContrast(swatchIsBackground ? swatch : against, swatchIsBackground ? against : swatch).ratio;
@@ -26,30 +23,37 @@ const colorsByContrast = (colors: string[], against: string, swatchIsBackground:
       contrastRatio(left, against, swatchIsBackground)
   );
 
-const suggestionPalette = (displayValue: string, colorOptions: string[], bar: string) => {
-  const companions = headerCompanionsFromBar(bar);
-  return [
-    ...Object.values(companions),
-    ...colorPaletteFromHex(displayValue),
-    ...colorOptions,
-    '#1A1A1A',
-    '#FFFFFF',
-  ];
-};
+type HeaderCompanions = ReturnType<typeof headerCompanionsFromBar>;
 
-const companionSuggestion = (key: ChromeOverrideVarKey, bar: string, text: string) => {
+const suggestionPalette = (
+  displayValue: string,
+  colorOptions: string[],
+  companions: HeaderCompanions
+) => [
+  ...Object.values(companions),
+  ...colorPaletteFromHex(displayValue),
+  ...colorOptions,
+  '#1A1A1A',
+  '#FFFFFF',
+];
+
+const companionSuggestion = (
+  key: ChromeOverrideVarKey,
+  companions: HeaderCompanions,
+  text: string
+) => {
   if (key === HEADER_ACCENT_KEY) return text;
-  const proposed = headerCompanionsFromBar(bar);
-  if (key in proposed) return proposed[key as keyof typeof proposed];
+  if (key === HEADER_BAR_KEY) return undefined;
+  if (key in companions) return companions[key as keyof HeaderCompanions];
   return undefined;
 };
 
-const pickerInk = (key: ChromeOverrideVarKey, bar: string, text: string) => {
-  if (
-    key === '--color-theme-chrome-app-bar-hover' ||
-    key === '--color-theme-chrome-app-bar-active'
-  ) {
-    return headerCompanionsFromBar(bar)['--color-theme-chrome-app-bar-fg-hover'];
+const pickerInk = (key: ChromeOverrideVarKey, companions: HeaderCompanions, text: string) => {
+  if (key === '--color-theme-chrome-app-bar-hover') {
+    return companions['--color-theme-chrome-app-bar-fg'];
+  }
+  if (key === '--color-theme-chrome-app-bar-active') {
+    return companions['--color-theme-chrome-app-bar-fg-hover'];
   }
   return text;
 };
@@ -57,23 +61,24 @@ const pickerInk = (key: ChromeOverrideVarKey, bar: string, text: string) => {
 const swatchOnBar = (key: ChromeOverrideVarKey) =>
   key === '--color-theme-chrome-app-bar-fg' ||
   key === '--color-theme-chrome-app-bar-fg-hover' ||
-  key === '--color-theme-chrome-app-bar-separator' ||
-  key === HEADER_ACCENT_KEY;
+  key === '--color-theme-chrome-app-bar-separator';
+
+const swatchOnRest = (key: ChromeOverrideVarKey) => key === HEADER_ACCENT_KEY;
 
 const passingSwatches = ({
   palette,
-  onBar,
-  bar,
+  ground,
   ink,
+  swatchIsForeground,
 }: {
   palette: string[];
-  onBar: boolean;
-  bar: string;
+  ground: string;
   ink: string;
+  swatchIsForeground: boolean;
 }) => {
-  const ordered = colorsByContrast(palette, onBar ? bar : ink, !onBar);
+  const ordered = colorsByContrast(palette, swatchIsForeground ? ground : ink, !swatchIsForeground);
   const passes = (swatch: string) =>
-    checkContrast(onBar ? bar : swatch, onBar ? swatch : ink).passesAA;
+    checkContrast(swatchIsForeground ? ground : swatch, swatchIsForeground ? swatch : ink).passesAA;
   const compatible = ordered.filter(passes);
   return { passes, shown: compatible.length ? compatible : ordered.slice(0, 1) };
 };
@@ -91,14 +96,18 @@ const headerPickerColors = ({
   bar: string;
   text: string;
 }) => {
-  const ink = pickerInk(key, bar, text);
+  const companions = headerCompanionsFromBar(bar);
+  const ink = pickerInk(key, companions, text);
+  const onBar = swatchOnBar(key);
+  const onRest = swatchOnRest(key);
+  const ground = onRest ? companions['--color-theme-chrome-app-bar-hover'] : bar;
   const { passes, shown } = passingSwatches({
-    palette: suggestionPalette(displayValue, colorOptions, bar),
-    onBar: swatchOnBar(key),
-    bar,
+    palette: suggestionPalette(displayValue, colorOptions, companions),
+    ground,
     ink,
+    swatchIsForeground: onBar || onRest,
   });
-  const proposed = companionSuggestion(key, bar, text);
+  const proposed = companionSuggestion(key, companions, text);
   const suggestion = proposed && passes(proposed) ? proposed : shown[0];
   if (!suggestion) return shown;
   return [suggestion, ...shown.filter(swatch => !sameHex(swatch, suggestion))];

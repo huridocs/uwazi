@@ -3,7 +3,14 @@ import { t, Translate } from '#app/I18N/index.js';
 import { I18NLink } from '#app/I18N/I18NLinkV2.js';
 import { BaseDropdown } from './BaseDropdown.js';
 import { HeaderIcon, headerIconButtonClass, joinActive } from './headerIcons.js';
-import { linkKey, menuLabel, panelRoundClass, type HeaderLink } from './menuLinkHelpers.js';
+import {
+  linkKey,
+  menuLabel,
+  panelRoundClass,
+  renderHeaderMenuLink,
+  toDropdownItem,
+  type HeaderLink,
+} from './menuLinkHelpers.js';
 
 type MobileMenuAction = {
   id: string;
@@ -38,7 +45,6 @@ const renderMobileLink = (
   menu: { isOpen: boolean; close: () => void }
 ) => {
   const paddingLeft = (link.level ?? 0) > 0 ? 'pl-8' : 'pl-4';
-  const url = link.url || '/';
   const itemClass = [
     'header-bar-panel-item block py-2.5 text-sm transition-colors',
     paddingLeft,
@@ -57,34 +63,14 @@ const renderMobileLink = (
     );
   }
 
-  const row = url.startsWith('http') ? (
-    <a
-      href={url}
-      className={itemClass}
-      target="_blank"
-      rel="noreferrer"
-      onClick={menu.close}
-      role="menuitem"
-      tabIndex={menu.isOpen ? 0 : -1}
-    >
-      {menuLabel(link.title)}
-    </a>
-  ) : (
-    <I18NLink
-      to={url}
-      className={itemClass}
-      activeClassname="header-bar-panel-item-active"
-      onClick={menu.close}
-      role="menuitem"
-      tabIndex={menu.isOpen ? 0 : -1}
-    >
-      {menuLabel(link.title)}
-    </I18NLink>
-  );
-
   return (
     <li key={`mobile-link-${linkKey(link)}`} role="none">
-      {row}
+      {renderHeaderMenuLink({
+        item: toDropdownItem(link),
+        className: itemClass,
+        isOpen: menu.isOpen,
+        onNavigate: menu.close,
+      })}
     </li>
   );
 };

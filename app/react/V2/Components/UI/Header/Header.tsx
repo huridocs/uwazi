@@ -13,8 +13,8 @@ import { MobileMenuDropdown } from './MobileMenuDropdown.js';
 import { MobileOptionsMenu } from './MobileOptionsMenu.js';
 import { LiveTranslateBanner } from './LiveTranslateBanner.js';
 import { HeaderUtilities } from './HeaderUtilities.js';
-import { menuAlignOf, useHeaderModel } from './useHeaderModel.js';
-import { headerHeightRem } from '#V2/theme/headerLayout.js';
+import { useHeaderModel } from './useHeaderModel.js';
+import { headerHeightRem, menuAlignOf } from '#V2/theme/headerLayout.js';
 
 const mapStateToProps = (state: IStore) => ({
   librarySearch: state.library.search,

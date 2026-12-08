@@ -1,51 +1,15 @@
 import React, { useState } from 'react';
 import { Translate } from '#app/I18N/index.js';
-import { I18NLink } from '#app/I18N/I18NLinkV2.js';
-import { type DropdownItem, type MenuSize } from './Dropdown.js';
+import { type MenuSize } from './Dropdown.js';
 import { BaseDropdown } from './BaseDropdown.js';
 import { HeaderIcon, headerChipFor, joinActive } from './headerIcons.js';
-import { linkKey, menuLabel, toDropdownItem, type HeaderLink } from './menuLinkHelpers.js';
-
-const renderLinkItem = ({
-  item,
-  onNavigate,
-  isOpen,
-  indented = false,
-}: {
-  item: DropdownItem;
-  onNavigate: () => void;
-  isOpen: boolean;
-  indented?: boolean;
-}) => {
-  const className = `header-bar-panel-item block ${
-    indented ? 'ps-6 pe-3' : 'px-3'
-  } py-2 text-xs font-medium transition-colors`;
-  const tabIndex = isOpen ? 0 : -1;
-  return item.isExternal ? (
-    <a
-      href={item.url}
-      className={className}
-      target="_blank"
-      rel="noreferrer"
-      role="menuitem"
-      tabIndex={tabIndex}
-      onClick={onNavigate}
-    >
-      {item.title}
-    </a>
-  ) : (
-    <I18NLink
-      to={item.url}
-      className={className}
-      activeClassname="header-bar-panel-item-active"
-      role="menuitem"
-      tabIndex={tabIndex}
-      onClick={onNavigate}
-    >
-      {item.title}
-    </I18NLink>
-  );
-};
+import {
+  linkKey,
+  menuLabel,
+  renderHeaderMenuLink,
+  toDropdownItem,
+  type HeaderLink,
+} from './menuLinkHelpers.js';
 
 const MoreMenu = ({ links, size = 'regular' }: { links: HeaderLink[]; size?: MenuSize }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -77,11 +41,12 @@ const MoreMenu = ({ links, size = 'regular' }: { links: HeaderLink[]; size?: Men
               <ul role="none">
                 {(link.sublinks ?? []).map(toDropdownItem).map(item => (
                   <li key={`${item.url}-${item.title}`} role="none">
-                    {renderLinkItem({
+                    {renderHeaderMenuLink({
                       item,
-                      onNavigate: () => setIsOpen(false),
+                      className:
+                        'header-bar-panel-item block ps-6 pe-3 py-2 text-xs font-medium transition-colors',
                       isOpen,
-                      indented: true,
+                      onNavigate: () => setIsOpen(false),
                     })}
                   </li>
                 ))}
@@ -91,10 +56,12 @@ const MoreMenu = ({ links, size = 'regular' }: { links: HeaderLink[]; size?: Men
         }
         return (
           <li key={linkKey(link)} role="none">
-            {renderLinkItem({
+            {renderHeaderMenuLink({
               item: toDropdownItem(link),
-              onNavigate: () => setIsOpen(false),
+              className:
+                'header-bar-panel-item block px-3 py-2 text-xs font-medium transition-colors',
               isOpen,
+              onNavigate: () => setIsOpen(false),
             })}
           </li>
         );

@@ -1,8 +1,7 @@
 import React from 'react';
-import { I18NLink } from '#app/I18N/I18NLinkV2.js';
 import { BaseDropdown } from './BaseDropdown.js';
 import { HeaderIcon, headerChipFor, joinActive } from './headerIcons.js';
-import { panelRoundClass } from './menuLinkHelpers.js';
+import { panelRoundClass, renderHeaderMenuLink } from './menuLinkHelpers.js';
 
 type MenuSize = 'regular' | 'small';
 
@@ -48,33 +47,14 @@ const Dropdown = ({ title, items, className = '', size = 'regular' }: DropdownPr
     >
       {items.map((item, index) => {
         const roundedClasses = panelRoundClass(index === 0, index === items.length - 1);
-        const itemClass = `header-bar-panel-item block px-3 py-2 text-xs font-medium transition-colors ${roundedClasses}`;
         return (
           <li key={`${item.url}-${item.title}`} role="none">
-            {item.isExternal ? (
-              <a
-                href={item.url}
-                className={itemClass}
-                target="_blank"
-                rel="noreferrer"
-                onClick={() => setIsOpen(false)}
-                role="menuitem"
-                tabIndex={isOpen ? 0 : -1}
-              >
-                {item.title}
-              </a>
-            ) : (
-              <I18NLink
-                to={item.url}
-                className={itemClass}
-                activeClassname="header-bar-panel-item-active"
-                onClick={() => setIsOpen(false)}
-                role="menuitem"
-                tabIndex={isOpen ? 0 : -1}
-              >
-                {item.title}
-              </I18NLink>
-            )}
+            {renderHeaderMenuLink({
+              item,
+              className: `header-bar-panel-item block px-3 py-2 text-xs font-medium transition-colors ${roundedClasses}`,
+              isOpen,
+              onNavigate: () => setIsOpen(false),
+            })}
           </li>
         );
       })}

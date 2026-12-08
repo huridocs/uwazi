@@ -842,6 +842,7 @@ header button svg:not([class*='notification-kind-icon']),
   .header-bar[data-uwazi-header]
   nav[data-menu-align]
   a.header-bar-button-active:focus-visible {
+  background-color: var(--color-theme-chrome-app-bar-hover, var(--color-theme-bg-warm));
   color: var(--header-accent);
 }
 .tw-content .header-bar[data-uwazi-header] nav[data-menu-align] a.header-bar-button-active::after {
@@ -849,7 +850,7 @@ header button svg:not([class*='notification-kind-icon']),
   position: absolute;
   left: 0.625rem;
   right: 0.625rem;
-  bottom: calc(1rem - (var(--header-height, 3.25rem) + 1px) / 2);
+  bottom: 0.125rem;
   height: 2px;
   background: var(--header-accent);
   pointer-events: none;
@@ -860,6 +861,7 @@ header button svg:not([class*='notification-kind-icon']),
   a.header-bar-button-active::after {
   left: 0.5rem;
   right: 0.5rem;
+  bottom: 0.0625rem;
 }
 .tw-content .beacon-themed button[data-testid='status-dot'] {
   background-color: var(--beacon-pill-rest);

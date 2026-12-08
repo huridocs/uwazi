@@ -2,7 +2,11 @@ import React from 'react';
 import { t, Translate } from '#app/I18N/index.js';
 import { ACCENT_PRIMARY_KEY, appliedTheme, NAMED_THEMES } from '#V2/theme/themes.js';
 import type { ThemeMode } from '#V2/theme/themes.js';
-import { themeChoiceCardClass, themeChoiceIdleBorder } from './themeChoiceChrome.js';
+import {
+  themeChoiceCardClass,
+  themeChoiceCardStyle,
+  themeChoiceIdleBorder,
+} from './themeChoiceChrome.js';
 
 type ThemeVars = Record<string, string | undefined>;
 
@@ -32,11 +36,8 @@ const PresetCard = ({ title, lightAccent, darkAccent, selected, onClick }: Prese
     type="button"
     title={t('System', title, null, false)}
     aria-label={t('System', title, null, false)}
-    className={`flex w-full min-w-0 flex-col gap-2 rounded-lg border p-2 text-left transition-all ${themeChoiceCardClass(selected)}`}
-    style={{
-      borderColor: selected ? undefined : themeChoiceIdleBorder,
-      color: 'var(--color-theme-text-primary)',
-    }}
+    className={`w-full transition-all ${themeChoiceCardClass(selected)}`}
+    style={themeChoiceCardStyle(selected)}
     onClick={onClick}
   >
     <div
