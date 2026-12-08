@@ -831,6 +831,11 @@ header button svg:not([class*='notification-kind-icon']),
   color: var(--color-theme-chrome-app-bar-fg-hover, var(--color-theme-chrome-app-bar-fg));
 }
 .tw-content .header-bar[data-uwazi-header] nav[data-menu-align] a.header-bar-button-active {
+  background-color: color-mix(
+    in srgb,
+    var(--color-theme-chrome-app-bar) 97.26%,
+    var(--color-theme-chrome-app-bar-fg-hover, var(--color-theme-chrome-app-bar-fg))
+  );
   color: var(
     --header-accent,
     var(--color-theme-chrome-app-bar-accent, var(--color-theme-chrome-app-bar-fg-hover))

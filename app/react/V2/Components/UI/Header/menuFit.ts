@@ -66,18 +66,17 @@ const centrePads = ({
   wrap: DOMRect;
 }): FitResult => {
   const lean = Math.round(bar.right - wrap.right - (wrap.left - bar.left));
+  const leanAbs = Math.abs(lean);
   const full = foldTo({ widths, moreWidth, gap, space: available });
-  const centred = foldTo({ widths, moreWidth, gap, space: available - Math.abs(lean) });
+  const centred = foldTo({ widths, moreWidth, gap, space: available - leanAbs });
   const keep = centred.count * 2 >= widths.length;
-  const count = keep ? centred.count : full.count;
-  const used = keep ? centred.used : full.used;
-  const nextPad = keep
-    ? Math.abs(lean)
-    : Math.min(Math.abs(lean), Math.max(0, Math.floor(available - used)));
+  if (!keep) {
+    return { count: full.count, padLeft: 0, padRight: 0 };
+  }
   return {
-    count,
-    padLeft: lean > 0 ? nextPad : 0,
-    padRight: lean > 0 ? 0 : nextPad,
+    count: centred.count,
+    padLeft: lean > 0 ? leanAbs : 0,
+    padRight: lean > 0 ? 0 : leanAbs,
   };
 };
 
