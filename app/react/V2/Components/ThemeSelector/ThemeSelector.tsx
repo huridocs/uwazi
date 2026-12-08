@@ -36,6 +36,7 @@ import {
 import { notify } from '#V2/utils/notifyBridge.js';
 import { ThemeColorsSection } from './ThemeColorsSection.js';
 import type { ThemeVarsChange } from './themeTokenFocus.js';
+import { ThemeHeaderLayoutSection } from './ThemeHeaderLayoutSection.js';
 import { ThemePresetSection } from './ThemePresetSection.js';
 import { ThemePreviewSection } from './ThemePreviewSection.js';
 
@@ -149,11 +150,11 @@ const useThemeEdits = ({
       notify(t('System', 'Theme instance file invalid', null, false), 'error', parsed.error);
       return;
     }
-    const next = themeVarsFromInstanceImport(
-      parsed.flat,
-      parsed.editorMode,
-      simpleBaseFromFile(parsed.presetId, parsed.assetPreset)
-    );
+    const next = themeVarsFromInstanceImport(parsed.flat, parsed.editorMode, {
+      presetId: simpleBaseFromFile(parsed.presetId, parsed.assetPreset),
+      headerLayout: parsed.headerLayout,
+      headerHeight: parsed.headerHeight,
+    });
     onChange(next);
     onThemeAssetsChange?.(themeAssetsFromImport(themeAssets, parsed.presetId, parsed.assetPreset));
     notify(t('System', 'Theme colors imported', null, false), 'success');
@@ -242,6 +243,25 @@ const ThemeSelector = ({
         themeVars={themeVars}
         selectedPreset={selectedPreset}
         onSelectPreset={handleSelectPreset}
+      />
+      <ThemeHeaderLayoutSection
+        themeVars={themeVars}
+        colors={{
+          bar:
+            resolvedMergedPreview['--color-theme-chrome-app-bar'] ??
+            resolvedPreviewTheme['--color-theme-bg-surface'] ??
+            '#FFFFFF',
+          text:
+            resolvedMergedPreview['--color-theme-chrome-app-bar-fg'] ??
+            resolvedPreviewTheme['--color-theme-text-primary'] ??
+            '#1A1A1A',
+          separator:
+            resolvedMergedPreview['--color-theme-chrome-app-bar-separator'] ??
+            resolvedPreviewTheme['--color-theme-border-primary'] ??
+            '#E5E5E5',
+          page: resolvedPreviewTheme['--color-theme-bg-primary'] ?? '#FFFFFF',
+        }}
+        onChange={onChange}
       />
       {children}
       <ThemeColorsSection

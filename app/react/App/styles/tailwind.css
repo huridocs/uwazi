@@ -733,6 +733,25 @@
   color: inherit;
 }
 
+:root {
+  --header-height: 3.25rem;
+  --header-accent: var(--color-theme-chrome-app-bar-fg, var(--color-theme-text-primary));
+}
+:root[data-header-layout='compact'] {
+  --header-height: 2.5rem;
+}
+:root[data-header-height='tall'] {
+  --header-height: 4.5rem;
+}
+:root[data-header-height='extra-tall'] {
+  --header-height: 5.5rem;
+}
+:root[data-header-layout='compact'] .logo-img {
+  max-height: 1.5rem;
+  max-width: 7rem;
+  height: 1.5rem;
+}
+
 /* Header bar: uses header-scoped appearance vars rather than the tenant accent pipeline. */
 .tw-content .header-bar[data-uwazi-header] {
   background: var(--color-theme-chrome-app-bar, var(--color-theme-bg-surface));
@@ -809,6 +828,35 @@ header button svg:not([class*='notification-kind-icon']),
 .tw-content .header-bar[data-uwazi-header] .header-bar-button-active {
   background-color: var(--color-theme-chrome-app-bar-active);
   color: var(--color-theme-chrome-app-bar-fg-hover, var(--color-theme-chrome-app-bar-fg));
+}
+.tw-content .header-bar[data-uwazi-header] nav[aria-label='Primary'] .header-bar-button-active {
+  color: var(
+    --header-accent,
+    var(--color-theme-chrome-app-bar-accent, var(--color-theme-chrome-app-bar-fg-hover))
+  );
+}
+.tw-content
+  .header-bar[data-uwazi-header]
+  nav[aria-label='Primary']
+  .header-bar-button-active::after {
+  content: '';
+  position: absolute;
+  left: 0.625rem;
+  right: 0.625rem;
+  bottom: calc(1rem - (var(--header-height, 3.25rem) + 1px) / 2);
+  height: 2px;
+  background: var(
+    --header-accent,
+    var(--color-theme-chrome-app-bar-accent, var(--color-theme-chrome-app-bar-fg-hover))
+  );
+  pointer-events: none;
+}
+.tw-content
+  .header-bar[data-uwazi-header]
+  nav[aria-label='Primary'][data-menu-size='small']
+  .header-bar-button-active::after {
+  left: 0.5rem;
+  right: 0.5rem;
 }
 .tw-content .header-bar[data-uwazi-header] .header-bar-separator {
   background-color: var(--color-theme-chrome-app-bar-separator, var(--color-theme-border-primary));
@@ -1063,7 +1111,7 @@ header button svg:not([class*='notification-kind-icon']),
 
 /* Full-height solid chrome behind the pill — blanks menu items in padding-y */
 .beacon-chrome-backing {
-  height: 3.25rem;
+  height: var(--header-height, 3.25rem);
   background-color: var(--color-theme-chrome-app-bar, var(--color-theme-bg-surface, #ffffff));
 }
 

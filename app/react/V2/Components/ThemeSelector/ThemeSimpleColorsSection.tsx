@@ -62,6 +62,7 @@ type ThemeSimpleColorsSectionProps = {
 const simpleHeaderKeys: readonly ChromeOverrideVarKey[] = [
   '--color-theme-chrome-app-bar-fg',
   '--color-theme-chrome-app-bar-hover',
+  '--color-theme-chrome-app-bar-accent',
 ];
 
 const pickerOptions = (displayValue: string, colorOptions: string[]) =>

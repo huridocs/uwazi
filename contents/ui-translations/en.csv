@@ -303,6 +303,7 @@ combine or exclude terms,combine or exclude terms
 Comfortable,Comfortable
 Common sources,Common sources
 Compact,Compact
+"Compact has its own height, 40 px.","Compact has its own height, 40 px."
 Compare side by side,Compare side by side
 Completed,Completed
 Completed with errors,Completed with errors
@@ -713,6 +714,8 @@ Header bar background,Header bar background
 Header bar divider,Header bar divider
 Header bar hover background,Header bar hover background
 Header bar text,Header bar text
+Header height,Header height
+Header layout,Header layout
 "Header title, language, library and settings","Header title, language, library and settings"
 help,help
 here,here
@@ -728,6 +731,7 @@ Hide the matches in,Hide the matches in
 Hide toolbar,Hide toolbar
 Hold Shift and click to select from the last record through this one.,Hold Shift and click to select from the last record through this one.
 Hours,Hours
+How the header arranges its items on desktops and tablets. Every layout keeps the collection menu (Settings › Menu) in the bar. Phones keep their own bar and list the menu in their menu sheet.,How the header arranges its items on desktops and tablets. Every layout keeps the collection menu (Settings › Menu) in the bar. Phones keep their own bar and list the menu in their menu sheet.
 How to combine sources,How to combine sources
 HTML,HTML
 https://yourdomain,https://yourdomain
@@ -1273,6 +1277,7 @@ Publish release,Publish release
 Published,Published
 Published and unpublished entities are counted.,Published and unpublished entities are counted.
 Published view,Published view
+px bar. The logo and the controls keep their size.,px bar. The logo and the controls keep their size.
 QR Code,QR Code
 qr code,qr code
 Query,Query
@@ -1985,3 +1990,13 @@ Zoom in,Zoom in
 Zoom in library view,Zoom in library view
 Zoom out,Zoom out
 Zoom out library view,Zoom out library view
+Standard,Standard
+Menu centred,Menu centred
+Menu at end,Menu at end
+Tall,Tall
+Extra tall,Extra tall
+Header bar active link,Header bar active link
+"Logo and the collection menu at the start, utilities at the end. The default arrangement.","Logo and the collection menu at the start, utilities at the end. The default arrangement."
+"Logo at the start, the collection's menu centred in the bar, utilities at the end.","Logo at the start, the collection's menu centred in the bar, utilities at the end."
+"Logo at the start; the collection's menu, then the utilities, at the end.","Logo at the start; the collection's menu, then the utilities, at the end."
+"A shorter bar: the collection's menu after the logo at a smaller size, utilities at the end.","A shorter bar: the collection's menu after the logo at a smaller size, utilities at the end."

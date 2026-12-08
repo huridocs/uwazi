@@ -373,6 +373,17 @@ const stripChromeStorageKeysAbsentFromImport = (
   return next;
 };
 
+const withHeaderAccent = (vars: Record<string, string>) => {
+  const next = { ...vars };
+  if (!next['--color-theme-chrome-app-bar-accent'] && next['--color-theme-chrome-app-bar-fg']) {
+    next['--color-theme-chrome-app-bar-accent'] = next['--color-theme-chrome-app-bar-fg'];
+  }
+  if (next['--color-theme-chrome-app-bar-accent']) {
+    next['--header-accent'] = next['--color-theme-chrome-app-bar-accent'];
+  }
+  return next;
+};
+
 const mergeScopedThemeAndChrome = (
   scoped: Record<string, string>,
   tenantChrome: Record<string, string>,
@@ -380,7 +391,7 @@ const mergeScopedThemeAndChrome = (
 ): Record<string, string> => {
   const merged = { ...scoped, ...tenantChrome };
   const tenantBar = tenantChrome['--color-theme-chrome-app-bar'];
-  if (!tenantBar) return merged;
+  if (!tenantBar) return withHeaderAccent(merged);
   const derived = headerCompanionsFromBar(tenantBar);
   const storedFg = tenantChrome['--color-theme-chrome-app-bar-fg'];
   const legacySingleInk =
@@ -393,13 +404,14 @@ const mergeScopedThemeAndChrome = (
     const replaceStoredFg = legacySingleInk && key === '--color-theme-chrome-app-bar-fg';
     if (
       key === '--color-theme-chrome-app-bar' ||
+      key === '--color-theme-chrome-app-bar-accent' ||
       (tenantChrome[key] !== undefined && !replaceStoredFg)
     ) {
       return;
     }
     filled[key] = derived[key];
   });
-  return filled;
+  return withHeaderAccent(filled);
 };
 
 const COMPATIBILITY_VAR_ENTRIES: Array<
@@ -503,6 +515,7 @@ export type {
 export {
   CHROME_OVERRIDE_VAR_KEYS,
   HEADER_CHROME_VAR_KEYS,
+  HEADER_ACCENT_KEY,
   SETTINGS_CHROME_VAR_KEYS,
   CHROME_VAR_LABELS,
   CHROME_VAR_HINTS,

@@ -1,5 +1,7 @@
 import { checkContrast, mixHex } from '#shared/utils/contrast.js';
 
+const HEADER_ACCENT_KEY = '--color-theme-chrome-app-bar-accent' as const;
+
 const CHROME_OVERRIDE_VAR_KEYS = [
   '--color-theme-chrome-app-bar',
   '--color-theme-chrome-app-bar-fg',
@@ -7,6 +9,7 @@ const CHROME_OVERRIDE_VAR_KEYS = [
   '--color-theme-chrome-app-bar-hover',
   '--color-theme-chrome-app-bar-active',
   '--color-theme-chrome-app-bar-separator',
+  HEADER_ACCENT_KEY,
   '--color-theme-chrome-settings-rail-bg',
   '--color-theme-chrome-settings-nav-item-active-bg',
 ] as const;
@@ -18,6 +21,7 @@ const HEADER_CHROME_VAR_KEYS = [
   '--color-theme-chrome-app-bar-hover',
   '--color-theme-chrome-app-bar-active',
   '--color-theme-chrome-app-bar-separator',
+  HEADER_ACCENT_KEY,
 ] as const;
 
 const SETTINGS_CHROME_VAR_KEYS = [
@@ -34,6 +38,7 @@ const CHROME_VAR_HINTS: Record<ChromeOverrideVarKey, string> = {
   '--color-theme-chrome-app-bar-hover': 'Resting fill of language, library and settings',
   '--color-theme-chrome-app-bar-active': 'Current link and header button hover',
   '--color-theme-chrome-app-bar-separator': 'Line under the header',
+  [HEADER_ACCENT_KEY]: 'Current page in the header menu: its text and underline',
   '--color-theme-chrome-settings-rail-bg': 'Settings sidebar',
   '--color-theme-chrome-settings-nav-item-active-bg': 'Active settings navigation item',
 };
@@ -44,6 +49,7 @@ const CHROME_VAR_LABELS: Record<ChromeOverrideVarKey, string> = {
   '--color-theme-chrome-app-bar-hover': 'Header bar hover background',
   '--color-theme-chrome-app-bar-active': 'Header bar active background',
   '--color-theme-chrome-app-bar-separator': 'Header bar divider',
+  [HEADER_ACCENT_KEY]: 'Header bar active link',
   '--color-theme-chrome-settings-rail-bg': 'Settings sidebar background',
   '--color-theme-chrome-settings-nav-item-active-bg': 'Settings navigation active background',
 };
@@ -120,7 +126,7 @@ const fillChromeImportDefaults = (
   const derived = headerCompanionsFromBar(bar);
   const filled: Partial<Record<ChromeOverrideVarKey, string>> = { ...partial };
   HEADER_CHROME_VAR_KEYS.forEach(key => {
-    if (key === '--color-theme-chrome-app-bar') return;
+    if (key === '--color-theme-chrome-app-bar' || key === HEADER_ACCENT_KEY) return;
     filled[key] = partial[key] ?? derived[key];
   });
   return filled;
@@ -129,6 +135,7 @@ const fillChromeImportDefaults = (
 export {
   CHROME_OVERRIDE_VAR_KEYS,
   HEADER_CHROME_VAR_KEYS,
+  HEADER_ACCENT_KEY,
   SETTINGS_CHROME_VAR_KEYS,
   CHROME_VAR_LABELS,
   CHROME_VAR_HINTS,

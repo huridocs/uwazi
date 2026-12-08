@@ -1,8 +1,13 @@
-import { SEMANTIC_VAR_KEYS } from './tokens.js';
+import { SEMANTIC_VAR_KEYS, THEME_MODES } from './tokens.js';
 import type { SemanticVarKey, ThemeMode, ThemePresetId } from './tokens.js';
 import { isValidHex, normalizeHex } from './themePaletteSort.js';
 import { settingsColorsFromRail } from './relatedColorSuggestions.js';
-import { appliedTheme, THEME_PRESET_KEY, type ThemeAssetPresetId } from './themes.js';
+import {
+  appliedTheme,
+  THEME_PRESET_KEY,
+  themeStorageKey,
+  type ThemeAssetPresetId,
+} from './themes.js';
 import {
   recomputeSimpleThemeVarsFromAnchors,
   THEME_EDITOR_MODE_KEY,
@@ -11,8 +16,19 @@ import {
 import {
   CHROME_OVERRIDE_VAR_KEYS,
   fillChromeImportDefaults,
+  HEADER_ACCENT_KEY,
   type ChromeOverrideVarKey,
 } from './themeChromeOverrides.js';
+import {
+  HEADER_HEIGHT_KEY,
+  HEADER_LAYOUT_KEY,
+  headerHeightFrom,
+  headerLayoutFrom,
+  withHeaderHeight,
+  withHeaderLayout,
+  type HeaderHeight,
+  type HeaderLayout,
+} from './headerLayout.js';
 
 const storageKey = (mode: ThemeMode, key: string) => `${mode}:${key}`;
 
@@ -135,6 +151,19 @@ const presetIdOf = (value: unknown): ThemePresetId | undefined =>
 const assetPresetOf = (value: unknown): ThemeAssetPresetId | undefined =>
   value === 'legacy' || value === 'default' ? value : undefined;
 
+const HEADER_ACCENT_FILE_KEY = '__headerAccent';
+
+const absorbHeaderAccent = (raw: Record<string, unknown>, flat: Record<string, string>) => {
+  const accent = raw[HEADER_ACCENT_FILE_KEY];
+  if (!isRecord(accent)) return;
+  THEME_MODES.forEach(mode => {
+    const value = accent[mode];
+    if (typeof value !== 'string') return;
+    const hex = normalizeHex(value.trim());
+    if (isValidHex(hex)) flat[themeStorageKey(mode, HEADER_ACCENT_KEY)] = hex;
+  });
+};
+
 const parseThemeInstanceImportJson = (
   raw: unknown
 ):
@@ -143,6 +172,8 @@ const parseThemeInstanceImportJson = (
       editorMode: 'simple' | 'advanced';
       presetId?: ThemePresetId;
       assetPreset?: ThemeAssetPresetId;
+      headerLayout: HeaderLayout;
+      headerHeight: HeaderHeight;
     }
   | { error: string } => {
   if (!isRecord(raw)) return { error: 'invalid file' };
@@ -153,11 +184,14 @@ const parseThemeInstanceImportJson = (
   const chromeError = absorbPair(chrome?.light, chrome?.dark, flat);
   if (chromeError) return { error: chromeError };
   if (Object.keys(flat).length === 0) return { error: 'empty theme' };
+  absorbHeaderAccent(raw, flat);
   return {
     flat,
     editorMode: editorModeOf(raw.editorMode),
     presetId: presetIdOf(raw.id),
     assetPreset: assetPresetOf(raw.assetPreset),
+    headerLayout: headerLayoutFrom(raw[HEADER_LAYOUT_KEY]),
+    headerHeight: headerHeightFrom(raw[HEADER_HEIGHT_KEY]),
   };
 };
 
@@ -181,11 +215,18 @@ const simpleBaseFromFile = (
   return assetPreset === 'legacy' ? 'legacy' : 'default';
 };
 
+type ThemeInstanceImportOptions = {
+  presetId?: ThemePresetId;
+  headerLayout?: HeaderLayout;
+  headerHeight?: HeaderHeight;
+};
+
 const themeVarsFromInstanceImport = (
   flat: Record<string, string>,
   editorMode: 'simple' | 'advanced',
-  presetId?: ThemePresetId
+  options: ThemeInstanceImportOptions = {}
 ) => {
+  const { presetId, headerLayout = 'standard', headerHeight = 'default' } = options;
   const basePreset = presetId === 'legacy' ? 'legacy' : 'default';
   const base: Record<string, string | undefined> = {
     [THEME_PRESET_KEY]: 'custom',
@@ -193,18 +234,20 @@ const themeVarsFromInstanceImport = (
     [THEME_EDITOR_MODE_KEY]: editorMode,
     [THEME_SIMPLE_BASE_KEY]: basePreset,
   };
-  if (editorMode !== 'simple') return base;
-  const kept = Object.fromEntries(
-    Object.entries(flat).filter(
-      ([key]) => !SIMPLE_DERIVED_KEYS.some(derived => key.endsWith(derived))
-    )
-  );
-  return {
-    ...recomputeSimpleThemeVarsFromAnchors(base, basePreset, themeMode =>
-      appliedTheme({ ...base, [THEME_PRESET_KEY]: basePreset }, themeMode, true)
-    ),
-    ...kept,
-  };
+  const colors =
+    editorMode !== 'simple'
+      ? base
+      : {
+          ...recomputeSimpleThemeVarsFromAnchors(base, basePreset, themeMode =>
+            appliedTheme({ ...base, [THEME_PRESET_KEY]: basePreset }, themeMode, true)
+          ),
+          ...Object.fromEntries(
+            Object.entries(flat).filter(
+              ([key]) => !SIMPLE_DERIVED_KEYS.some(derived => key.endsWith(derived))
+            )
+          ),
+        };
+  return withHeaderHeight(withHeaderLayout(colors, headerLayout), headerHeight);
 };
 
 export {

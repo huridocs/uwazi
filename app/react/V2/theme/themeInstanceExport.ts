@@ -3,14 +3,22 @@ import {
   getChromeStyleOverrides,
   getPresetId,
   mergeScopedThemeAndChrome,
+  THEME_MODES,
+  themeStorageKey,
   type ThemeAssetPresetId,
 } from './themes.js';
 import { getScopedThemeVars } from './themeScopedVars.js';
-import { CHROME_VAR_HINTS } from './themeChromeOverrides.js';
+import { CHROME_VAR_HINTS, HEADER_ACCENT_KEY } from './themeChromeOverrides.js';
 import { SEMANTIC_VAR_HINTS } from './tokens.js';
 import type { ThemeMode } from './tokens.js';
 import { themeVarsForInstanceExport } from './themePresetBackup.js';
 import { THEME_SIMPLE_BASE_KEY } from './themeSimpleDerivation.js';
+import {
+  HEADER_HEIGHT_KEY,
+  HEADER_LAYOUT_KEY,
+  headerHeightOf,
+  headerLayoutOf,
+} from './headerLayout.js';
 
 type ThemeVars = Record<string, string | undefined>;
 
@@ -99,6 +107,16 @@ const editorModeOf = (themeVars: ThemeVars) =>
 const colorPreset = (value: string | undefined) =>
   value === 'legacy' || value === 'default' ? value : undefined;
 
+const HEADER_ACCENT_FILE_KEY = '__headerAccent';
+
+const accentExportLine = (source: ThemeVars) => {
+  const accents = THEME_MODES.flatMap(mode => {
+    const hex = source[themeStorageKey(mode, HEADER_ACCENT_KEY)];
+    return hex ? [`"${mode}": "${hex}"`] : [];
+  });
+  return accents.length ? `,\n  "${HEADER_ACCENT_FILE_KEY}": { ${accents.join(', ')} }` : '';
+};
+
 const buildThemeInstanceExport = (themeVars: ThemeVars, assetPreset?: ThemeAssetPresetId) => {
   const source = themeVarsForInstanceExport(themeVars);
   const id =
@@ -106,9 +124,10 @@ const buildThemeInstanceExport = (themeVars: ThemeVars, assetPreset?: ThemeAsset
     colorPreset(source.__preset) ??
     (assetPreset === 'legacy' ? 'legacy' : 'custom');
   const assetLine = assetPreset ? `,\n  "assetPreset": "${assetPreset}"` : '';
+  const layoutLine = `,\n  "${HEADER_LAYOUT_KEY}": "${headerLayoutOf(source)}",\n  "${HEADER_HEIGHT_KEY}": "${headerHeightOf(source)}"${accentExportLine(source)}`;
   return `{
   "id": "${id}",
-  "editorMode": "${editorModeOf(source)}"${assetLine},
+  "editorMode": "${editorModeOf(source)}"${assetLine}${layoutLine},
   "light": {
 ${groupBlock(resolvedColors(source, 'light'))}
   },

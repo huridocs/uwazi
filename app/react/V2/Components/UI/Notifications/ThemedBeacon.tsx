@@ -60,7 +60,7 @@ const ThemedBeacon = ({
         showChrome ? (
           <div
             aria-hidden
-            className="beacon-collision-veil pointer-events-none absolute inset-e-full top-1/2 h-13 w-22 -translate-y-1/2"
+            className="beacon-collision-veil pointer-events-none absolute inset-e-full top-1/2 h-[var(--header-height,3.25rem)] w-22 -translate-y-1/2"
           />
         ) : undefined
       }

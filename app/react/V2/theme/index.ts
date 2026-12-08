@@ -4,6 +4,8 @@ export * from './colorPaletteFromHex.js';
 export * from './themeInstanceImport.js';
 export * from './themeInstanceExport.js';
 export * from './themePresetBackup.js';
+export * from './headerLayout.js';
+export * from './headerContrast.js';
 export * from './headerColorCoverage.js';
 export * from './headerColorSuggestions.js';
 export * from './relatedColorSuggestions.js';

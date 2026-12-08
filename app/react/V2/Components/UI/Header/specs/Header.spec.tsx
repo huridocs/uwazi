@@ -7,7 +7,7 @@ import userEvent from '@testing-library/user-event';
 import { fromJS } from 'immutable';
 import { defaultState, renderConnectedContainer } from '#app/utils/test/renderConnected.js';
 import { ClientUserSchema } from '#app/apiResponseTypes.js';
-import { userAtom } from '#V2/atoms/index.js';
+import { settingsAtom, userAtom } from '#V2/atoms/index.js';
 import { TestAtomStoreProvider } from '#V2/testing/TestAtomStoreProvider.js';
 import { Header } from '../Header.js';
 
@@ -20,7 +20,16 @@ jest.mock('#app/App/SiteName.js', () => ({
 }));
 
 jest.mock('../MenuLinks', () => ({
-  MenuLinks: () => null,
+  MenuLinks: ({ align = 'start', size = 'regular' }: { align?: string; size?: string }) => (
+    <nav
+      aria-label="Primary"
+      data-menu-align={align}
+      data-menu-size={size}
+      data-testid="menu-links"
+    >
+      Menu
+    </nav>
+  ),
 }));
 
 jest.mock('../LanguageDropdown', () => ({
@@ -49,10 +58,27 @@ const signedInUser: ClientUserSchema = {
   email: 'editor@example.com',
 };
 
-const renderHeader = (compact: boolean, user?: ClientUserSchema, location?: string) => {
+const renderHeader = (
+  compact: boolean,
+  user?: ClientUserSchema,
+  location?: string,
+  themeVars: Record<string, string | undefined> = {}
+) => {
   useCompactBar.mockReturnValue({ barRef: { current: null }, compact });
   return renderConnectedContainer(
-    <TestAtomStoreProvider initialValues={user ? [[userAtom, user]] : []}>
+    <TestAtomStoreProvider
+      initialValues={[
+        ...(user ? ([[userAtom, user]] as const) : []),
+        [
+          settingsAtom,
+          {
+            links: [{ title: 'About', url: '/about', type: 'link' as const }],
+            themeVars,
+            themeCustomization: true,
+          },
+        ],
+      ]}
+    >
       <Header />
     </TestAtomStoreProvider>,
     () => headerState,
@@ -153,5 +179,38 @@ describe('Header', () => {
     expect(tools).toContainElement(screen.getByRole('button', { name: 'EN' }));
     expect(tools).toContainElement(screen.getByRole('link', { name: 'Library' }));
     expect(tools).toContainElement(screen.getByRole('button', { name: 'Ask Bert' }));
+  });
+
+  it('keeps menu links in Standard and writes height attrs for Tall', () => {
+    renderHeader(false, undefined, undefined, { __headerHeight: 'tall' });
+    expect(screen.getByTestId('menu-links')).toHaveAttribute('data-menu-align', 'start');
+    expect(document.documentElement).toHaveAttribute('data-header-height', 'tall');
+    expect(document.documentElement).not.toHaveAttribute('data-header-layout');
+  });
+
+  it('centres menu links for Menu centred', () => {
+    renderHeader(false, undefined, undefined, { __headerLayout: 'menu-centred' });
+    expect(screen.getByTestId('menu-links')).toHaveAttribute('data-menu-align', 'center');
+    expect(document.documentElement).toHaveAttribute('data-header-layout', 'menu-centred');
+  });
+
+  it('shrinks Compact and ignores a stored Tall height', () => {
+    renderHeader(false, undefined, undefined, {
+      __headerLayout: 'compact',
+      __headerHeight: 'tall',
+    });
+    expect(screen.getByTestId('menu-links')).toHaveAttribute('data-menu-size', 'small');
+    expect(document.documentElement).toHaveAttribute('data-header-layout', 'compact');
+    expect(document.documentElement).not.toHaveAttribute('data-header-height');
+  });
+
+  it('forces Standard at default height on a compact phone bar', () => {
+    renderHeader(true, undefined, undefined, {
+      __headerLayout: 'menu-end',
+      __headerHeight: 'extra-tall',
+    });
+    expect(screen.queryByTestId('menu-links')).not.toBeInTheDocument();
+    expect(document.documentElement).not.toHaveAttribute('data-header-layout');
+    expect(document.documentElement).not.toHaveAttribute('data-header-height');
   });
 });

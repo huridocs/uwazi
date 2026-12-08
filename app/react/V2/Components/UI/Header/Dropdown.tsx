@@ -3,25 +3,39 @@ import { I18NLink } from '#app/I18N/I18NLinkV2.js';
 import { BaseDropdown } from './BaseDropdown.js';
 import { HeaderIcon, headerChipClass, joinActive } from './headerIcons.js';
 
-export interface DropdownItem {
+type MenuSize = 'regular' | 'small';
+
+type DropdownItem = {
   title: string;
   url: string;
   isExternal?: boolean;
-}
+};
 
-export interface DropdownProps {
+type DropdownProps = {
   title: string;
   items: DropdownItem[];
   className?: string;
-}
+  size?: MenuSize;
+};
 
-export const Dropdown: React.FC<DropdownProps> = ({ title, items, className = '' }) => {
+const chipFor = (size: MenuSize) =>
+  size === 'small'
+    ? 'header-bar-button relative flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium transition-colors'
+    : `relative ${headerChipClass}`;
+
+const roundedFor = (isFirst: boolean, isLast: boolean): string => {
+  if (isFirst && isLast) return 'rounded-md';
+  if (isFirst) return 'rounded-t-md';
+  if (isLast) return 'rounded-b-md';
+  return '';
+};
+
+const Dropdown = ({ title, items, className = '', size = 'regular' }: DropdownProps) => {
   const [isOpen, setIsOpen] = React.useState(false);
-
   const trigger = (
     <button
       type="button"
-      className={joinActive(headerChipClass, isOpen)}
+      className={joinActive(chipFor(size), isOpen)}
       aria-expanded={isOpen}
       aria-haspopup="menu"
     >
@@ -35,26 +49,23 @@ export const Dropdown: React.FC<DropdownProps> = ({ title, items, className = ''
     </button>
   );
 
-  const getRoundedClasses = (isFirst: boolean, isLast: boolean): string => {
-    if (isFirst && isLast) return 'rounded-md';
-    if (isFirst) return 'rounded-t-md';
-    if (isLast) return 'rounded-b-md';
-    return '';
-  };
-
-  const dropdownContent = (
-    <>
+  return (
+    <BaseDropdown
+      trigger={trigger}
+      isOpen={isOpen}
+      onToggle={setIsOpen}
+      className={className}
+      align="left"
+    >
       {items.map((item, index) => {
-        const isFirst = index === 0;
-        const isLast = index === items.length - 1;
-        const roundedClasses = getRoundedClasses(isFirst, isLast);
-
+        const roundedClasses = roundedFor(index === 0, index === items.length - 1);
+        const itemClass = `header-bar-panel-item block px-3 py-2 text-xs font-medium transition-colors ${roundedClasses}`;
         return (
           <li key={`${item.url}-${item.title}`} role="none">
             {item.isExternal ? (
               <a
                 href={item.url}
-                className={`header-bar-panel-item block px-3 py-2 text-xs font-medium transition-colors ${roundedClasses}`}
+                className={itemClass}
                 target="_blank"
                 rel="noreferrer"
                 onClick={() => setIsOpen(false)}
@@ -66,7 +77,7 @@ export const Dropdown: React.FC<DropdownProps> = ({ title, items, className = ''
             ) : (
               <I18NLink
                 to={item.url}
-                className={`header-bar-panel-item block px-3 py-2 text-xs font-medium transition-colors ${roundedClasses}`}
+                className={itemClass}
                 activeClassname="header-bar-panel-item-active"
                 onClick={() => setIsOpen(false)}
                 role="menuitem"
@@ -78,12 +89,9 @@ export const Dropdown: React.FC<DropdownProps> = ({ title, items, className = ''
           </li>
         );
       })}
-    </>
-  );
-
-  return (
-    <BaseDropdown trigger={trigger} className={className} isOpen={isOpen} onToggle={setIsOpen}>
-      {dropdownContent}
     </BaseDropdown>
   );
 };
+
+export type { MenuSize, DropdownItem, DropdownProps };
+export { Dropdown };

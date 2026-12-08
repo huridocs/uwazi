@@ -86,7 +86,7 @@ describe('buildThemeInstanceExport', () => {
     const imported = themeVarsFromInstanceImport(
       { 'light:--color-theme-accent-primary': '#112233' },
       'simple',
-      'legacy'
+      { presetId: 'legacy' }
     );
     const parked = selectThemePreset(imported, 'default');
     const file = buildThemeInstanceExport(parked);
@@ -109,6 +109,38 @@ describe('buildThemeInstanceExport', () => {
     expect(
       themeExportValue({ '--color-theme-bg-primary': '#F5F0E8' }, '--color-theme-bg-muted')
     ).toBe(undefined);
+  });
+
+  it('exports header layout, height and accent at the top level', () => {
+    const file = buildThemeInstanceExport({
+      __headerLayout: 'menu-end',
+      __headerHeight: 'extra-tall',
+      'light:--color-theme-chrome-app-bar-accent': '#E8432A',
+      'dark:--color-theme-chrome-app-bar-accent': '#F5EED7',
+    });
+    expect(file).toContain('"__headerLayout": "menu-end"');
+    expect(file).toContain('"__headerHeight": "extra-tall"');
+    expect(file).toContain('"__headerAccent": { "light": "#E8432A", "dark": "#F5EED7" }');
+    const parsed = parseThemeInstanceImportText(file);
+    expect('headerLayout' in parsed && parsed.headerLayout).toBe('menu-end');
+    expect('headerHeight' in parsed && parsed.headerHeight).toBe('extra-tall');
+    if ('flat' in parsed) {
+      expect(parsed.flat['light:--color-theme-chrome-app-bar-accent']).toBe('#E8432A');
+    }
+    const roundTrip = themeVarsFromInstanceImport('flat' in parsed ? parsed.flat : {}, 'simple', {
+      presetId: 'default',
+      headerLayout: 'headerLayout' in parsed ? parsed.headerLayout : 'standard',
+      headerHeight: 'headerHeight' in parsed ? parsed.headerHeight : 'default',
+    });
+    expect(roundTrip.__headerLayout).toBe('menu-end');
+    expect(roundTrip.__headerHeight).toBe('extra-tall');
+  });
+
+  it('defaults missing layout and height lines to Standard and Default', () => {
+    const file = headerSample();
+    expect(file).toContain('"__headerLayout": "standard"');
+    expect(file).toContain('"__headerHeight": "default"');
+    expect(file).not.toContain('"__headerAccent"');
   });
 });
 

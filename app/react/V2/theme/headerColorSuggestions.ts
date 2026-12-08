@@ -38,7 +38,8 @@ const suggestionPalette = (displayValue: string, colorOptions: string[], bar: st
   '#FFFFFF',
 ];
 
-const companionSuggestion = (key: ChromeOverrideVarKey, bar: string) => {
+const companionSuggestion = (key: ChromeOverrideVarKey, bar: string, text: string) => {
+  if (key === '--color-theme-chrome-app-bar-accent') return text;
   const proposed = headerCompanionsFromBar(bar);
   if (key in proposed) return proposed[key as keyof typeof proposed];
   return undefined;
@@ -57,7 +58,8 @@ const pickerInk = (key: ChromeOverrideVarKey, bar: string, text: string) => {
 const swatchOnBar = (key: ChromeOverrideVarKey) =>
   key === '--color-theme-chrome-app-bar-fg' ||
   key === '--color-theme-chrome-app-bar-fg-hover' ||
-  key === '--color-theme-chrome-app-bar-separator';
+  key === '--color-theme-chrome-app-bar-separator' ||
+  key === '--color-theme-chrome-app-bar-accent';
 
 const passingSwatches = ({
   palette,
@@ -97,7 +99,7 @@ const headerPickerColors = ({
     bar,
     ink,
   });
-  const proposed = companionSuggestion(key, bar);
+  const proposed = companionSuggestion(key, bar, text);
   const suggestion = proposed && passes(proposed) ? proposed : shown[0];
   if (!suggestion) return shown;
   return [suggestion, ...shown.filter(swatch => !sameHex(swatch, suggestion))];
@@ -114,6 +116,11 @@ const headerColorsFromBar = (
     const storedKey = storageKey(mode, key);
     if (key === '--color-theme-chrome-app-bar') {
       if (hex) next[storedKey] = hex;
+      else delete next[storedKey];
+      return;
+    }
+    if (key === '--color-theme-chrome-app-bar-accent') {
+      if (hex) next[storedKey] = proposed['--color-theme-chrome-app-bar-fg'];
       else delete next[storedKey];
       return;
     }

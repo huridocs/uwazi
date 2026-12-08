@@ -19,6 +19,12 @@ const HEADER_CONTRAST_PAIRS = [
     background: '--color-theme-chrome-app-bar-active',
     foreground: '--color-theme-chrome-app-bar-fg-hover',
   },
+  {
+    id: 'header-accent',
+    label: 'Header bar active link',
+    background: '--color-theme-chrome-app-bar',
+    foreground: '--color-theme-chrome-app-bar-accent',
+  },
 ] as const;
 
 const headerContrastChecks = (colors: Record<string, string | undefined>) =>
