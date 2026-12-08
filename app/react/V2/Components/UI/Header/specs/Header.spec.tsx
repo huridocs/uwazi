@@ -58,12 +58,17 @@ const signedInUser: ClientUserSchema = {
   email: 'editor@example.com',
 };
 
-const renderHeader = (
-  compact: boolean,
-  user?: ClientUserSchema,
-  location?: string,
-  themeVars: Record<string, string | undefined> = {}
-) => {
+const renderHeader = ({
+  compact,
+  user,
+  location,
+  themeVars = {},
+}: {
+  compact: boolean;
+  user?: ClientUserSchema;
+  location?: string;
+  themeVars?: Record<string, string | undefined>;
+}) => {
   useCompactBar.mockReturnValue({ barRef: { current: null }, compact });
   return renderConnectedContainer(
     <TestAtomStoreProvider
@@ -107,10 +112,10 @@ const expectCompactMenuOpen = (options: HTMLElement | null) => {
   expect(options).not.toContainElement(screen.getByRole('button', { name: 'Ask Bert' }));
 };
 
-describe('Header', () => {
+describe('Header utilities', () => {
   it('keeps secondary actions in the options menu on a compact bar', async () => {
     const user = userEvent.setup();
-    renderHeader(true);
+    renderHeader({ compact: true });
     const options = expectCompactMenuClosed();
     await user.click(screen.getByRole('button', { name: 'Toggle options menu' }));
     expectCompactMenuOpen(options);
@@ -118,7 +123,7 @@ describe('Header', () => {
 
   it('puts the library icon on the bar when signed in', async () => {
     const user = userEvent.setup();
-    renderHeader(true, signedInUser);
+    renderHeader({ compact: true, user: signedInUser });
     const library = screen.getByRole('link', { name: 'Library' });
     expect(optionsMenu()).not.toContainElement(library);
     expect(screen.queryByRole('link', { name: 'Sign in' })).not.toBeInTheDocument();
@@ -128,7 +133,7 @@ describe('Header', () => {
   });
 
   it('shows library and sign in as chips with 14px icons on a wide bar', () => {
-    renderHeader(false);
+    renderHeader({ compact: false });
     const library = screen.getByRole('link', { name: 'Library' });
     const signIn = screen.getByRole('link', { name: 'Sign in' });
     expect(library.className).toContain(
@@ -141,14 +146,14 @@ describe('Header', () => {
   });
 
   it('marks sign in when the login route is current', () => {
-    renderHeader(false, undefined, '/login');
+    renderHeader({ compact: false, location: '/login' });
     expect(screen.getByRole('link', { name: 'Sign in' }).className).toContain(
       'header-bar-button-active'
     );
   });
 
   it('shows settings as a chip with a 14px icon when signed in', () => {
-    renderHeader(false, signedInUser);
+    renderHeader({ compact: false, user: signedInUser });
     const settings = screen.getByRole('link', { name: 'Settings' });
     expect(settings.className).toContain('px-3 py-1 text-tab font-medium');
     expect(settings.querySelector('svg')).toHaveAttribute('data-icon', 'settings');
@@ -156,7 +161,7 @@ describe('Header', () => {
   });
 
   it('uses 14px icons on the compact bar', () => {
-    renderHeader(true);
+    renderHeader({ compact: true });
     expect(
       screen.getByRole('button', { name: 'Toggle navigation menu' }).querySelector('svg')
     ).toHaveAttribute('data-icon', 'menu');
@@ -170,7 +175,7 @@ describe('Header', () => {
   });
 
   it('shows language, library, and Ask Bert inline on a wide bar', () => {
-    renderHeader(false);
+    renderHeader({ compact: false });
     const tools = screen.getByTestId('header-tools');
     expect(screen.queryByRole('button', { name: 'Toggle options menu' })).not.toBeInTheDocument();
     expect(
@@ -180,9 +185,11 @@ describe('Header', () => {
     expect(tools).toContainElement(screen.getByRole('link', { name: 'Library' }));
     expect(tools).toContainElement(screen.getByRole('button', { name: 'Ask Bert' }));
   });
+});
 
+describe('Header layout', () => {
   it('keeps menu links in Standard and writes height attrs for Tall', () => {
-    renderHeader(false, undefined, undefined, { __headerHeight: 'tall' });
+    renderHeader({ compact: false, themeVars: { __headerHeight: 'tall' } });
     expect(screen.getByTestId('menu-links')).toHaveAttribute('data-menu-align', 'start');
     expect(document.documentElement).toHaveAttribute('data-header-height', 'tall');
     expect(document.documentElement).not.toHaveAttribute('data-header-layout');
@@ -192,15 +199,15 @@ describe('Header', () => {
   });
 
   it('centres menu links for Menu centred', () => {
-    renderHeader(false, undefined, undefined, { __headerLayout: 'menu-centred' });
+    renderHeader({ compact: false, themeVars: { __headerLayout: 'menu-centred' } });
     expect(screen.getByTestId('menu-links')).toHaveAttribute('data-menu-align', 'center');
     expect(document.documentElement).toHaveAttribute('data-header-layout', 'menu-centred');
   });
 
   it('shrinks Compact and ignores a stored Tall height', () => {
-    renderHeader(false, undefined, undefined, {
-      __headerLayout: 'compact',
-      __headerHeight: 'tall',
+    renderHeader({
+      compact: false,
+      themeVars: { __headerLayout: 'compact', __headerHeight: 'tall' },
     });
     expect(screen.getByTestId('menu-links')).toHaveAttribute('data-menu-size', 'small');
     expect(document.documentElement).toHaveAttribute('data-header-layout', 'compact');
@@ -208,9 +215,9 @@ describe('Header', () => {
   });
 
   it('forces Standard at default height on a compact phone bar', () => {
-    renderHeader(true, undefined, undefined, {
-      __headerLayout: 'menu-end',
-      __headerHeight: 'extra-tall',
+    renderHeader({
+      compact: true,
+      themeVars: { __headerLayout: 'menu-end', __headerHeight: 'extra-tall' },
     });
     expect(screen.queryByTestId('menu-links')).not.toBeInTheDocument();
     expect(document.documentElement).not.toHaveAttribute('data-header-layout');
