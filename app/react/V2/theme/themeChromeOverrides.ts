@@ -1,4 +1,4 @@
-import { checkContrast, mixHex } from '#shared/utils/contrast.js';
+import { checkContrast, getRelativeLuminanceFromHex, mixHex } from '#shared/utils/contrast.js';
 
 const HEADER_ACCENT_KEY = '--color-theme-chrome-app-bar-accent' as const;
 const HEADER_ACCENT_FILE_KEY = '__headerAccent' as const;
@@ -55,23 +55,43 @@ const CHROME_VAR_LABELS: Record<ChromeOverrideVarKey, string> = {
   '--color-theme-chrome-settings-nav-item-active-bg': 'Settings navigation active background',
 };
 
-const HEADER_HOVER_TOWARD_BLACK = (0x24 - 0x1a) / 0x24;
-const HEADER_ACTIVE_TOWARD_WHITE = (0x33 - 0x24) / (0xff - 0x24);
+const LIGHT_REST_TOWARD_BLACK = (0xff - 0xfa) / 0xff;
+const LIGHT_MID_TOWARD_BLACK = (0xff - 0xf0) / 0xff;
+const LIGHT_OPEN_TOWARD_BLACK = (0xff - 0xee) / 0xff;
+const DARK_REST_TOWARD_WHITE = (0x2a - 0x24) / (0xff - 0x24);
+const DARK_MID_TOWARD_BLACK = (0x24 - 0x1a) / 0x24;
+const DARK_OPEN_TOWARD_WHITE = (0x33 - 0x24) / (0xff - 0x24);
 const HEADER_SECONDARY_TOWARD_BAR = (0x33 - 0x1a) / (0xff - 0x1a);
 const DESIGN_DARK_INK = '#F5F0E8';
 const DESIGN_DARK_SECONDARY = '#D4CDB8';
 const DESIGN_LIGHT_INK = '#1A1A1A';
 const DESIGN_LIGHT_SECONDARY = '#333333';
+const DARK_CHIP_INK_BIAS = 0.85;
 
-const headerHoverFill = (bar: string) => mixHex(bar, '#000000', HEADER_HOVER_TOWARD_BLACK);
+const usesDarkChipRelation = (bar: string) =>
+  checkContrast(bar, '#FFFFFF').ratio >=
+  checkContrast(bar, DESIGN_LIGHT_INK).ratio * DARK_CHIP_INK_BIAS;
 
-const headerActiveFill = (bar: string) => mixHex(bar, '#FFFFFF', HEADER_ACTIVE_TOWARD_WHITE);
+const headerChipFillsFromBar = (bar: string) => {
+  if (!usesDarkChipRelation(bar)) {
+    return {
+      rest: mixHex(bar, '#000000', LIGHT_REST_TOWARD_BLACK),
+      mid: mixHex(bar, '#000000', LIGHT_MID_TOWARD_BLACK),
+      open: mixHex(bar, '#000000', LIGHT_OPEN_TOWARD_BLACK),
+    };
+  }
+  return {
+    rest: mixHex(bar, '#FFFFFF', DARK_REST_TOWARD_WHITE),
+    mid: mixHex(bar, '#000000', DARK_MID_TOWARD_BLACK),
+    open: mixHex(bar, '#FFFFFF', DARK_OPEN_TOWARD_WHITE),
+  };
+};
 
 const passesOn = (grounds: string[], ink: string) =>
   grounds.every(background => checkContrast(background, ink).passesAA);
 
 const headerInk = (grounds: string[]) => {
-  const preferred = [DESIGN_DARK_INK, '#1A1A1A', '#FFFFFF'];
+  const preferred = [DESIGN_DARK_INK, DESIGN_LIGHT_INK, '#FFFFFF'];
   const passing = preferred.find(ink => passesOn(grounds, ink));
   if (passing) return passing;
   const worst = (ink: string) =>
@@ -81,14 +101,25 @@ const headerInk = (grounds: string[]) => {
 
 const sameHex = (left: string, right: string) => left.toUpperCase() === right.toUpperCase();
 
-const readableFill = (fill: string, fg: string) => {
+const isDarkInk = (fg: string) =>
+  sameHex(fg, DESIGN_LIGHT_INK) || sameHex(fg, DESIGN_LIGHT_SECONDARY);
+
+const crossesMidLuminance = (fillL: number, nextL: number, midL: number) =>
+  (fillL >= midL && nextL < midL) || (fillL <= midL && nextL > midL);
+
+const readableFill = (fill: string, fg: string, mid?: string) => {
   if (passesOn([fill], fg)) return fill;
-  const target = sameHex(fg, DESIGN_LIGHT_INK) ? '#FFFFFF' : '#000000';
+  const target = isDarkInk(fg) ? '#FFFFFF' : '#000000';
+  const midL = mid === undefined ? undefined : getRelativeLuminanceFromHex(mid);
+  const fillL = getRelativeLuminanceFromHex(fill);
   for (let step = 1; step <= 20; step += 1) {
     const next = mixHex(fill, target, step / 20);
+    if (midL !== undefined && crossesMidLuminance(fillL, getRelativeLuminanceFromHex(next), midL)) {
+      return fill;
+    }
     if (passesOn([next], fg)) return next;
   }
-  return target;
+  return fill;
 };
 
 const designedSecondary = (emphasis: string) => {
@@ -106,15 +137,16 @@ const headerRestInk = (bar: string, emphasis: string) => {
 };
 
 const headerCompanionsFromBar = (bar: string) => {
-  const hover = headerHoverFill(bar);
-  const active = headerActiveFill(bar);
-  const emphasis = headerInk([bar, hover, active]);
+  const { rest, mid, open } = headerChipFillsFromBar(bar);
+  const emphasis = headerInk([bar, rest, mid, open]);
   const fg = headerRestInk(bar, emphasis);
+  const midFill = readableFill(mid, emphasis);
   return {
     '--color-theme-chrome-app-bar-fg': fg,
     '--color-theme-chrome-app-bar-fg-hover': emphasis,
-    '--color-theme-chrome-app-bar-hover': readableFill(hover, emphasis),
-    '--color-theme-chrome-app-bar-active': readableFill(active, emphasis),
+    '--color-theme-chrome-app-bar-hover': readableFill(rest, emphasis, midFill),
+    '--header-chip-hover': midFill,
+    '--color-theme-chrome-app-bar-active': readableFill(open, emphasis, midFill),
     '--color-theme-chrome-app-bar-separator': mixHex(bar, emphasis, 0.28),
   };
 };

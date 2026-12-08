@@ -30,13 +30,18 @@ const colorsByContrast = (colors: string[], against: string, swatchIsBackground:
       contrastRatio(left, against, swatchIsBackground)
   );
 
-const suggestionPalette = (displayValue: string, colorOptions: string[], bar: string) => [
-  ...Object.values(headerCompanionsFromBar(bar)),
-  ...colorPaletteFromHex(displayValue),
-  ...colorOptions,
-  '#1A1A1A',
-  '#FFFFFF',
-];
+const suggestionPalette = (displayValue: string, colorOptions: string[], bar: string) => {
+  const companions = headerCompanionsFromBar(bar);
+  return [
+    ...HEADER_CHROME_VAR_KEYS.map(key => companions[key as keyof typeof companions]).filter(
+      (hex): hex is string => hex !== undefined
+    ),
+    ...colorPaletteFromHex(displayValue),
+    ...colorOptions,
+    '#1A1A1A',
+    '#FFFFFF',
+  ];
+};
 
 const companionSuggestion = (key: ChromeOverrideVarKey, bar: string, text: string) => {
   if (key === '--color-theme-chrome-app-bar-accent') return text;

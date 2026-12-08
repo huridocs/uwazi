@@ -188,7 +188,7 @@ describe('mergeScopedThemeAndChrome', () => {
     expect(merged['--color-theme-chrome-app-bar-separator']).toBe(
       derived['--color-theme-chrome-app-bar-separator']
     );
-    expect(merged['--header-chip-hover']).toBe('var(--color-theme-chrome-app-bar-active)');
+    expect(merged['--header-chip-hover']).toBe(derived['--header-chip-hover']);
     expect(merged['--beacon-pill-rest']).toBe('var(--color-theme-chrome-app-bar-hover)');
     expect(merged['--beacon-pill-open']).toBe('var(--color-theme-chrome-app-bar-active)');
   });
@@ -226,6 +226,19 @@ describe('mergeScopedThemeAndChrome', () => {
       'var(--color-theme-surface-warm, var(--color-theme-bg-warm))'
     );
     expect(merged['--header-accent']).toBe('#E8432A');
+  });
+
+  it('derives mid chip hover from stored rest and open when bar is missing', () => {
+    const merged = mergeScopedThemeAndChrome(
+      { '--header-chip-hover': 'var(--color-theme-surface-parchment)' },
+      {
+        '--color-theme-chrome-app-bar-hover': '#fa7878',
+        '--color-theme-chrome-app-bar-active': '#ee7272',
+      },
+      appliedTheme({}, 'light', true)
+    );
+    expect(merged['--header-chip-hover']).toBe('#f47575');
+    expect(merged['--beacon-pill-rest']).toBe('var(--color-theme-chrome-app-bar-hover)');
   });
 
   it('splits a stored single header ink into rest and hover', () => {

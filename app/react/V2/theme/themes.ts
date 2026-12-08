@@ -1,4 +1,5 @@
 /* eslint-disable max-lines */
+import { mixHex } from '#shared/utils/contrast.js';
 import {
   ACCENT_PRIMARY_KEY,
   NAMED_THEMES,
@@ -394,9 +395,21 @@ const HEADER_CHIP_CHROME_KEYS = [
 const hasStoredHeaderChipChrome = (tenantChrome: Record<string, string>) =>
   HEADER_CHIP_CHROME_KEYS.some(key => tenantChrome[key] !== undefined);
 
+const midChipFromStoredFills = (vars: Record<string, string>) => {
+  const rest = vars['--color-theme-chrome-app-bar-hover'];
+  const open = vars['--color-theme-chrome-app-bar-active'];
+  if (rest && open && isValidHex(rest) && isValidHex(open)) return mixHex(rest, open, 0.5);
+  return undefined;
+};
+
 const withStoredHeaderChipVars = (vars: Record<string, string>) => ({
   ...vars,
-  '--header-chip-hover': 'var(--color-theme-chrome-app-bar-active)',
+  '--header-chip-hover':
+    (vars['--header-chip-hover'] && isValidHex(vars['--header-chip-hover'])
+      ? vars['--header-chip-hover']
+      : undefined) ??
+    midChipFromStoredFills(vars) ??
+    'var(--color-theme-chrome-app-bar-active)',
   '--beacon-pill-rest': 'var(--color-theme-chrome-app-bar-hover)',
   '--beacon-pill-open': 'var(--color-theme-chrome-app-bar-active)',
 });
@@ -430,6 +443,7 @@ const fillHeaderChromeCompanions = (
     }
     filled[key] = derived[key];
   });
+  filled['--header-chip-hover'] = derived['--header-chip-hover'];
   return filled;
 };
 
