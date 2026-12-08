@@ -385,14 +385,32 @@ const withHeaderAccent = (vars: Record<string, string>) => {
   return next;
 };
 
+const hasStoredHeaderChrome = (tenantChrome: Record<string, string>) =>
+  HEADER_CHROME_VAR_KEYS.some(key => tenantChrome[key] !== undefined);
+
+const withHeaderChipVars = (vars: Record<string, string>, storedChrome: boolean) => {
+  const next = { ...vars };
+  if (storedChrome) {
+    next['--header-chip-hover'] = 'var(--color-theme-chrome-app-bar-active)';
+    next['--beacon-pill-rest'] = 'var(--color-theme-chrome-app-bar-hover)';
+    next['--beacon-pill-open'] = 'var(--color-theme-chrome-app-bar-active)';
+  } else {
+    next['--header-chip-hover'] = 'var(--color-theme-surface-parchment)';
+    next['--beacon-pill-rest'] = 'var(--color-theme-surface-warm, var(--color-theme-bg-warm))';
+    next['--beacon-pill-open'] = 'var(--color-theme-surface-muted, var(--color-theme-bg-muted))';
+  }
+  return next;
+};
+
 const mergeScopedThemeAndChrome = (
   scoped: Record<string, string>,
   tenantChrome: Record<string, string>,
   _resolved: ResolvedThemeVars
 ): Record<string, string> => {
   const merged = { ...scoped, ...tenantChrome };
+  const storedChrome = hasStoredHeaderChrome(tenantChrome);
   const tenantBar = tenantChrome['--color-theme-chrome-app-bar'];
-  if (!tenantBar) return withHeaderAccent(merged);
+  if (!tenantBar) return withHeaderChipVars(withHeaderAccent(merged), storedChrome);
   const derived = headerCompanionsFromBar(tenantBar);
   const storedFg = tenantChrome['--color-theme-chrome-app-bar-fg'];
   const legacySingleInk =
@@ -412,7 +430,7 @@ const mergeScopedThemeAndChrome = (
     }
     filled[key] = derived[key];
   });
-  return withHeaderAccent(filled);
+  return withHeaderChipVars(withHeaderAccent(filled), storedChrome);
 };
 
 const COMPATIBILITY_VAR_ENTRIES: Array<

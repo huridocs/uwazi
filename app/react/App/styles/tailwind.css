@@ -736,6 +736,9 @@
 :root {
   --header-height: 3.25rem;
   --header-accent: var(--color-theme-chrome-app-bar-fg, var(--color-theme-text-primary));
+  --header-chip-hover: var(--color-theme-surface-parchment, var(--color-theme-bg-primary));
+  --beacon-pill-rest: var(--color-theme-surface-warm, var(--color-theme-bg-warm));
+  --beacon-pill-open: var(--color-theme-surface-muted, var(--color-theme-bg-muted));
 }
 :root[data-header-layout='compact'] {
   --header-height: 2.5rem;
@@ -811,35 +814,44 @@ header button svg:not([class*='notification-kind-icon']),
 }
 .tw-content .header-bar[data-uwazi-header] .header-bar-button,
 .tw-content .header-bar[data-uwazi-header] .header-bar-icon-button {
-  background-color: color-mix(
-    in srgb,
-    var(--color-theme-chrome-app-bar) 97.26%,
-    var(--color-theme-chrome-app-bar-fg-hover, var(--color-theme-chrome-app-bar-fg))
-  );
+  background-color: var(--color-theme-chrome-app-bar-hover, var(--color-theme-bg-warm));
   color: var(--color-theme-chrome-app-bar-fg);
   outline: none;
 }
 .tw-content .header-bar[data-uwazi-header] .header-bar-button:hover,
-.tw-content .header-bar[data-uwazi-header] .header-bar-button:focus-visible,
-.tw-content .header-bar[data-uwazi-header] .header-bar-icon-button:hover,
-.tw-content .header-bar[data-uwazi-header] .header-bar-icon-button:focus-visible {
-  background-color: var(--color-theme-chrome-app-bar-hover);
+.tw-content .header-bar[data-uwazi-header] .header-bar-icon-button:hover {
+  background-color: var(--header-chip-hover);
   color: var(--color-theme-chrome-app-bar-fg-hover, var(--color-theme-chrome-app-bar-fg));
+}
+.tw-content .header-bar[data-uwazi-header] .header-bar-button:focus-visible,
+.tw-content .header-bar[data-uwazi-header] .header-bar-icon-button:focus-visible {
+  background-color: var(--header-chip-hover);
+  color: var(--color-theme-chrome-app-bar-fg-hover, var(--color-theme-chrome-app-bar-fg));
+  outline: 2px solid
+    var(--color-theme-chrome-app-bar-fg-hover, var(--color-theme-chrome-app-bar-fg));
+  outline-offset: 2px;
 }
 .tw-content .header-bar[data-uwazi-header] .header-bar-button-active {
   background-color: var(--color-theme-chrome-app-bar-active);
   color: var(--color-theme-chrome-app-bar-fg-hover, var(--color-theme-chrome-app-bar-fg));
 }
+.tw-content .header-bar[data-uwazi-header] nav[data-menu-align] .header-bar-button {
+  background-color: transparent;
+}
+.tw-content .header-bar[data-uwazi-header] nav[data-menu-align] .header-bar-button:hover,
+.tw-content .header-bar[data-uwazi-header] nav[data-menu-align] .header-bar-button:focus-visible {
+  background-color: var(--color-theme-chrome-app-bar-hover);
+}
 .tw-content .header-bar[data-uwazi-header] nav[data-menu-align] a.header-bar-button-active {
-  background-color: color-mix(
-    in srgb,
-    var(--color-theme-chrome-app-bar) 97.26%,
-    var(--color-theme-chrome-app-bar-fg-hover, var(--color-theme-chrome-app-bar-fg))
-  );
+  background-color: transparent;
   color: var(
     --header-accent,
     var(--color-theme-chrome-app-bar-accent, var(--color-theme-chrome-app-bar-fg-hover))
   );
+}
+.tw-content .header-bar[data-uwazi-header] nav[data-menu-align] button.header-bar-button-active {
+  background-color: var(--color-theme-chrome-app-bar-hover);
+  color: var(--color-theme-chrome-app-bar-fg-hover, var(--color-theme-chrome-app-bar-fg));
 }
 .tw-content .header-bar[data-uwazi-header] nav[data-menu-align] a.header-bar-button-active::after {
   content: '';
@@ -860,6 +872,18 @@ header button svg:not([class*='notification-kind-icon']),
   a.header-bar-button-active::after {
   left: 0.5rem;
   right: 0.5rem;
+}
+.tw-content .header-bar[data-uwazi-header] button[data-testid='status-dot'] {
+  background-color: var(--beacon-pill-rest);
+}
+.tw-content .header-bar[data-uwazi-header] button[data-testid='status-dot']:hover,
+.tw-content .header-bar[data-uwazi-header] button[data-testid='status-dot'][aria-expanded='true'] {
+  background-color: var(--beacon-pill-open);
+}
+.tw-content
+  .header-bar[data-uwazi-header]
+  button[data-testid='status-dot'][data-flash]:not([aria-expanded='true']):hover {
+  background-color: var(--beacon-pill-rest);
 }
 .tw-content .header-bar[data-uwazi-header] .header-bar-separator {
   background-color: var(--color-theme-chrome-app-bar-separator, var(--color-theme-border-primary));

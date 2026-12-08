@@ -4,6 +4,12 @@ import { describe, expect, it } from '@jest/globals';
 const theme = readFileSync('app/react/App/styles/tailwind.css', 'utf8');
 const inputField = readFileSync('app/react/V2/Components/Forms/InputField.tsx', 'utf8');
 
+const headerBlock = () =>
+  theme.slice(
+    theme.indexOf('/* Header bar:'),
+    theme.indexOf(".tw-content nav[aria-label='Settings navigation']")
+  );
+
 describe('tailwind @theme carbon', () => {
   it('uses a class-based dark variant on .tw-content', () => {
     expect(theme).toContain('@custom-variant dark (&:where(.dark, .dark *));');
@@ -32,24 +38,40 @@ describe('tailwind @theme carbon', () => {
     expect(inputField).toContain('ring-carbon/20');
   });
 
-  it('paints header chips and menus with theme tokens', () => {
-    const header = theme.slice(
-      theme.indexOf('/* Header bar:'),
-      theme.indexOf(".tw-content nav[aria-label='Settings navigation']")
-    );
-    const chip = header.slice(header.indexOf('.header-bar-button,'));
-    expect(chip).toContain('--color-theme-chrome-app-bar-hover');
+  it('paints utility chips with warm rest, parchment hover, and a focus ring', () => {
+    const chip = headerBlock().slice(headerBlock().indexOf('.header-bar-button,'));
+    expect(chip).toContain('var(--color-theme-chrome-app-bar-hover, var(--color-theme-bg-warm))');
+    expect(chip).toContain('var(--header-chip-hover)');
     expect(chip).toContain('--color-theme-chrome-app-bar-active');
-    const hover = chip.slice(chip.indexOf(':hover'), chip.indexOf('.header-bar-button-active'));
-    expect(hover).toContain('var(--color-theme-chrome-app-bar-hover)');
-    expect(hover).not.toContain('surface-parchment');
+    expect(chip).toContain('outline: 2px solid');
+    expect(chip).not.toContain('97.26%');
+    expect(chip).not.toMatch(/#[0-9a-fA-F]{3,8}|rgb\(/);
+  });
+
+  it('keeps header link reset rules for non-legacy presets', () => {
+    const header = headerBlock();
     expect(header).toContain("[data-theme-preset='legacy']");
     expect(header).toContain('text-decoration: none');
     expect(header).toContain("nav[aria-label='Settings navigation']");
     expect(header).toContain('.settings-nav-link');
-    expect(chip).toContain('outline: none');
-    expect(chip).toContain('border-radius: var(--radius-lg)');
-    expect(chip).not.toMatch(/#[0-9a-fA-F]{3,8}|rgb\(/);
+  });
+
+  it('keeps collection menu links transparent at rest with accent current and chrome-open triggers', () => {
+    const header = headerBlock();
+    expect(header).toContain('nav[data-menu-align] .header-bar-button');
+    expect(header).toMatch(
+      /nav\[data-menu-align\]\s+\.header-bar-button\s*\{[^}]*background-color:\s*transparent/
+    );
+    expect(header).toMatch(
+      /nav\[data-menu-align\]\s+\.header-bar-button:hover[^}]*background-color:\s*var\(--color-theme-chrome-app-bar-hover\)/
+    );
+    expect(header).toMatch(
+      /nav\[data-menu-align\]\s+a\.header-bar-button-active\s*\{[^}]*background-color:\s*transparent/
+    );
+    expect(header).toContain('a.header-bar-button-active::after');
+    expect(header).toMatch(
+      /nav\[data-menu-align\]\s+button\.header-bar-button-active\s*\{[^}]*background-color:\s*var\(--color-theme-chrome-app-bar-hover\)/
+    );
   });
 
   it('does not pin Design utilities to light hex fallbacks', () => {

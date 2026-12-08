@@ -22,6 +22,7 @@ interface BeaconShellProps {
   onMouseEnter: () => void;
   onMouseLeave: () => void;
   shellClassName?: string;
+  flashLock?: boolean;
   children: React.ReactNode;
 }
 
@@ -43,6 +44,7 @@ const BeaconShell = ({
   onMouseEnter,
   onMouseLeave,
   shellClassName,
+  flashLock = false,
   children,
 }: BeaconShellProps) => (
   <div dir="ltr" className={`relative flex shrink-0 items-center gap-1.5 ${shellClassName ?? ''}`}>
@@ -65,6 +67,7 @@ const BeaconShell = ({
             <button
               type="button"
               data-testid="status-dot"
+              data-flash={flashLock ? '' : undefined}
               onClick={onClick}
               aria-label={buildAriaLabel(overallStatus, isConnected, hasRunningTasks)}
               aria-controls={controlsId}

@@ -1,7 +1,6 @@
 import React from 'react';
 import { BeaconButtonContent } from './BeaconButtonContent.js';
 import { BeaconShell } from './BeaconShell.js';
-import { PILL_BG_VELLUM, PILL_BG_WARM } from './beaconConstants.js';
 import { useBeaconDisplay } from './useBeaconDisplay.js';
 import type { ThemedBeaconProps } from './beaconTypes.js';
 
@@ -33,9 +32,6 @@ const ThemedBeacon = ({
   });
 
   const showChrome = showVeil;
-  const pillBg = isPanelOpen ? PILL_BG_VELLUM : PILL_BG_WARM;
-  const pillBgClass = isPanelOpen ? 'bg-vellum' : 'bg-warm';
-  const pillClassName = showChrome ? '' : pillBgClass;
 
   return (
     <BeaconShell
@@ -46,16 +42,16 @@ const ThemedBeacon = ({
       onClick={onClick}
       controlsId={controlsId}
       popKey={popKey}
+      flashLock={display.showFlash}
       boxStyle={{
         width: 'max-content',
         minWidth: collapsedWidth,
         maxWidth: showVeil ? widthCap : collapsedWidth,
         transitionProperty: 'max-width, box-shadow',
         transitionDuration: '0.42s',
-        ['--beacon-pill-bg' as string]: pillBg,
       }}
-      pillClassName={pillClassName}
-      buttonClassName={display.themedButtonSurface}
+      pillClassName=""
+      buttonClassName=""
       leftVeil={
         showChrome ? (
           <div

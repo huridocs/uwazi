@@ -188,6 +188,21 @@ describe('mergeScopedThemeAndChrome', () => {
     expect(merged['--color-theme-chrome-app-bar-separator']).toBe(
       derived['--color-theme-chrome-app-bar-separator']
     );
+    expect(merged['--header-chip-hover']).toBe('var(--color-theme-chrome-app-bar-active)');
+    expect(merged['--beacon-pill-rest']).toBe('var(--color-theme-chrome-app-bar-hover)');
+    expect(merged['--beacon-pill-open']).toBe('var(--color-theme-chrome-app-bar-active)');
+  });
+
+  it('uses parchment chip hover without stored header chrome', () => {
+    const merged = mergeScopedThemeAndChrome(
+      { '--color-theme-surface-parchment': '#F5F0E8' },
+      {},
+      appliedTheme({}, 'light', true)
+    );
+    expect(merged['--header-chip-hover']).toBe('var(--color-theme-surface-parchment)');
+    expect(merged['--beacon-pill-rest']).toBe(
+      'var(--color-theme-surface-warm, var(--color-theme-bg-warm))'
+    );
   });
 
   it('splits a stored single header ink into rest and hover', () => {
