@@ -3,6 +3,7 @@ import { config } from '#api/config.js';
 import { testingDB } from '#api/utils/testing_db.js';
 import { TenantUseCasesFactory } from '../../infrastructure/TenantUseCasesFactory.js';
 import { TenantNotFound } from '../errors.js';
+import { TenantVersionConflict } from '../TenantVersionConflict.js';
 
 const names = ['op-tenant-a', 'op-tenant-missing'];
 
@@ -87,6 +88,30 @@ describe('tenant operational use cases', () => {
       await expect(
         sut().execute({ name: 'op-tenant-missing', featureFlags: { postgresCore: true } })
       ).rejects.toThrow(TenantNotFound);
+    });
+
+    it('should write when sent the version it read', async () => {
+      await db.collection('tenants').updateOne({ name: 'op-tenant-a' }, { $set: { version: 4 } });
+
+      const result = await sut().execute({
+        name: 'op-tenant-a',
+        featureFlags: { postgresCore: true },
+        version: 4,
+      });
+
+      expect(result).toMatchObject({ featureFlags: { postgresCore: true }, version: 5 });
+    });
+
+    it('should refuse a stale version and change nothing', async () => {
+      await db.collection('tenants').updateOne({ name: 'op-tenant-a' }, { $set: { version: 4 } });
+
+      await expect(
+        sut().execute({ name: 'op-tenant-a', featureFlags: { postgresCore: true }, version: 3 })
+      ).rejects.toEqual(new TenantVersionConflict('op-tenant-a', 3));
+      expect(await db.collection('tenants').findOne({ name: 'op-tenant-a' })).toMatchObject({
+        featureFlags: { fileCacheHeaders: true, telemetry: { enabled: true, sampleRate: 0.5 } },
+        version: 4,
+      });
     });
   });
 

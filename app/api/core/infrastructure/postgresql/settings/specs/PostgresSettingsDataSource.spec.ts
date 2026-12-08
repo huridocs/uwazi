@@ -9,6 +9,7 @@ import { Settings } from '#api/core/domain/settings/Settings.js';
 import { AccessContext } from '#api/core/domain/entityAccessPolicy/AccessContext.js';
 import { PostgresTransactionManager } from '../../common/PostgresTransactionManager.js';
 import { PostgresSettingsDataSource } from '../PostgresSettingsDataSource.js';
+import { SettingsVersionConflict } from '#api/core/application/settings/SettingsVersionConflict.js';
 
 const TENANT_ID = 'test-tenant';
 const SETTINGS_ID = new ObjectId().toHexString();
@@ -181,6 +182,71 @@ describe('PostgresSettingsDataSource', () => {
     );
 
     await expect(ds.getDefaultLanguageKey()).rejects.toThrow(DefaultLanguageMissingError);
+  });
+
+  describe('version', () => {
+    const storedRow = async () => {
+      const { rows } = await testingEnvironment.pg.pool!.query(
+        'SELECT site_name, version, extras FROM settings WHERE tenant_id = $1',
+        [TENANT_ID]
+      );
+      return rows[0];
+    };
+
+    const rename = async (ds: PostgresSettingsDataSource, name: string, expected?: number) => {
+      const current = await ds.get();
+      current.apply({ site_name: name }, () => 'unused');
+      current.expectVersion(expected);
+      return ds.update(current);
+    };
+
+    it('should store 1 when it creates the singleton, and increment on every write', async () => {
+      const ds = await seedNamedCollection();
+      expect(await storedRow()).toMatchObject({ version: 1 });
+
+      await renameSite(ds);
+      expect(await storedRow()).toMatchObject({ site_name: 'Renamed', version: 2 });
+    });
+
+    it('should keep the version in its own column, never in extras', async () => {
+      const ds = await seedNamedCollection();
+      await ds.update(new Settings({ site_name: 'Again', version: 40 } as never));
+
+      const row = await storedRow();
+      expect(row).toMatchObject({ site_name: 'Again', version: 2 });
+      expect(row.extras).not.toHaveProperty('version');
+    });
+
+    it('should return the version with the document', async () => {
+      const ds = await seedNamedCollection();
+
+      expect((await ds.get()).toState()).toMatchObject({ version: 1 });
+    });
+
+    it('should take a row stored without a version as version 0', async () => {
+      const ds = await seedNamedCollection();
+      await testingEnvironment.pg.pool!.query('UPDATE settings SET version = NULL');
+
+      await rename(ds, 'Renamed', 0);
+
+      expect(await storedRow()).toMatchObject({ site_name: 'Renamed', version: 1 });
+    });
+
+    it('should write when the expected version is the stored one', async () => {
+      const ds = await seedNamedCollection();
+
+      await rename(ds, 'Renamed', 1);
+
+      expect(await storedRow()).toMatchObject({ site_name: 'Renamed', version: 2 });
+    });
+
+    it('should refuse a stale expected version and leave the row as it was', async () => {
+      const ds = await seedNamedCollection();
+      await renameSite(ds);
+
+      await expect(rename(ds, 'Stale', 1)).rejects.toEqual(new SettingsVersionConflict(1));
+      expect(await storedRow()).toMatchObject({ site_name: 'Renamed', version: 2 });
+    });
   });
 
   it('should isolate tenants via RLS', async () => {

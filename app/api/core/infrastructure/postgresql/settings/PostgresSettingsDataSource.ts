@@ -1,5 +1,6 @@
 import { IdGenerator } from '#api/core/application/contracts/IdGenerator.js';
 import { SettingsDataSource } from '#api/core/application/contracts/SettingsDataSource.js';
+import { SettingsVersionConflict } from '#api/core/application/settings/SettingsVersionConflict.js';
 import { AccessContext } from '#api/core/domain/entityAccessPolicy/AccessContext.js';
 import { Settings } from '#api/core/domain/settings/Settings.js';
 import { DefaultLanguageMissingError } from '#api/core/infrastructure/mongodb/errors/settingsErrors.js';
@@ -9,6 +10,12 @@ import { Settings as SettingsType } from '#shared/types/settingsType.js';
 import { PostgresDataSource } from '../common/PostgresDataSource.js';
 import { PostgresTransactionManager } from '../common/PostgresTransactionManager.js';
 import { PostgresSettingsMapper, SettingsRow } from './PostgresSettingsMapper.js';
+
+/** An unchecked write retries the increment when another write lands in between; this many times. */
+const MAX_VERSION_ATTEMPTS = 5;
+
+const versionOf = (settings: Settings) =>
+  Number((settings.toState() as { version?: number }).version ?? 0);
 
 const withExtras = (row: SettingsRow): SettingsRow => ({
   ...row,
@@ -54,20 +61,52 @@ export class PostgresSettingsDataSource
     return settings;
   }
 
+  /** The stored version is never taken from `settings.toState()`: every write increments it. */
   async update(settings: Settings): Promise<Settings> {
+    const { expectedVersion } = settings;
     const current = await this.find();
-    const state = settings.toState();
-    const { _id: incomingId, __v: _version, ...fields } = state;
+    const { _id: incomingId, __v: _version, ...fields } = settings.toState();
 
     if (current?._id) {
+      await this.bumpVersion(expectedVersion, versionOf(current));
       await this.writeRow({ ...current.toState(), ...fields, _id: current._id });
       return this.get();
     }
 
+    if (expectedVersion !== undefined) {
+      throw new SettingsVersionConflict(expectedVersion);
+    }
+    return this.insertSingleton(incomingId, fields);
+  }
+
+  private async insertSingleton(incomingId: SettingsType['_id'], fields: SettingsType) {
     const id =
       incomingId != null && String(incomingId) ? String(incomingId) : this.idGenerator.generate();
-    await this.writeRow({ ...fields, _id: id });
+    await this.writeRow({ ...fields, _id: id }, { version: 1 });
     return this.get();
+  }
+
+  /**
+   * Moves the version on by one, only from the version expected (or, unchecked, the one last
+   * read): the compare and the increment are one statement, and the row stays locked until the
+   * transaction ends.
+   */
+  private async bumpVersion(expected: number | undefined, read: number, attempt = 1) {
+    const from = expected ?? read;
+    const bumped = await this.table
+      .whereRaw('coalesce("version", 0) = ?', [from])
+      .update({ version: from + 1 });
+    if (bumped.length) {
+      return;
+    }
+    if (expected !== undefined) {
+      throw new SettingsVersionConflict(expected);
+    }
+    if (attempt >= MAX_VERSION_ATTEMPTS) {
+      throw new Error('Could not increment the settings version: the row keeps changing');
+    }
+    const latest = Number((await this.readRow(['version']))?.version ?? 0);
+    await this.bumpVersion(undefined, latest, attempt + 1);
   }
 
   async readPresentation(): Promise<Settings | null> {
@@ -197,7 +236,10 @@ export class PostgresSettingsDataSource
     return {};
   }
 
-  private async writeRow(settings: SettingsType) {
-    await this.table.upsert(PostgresSettingsMapper.toRow(settings), { columns: ['tenant_id'] });
+  private async writeRow(settings: SettingsType, columns: Partial<SettingsRow> = {}) {
+    await this.table.upsert(
+      { ...PostgresSettingsMapper.toRow(settings), ...columns },
+      { columns: ['tenant_id'] }
+    );
   }
 }
