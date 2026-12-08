@@ -749,6 +749,9 @@
 :root[data-header-height='extra-tall']:not([data-header-layout='compact']) {
   --header-height: 5.5rem;
 }
+html #app:has(.header-bar[data-uwazi-header]) {
+  padding-top: calc(var(--header-height, 3.25rem) + var(--live-translate-banner, 0px));
+}
 :root[data-header-layout='compact'] .logo-img,
 .header-bar[data-uwazi-header][data-layout='compact'] .logo-img {
   max-height: 1.5rem;

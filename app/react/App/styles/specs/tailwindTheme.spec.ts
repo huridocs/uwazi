@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from '@jest/globals';
 
 const theme = readFileSync('app/react/App/styles/tailwind.css', 'utf8');
+const appScss = readFileSync('app/react/App/scss/layout/_app.scss', 'utf8');
 const inputField = readFileSync('app/react/V2/Components/Forms/InputField.tsx', 'utf8');
 
 const headerBlock = () =>
@@ -63,6 +64,16 @@ describe('tailwind @theme carbon', () => {
     expect(theme).toContain(".beacon-themed button[data-testid='status-dot']");
     expect(theme).toContain('var(--beacon-pill-rest)');
     expect(theme).toContain('var(--beacon-pill-open)');
+  });
+
+  it('honours --header-height via a higher-specificity Tailwind rule so V1 SCSS stays production', () => {
+    expect(theme).toMatch(
+      /html\s+#app:has\(\.header-bar\[data-uwazi-header\]\)\s*\{[^}]*padding-top:\s*calc\(\s*var\(--header-height,\s*3\.25rem\)/
+    );
+    expect(appScss).toMatch(
+      /#app:has\(\.header-bar\[data-uwazi-header\]\)\s*\{[^}]*padding-top:\s*calc\(3\.25rem/
+    );
+    expect(appScss).not.toMatch(/--header-height/);
   });
 
   it('paints collection menu links like utility chips with accent current and underline', () => {

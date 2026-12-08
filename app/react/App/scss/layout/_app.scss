@@ -15,7 +15,7 @@ body {
 }
 
 #app:has(.header-bar[data-uwazi-header]) {
-  padding-top: calc(var(--header-height, 3.25rem) + var(--live-translate-banner, 0px));
+  padding-top: calc(3.25rem + var(--live-translate-banner, 0px));
 }
 
 #app.app-bare,
