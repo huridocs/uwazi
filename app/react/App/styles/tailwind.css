@@ -746,7 +746,8 @@
 :root[data-header-height='extra-tall']:not([data-header-layout='compact']) {
   --header-height: 5.5rem;
 }
-:root[data-header-layout='compact'] .logo-img {
+:root[data-header-layout='compact'] .logo-img,
+.header-bar[data-uwazi-header][data-layout='compact'] .logo-img {
   max-height: 1.5rem;
   max-width: 7rem;
   height: 1.5rem;
@@ -829,16 +830,13 @@ header button svg:not([class*='notification-kind-icon']),
   background-color: var(--color-theme-chrome-app-bar-active);
   color: var(--color-theme-chrome-app-bar-fg-hover, var(--color-theme-chrome-app-bar-fg));
 }
-.tw-content .header-bar[data-uwazi-header] nav[aria-label='Primary'] a.header-bar-button-active {
+.tw-content .header-bar[data-uwazi-header] nav[data-menu-align] a.header-bar-button-active {
   color: var(
     --header-accent,
     var(--color-theme-chrome-app-bar-accent, var(--color-theme-chrome-app-bar-fg-hover))
   );
 }
-.tw-content
-  .header-bar[data-uwazi-header]
-  nav[aria-label='Primary']
-  a.header-bar-button-active::after {
+.tw-content .header-bar[data-uwazi-header] nav[data-menu-align] a.header-bar-button-active::after {
   content: '';
   position: absolute;
   left: 0.625rem;
@@ -853,7 +851,7 @@ header button svg:not([class*='notification-kind-icon']),
 }
 .tw-content
   .header-bar[data-uwazi-header]
-  nav[aria-label='Primary'][data-menu-size='small']
+  nav[data-menu-align][data-menu-size='small']
   a.header-bar-button-active::after {
   left: 0.5rem;
   right: 0.5rem;

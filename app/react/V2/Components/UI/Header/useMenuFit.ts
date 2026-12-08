@@ -39,7 +39,7 @@ const useMenuFit = ({
       bar: centred ? container.closest('[data-uwazi-header]')?.getBoundingClientRect() : undefined,
       wrap: centred ? container.getBoundingClientRect() : undefined,
     });
-    setVisibleCount(fit.count);
+    setVisibleCount(prev => (prev === fit.count ? prev : fit.count));
     setPad(prev =>
       prev.left === fit.padLeft && prev.right === fit.padRight
         ? prev

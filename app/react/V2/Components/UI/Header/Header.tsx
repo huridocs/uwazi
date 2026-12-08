@@ -14,7 +14,7 @@ import { MobileOptionsMenu } from './MobileOptionsMenu.js';
 import { LiveTranslateBanner } from './LiveTranslateBanner.js';
 import { HeaderUtilities } from './HeaderUtilities.js';
 import { menuAlignOf, useHeaderModel } from './useHeaderModel.js';
-import type { HeaderHeight, HeaderLayout } from '#V2/theme/headerLayout.js';
+import { headerHeightRem, type HeaderHeight, type HeaderLayout } from '#V2/theme/headerLayout.js';
 
 const mapStateToProps = (state: IStore) => ({
   librarySearch: state.library.search,
@@ -90,11 +90,15 @@ const HeaderView = ({ librarySearch, libraryFilters, setSidePanelView }: HeaderR
     />
   ) : null;
 
+  const heightRem = headerHeightRem(model.layout, model.barHeight);
+
   return (
     <header
       className="header-bar flex min-h-[var(--header-height,3.25rem)] flex-col"
       data-uwazi-header
+      data-layout={model.layout}
     >
+      <style>{`:root{--header-height:${heightRem}rem}`}</style>
       <a
         href="#main"
         className="header-bar-skip sr-only focus:not-sr-only absolute top-2 left-2 z-50 rounded-md p-2 ring-2"

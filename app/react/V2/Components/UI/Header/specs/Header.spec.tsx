@@ -186,6 +186,9 @@ describe('Header', () => {
     expect(screen.getByTestId('menu-links')).toHaveAttribute('data-menu-align', 'start');
     expect(document.documentElement).toHaveAttribute('data-header-height', 'tall');
     expect(document.documentElement).not.toHaveAttribute('data-header-layout');
+    expect(document.querySelector('header style')?.textContent).toBe(
+      ':root{--header-height:4.5rem}'
+    );
   });
 
   it('centres menu links for Menu centred', () => {
