@@ -65,22 +65,19 @@ describe('tailwind @theme carbon', () => {
     expect(theme).toContain('var(--beacon-pill-open)');
   });
 
-  it('keeps collection menu links transparent at rest with accent current and chrome-open triggers', () => {
+  it('paints collection menu links like utility chips with accent current and underline', () => {
     const header = headerBlock();
-    expect(header).toContain('nav[data-menu-align] .header-bar-button');
-    expect(header).toMatch(
+    expect(header).not.toMatch(
       /nav\[data-menu-align\]\s+\.header-bar-button\s*\{[^}]*background-color:\s*transparent/
     );
-    expect(header).toMatch(
-      /nav\[data-menu-align\]\s+\.header-bar-button:hover[^}]*background-color:\s*var\(--color-theme-chrome-app-bar-hover\)/
-    );
-    expect(header).toMatch(
-      /nav\[data-menu-align\]\s+a\.header-bar-button-active\s*\{[^}]*background-color:\s*transparent/
-    );
+    expect(header).toContain('.header-bar-button-active:not(:is(nav[data-menu-align] a))');
+    const menuCurrent = header.match(
+      /nav\[data-menu-align\] a\.header-bar-button-active,[\s\S]*?a\.header-bar-button-active:focus-visible \{([\s\S]*?)\}/
+    )?.[1];
+    expect(menuCurrent).toContain('--header-accent');
+    expect(menuCurrent).not.toContain('background');
     expect(header).toContain('a.header-bar-button-active::after');
-    expect(header).toMatch(
-      /nav\[data-menu-align\]\s+button\.header-bar-button-active\s*\{[^}]*background-color:\s*var\(--color-theme-chrome-app-bar-hover\)/
-    );
+    expect(header).not.toMatch(/nav\[data-menu-align\]\s+button\.header-bar-button-active\s*\{/);
   });
 
   it('does not pin Design utilities to light hex fallbacks', () => {
