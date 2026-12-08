@@ -1,3 +1,4 @@
+import type { EntityChangesProps } from '#api/core/domain/entity/EntityChanges.js';
 import { UwaziJobParams } from './UwaziJobHandler.js';
 
 type DenormalizeThesaurusEntitiesParams = {
@@ -15,6 +16,8 @@ type DenormalizeThesaurusEntitiesChunkParams = {
 type DenormalizeRelationshipsParams = {
   kind: 'relationships';
   sharedIds: string[];
+  /** Absent on jobs queued before changes were recorded: every sharedId is then denormalized. */
+  changes?: EntityChangesProps[];
 } & UwaziJobParams;
 
 export type {

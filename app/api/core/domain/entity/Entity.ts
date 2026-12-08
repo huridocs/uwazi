@@ -26,6 +26,7 @@ import {
 } from './errors.js';
 import { AbstractSelectProperty } from '../template/select/AbstractSelectProperty.js';
 import { EntityDTO } from './EntityDTO.js';
+import { EntityChanges } from './EntityChanges.js';
 import { Thumbnail } from '../files/Thumbnail.js';
 
 type CreateInput = {
@@ -231,6 +232,30 @@ class Entity {
 
   get previousVersion() {
     return new Entity(this.props);
+  }
+
+  /** What changed since the entity was loaded, for the entities that keep a copy of it. */
+  get changes(): EntityChanges {
+    const previous = this.previousVersion;
+    const changedNames = new Set<string>();
+
+    new Set([...previous.languages, ...this.languages]).forEach(language => {
+      const before = previous.translations[language]?.metadata ?? {};
+      const after = this.translations[language]?.metadata ?? {};
+      [...new Set([...Object.keys(before), ...Object.keys(after)])]
+        .filter(name => stringify(before[name]?.value) !== stringify(after[name]?.value))
+        .forEach(name => changedNames.add(name));
+    });
+
+    return new EntityChanges({
+      sharedId: this.sharedId,
+      title: changedNames.has('title'),
+      icon: !Entity.isSameIcon(this.icon, previous.icon),
+      template: this.template.id !== previous.template.id,
+      propertyIds: this.template.allProperties
+        .filter(property => changedNames.has(property.name))
+        .map(property => property.id),
+    });
   }
 
   get changedLanguages(): LanguageISO6391[] {
