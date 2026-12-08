@@ -386,7 +386,7 @@ const withHeaderAccent = (vars: Record<string, string>) => {
 };
 
 const hasStoredHeaderChrome = (tenantChrome: Record<string, string>) =>
-  HEADER_CHROME_VAR_KEYS.some(key => tenantChrome[key] !== undefined);
+  HEADER_CHROME_VAR_KEYS.some(key => key !== HEADER_ACCENT_KEY && tenantChrome[key] !== undefined);
 
 const withStoredHeaderChipVars = (vars: Record<string, string>) => ({
   ...vars,
