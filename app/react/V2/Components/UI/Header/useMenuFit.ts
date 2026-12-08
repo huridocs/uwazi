@@ -29,17 +29,22 @@ const useMenuFit = ({
     const widths = Array.from(measure.children)
       .slice(0, itemCount)
       .map(child => (child as HTMLElement).offsetWidth);
+    const centred = align === 'center';
     const fit = fitMenuLinks({
       widths,
       moreWidth: moreRef.current?.offsetWidth ?? 0,
       gap: GAP,
       available: container.clientWidth + endOverlapPx,
       align,
-      bar: container.closest('[data-uwazi-header]')?.getBoundingClientRect(),
-      wrap: container.getBoundingClientRect(),
+      bar: centred ? container.closest('[data-uwazi-header]')?.getBoundingClientRect() : undefined,
+      wrap: centred ? container.getBoundingClientRect() : undefined,
     });
     setVisibleCount(fit.count);
-    setPad({ left: fit.padLeft, right: fit.padRight });
+    setPad(prev =>
+      prev.left === fit.padLeft && prev.right === fit.padRight
+        ? prev
+        : { left: fit.padLeft, right: fit.padRight }
+    );
     setHasMeasured(true);
   }, [align, endOverlapPx, itemCount]);
 

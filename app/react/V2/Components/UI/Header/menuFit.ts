@@ -95,10 +95,10 @@ const fitMenuLinks = ({
   gap: number;
   available: number;
   align: MenuAlign;
-  bar: DOMRect | undefined;
-  wrap: DOMRect;
+  bar?: DOMRect;
+  wrap?: DOMRect;
 }): FitResult => {
-  if (align === 'center' && bar) {
+  if (align === 'center' && bar && wrap) {
     return centrePads({ widths, moreWidth, gap, available, bar, wrap });
   }
   return {

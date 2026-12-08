@@ -94,8 +94,6 @@ const HeaderView = ({ librarySearch, libraryFilters, setSidePanelView }: HeaderR
     <header
       className="header-bar flex min-h-[var(--header-height,3.25rem)] flex-col"
       data-uwazi-header
-      data-layout={model.layout}
-      data-height={model.barHeight}
     >
       <a
         href="#main"
