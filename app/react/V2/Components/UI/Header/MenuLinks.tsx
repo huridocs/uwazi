@@ -140,4 +140,3 @@ const MenuLinks = ({
 export { MenuLinks };
 export type { MenuLinksProps, HeaderLink };
 export type { MenuSize } from './Dropdown.js';
-
