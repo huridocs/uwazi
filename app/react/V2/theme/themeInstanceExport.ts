@@ -8,7 +8,11 @@ import {
   type ThemeAssetPresetId,
 } from './themes.js';
 import { getScopedThemeVars } from './themeScopedVars.js';
-import { CHROME_VAR_HINTS, HEADER_ACCENT_KEY } from './themeChromeOverrides.js';
+import {
+  CHROME_VAR_HINTS,
+  HEADER_ACCENT_FILE_KEY,
+  HEADER_ACCENT_KEY,
+} from './themeChromeOverrides.js';
 import { SEMANTIC_VAR_HINTS } from './tokens.js';
 import type { ThemeMode } from './tokens.js';
 import { themeVarsForInstanceExport } from './themePresetBackup.js';
@@ -106,8 +110,6 @@ const editorModeOf = (themeVars: ThemeVars) =>
 
 const colorPreset = (value: string | undefined) =>
   value === 'legacy' || value === 'default' ? value : undefined;
-
-const HEADER_ACCENT_FILE_KEY = '__headerAccent';
 
 const accentExportLine = (source: ThemeVars) => {
   const accents = THEME_MODES.flatMap(mode => {

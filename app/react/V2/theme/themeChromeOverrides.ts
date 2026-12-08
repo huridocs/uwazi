@@ -1,6 +1,7 @@
 import { checkContrast, mixHex } from '#shared/utils/contrast.js';
 
 const HEADER_ACCENT_KEY = '--color-theme-chrome-app-bar-accent' as const;
+const HEADER_ACCENT_FILE_KEY = '__headerAccent' as const;
 
 const CHROME_OVERRIDE_VAR_KEYS = [
   '--color-theme-chrome-app-bar',
@@ -136,6 +137,7 @@ export {
   CHROME_OVERRIDE_VAR_KEYS,
   HEADER_CHROME_VAR_KEYS,
   HEADER_ACCENT_KEY,
+  HEADER_ACCENT_FILE_KEY,
   SETTINGS_CHROME_VAR_KEYS,
   CHROME_VAR_LABELS,
   CHROME_VAR_HINTS,

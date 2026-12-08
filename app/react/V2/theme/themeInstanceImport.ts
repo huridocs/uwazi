@@ -16,6 +16,7 @@ import {
 import {
   CHROME_OVERRIDE_VAR_KEYS,
   fillChromeImportDefaults,
+  HEADER_ACCENT_FILE_KEY,
   HEADER_ACCENT_KEY,
   type ChromeOverrideVarKey,
 } from './themeChromeOverrides.js';
@@ -150,8 +151,6 @@ const presetIdOf = (value: unknown): ThemePresetId | undefined =>
 
 const assetPresetOf = (value: unknown): ThemeAssetPresetId | undefined =>
   value === 'legacy' || value === 'default' ? value : undefined;
-
-const HEADER_ACCENT_FILE_KEY = '__headerAccent';
 
 const absorbHeaderAccent = (raw: Record<string, unknown>, flat: Record<string, string>) => {
   const accent = raw[HEADER_ACCENT_FILE_KEY];

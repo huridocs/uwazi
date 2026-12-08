@@ -2,7 +2,7 @@ import React from 'react';
 import { t, Translate } from '#app/I18N/index.js';
 import { I18NLink } from '#app/I18N/I18NLinkV2.js';
 import { Dropdown, type DropdownItem, type MenuSize } from './Dropdown.js';
-import { HeaderIcon, headerChipClass } from './headerIcons.js';
+import { HeaderIcon, headerChipFor } from './headerIcons.js';
 import { MoreMenu } from './MoreMenu.js';
 import type { MenuAlign } from './menuFit.js';
 import { useMenuFit } from './useMenuFit.js';
@@ -28,11 +28,6 @@ type MenuLinksProps = {
 const labelClasses = 'max-w-[12rem] truncate';
 const activeClasses = 'header-bar-button-active';
 
-const chipFor = (size: MenuSize) =>
-  size === 'small'
-    ? 'header-bar-button relative flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium transition-colors shrink-0'
-    : `relative ${headerChipClass} shrink-0`;
-
 const linkKey = (link: HeaderLink) => String(link.id ?? link._id ?? link.localId ?? link.title);
 const hasContent = (link: HeaderLink) => link.type !== 'group' || (link.sublinks?.length ?? 0) > 0;
 const menuLabel = (title: string): string => t('Menu', title, null, false);
@@ -44,7 +39,7 @@ const toDropdownItem = (sublink: HeaderLink): DropdownItem => {
 
 const renderLink = (link: HeaderLink, size: MenuSize) => {
   const label = menuLabel(link.title);
-  const navButtonClasses = chipFor(size);
+  const navButtonClasses = headerChipFor(size, true);
   if (link.type === 'group') {
     return (
       <Dropdown
@@ -86,7 +81,7 @@ const renderLink = (link: HeaderLink, size: MenuSize) => {
 };
 
 const renderMeasure = (link: HeaderLink, size: MenuSize) => (
-  <span key={linkKey(link)} className={chipFor(size)}>
+  <span key={linkKey(link)} className={headerChipFor(size, true)}>
     <span className={labelClasses}>{menuLabel(link.title)}</span>
     {link.type === 'group' && <HeaderIcon name="chevron-down" className="shrink-0" />}
   </span>
@@ -137,7 +132,7 @@ const MenuLinks = ({
         className="pointer-events-none invisible absolute left-[-9999px] top-0 flex items-center gap-2"
       >
         {valid.map(link => renderMeasure(link, size))}
-        <span ref={moreRef} className={chipFor(size)}>
+        <span ref={moreRef} className={headerChipFor(size, true)}>
           <Translate>More</Translate>
           <span className="tabular-nums">99</span>
           <HeaderIcon name="chevron-down" className="shrink-0" />

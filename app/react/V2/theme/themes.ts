@@ -18,6 +18,7 @@ import type {
 } from './tokens.js';
 import {
   CHROME_OVERRIDE_VAR_KEYS,
+  HEADER_ACCENT_KEY,
   HEADER_CHROME_VAR_KEYS,
   headerCompanionsFromBar,
 } from './themeChromeOverrides.js';
@@ -375,11 +376,11 @@ const stripChromeStorageKeysAbsentFromImport = (
 
 const withHeaderAccent = (vars: Record<string, string>) => {
   const next = { ...vars };
-  if (!next['--color-theme-chrome-app-bar-accent'] && next['--color-theme-chrome-app-bar-fg']) {
-    next['--color-theme-chrome-app-bar-accent'] = next['--color-theme-chrome-app-bar-fg'];
+  if (!next[HEADER_ACCENT_KEY] && next['--color-theme-chrome-app-bar-fg']) {
+    next[HEADER_ACCENT_KEY] = next['--color-theme-chrome-app-bar-fg'];
   }
-  if (next['--color-theme-chrome-app-bar-accent']) {
-    next['--header-accent'] = next['--color-theme-chrome-app-bar-accent'];
+  if (next[HEADER_ACCENT_KEY]) {
+    next['--header-accent'] = next[HEADER_ACCENT_KEY];
   }
   return next;
 };
@@ -404,7 +405,7 @@ const mergeScopedThemeAndChrome = (
     const replaceStoredFg = legacySingleInk && key === '--color-theme-chrome-app-bar-fg';
     if (
       key === '--color-theme-chrome-app-bar' ||
-      key === '--color-theme-chrome-app-bar-accent' ||
+      key === HEADER_ACCENT_KEY ||
       (tenantChrome[key] !== undefined && !replaceStoredFg)
     ) {
       return;

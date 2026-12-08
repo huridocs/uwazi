@@ -3,15 +3,8 @@ import { t, Translate } from '#app/I18N/index.js';
 import { I18NLink } from '#app/I18N/I18NLinkV2.js';
 import { type DropdownItem, type MenuSize } from './Dropdown.js';
 import { BaseDropdown } from './BaseDropdown.js';
-import { HeaderIcon, headerChipClass } from './headerIcons.js';
+import { HeaderIcon, headerChipFor, joinActive } from './headerIcons.js';
 import type { HeaderLink } from './MenuLinks.js';
-
-const chipFor = (size: MenuSize) =>
-  size === 'small'
-    ? 'header-bar-button relative flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium transition-colors shrink-0'
-    : `relative ${headerChipClass} shrink-0`;
-
-const activeClasses = 'header-bar-button-active';
 
 const linkKey = (link: HeaderLink) => String(link.id ?? link._id ?? link.localId ?? link.title);
 const menuLabel = (title: string): string => t('Menu', title, null, false);
@@ -54,7 +47,7 @@ const MoreMenu = ({ links, size = 'regular' }: { links: HeaderLink[]; size?: Men
   const trigger = (
     <button
       type="button"
-      className={`${chipFor(size)} ${isOpen ? activeClasses : ''}`}
+      className={joinActive(headerChipFor(size, true), isOpen)}
       aria-expanded={isOpen}
       aria-haspopup="menu"
     >

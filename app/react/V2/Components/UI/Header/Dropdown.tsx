@@ -1,7 +1,7 @@
 import React from 'react';
 import { I18NLink } from '#app/I18N/I18NLinkV2.js';
 import { BaseDropdown } from './BaseDropdown.js';
-import { HeaderIcon, headerChipClass, joinActive } from './headerIcons.js';
+import { HeaderIcon, headerChipFor, joinActive } from './headerIcons.js';
 
 type MenuSize = 'regular' | 'small';
 
@@ -18,11 +18,6 @@ type DropdownProps = {
   size?: MenuSize;
 };
 
-const chipFor = (size: MenuSize) =>
-  size === 'small'
-    ? 'header-bar-button relative flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium transition-colors'
-    : `relative ${headerChipClass}`;
-
 const roundedFor = (isFirst: boolean, isLast: boolean): string => {
   if (isFirst && isLast) return 'rounded-md';
   if (isFirst) return 'rounded-t-md';
@@ -35,7 +30,7 @@ const Dropdown = ({ title, items, className = '', size = 'regular' }: DropdownPr
   const trigger = (
     <button
       type="button"
-      className={joinActive(chipFor(size), isOpen)}
+      className={joinActive(headerChipFor(size), isOpen)}
       aria-expanded={isOpen}
       aria-haspopup="menu"
     >
