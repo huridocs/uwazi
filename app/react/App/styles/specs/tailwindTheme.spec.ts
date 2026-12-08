@@ -44,6 +44,8 @@ describe('tailwind @theme carbon', () => {
     expect(chip).toContain('var(--color-theme-chrome-app-bar-hover, var(--color-theme-bg-warm))');
     expect(chip).toContain('var(--header-chip-hover)');
     expect(chip).toContain('--color-theme-chrome-app-bar-active');
+    expect(chip).toContain('.header-bar-button-active:hover');
+    expect(chip).toContain('.header-bar-button-active:focus-visible');
     expect(chip).toContain('outline: 2px solid');
     expect(chip).not.toContain('97.26%');
     expect(chip).not.toMatch(/#[0-9a-fA-F]{3,8}|rgb\(/);
@@ -55,6 +57,12 @@ describe('tailwind @theme carbon', () => {
     expect(header).toContain('text-decoration: none');
     expect(header).toContain("nav[aria-label='Settings navigation']");
     expect(header).toContain('.settings-nav-link');
+  });
+
+  it('paints the themed beacon via CSS vars outside the header as well', () => {
+    expect(theme).toContain(".beacon-themed button[data-testid='status-dot']");
+    expect(theme).toContain('var(--beacon-pill-rest)');
+    expect(theme).toContain('var(--beacon-pill-open)');
   });
 
   it('keeps collection menu links transparent at rest with accent current and chrome-open triggers', () => {

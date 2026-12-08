@@ -385,8 +385,14 @@ const withHeaderAccent = (vars: Record<string, string>) => {
   return next;
 };
 
-const hasStoredHeaderChrome = (tenantChrome: Record<string, string>) =>
-  HEADER_CHROME_VAR_KEYS.some(key => key !== HEADER_ACCENT_KEY && tenantChrome[key] !== undefined);
+const HEADER_CHIP_CHROME_KEYS = [
+  '--color-theme-chrome-app-bar',
+  '--color-theme-chrome-app-bar-hover',
+  '--color-theme-chrome-app-bar-active',
+] as const;
+
+const hasStoredHeaderChipChrome = (tenantChrome: Record<string, string>) =>
+  HEADER_CHIP_CHROME_KEYS.some(key => tenantChrome[key] !== undefined);
 
 const withStoredHeaderChipVars = (vars: Record<string, string>) => ({
   ...vars,
@@ -395,9 +401,9 @@ const withStoredHeaderChipVars = (vars: Record<string, string>) => ({
   '--beacon-pill-open': 'var(--color-theme-chrome-app-bar-active)',
 });
 
-const finishHeaderChrome = (vars: Record<string, string>, storedChrome: boolean) => {
+const finishHeaderChrome = (vars: Record<string, string>, storedChipChrome: boolean) => {
   const accented = withHeaderAccent(vars);
-  return storedChrome ? withStoredHeaderChipVars(accented) : accented;
+  return storedChipChrome ? withStoredHeaderChipVars(accented) : accented;
 };
 
 const fillHeaderChromeCompanions = (
@@ -433,12 +439,12 @@ const mergeScopedThemeAndChrome = (
   _resolved: ResolvedThemeVars
 ): Record<string, string> => {
   const merged = { ...scoped, ...tenantChrome };
-  const storedChrome = hasStoredHeaderChrome(tenantChrome);
+  const storedChipChrome = hasStoredHeaderChipChrome(tenantChrome);
   const tenantBar = tenantChrome['--color-theme-chrome-app-bar'];
-  if (!tenantBar) return finishHeaderChrome(merged, storedChrome);
+  if (!tenantBar) return finishHeaderChrome(merged, storedChipChrome);
   return finishHeaderChrome(
     fillHeaderChromeCompanions(merged, tenantChrome, tenantBar),
-    storedChrome
+    storedChipChrome
   );
 };
 

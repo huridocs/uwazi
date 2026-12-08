@@ -831,7 +831,9 @@ header button svg:not([class*='notification-kind-icon']),
     var(--color-theme-chrome-app-bar-fg-hover, var(--color-theme-chrome-app-bar-fg));
   outline-offset: 2px;
 }
-.tw-content .header-bar[data-uwazi-header] .header-bar-button-active {
+.tw-content .header-bar[data-uwazi-header] .header-bar-button-active,
+.tw-content .header-bar[data-uwazi-header] .header-bar-button-active:hover,
+.tw-content .header-bar[data-uwazi-header] .header-bar-button-active:focus-visible {
   background-color: var(--color-theme-chrome-app-bar-active);
   color: var(--color-theme-chrome-app-bar-fg-hover, var(--color-theme-chrome-app-bar-fg));
 }
@@ -873,15 +875,15 @@ header button svg:not([class*='notification-kind-icon']),
   left: 0.5rem;
   right: 0.5rem;
 }
-.tw-content .header-bar[data-uwazi-header] button[data-testid='status-dot'] {
+.tw-content .beacon-themed button[data-testid='status-dot'] {
   background-color: var(--beacon-pill-rest);
 }
-.tw-content .header-bar[data-uwazi-header] button[data-testid='status-dot']:hover,
-.tw-content .header-bar[data-uwazi-header] button[data-testid='status-dot'][aria-expanded='true'] {
+.tw-content .beacon-themed button[data-testid='status-dot']:hover,
+.tw-content .beacon-themed button[data-testid='status-dot'][aria-expanded='true'] {
   background-color: var(--beacon-pill-open);
 }
 .tw-content
-  .header-bar[data-uwazi-header]
+  .beacon-themed
   button[data-testid='status-dot'][data-flash]:not([aria-expanded='true']):hover {
   background-color: var(--beacon-pill-rest);
 }

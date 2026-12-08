@@ -31,8 +31,6 @@ const ThemedBeacon = ({
     controlsId,
   });
 
-  const showChrome = showVeil;
-
   return (
     <BeaconShell
       overallStatus={overallStatus}
@@ -51,7 +49,7 @@ const ThemedBeacon = ({
         transitionDuration: '0.42s',
       }}
       leftVeil={
-        showChrome ? (
+        showVeil ? (
           <div
             aria-hidden
             className="beacon-collision-veil pointer-events-none absolute inset-e-full top-1/2 h-[var(--header-height,3.25rem)] w-22 -translate-y-1/2"
@@ -59,13 +57,14 @@ const ThemedBeacon = ({
         ) : undefined
       }
       pillBacking={
-        showChrome ? (
+        showVeil ? (
           <div
             aria-hidden
             className="beacon-chrome-backing pointer-events-none absolute inset-e-0 top-1/2 z-0 w-full -translate-y-1/2"
           />
         ) : undefined
       }
+      shellClassName="beacon-themed"
       // eslint-disable-next-line react/jsx-props-no-spreading
       {...hoverHandlers}
     >

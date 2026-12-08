@@ -208,13 +208,17 @@ describe('mergeScopedThemeAndChrome', () => {
     );
   });
 
-  it('does not remap chip vars for accent-only chrome', () => {
+  it('does not remap chip vars for accent or ink-only chrome', () => {
     const merged = mergeScopedThemeAndChrome(
       {
         '--header-chip-hover': 'var(--color-theme-surface-parchment)',
         '--beacon-pill-rest': 'var(--color-theme-surface-warm, var(--color-theme-bg-warm))',
       },
-      { '--color-theme-chrome-app-bar-accent': '#E8432A' },
+      {
+        '--color-theme-chrome-app-bar-accent': '#E8432A',
+        '--color-theme-chrome-app-bar-fg': '#111111',
+        '--color-theme-chrome-app-bar-separator': '#DDDDDD',
+      },
       appliedTheme({}, 'light', true)
     );
     expect(merged['--header-chip-hover']).toBe('var(--color-theme-surface-parchment)');
