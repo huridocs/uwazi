@@ -740,10 +740,10 @@
 :root[data-header-layout='compact'] {
   --header-height: 2.5rem;
 }
-:root[data-header-height='tall'] {
+:root[data-header-height='tall']:not([data-header-layout='compact']) {
   --header-height: 4.5rem;
 }
-:root[data-header-height='extra-tall'] {
+:root[data-header-height='extra-tall']:not([data-header-layout='compact']) {
   --header-height: 5.5rem;
 }
 :root[data-header-layout='compact'] .logo-img {
@@ -829,7 +829,7 @@ header button svg:not([class*='notification-kind-icon']),
   background-color: var(--color-theme-chrome-app-bar-active);
   color: var(--color-theme-chrome-app-bar-fg-hover, var(--color-theme-chrome-app-bar-fg));
 }
-.tw-content .header-bar[data-uwazi-header] nav[aria-label='Primary'] .header-bar-button-active {
+.tw-content .header-bar[data-uwazi-header] nav[aria-label='Primary'] a.header-bar-button-active {
   color: var(
     --header-accent,
     var(--color-theme-chrome-app-bar-accent, var(--color-theme-chrome-app-bar-fg-hover))
@@ -838,7 +838,7 @@ header button svg:not([class*='notification-kind-icon']),
 .tw-content
   .header-bar[data-uwazi-header]
   nav[aria-label='Primary']
-  .header-bar-button-active::after {
+  a.header-bar-button-active::after {
   content: '';
   position: absolute;
   left: 0.625rem;
@@ -854,7 +854,7 @@ header button svg:not([class*='notification-kind-icon']),
 .tw-content
   .header-bar[data-uwazi-header]
   nav[aria-label='Primary'][data-menu-size='small']
-  .header-bar-button-active::after {
+  a.header-bar-button-active::after {
   left: 0.5rem;
   right: 0.5rem;
 }
