@@ -9,6 +9,9 @@ import { TenantAlreadyHasDataError } from '#api/infrastructure/tenant_backup/Ten
 import { UnknownTableInManifestError } from '#api/infrastructure/tenant_backup/UnknownTableInManifestError.js';
 import { TenantConflict } from '#api/tenants/application/TenantConflict.js';
 import { TenantStorageTaken } from '#api/tenants/application/TenantStorageTaken.js';
+import { TenantVersionConflict } from '#api/tenants/application/TenantVersionConflict.js';
+import { SettingsVersionConflict } from '#api/core/application/settings/SettingsVersionConflict.js';
+import { UpdateSettingsRoute } from '../settings/routes/UpdateSettingsRoute.js';
 import { TenantNotFound } from '#api/tenants/application/errors.js';
 import { CliApplication } from '../CliApplication.js';
 import { ExitCode } from '../errors/ExitCode.js';
@@ -44,12 +47,15 @@ const run = async (errors: unknown, error: Error) => {
 const users = new UpdateUserRoute().errors;
 const backups = new ImportTenantRoute().errors;
 const blankState = new RestoreBlankStateRoute().errors;
+const settings = new UpdateSettingsRoute().errors;
 
 describe('CLI error categories', () => {
   it.each([
     [new TenantNotFound('a'), undefined, 'not_found', ExitCode.NotFound],
     [new TenantConflict('a'), undefined, 'conflict', ExitCode.Conflict],
     [new TenantStorageTaken('index', 'a', 'b'), undefined, 'conflict', ExitCode.Conflict],
+    [new TenantVersionConflict('a', 1), undefined, 'conflict', ExitCode.Conflict],
+    [new SettingsVersionConflict(1), settings, 'conflict', ExitCode.Conflict],
     [new UserNotFound('a'), users, 'not_found', ExitCode.NotFound],
     [new UsernameExists('a'), users, 'conflict', ExitCode.Conflict],
     [new EmailInUse('a'), users, 'conflict', ExitCode.Conflict],

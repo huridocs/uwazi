@@ -71,3 +71,16 @@ describe('SaveSettingsInputSchema themeVars', () => {
     ).toThrow();
   });
 });
+
+describe('SaveSettingsInputSchema version', () => {
+  it('should accept the version the caller read', () => {
+    expect(SaveSettingsInputSchema.parse({ site_name: 'x', version: 3 })).toEqual({
+      site_name: 'x',
+      version: 3,
+    });
+  });
+
+  it.each([-1, 1.5, '3'])('should reject %j as a version', version => {
+    expect(() => SaveSettingsInputSchema.parse({ version })).toThrow();
+  });
+});

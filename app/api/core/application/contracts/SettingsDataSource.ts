@@ -11,6 +11,11 @@ export interface SettingsDataSource {
   getInstalledLanguages(): Promise<LanguagesListSchema>;
   find(): Promise<Settings | null>;
   get(): Promise<Settings>;
+  /**
+   * Every write increments the stored version. When `settings.expectedVersion` is set, the write
+   * happens only if the stored document is still at that version, and fails with
+   * `SettingsVersionConflict` otherwise; one stored without a version is at 0.
+   */
   update(settings: Settings): Promise<Settings>;
   readPresentation(): Promise<Settings | null>;
   readLanguages(): Promise<LanguagesListSchema | undefined>;

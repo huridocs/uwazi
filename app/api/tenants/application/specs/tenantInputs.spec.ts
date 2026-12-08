@@ -1,6 +1,7 @@
 import {
   derivedPaths,
   RegisterTenantInputSchema,
+  SetFeatureFlagsInputSchema,
   TenantNameInputSchema,
   UpdateStatsInputSchema,
   UpdateTenantInputSchema,
@@ -131,9 +132,34 @@ describe('tenant input schemas', () => {
       ).toThrow();
     });
 
+    it('should accept the version the caller read', () => {
+      expect(UpdateTenantInputSchema.parse({ name: 'acme', version: 3 })).toEqual({
+        name: 'acme',
+        version: 3,
+      });
+    });
+
+    it.each([-1, 1.5, '3', null])('should reject %j as a version', version => {
+      expect(() => UpdateTenantInputSchema.parse({ name: 'acme', version })).toThrow();
+    });
+
     it('should not accept feature flags: they have their own command', () => {
       expect(() =>
         UpdateTenantInputSchema.parse({ name: 'acme', featureFlags: { postgresCore: true } })
+      ).toThrow();
+    });
+  });
+
+  describe('SetFeatureFlagsInputSchema', () => {
+    it('should accept the version the caller read', () => {
+      expect(
+        SetFeatureFlagsInputSchema.parse({ name: 'acme', featureFlags: {}, version: 0 })
+      ).toEqual({ name: 'acme', featureFlags: {}, version: 0 });
+    });
+
+    it('should reject a version that is not a whole number', () => {
+      expect(() =>
+        SetFeatureFlagsInputSchema.parse({ name: 'acme', featureFlags: {}, version: 0.5 })
       ).toThrow();
     });
   });

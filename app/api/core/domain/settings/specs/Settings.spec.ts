@@ -166,4 +166,19 @@ describe('Settings', () => {
       expect(settings.sync?.[1].active).toBe(true);
     });
   });
+
+  describe('expectVersion()', () => {
+    it('should expect no version until told one', () => {
+      expect(new Settings({ site_name: 'Site' }).expectedVersion).toBeUndefined();
+    });
+
+    it('should carry the version a write expects, outside the state', () => {
+      const settings = new Settings({ site_name: 'Site' });
+
+      settings.expectVersion(3);
+
+      expect(settings.expectedVersion).toBe(3);
+      expect(settings.toState()).toEqual({ site_name: 'Site' });
+    });
+  });
 });
