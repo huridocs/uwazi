@@ -43,11 +43,11 @@ const BeaconShell = ({
   buttonFade,
   onMouseEnter,
   onMouseLeave,
-  shellClassName,
+  shellClassName = '',
   showFlash = false,
   children,
 }: BeaconShellProps) => (
-  <div dir="ltr" className={`relative flex shrink-0 items-center gap-1.5 ${shellClassName ?? ''}`}>
+  <div dir="ltr" className={`relative flex shrink-0 items-center gap-1.5 ${shellClassName}`}>
     {!isConnected && <DisconnectWarning tooltipId="disconnect-tooltip" />}
 
     <div className="relative h-7 w-7 shrink-0">

@@ -1,21 +1,12 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { t, Translate } from '#app/I18N/index.js';
 import { I18NLink } from '#app/I18N/I18NLinkV2.js';
-import { Dropdown, type DropdownItem, type MenuSize } from './Dropdown.js';
+import { Dropdown, type MenuSize } from './Dropdown.js';
 import { HeaderIcon, headerChipFor } from './headerIcons.js';
 import { MoreMenu } from './MoreMenu.js';
 import type { MenuAlign } from './menuFit.js';
 import { useMenuFit } from './useMenuFit.js';
-
-type HeaderLink = {
-  id?: string;
-  _id?: string;
-  localId?: string;
-  title: string;
-  url?: string;
-  type: 'link' | 'group';
-  sublinks?: HeaderLink[];
-};
+import { linkKey, menuLabel, toDropdownItem, type HeaderLink } from './menuLinkHelpers.js';
 
 type MenuLinksProps = {
   links?: HeaderLink[];
@@ -28,14 +19,7 @@ type MenuLinksProps = {
 const labelClasses = 'max-w-[12rem] truncate';
 const activeClasses = 'header-bar-button-active';
 
-const linkKey = (link: HeaderLink) => String(link.id ?? link._id ?? link.localId ?? link.title);
 const hasContent = (link: HeaderLink) => link.type !== 'group' || (link.sublinks?.length ?? 0) > 0;
-const menuLabel = (title: string): string => t('Menu', title, null, false);
-
-const toDropdownItem = (sublink: HeaderLink): DropdownItem => {
-  const url = sublink.url || '/';
-  return { title: menuLabel(sublink.title), url, isExternal: url.startsWith('http') };
-};
 
 const renderLink = (link: HeaderLink, size: MenuSize) => {
   const label = menuLabel(link.title);
@@ -100,8 +84,11 @@ const MenuLinks = ({
   align = 'start',
   size = 'regular',
 }: MenuLinksProps) => {
-  const valid = links.filter(hasContent);
-  const measureKey = `${size}\0${valid.map(link => `${linkKey(link)}:${menuLabel(link.title)}`).join('\0')}`;
+  const valid = useMemo(() => links.filter(hasContent), [links]);
+  const measureKey = useMemo(
+    () => `${size}\0${valid.map(link => `${linkKey(link)}:${menuLabel(link.title)}`).join('\0')}`,
+    [size, valid]
+  );
   const { containerRef, measureRef, moreRef, visibleCount, hasMeasured, pad } = useMenuFit({
     itemCount: valid.length,
     measureKey,
@@ -151,5 +138,6 @@ const MenuLinks = ({
 };
 
 export { MenuLinks };
-export type { MenuLinksProps, HeaderLink, MenuAlign };
+export type { MenuLinksProps, HeaderLink };
 export type { MenuSize } from './Dropdown.js';
+

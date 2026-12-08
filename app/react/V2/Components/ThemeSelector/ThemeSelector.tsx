@@ -258,7 +258,8 @@ const ThemeSelector = ({
           separator:
             resolvedMergedPreview['--color-theme-chrome-app-bar-separator'] ??
             resolvedPreviewTheme['--color-theme-border-primary'] ??
-            '#E5E5E5',
+            resolvedPreviewTheme['--color-theme-border-soft'] ??
+            '#E5E7EB',
           page: resolvedPreviewTheme['--color-theme-bg-primary'] ?? '#FFFFFF',
         }}
         onChange={onChange}

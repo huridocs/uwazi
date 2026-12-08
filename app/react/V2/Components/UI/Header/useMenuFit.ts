@@ -4,6 +4,42 @@ import { fitMenuLinks, type MenuAlign } from './menuFit.js';
 const useIsomorphicLayoutEffect = typeof document !== 'undefined' ? useLayoutEffect : useEffect;
 const GAP = 8;
 
+const childWidths = (measure: HTMLElement, itemCount: number) =>
+  Array.from(measure.children)
+    .slice(0, itemCount)
+    .filter((child): child is HTMLElement => child instanceof HTMLElement)
+    .map(child => child.offsetWidth);
+
+const scheduleFrame = (frameRef: { current: number }, run: () => void) => {
+  if (typeof cancelAnimationFrame === 'undefined') {
+    run();
+    return;
+  }
+  cancelAnimationFrame(frameRef.current);
+  frameRef.current = requestAnimationFrame(run);
+};
+
+const observeMenuFit = ({
+  container,
+  measure,
+  onResize,
+  frameRef,
+}: {
+  container: Element | null;
+  measure: Element | null;
+  onResize: () => void;
+  frameRef: { current: number };
+}) => {
+  if (typeof ResizeObserver === 'undefined') return undefined;
+  const observer = new ResizeObserver(onResize);
+  if (container) observer.observe(container, { box: 'border-box' });
+  if (measure) observer.observe(measure, { box: 'border-box' });
+  return () => {
+    observer.disconnect();
+    if (typeof cancelAnimationFrame !== 'undefined') cancelAnimationFrame(frameRef.current);
+  };
+};
+
 const useMenuFit = ({
   itemCount,
   measureKey,
@@ -18,46 +54,65 @@ const useMenuFit = ({
   const containerRef = useRef<HTMLDivElement>(null);
   const measureRef = useRef<HTMLDivElement>(null);
   const moreRef = useRef<HTMLSpanElement>(null);
-  const [visibleCount, setVisibleCount] = useState(0);
-  const [hasMeasured, setHasMeasured] = useState(false);
-  const [pad, setPad] = useState({ left: 0, right: 0 });
+  const barRef = useRef<Element | null>(null);
+  const frameRef = useRef(0);
+  const [fit, setFit] = useState({
+    visibleCount: 0,
+    hasMeasured: false,
+    pad: { left: 0, right: 0 },
+  });
 
   const recompute = useCallback(() => {
     const container = containerRef.current;
     const measure = measureRef.current;
     if (!container || !measure) return;
-    const widths = Array.from(measure.children)
-      .slice(0, itemCount)
-      .map(child => (child as HTMLElement).offsetWidth);
+    if (container.clientWidth <= 0) return;
     const centred = align === 'center';
-    const fit = fitMenuLinks({
-      widths,
+    if (centred && !barRef.current) barRef.current = container.closest('[data-uwazi-header]');
+    const next = fitMenuLinks({
+      widths: childWidths(measure, itemCount),
       moreWidth: moreRef.current?.offsetWidth ?? 0,
       gap: GAP,
       available: container.clientWidth + endOverlapPx,
       align,
-      bar: centred ? container.closest('[data-uwazi-header]')?.getBoundingClientRect() : undefined,
+      bar: centred ? barRef.current?.getBoundingClientRect() : undefined,
       wrap: centred ? container.getBoundingClientRect() : undefined,
     });
-    setVisibleCount(prev => (prev === fit.count ? prev : fit.count));
-    setPad(prev =>
-      prev.left === fit.padLeft && prev.right === fit.padRight
+    setFit(prev =>
+      prev.visibleCount === next.count &&
+      prev.pad.left === next.padLeft &&
+      prev.pad.right === next.padRight &&
+      prev.hasMeasured
         ? prev
-        : { left: fit.padLeft, right: fit.padRight }
+        : {
+            visibleCount: next.count,
+            hasMeasured: true,
+            pad: { left: next.padLeft, right: next.padRight },
+          }
     );
-    setHasMeasured(true);
   }, [align, endOverlapPx, itemCount]);
 
-  useIsomorphicLayoutEffect(() => {
-    recompute();
-    if (typeof ResizeObserver === 'undefined') return undefined;
-    const observer = new ResizeObserver(recompute);
-    if (containerRef.current) observer.observe(containerRef.current);
-    if (measureRef.current) observer.observe(measureRef.current);
-    return () => observer.disconnect();
-  }, [recompute, measureKey]);
+  const scheduleRecompute = useCallback(() => scheduleFrame(frameRef, recompute), [recompute]);
 
-  return { containerRef, measureRef, moreRef, visibleCount, hasMeasured, pad };
+  useIsomorphicLayoutEffect(() => {
+    barRef.current = null;
+    recompute();
+    return observeMenuFit({
+      container: containerRef.current,
+      measure: measureRef.current,
+      onResize: scheduleRecompute,
+      frameRef,
+    });
+  }, [recompute, scheduleRecompute, measureKey]);
+
+  return {
+    containerRef,
+    measureRef,
+    moreRef,
+    visibleCount: fit.visibleCount,
+    hasMeasured: fit.hasMeasured,
+    pad: fit.pad,
+  };
 };
 
 export { useMenuFit };

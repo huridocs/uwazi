@@ -2,6 +2,7 @@ import React from 'react';
 import { I18NLink } from '#app/I18N/I18NLinkV2.js';
 import { BaseDropdown } from './BaseDropdown.js';
 import { HeaderIcon, headerChipFor, joinActive } from './headerIcons.js';
+import { panelRoundClass } from './menuLinkHelpers.js';
 
 type MenuSize = 'regular' | 'small';
 
@@ -16,13 +17,6 @@ type DropdownProps = {
   items: DropdownItem[];
   className?: string;
   size?: MenuSize;
-};
-
-const roundedFor = (isFirst: boolean, isLast: boolean): string => {
-  if (isFirst && isLast) return 'rounded-md';
-  if (isFirst) return 'rounded-t-md';
-  if (isLast) return 'rounded-b-md';
-  return '';
 };
 
 const Dropdown = ({ title, items, className = '', size = 'regular' }: DropdownProps) => {
@@ -53,7 +47,7 @@ const Dropdown = ({ title, items, className = '', size = 'regular' }: DropdownPr
       align="left"
     >
       {items.map((item, index) => {
-        const roundedClasses = roundedFor(index === 0, index === items.length - 1);
+        const roundedClasses = panelRoundClass(index === 0, index === items.length - 1);
         const itemClass = `header-bar-panel-item block px-3 py-2 text-xs font-medium transition-colors ${roundedClasses}`;
         return (
           <li key={`${item.url}-${item.title}`} role="none">

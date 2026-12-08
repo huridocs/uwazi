@@ -12,11 +12,13 @@ import {
   CHROME_VAR_HINTS,
   HEADER_ACCENT_FILE_KEY,
   HEADER_ACCENT_KEY,
+  HEADER_EXPORT_CHROME_VAR_KEYS,
+  SETTINGS_CHROME_VAR_KEYS,
 } from './themeChromeOverrides.js';
 import { SEMANTIC_VAR_HINTS } from './tokens.js';
 import type { ThemeMode } from './tokens.js';
 import { themeVarsForInstanceExport } from './themePresetBackup.js';
-import { THEME_SIMPLE_BASE_KEY } from './themeSimpleDerivation.js';
+import { THEME_EDITOR_MODE_KEY, THEME_SIMPLE_BASE_KEY } from './themeSimpleDerivation.js';
 import {
   HEADER_HEIGHT_KEY,
   HEADER_LAYOUT_KEY,
@@ -29,14 +31,7 @@ type ThemeVars = Record<string, string | undefined>;
 const GROUPS = [
   {
     name: 'header',
-    keys: [
-      '--color-theme-chrome-app-bar',
-      '--color-theme-chrome-app-bar-fg',
-      '--color-theme-chrome-app-bar-fg-hover',
-      '--color-theme-chrome-app-bar-hover',
-      '--color-theme-chrome-app-bar-active',
-      '--color-theme-chrome-app-bar-separator',
-    ],
+    keys: HEADER_EXPORT_CHROME_VAR_KEYS,
   },
   {
     name: 'actions',
@@ -68,10 +63,7 @@ const GROUPS = [
   },
   {
     name: 'settings',
-    keys: [
-      '--color-theme-chrome-settings-rail-bg',
-      '--color-theme-chrome-settings-nav-item-active-bg',
-    ],
+    keys: SETTINGS_CHROME_VAR_KEYS,
   },
 ] as const;
 
@@ -106,7 +98,7 @@ const groupBlock = (colors: Record<string, string>) =>
   }).join('\n');
 
 const editorModeOf = (themeVars: ThemeVars) =>
-  themeVars.__themeEditorMode === 'advanced' ? 'advanced' : 'simple';
+  themeVars[THEME_EDITOR_MODE_KEY] === 'advanced' ? 'advanced' : 'simple';
 
 const colorPreset = (value: string | undefined) =>
   value === 'legacy' || value === 'default' ? value : undefined;

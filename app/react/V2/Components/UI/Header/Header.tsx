@@ -1,4 +1,4 @@
-import React, { useEffect, useLayoutEffect } from 'react';
+import React from 'react';
 import { bindActionCreators } from 'redux';
 import { connect, ConnectedProps } from 'react-redux';
 import { actions } from '#app/BasicReducer/index.js';
@@ -14,7 +14,7 @@ import { MobileOptionsMenu } from './MobileOptionsMenu.js';
 import { LiveTranslateBanner } from './LiveTranslateBanner.js';
 import { HeaderUtilities } from './HeaderUtilities.js';
 import { menuAlignOf, useHeaderModel } from './useHeaderModel.js';
-import { headerHeightRem, type HeaderHeight, type HeaderLayout } from '#V2/theme/headerLayout.js';
+import { headerHeightRem } from '#V2/theme/headerLayout.js';
 
 const mapStateToProps = (state: IStore) => ({
   librarySearch: state.library.search,
@@ -30,27 +30,9 @@ const mapDispatchToProps = (dispatch: AppDispatch) =>
 const connector = connect(mapStateToProps, mapDispatchToProps);
 type HeaderReduxProps = ConnectedProps<typeof connector>;
 
-const useIsomorphicLayoutEffect = typeof document !== 'undefined' ? useLayoutEffect : useEffect;
-
-const useHeaderChromeAttrs = (layout: HeaderLayout, height: HeaderHeight) => {
-  useIsomorphicLayoutEffect(() => {
-    if (typeof document === 'undefined') return undefined;
-    const root = document.documentElement;
-    if (layout !== 'standard') root.dataset.headerLayout = layout;
-    else root.removeAttribute('data-header-layout');
-    if (height !== 'default') root.dataset.headerHeight = height;
-    else root.removeAttribute('data-header-height');
-    return () => {
-      root.removeAttribute('data-header-layout');
-      root.removeAttribute('data-header-height');
-    };
-  }, [layout, height]);
-};
-
 const HeaderView = ({ librarySearch, libraryFilters, setSidePanelView }: HeaderReduxProps) => {
   const openLibrary = () => setSidePanelView('library');
   const model = useHeaderModel({ librarySearch, libraryFilters, openLibrary });
-  useHeaderChromeAttrs(model.layout, model.barHeight);
 
   const utilities = (
     <HeaderUtilities

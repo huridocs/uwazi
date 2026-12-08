@@ -8,46 +8,41 @@ type FoldInput = {
   space: number;
 };
 
-const itemsWidth = (widths: number[], gap: number, count: number) =>
-  widths.slice(0, count).reduce((sum, width, index) => sum + width + (index > 0 ? gap : 0), 0);
+const itemSpans = (widths: number[], gap: number) => {
+  const spans = [0];
+  widths.forEach((width, index) => {
+    spans.push(spans[index] + width + (index > 0 ? gap : 0));
+  });
+  return spans;
+};
 
 const measuredWidth = ({
-  widths,
+  spans,
   moreWidth,
   gap,
   count,
   includeMore,
 }: {
-  widths: number[];
+  spans: number[];
   moreWidth: number;
   gap: number;
   count: number;
   includeMore: boolean;
 }) => {
   if (count === 0) return includeMore ? moreWidth : 0;
-  const width = itemsWidth(widths, gap, count);
+  const width = spans[count] ?? 0;
   return includeMore ? width + gap + moreWidth : width;
 };
 
 const foldTo = ({ widths, moreWidth, gap, space }: FoldInput) => {
-  let count = 0;
+  const spans = itemSpans(widths, gap);
   for (let candidate = widths.length; candidate >= 0; candidate -= 1) {
     const includeMore = candidate < widths.length;
-    if (measuredWidth({ widths, moreWidth, gap, count: candidate, includeMore }) <= space) {
-      count = candidate;
-      break;
+    if (measuredWidth({ spans, moreWidth, gap, count: candidate, includeMore }) <= space) {
+      return { count: candidate };
     }
   }
-  return {
-    count,
-    used: measuredWidth({
-      widths,
-      moreWidth,
-      gap,
-      count,
-      includeMore: count < widths.length,
-    }),
-  };
+  return { count: 0 };
 };
 
 const centrePads = ({

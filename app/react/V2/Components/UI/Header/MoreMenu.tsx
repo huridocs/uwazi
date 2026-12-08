@@ -1,23 +1,26 @@
 import React, { useState } from 'react';
-import { t, Translate } from '#app/I18N/index.js';
+import { Translate } from '#app/I18N/index.js';
 import { I18NLink } from '#app/I18N/I18NLinkV2.js';
 import { type DropdownItem, type MenuSize } from './Dropdown.js';
 import { BaseDropdown } from './BaseDropdown.js';
 import { HeaderIcon, headerChipFor, joinActive } from './headerIcons.js';
-import type { HeaderLink } from './MenuLinks.js';
+import { linkKey, menuLabel, toDropdownItem, type HeaderLink } from './menuLinkHelpers.js';
 
-const linkKey = (link: HeaderLink) => String(link.id ?? link._id ?? link.localId ?? link.title);
-const menuLabel = (title: string): string => t('Menu', title, null, false);
-
-const toDropdownItem = (sublink: HeaderLink): DropdownItem => {
-  const url = sublink.url || '/';
-  return { title: menuLabel(sublink.title), url, isExternal: url.startsWith('http') };
-};
-
-const renderLinkItem = (item: DropdownItem, onNavigate: () => void, indented = false) => {
+const renderLinkItem = ({
+  item,
+  onNavigate,
+  isOpen,
+  indented = false,
+}: {
+  item: DropdownItem;
+  onNavigate: () => void;
+  isOpen: boolean;
+  indented?: boolean;
+}) => {
   const className = `header-bar-panel-item block ${
     indented ? 'ps-6 pe-3' : 'px-3'
   } py-2 text-xs font-medium transition-colors`;
+  const tabIndex = isOpen ? 0 : -1;
   return item.isExternal ? (
     <a
       href={item.url}
@@ -25,6 +28,7 @@ const renderLinkItem = (item: DropdownItem, onNavigate: () => void, indented = f
       target="_blank"
       rel="noreferrer"
       role="menuitem"
+      tabIndex={tabIndex}
       onClick={onNavigate}
     >
       {item.title}
@@ -35,6 +39,7 @@ const renderLinkItem = (item: DropdownItem, onNavigate: () => void, indented = f
       className={className}
       activeClassname="header-bar-panel-item-active"
       role="menuitem"
+      tabIndex={tabIndex}
       onClick={onNavigate}
     >
       {item.title}
@@ -72,20 +77,25 @@ const MoreMenu = ({ links, size = 'regular' }: { links: HeaderLink[]; size?: Men
               <ul role="none">
                 {(link.sublinks ?? []).map(toDropdownItem).map(item => (
                   <li key={`${item.url}-${item.title}`} role="none">
-                    {renderLinkItem(item, () => setIsOpen(false), true)}
+                    {renderLinkItem({
+                      item,
+                      onNavigate: () => setIsOpen(false),
+                      isOpen,
+                      indented: true,
+                    })}
                   </li>
                 ))}
               </ul>
             </li>
           );
         }
-        const url = link.url || '/';
         return (
           <li key={linkKey(link)} role="none">
-            {renderLinkItem(
-              { title: menuLabel(link.title), url, isExternal: url.startsWith('http') },
-              () => setIsOpen(false)
-            )}
+            {renderLinkItem({
+              item: toDropdownItem(link),
+              onNavigate: () => setIsOpen(false),
+              isOpen,
+            })}
           </li>
         );
       })}

@@ -20,12 +20,14 @@ import type {
 import {
   CHROME_OVERRIDE_VAR_KEYS,
   HEADER_ACCENT_KEY,
+  HEADER_BAR_KEY,
   HEADER_CHROME_VAR_KEYS,
   headerCompanionsFromBar,
 } from './themeChromeOverrides.js';
 import { THEME_EDITOR_MODE_KEY } from './themeSimpleDerivation.js';
 import { THEME_PALETTE } from './themePaletteList.js';
-import { isValidHex, normalizeHex, sortPaletteHexColors } from './themePaletteSort.js';
+import { isValidHex, normalizeHex, sameHex, sortPaletteHexColors } from './themePaletteSort.js';
+import { themeStorageKey } from './themeStorageKey.js';
 
 const THEME_PRESET_KEY = '__preset' as const;
 
@@ -116,8 +118,6 @@ const THEME_ASSET_PRESETS: Record<
     },
   },
 };
-
-const themeStorageKey = (mode: ThemeMode, key: string) => `${mode}:${key}`;
 
 const LEGACY_THEME_KEY_MAP = {
   '--color-theme-accent-blue': '--color-theme-accent-supporting',
@@ -387,7 +387,7 @@ const withHeaderAccent = (vars: Record<string, string>) => {
 };
 
 const HEADER_CHIP_CHROME_KEYS = [
-  '--color-theme-chrome-app-bar',
+  HEADER_BAR_KEY,
   '--color-theme-chrome-app-bar-hover',
   '--color-theme-chrome-app-bar-active',
 ] as const;
@@ -429,13 +429,12 @@ const fillHeaderChromeCompanions = (
   const legacySingleInk =
     storedFg !== undefined &&
     tenantChrome['--color-theme-chrome-app-bar-fg-hover'] === undefined &&
-    normalizeHex(storedFg).toUpperCase() ===
-      normalizeHex(derived['--color-theme-chrome-app-bar-fg-hover']).toUpperCase();
+    sameHex(storedFg, derived['--color-theme-chrome-app-bar-fg-hover']);
   const filled = { ...merged };
   HEADER_CHROME_VAR_KEYS.forEach(key => {
     const replaceStoredFg = legacySingleInk && key === '--color-theme-chrome-app-bar-fg';
     if (
-      key === '--color-theme-chrome-app-bar' ||
+      key === HEADER_BAR_KEY ||
       key === HEADER_ACCENT_KEY ||
       (tenantChrome[key] !== undefined && !replaceStoredFg)
     ) {
@@ -454,7 +453,7 @@ const mergeScopedThemeAndChrome = (
 ): Record<string, string> => {
   const merged = { ...scoped, ...tenantChrome };
   const storedChipChrome = hasStoredHeaderChipChrome(tenantChrome);
-  const tenantBar = tenantChrome['--color-theme-chrome-app-bar'];
+  const tenantBar = tenantChrome[HEADER_BAR_KEY];
   if (!tenantBar) return finishHeaderChrome(merged, storedChipChrome);
   return finishHeaderChrome(
     fillHeaderChromeCompanions(merged, tenantChrome, tenantBar),
@@ -563,6 +562,8 @@ export type {
 export {
   CHROME_OVERRIDE_VAR_KEYS,
   HEADER_CHROME_VAR_KEYS,
+  HEADER_EXPORT_CHROME_VAR_KEYS,
+  HEADER_BAR_KEY,
   HEADER_ACCENT_KEY,
   SETTINGS_CHROME_VAR_KEYS,
   CHROME_VAR_LABELS,

@@ -1,19 +1,15 @@
 import { checkContrast } from '#shared/utils/contrast.js';
 import { colorPaletteFromHex } from './colorPaletteFromHex.js';
 import {
+  HEADER_ACCENT_KEY,
+  HEADER_BAR_KEY,
   HEADER_CHROME_VAR_KEYS,
   headerCompanionsFromBar,
   type ChromeOverrideVarKey,
 } from './themeChromeOverrides.js';
-import { isValidHex, normalizeHex } from './themePaletteSort.js';
+import { isValidHex, sameHex } from './themePaletteSort.js';
+import { themeStorageKey } from './themeStorageKey.js';
 import type { ThemeMode } from './tokens.js';
-
-const storageKey = (mode: ThemeMode, key: string) => `${mode}:${key}`;
-
-const sameHex = (left: string | undefined, right: string | undefined) =>
-  left !== undefined &&
-  right !== undefined &&
-  normalizeHex(left).toUpperCase() === normalizeHex(right).toUpperCase();
 
 const inkFor = (background: string) =>
   checkContrast(background, '#1A1A1A').ratio >= checkContrast(background, '#FFFFFF').ratio
@@ -33,9 +29,7 @@ const colorsByContrast = (colors: string[], against: string, swatchIsBackground:
 const suggestionPalette = (displayValue: string, colorOptions: string[], bar: string) => {
   const companions = headerCompanionsFromBar(bar);
   return [
-    ...HEADER_CHROME_VAR_KEYS.map(key => companions[key as keyof typeof companions]).filter(
-      (hex): hex is string => hex !== undefined
-    ),
+    ...Object.values(companions),
     ...colorPaletteFromHex(displayValue),
     ...colorOptions,
     '#1A1A1A',
@@ -44,7 +38,7 @@ const suggestionPalette = (displayValue: string, colorOptions: string[], bar: st
 };
 
 const companionSuggestion = (key: ChromeOverrideVarKey, bar: string, text: string) => {
-  if (key === '--color-theme-chrome-app-bar-accent') return text;
+  if (key === HEADER_ACCENT_KEY) return text;
   const proposed = headerCompanionsFromBar(bar);
   if (key in proposed) return proposed[key as keyof typeof proposed];
   return undefined;
@@ -64,7 +58,7 @@ const swatchOnBar = (key: ChromeOverrideVarKey) =>
   key === '--color-theme-chrome-app-bar-fg' ||
   key === '--color-theme-chrome-app-bar-fg-hover' ||
   key === '--color-theme-chrome-app-bar-separator' ||
-  key === '--color-theme-chrome-app-bar-accent';
+  key === HEADER_ACCENT_KEY;
 
 const passingSwatches = ({
   palette,
@@ -118,13 +112,13 @@ const headerColorsFromBar = (
   const next: Record<string, string | undefined> = { ...themeVars };
   const proposed: Record<string, string | undefined> = hex ? headerCompanionsFromBar(hex) : {};
   HEADER_CHROME_VAR_KEYS.forEach(key => {
-    const storedKey = storageKey(mode, key);
-    if (key === '--color-theme-chrome-app-bar') {
+    const storedKey = themeStorageKey(mode, key);
+    if (key === HEADER_BAR_KEY) {
       if (hex) next[storedKey] = hex;
       else delete next[storedKey];
       return;
     }
-    if (key === '--color-theme-chrome-app-bar-accent') {
+    if (key === HEADER_ACCENT_KEY) {
       if (hex) next[storedKey] = proposed['--color-theme-chrome-app-bar-fg'];
       else delete next[storedKey];
       return;

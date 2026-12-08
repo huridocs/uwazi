@@ -2,6 +2,7 @@ import React from 'react';
 import { t, Translate } from '#app/I18N/index.js';
 import { ACCENT_PRIMARY_KEY, appliedTheme, NAMED_THEMES } from '#V2/theme/themes.js';
 import type { ThemeMode } from '#V2/theme/themes.js';
+import { themeChoiceCardClass, themeChoiceIdleBorder } from './themeChoiceChrome.js';
 
 type ThemeVars = Record<string, string | undefined>;
 
@@ -31,13 +32,9 @@ const PresetCard = ({ title, lightAccent, darkAccent, selected, onClick }: Prese
     type="button"
     title={t('System', title, null, false)}
     aria-label={t('System', title, null, false)}
-    className={`flex w-full min-w-0 flex-col gap-2 rounded-lg border p-2 text-left transition-all ${
-      selected ? 'border-primary-600 ring-1 ring-primary-500/25' : 'hover:border-gray-300'
-    }`}
+    className={`flex w-full min-w-0 flex-col gap-2 rounded-lg border p-2 text-left transition-all ${themeChoiceCardClass(selected)}`}
     style={{
-      borderColor: selected
-        ? undefined
-        : 'color-mix(in srgb, var(--color-theme-border-default) 70%, transparent)',
+      borderColor: selected ? undefined : themeChoiceIdleBorder,
       color: 'var(--color-theme-text-primary)',
     }}
     onClick={onClick}
@@ -45,7 +42,7 @@ const PresetCard = ({ title, lightAccent, darkAccent, selected, onClick }: Prese
     <div
       className="overflow-hidden rounded-md border"
       style={{
-        borderColor: 'color-mix(in srgb, var(--color-theme-border-default) 70%, transparent)',
+        borderColor: themeChoiceIdleBorder,
       }}
     >
       <div className="grid grid-cols-2">

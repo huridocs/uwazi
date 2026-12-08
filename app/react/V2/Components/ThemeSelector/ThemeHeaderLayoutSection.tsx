@@ -13,6 +13,7 @@ import {
   type HeaderLayout,
 } from '#V2/theme/headerLayout.js';
 import type { ThemeVarsChange } from './themeTokenFocus.js';
+import { themeChoiceCardClass, themeChoiceIdleBorder } from './themeChoiceChrome.js';
 
 type ThemeVars = Record<string, string | undefined>;
 
@@ -49,7 +50,7 @@ const linksMark = (small = false) => (
   </span>
 );
 
-const utilitiesMark = () => (
+const utilitiesMark = (
   <span className="flex min-w-0 items-center justify-end gap-1">
     {mark('h-1.5 w-2.5', 'opacity-30')}
     {mark('h-1.5 w-2.5', 'opacity-30')}
@@ -73,7 +74,7 @@ const thumbFor = (id: HeaderLayout, colors: HeaderLayoutColors): ReactNode => {
           {linksMark()}
           {mark('h-1.5 w-4', 'opacity-50')}
         </span>
-        {utilitiesMark()}
+        {utilitiesMark}
       </span>
     );
   } else if (id === 'menu-centred') {
@@ -81,7 +82,7 @@ const thumbFor = (id: HeaderLayout, colors: HeaderLayoutColors): ReactNode => {
       <span className={`${row} h-4`} style={bar}>
         {mark('h-1.5 w-5')}
         <span className="absolute inset-0 flex items-center justify-center">{linksMark()}</span>
-        {utilitiesMark()}
+        {utilitiesMark}
       </span>
     );
   } else if (id === 'menu-end') {
@@ -90,26 +91,26 @@ const thumbFor = (id: HeaderLayout, colors: HeaderLayoutColors): ReactNode => {
         {mark('h-1.5 w-5')}
         <span className="flex items-center gap-1.5">
           {linksMark()}
-          {utilitiesMark()}
+          {utilitiesMark}
         </span>
       </span>
     );
-  } else {
+  } else if (id === 'compact') {
     body = (
       <span className={`${row} h-2.5`} style={bar}>
         <span className="flex items-center gap-1.5">
           {mark('h-1 w-4')}
           {linksMark(true)}
         </span>
-        {utilitiesMark()}
+        {utilitiesMark}
       </span>
     );
   }
   return (
     <span
       aria-hidden
-      className="flex h-14 flex-col overflow-hidden rounded-md border border-[color-mix(in_srgb,var(--color-theme-border-default)_70%,transparent)]"
-      style={{ backgroundColor: colors.page }}
+      className="flex h-14 flex-col overflow-hidden rounded-md border"
+      style={{ borderColor: themeChoiceIdleBorder, backgroundColor: colors.page }}
     >
       {body}
     </span>
@@ -123,7 +124,7 @@ const ThemeHeaderLayoutSection = ({
 }: ThemeHeaderLayoutSectionProps) => {
   const selected = headerLayoutOf(themeVars);
   const height = headerHeightOf(themeVars);
-  const heightPx = HEADER_HEIGHTS.find(item => item.id === height)?.px ?? 52;
+  const heightPx = HEADER_HEIGHTS.find(item => item.id === height)?.px ?? HEADER_HEIGHTS[0].px;
 
   return (
     <section className="min-w-0" data-part="header-layout">
@@ -148,15 +149,11 @@ const ThemeHeaderLayoutSection = ({
                 title={t('System', layout.description, null, false)}
                 data-layout={layout.id}
                 onClick={() => onChange(current => withHeaderLayout(current, layout.id))}
-                className={`flex min-w-0 flex-1 flex-col gap-2 rounded-lg border p-2 text-left transition-colors ${
-                  on
-                    ? 'border-primary-600 bg-[color-mix(in_srgb,var(--color-theme-bg-muted)_55%,transparent)] ring-1 ring-primary-500/25'
-                    : 'hover:border-gray-300'
+                className={`flex min-w-0 flex-1 flex-col gap-2 rounded-lg border p-2 text-left transition-colors ${themeChoiceCardClass(on)}${
+                  on ? ' bg-[color-mix(in_srgb,var(--color-theme-bg-muted)_55%,transparent)]' : ''
                 }`}
                 style={{
-                  borderColor: on
-                    ? undefined
-                    : 'color-mix(in srgb, var(--color-theme-border-default) 70%, transparent)',
+                  borderColor: on ? undefined : themeChoiceIdleBorder,
                   color: 'var(--color-theme-text-primary)',
                 }}
               >

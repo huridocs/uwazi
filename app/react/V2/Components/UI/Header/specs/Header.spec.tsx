@@ -12,7 +12,7 @@ import { TestAtomStoreProvider } from '#V2/testing/TestAtomStoreProvider.js';
 import { Header } from '../Header.js';
 
 jest.mock('../useCompactBar', () => ({
-  useCompactBar: jest.fn(() => ({ barRef: { current: null }, compact: false })),
+  useCompactBar: jest.fn(() => ({ barRef: { current: null }, isMobile: false })),
 }));
 
 jest.mock('#app/App/SiteName.js', () => ({
@@ -69,7 +69,7 @@ const renderHeader = ({
   location?: string;
   themeVars?: Record<string, string | undefined>;
 }) => {
-  useCompactBar.mockReturnValue({ barRef: { current: null }, compact });
+  useCompactBar.mockReturnValue({ barRef: { current: null }, isMobile: compact });
   return renderConnectedContainer(
     <TestAtomStoreProvider
       initialValues={[
@@ -188,11 +188,13 @@ describe('Header utilities', () => {
 });
 
 describe('Header layout', () => {
-  it('keeps menu links in Standard and writes height attrs for Tall', () => {
+  it('keeps menu links in Standard and paints Tall height via inline style', () => {
     renderHeader({ compact: false, themeVars: { __headerHeight: 'tall' } });
     expect(screen.getByTestId('menu-links')).toHaveAttribute('data-menu-align', 'start');
-    expect(document.documentElement).toHaveAttribute('data-header-height', 'tall');
-    expect(document.documentElement).not.toHaveAttribute('data-header-layout');
+    expect(document.querySelector('header[data-uwazi-header]')).toHaveAttribute(
+      'data-layout',
+      'standard'
+    );
     expect(document.querySelector('header style')?.textContent).toBe(
       ':root{--header-height:4.5rem}'
     );
@@ -201,7 +203,10 @@ describe('Header layout', () => {
   it('centres menu links for Menu centred', () => {
     renderHeader({ compact: false, themeVars: { __headerLayout: 'menu-centred' } });
     expect(screen.getByTestId('menu-links')).toHaveAttribute('data-menu-align', 'center');
-    expect(document.documentElement).toHaveAttribute('data-header-layout', 'menu-centred');
+    expect(document.querySelector('header[data-uwazi-header]')).toHaveAttribute(
+      'data-layout',
+      'menu-centred'
+    );
   });
 
   it('shrinks Compact and ignores a stored Tall height', () => {
@@ -210,8 +215,13 @@ describe('Header layout', () => {
       themeVars: { __headerLayout: 'compact', __headerHeight: 'tall' },
     });
     expect(screen.getByTestId('menu-links')).toHaveAttribute('data-menu-size', 'small');
-    expect(document.documentElement).toHaveAttribute('data-header-layout', 'compact');
-    expect(document.documentElement).not.toHaveAttribute('data-header-height');
+    expect(document.querySelector('header[data-uwazi-header]')).toHaveAttribute(
+      'data-layout',
+      'compact'
+    );
+    expect(document.querySelector('header style')?.textContent).toBe(
+      ':root{--header-height:2.5rem}'
+    );
   });
 
   it('forces Standard at default height on a compact phone bar', () => {
@@ -220,7 +230,12 @@ describe('Header layout', () => {
       themeVars: { __headerLayout: 'menu-end', __headerHeight: 'extra-tall' },
     });
     expect(screen.queryByTestId('menu-links')).not.toBeInTheDocument();
-    expect(document.documentElement).not.toHaveAttribute('data-header-layout');
-    expect(document.documentElement).not.toHaveAttribute('data-header-height');
+    expect(document.querySelector('header[data-uwazi-header]')).toHaveAttribute(
+      'data-layout',
+      'standard'
+    );
+    expect(document.querySelector('header style')?.textContent).toBe(
+      ':root{--header-height:3.25rem}'
+    );
   });
 });

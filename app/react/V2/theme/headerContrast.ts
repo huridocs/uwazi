@@ -1,4 +1,5 @@
 import { checkContrast } from '#shared/utils/contrast.js';
+import { HEADER_ACCENT_KEY } from './themeChromeOverrides.js';
 
 const HEADER_CONTRAST_PAIRS = [
   {
@@ -23,7 +24,7 @@ const HEADER_CONTRAST_PAIRS = [
     id: 'header-accent',
     label: 'Header bar active link',
     background: '--color-theme-chrome-app-bar',
-    foreground: '--color-theme-chrome-app-bar-accent',
+    foreground: HEADER_ACCENT_KEY,
   },
 ] as const;
 

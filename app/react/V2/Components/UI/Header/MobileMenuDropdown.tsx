@@ -3,16 +3,7 @@ import { t, Translate } from '#app/I18N/index.js';
 import { I18NLink } from '#app/I18N/I18NLinkV2.js';
 import { BaseDropdown } from './BaseDropdown.js';
 import { HeaderIcon, headerIconButtonClass, joinActive } from './headerIcons.js';
-
-type HeaderLink = {
-  id?: string;
-  _id?: string;
-  localId?: string;
-  title: string;
-  url?: string;
-  type: 'link' | 'group';
-  sublinks?: HeaderLink[];
-};
+import { linkKey, menuLabel, panelRoundClass, type HeaderLink } from './menuLinkHelpers.js';
 
 type MobileMenuAction = {
   id: string;
@@ -27,15 +18,6 @@ interface MobileMenuDropdownProps {
   links?: HeaderLink[];
   actions?: MobileMenuAction[];
 }
-
-const linkKey = (link: HeaderLink) => String(link.id ?? link._id ?? link.localId ?? link.title);
-
-const roundedClass = (isFirst: boolean, isLast: boolean) => {
-  if (isFirst && isLast) return 'rounded-md';
-  if (isFirst) return 'rounded-t-md';
-  if (isLast) return 'rounded-b-md';
-  return '';
-};
 
 const flattenLinks = (linkList: HeaderLink[] = [], level = 0): FlatLink[] => {
   const flattened: FlatLink[] = [];
@@ -69,7 +51,7 @@ const renderMobileLink = (
         <div
           className={`header-bar-panel-group py-2 ${paddingLeft} text-[0.6875rem] font-semibold uppercase tracking-wider ${roundedClasses}`}
         >
-          {t('Menu', link.title)}
+          {menuLabel(link.title)}
         </div>
       </li>
     );
@@ -85,7 +67,7 @@ const renderMobileLink = (
       role="menuitem"
       tabIndex={menu.isOpen ? 0 : -1}
     >
-      {t('Menu', link.title)}
+      {menuLabel(link.title)}
     </a>
   ) : (
     <I18NLink
@@ -96,7 +78,7 @@ const renderMobileLink = (
       role="menuitem"
       tabIndex={menu.isOpen ? 0 : -1}
     >
-      {t('Menu', link.title)}
+      {menuLabel(link.title)}
     </I18NLink>
   );
 
@@ -142,7 +124,7 @@ const MobileMenuDropdown: React.FC<MobileMenuDropdownProps> = ({ links, actions 
         </li>
       ))}
       {flatLinks.map((link, index) =>
-        renderMobileLink(link, roundedClass(index === 0, index === flatLinks.length - 1), {
+        renderMobileLink(link, panelRoundClass(index === 0, index === flatLinks.length - 1), {
           isOpen,
           close: () => setIsOpen(false),
         })

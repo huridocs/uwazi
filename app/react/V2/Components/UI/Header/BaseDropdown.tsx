@@ -1,4 +1,11 @@
-import React, { useRef, useState, useCallback, ReactNode, type KeyboardEvent } from 'react';
+import React, {
+  useRef,
+  useState,
+  useCallback,
+  useEffect,
+  ReactNode,
+  type KeyboardEvent,
+} from 'react';
 import { useOnClickOutsideElement } from '#app/utils/useOnClickOutsideElementHook.js';
 
 type BaseDropdownProps = {
@@ -11,6 +18,8 @@ type BaseDropdownProps = {
   defaultOpen?: boolean;
   align?: 'left' | 'right';
 };
+
+type FocusEnd = 'first' | 'last';
 
 const menuItems = (root: HTMLDivElement | null) => [
   ...(root?.querySelectorAll<HTMLElement>('[role="menu"] [role="menuitem"]') ?? []),
@@ -27,10 +36,10 @@ const moveMenuFocus = ({
   root: HTMLDivElement | null;
   key: 'ArrowDown' | 'ArrowUp';
   isOpen: boolean;
-  openWithFocus: () => void;
+  openWithFocus: (end: FocusEnd) => void;
 }) => {
   if (!isOpen) {
-    openWithFocus();
+    openWithFocus(key === 'ArrowUp' ? 'last' : 'first');
     return;
   }
   const stops = menuItems(root);
@@ -53,12 +62,12 @@ const BaseDropdown = ({
 }: BaseDropdownProps) => {
   const [internalIsOpen, setInternalIsOpen] = useState(defaultOpen);
   const dropdownRef = useRef<HTMLDivElement>(null);
-  const focusFirst = useRef(false);
+  const focusEnd = useRef<FocusEnd | null>(null);
   const isOpen = controlledIsOpen !== undefined ? controlledIsOpen : internalIsOpen;
 
   const setOpen = useCallback(
-    (next: boolean, focusItem = false) => {
-      focusFirst.current = focusItem;
+    (next: boolean, end: FocusEnd | null = null) => {
+      focusEnd.current = end;
       if (controlledIsOpen === undefined) setInternalIsOpen(next);
       onToggle?.(next);
     },
@@ -67,10 +76,12 @@ const BaseDropdown = ({
 
   useOnClickOutsideElement<HTMLDivElement>(dropdownRef, () => setOpen(false));
 
-  React.useEffect(() => {
-    if (!isOpen || !focusFirst.current) return;
-    focusFirst.current = false;
-    menuItems(dropdownRef.current)[0]?.focus();
+  useEffect(() => {
+    if (!isOpen || !focusEnd.current) return;
+    const stops = menuItems(dropdownRef.current);
+    const end = focusEnd.current;
+    focusEnd.current = null;
+    (end === 'last' ? stops[stops.length - 1] : stops[0])?.focus();
   }, [isOpen]);
 
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
@@ -87,7 +98,7 @@ const BaseDropdown = ({
       root: dropdownRef.current,
       key: event.key,
       isOpen,
-      openWithFocus: () => setOpen(true, true),
+      openWithFocus: end => setOpen(true, end),
     });
   };
 

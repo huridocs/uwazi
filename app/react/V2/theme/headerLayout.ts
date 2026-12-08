@@ -40,7 +40,6 @@ const HEADER_HEIGHTS: { id: HeaderHeight; label: string; rem: number; px: number
 ];
 
 const COMPACT_HEIGHT_REM = 2.5;
-const COMPACT_HEIGHT_PX = 40;
 
 const isHeaderLayout = (value: unknown): value is HeaderLayout =>
   HEADER_LAYOUT_IDS.some(id => id === value);
@@ -94,7 +93,6 @@ export {
   HEADER_LAYOUTS,
   HEADER_HEIGHTS,
   COMPACT_HEIGHT_REM,
-  COMPACT_HEIGHT_PX,
   headerLayoutFrom,
   headerLayoutOf,
   withHeaderLayout,

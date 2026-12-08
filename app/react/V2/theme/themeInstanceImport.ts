@@ -2,12 +2,8 @@ import { SEMANTIC_VAR_KEYS, THEME_MODES } from './tokens.js';
 import type { SemanticVarKey, ThemeMode, ThemePresetId } from './tokens.js';
 import { isValidHex, normalizeHex } from './themePaletteSort.js';
 import { settingsColorsFromRail } from './relatedColorSuggestions.js';
-import {
-  appliedTheme,
-  THEME_PRESET_KEY,
-  themeStorageKey,
-  type ThemeAssetPresetId,
-} from './themes.js';
+import { appliedTheme, THEME_PRESET_KEY, type ThemeAssetPresetId } from './themes.js';
+import { themeStorageKey } from './themeStorageKey.js';
 import {
   recomputeSimpleThemeVarsFromAnchors,
   THEME_EDITOR_MODE_KEY,
@@ -18,6 +14,7 @@ import {
   fillChromeImportDefaults,
   HEADER_ACCENT_FILE_KEY,
   HEADER_ACCENT_KEY,
+  SETTINGS_CHROME_VAR_KEYS,
   type ChromeOverrideVarKey,
 } from './themeChromeOverrides.js';
 import {
@@ -31,10 +28,7 @@ import {
   type HeaderLayout,
 } from './headerLayout.js';
 
-const storageKey = (mode: ThemeMode, key: string) => `${mode}:${key}`;
-
-const SETTINGS_RAIL = '--color-theme-chrome-settings-rail-bg';
-const SETTINGS_ACTIVE = '--color-theme-chrome-settings-nav-item-active-bg';
+const [SETTINGS_RAIL, SETTINGS_ACTIVE] = SETTINGS_CHROME_VAR_KEYS;
 const SIMPLE_DERIVED_KEYS = [
   '--color-theme-bg-muted',
   '--color-theme-text-secondary',
@@ -96,7 +90,7 @@ const flattenModeVars = (mode: ThemeMode, vars: Partial<Record<SemanticVarKey, s
   const out: Record<string, string> = {};
   SEMANTIC_VAR_KEYS.forEach(key => {
     const value = vars[key];
-    if (value) out[storageKey(mode, key)] = value;
+    if (value) out[themeStorageKey(mode, key)] = value;
   });
   return out;
 };
@@ -109,13 +103,13 @@ const flattenChromeMode = (
   const rail = filled[SETTINGS_RAIL];
   if (rail && !filled[SETTINGS_ACTIVE]) {
     filled[SETTINGS_ACTIVE] = settingsColorsFromRail({}, mode, rail)[
-      storageKey(mode, SETTINGS_ACTIVE)
+      themeStorageKey(mode, SETTINGS_ACTIVE)
     ];
   }
   const out: Record<string, string> = {};
   CHROME_OVERRIDE_VAR_KEYS.forEach(key => {
     const value = filled[key];
-    if (value) out[storageKey(mode, key)] = value;
+    if (value) out[themeStorageKey(mode, key)] = value;
   });
   return out;
 };

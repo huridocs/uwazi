@@ -1,6 +1,7 @@
 import { mixHex } from '#shared/utils/contrast.js';
 import { PRESET_DEFINITIONS, SEMANTIC_VAR_KEYS, THEME_MODES } from './tokens.js';
 import { normalizeHex } from './themePaletteSort.js';
+import { themeStorageKey } from './themeStorageKey.js';
 import { headerColorsFromBar } from './headerColorSuggestions.js';
 import type {
   EditableThemeVars,
@@ -61,8 +62,6 @@ const buildSimpleModeSemantics = (
   merged['--color-theme-text-muted'] = deriveTextMutedStep(textPrimary, surface, 0.62);
   return merged;
 };
-
-const themeStorageKey = (mode: ThemeMode, key: string) => `${mode}:${key}`;
 
 const recomputeSimpleThemeVarsFromAnchors = (
   themeVars: Record<string, string | undefined>,

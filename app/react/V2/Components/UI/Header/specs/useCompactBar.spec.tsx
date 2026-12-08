@@ -18,10 +18,10 @@ const widthOf = (value: number) => {
 };
 
 const Probe = () => {
-  const { barRef, compact } = useCompactBar();
+  const { barRef, isMobile } = useCompactBar();
   return (
     <div ref={barRef} data-testid="bar">
-      {compact ? 'compact' : 'wide'}
+      {isMobile ? 'compact' : 'wide'}
     </div>
   );
 };
