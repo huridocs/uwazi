@@ -43,6 +43,7 @@ A tenant row holds:
 | `globalMatomo` (`{id, url}`), `ciMatomoActive`                      | Analytics.                                                   |
 | `maintenance`                                                       | See [tenants maintenance](#tenants-maintenance).             |
 | `stats`, `healthChecks`, `metadata`                                 | Data other tools keep here. Uwazi stores it, never reads it. |
+| `version`                                                           | See [Concurrent changes](#concurrent-changes).               |
 
 Rows may hold other fields that other tools wrote. They are kept as they are and printed by
 `list` and `get`.
@@ -53,6 +54,20 @@ Running servers and workers reload the registry when it changes: within about a 
 and within `TENANTS_POLL_INTERVAL_SECONDS` (default 10) plus a second on PostgreSQL. New tenants
 and changed fields take effect without a restart. A deleted tenant does not: processes started
 before the delete keep serving it until they restart.
+
+### Concurrent changes
+
+Every write to a row increments its `version`, whichever command or process makes it. A row not
+written since versions were introduced has none, and counts as version `0`. `version` cannot be
+set: it is not part of the data, only a way to tell that the row changed.
+
+`tenants update` and `tenants feature-flags` take an optional `version`: the one the caller read
+with `get` or `list`. When it is sent, the write goes through only if the row is still at that
+version; otherwise nothing is saved and the command fails with `tenant.version_conflict` (exit 4) — read the row again and retry. Without `version` the write goes through whatever changed in
+between, as a script that only sets the keys it sends expects. Send it from anything that shows a
+row to a person, lets them edit it and saves it back.
+
+`unarchive` writes a new row, so its version starts again.
 
 ### Shared rules
 
@@ -240,11 +255,14 @@ command. So the output of `get` is not a valid `update` request; send only what 
 
 Changing `dbName`, `indexName` or a folder points the tenant at other storage; nothing is moved.
 
+`version`, when sent, is checked as [Concurrent changes](#concurrent-changes) describes.
+
 Prints the tenant's row after saving.
 
-| Code                   | Exit | When                                                |
-| ---------------------- | ---- | --------------------------------------------------- |
-| `tenant.storage_taken` | 4    | Another tenant uses the new `dbName` or `indexName` |
+| Code                      | Exit | When                                                |
+| ------------------------- | ---- | --------------------------------------------------- |
+| `tenant.storage_taken`    | 4    | Another tenant uses the new `dbName` or `indexName` |
+| `tenant.version_conflict` | 4    | `version` was sent and the row has changed since    |
 
 ## tenants delete
 
@@ -285,7 +303,14 @@ not know about:
 Only declared flags are accepted, with their declared types; `--schema` lists them. A flag stored
 in an older shape, such as a group saved as `true`, is replaced by the merged group.
 
+`version`, when sent, is checked as [Concurrent changes](#concurrent-changes) describes:
+`{"name":"acme","featureFlags":{…},"version":3}`.
+
 Prints the tenant's row after saving.
+
+| Code                      | Exit | When                                             |
+| ------------------------- | ---- | ------------------------------------------------ |
+| `tenant.version_conflict` | 4    | `version` was sent and the row has changed since |
 
 ## tenants maintenance
 

@@ -18,6 +18,10 @@ class UpdateSettingsRoute implements Route<UpdateSettingsCliInput, SettingsOutpu
 
   readonly fieldMap = {};
 
+  readonly errors = new LazyModule(
+    async () => (await import('../SettingsErrors.js')).SettingsErrors.categories
+  );
+
   private readonly controller = new LazyModule(
     async () => import('../controllers/UpdateSettingsController.js')
   );

@@ -6,6 +6,7 @@ import { LanguageSchema, LanguagesListSchema } from '#shared/types/commonTypes.j
 import { Settings as SettingsType } from '#shared/types/settingsType.js';
 import { Settings } from '#api/core/domain/settings/Settings.js';
 import { SettingsDataSource } from '../../application/contracts/SettingsDataSource.js';
+import { SettingsVersionConflict } from '../../application/settings/SettingsVersionConflict.js';
 import { toPersistableSettingsFields } from '../settings/persistableSettingsFields.js';
 import { DefaultLanguageMissingError } from './errors/settingsErrors.js';
 import { TransactionManager } from '#api/core/application/contracts/TransactionManager.js';
@@ -59,22 +60,49 @@ export class MongoSettingsDataSource
     return settings;
   }
 
+  /** The stored version is never taken from `settings.toState()`: every write increments it. */
   async update(settings: Settings): Promise<Settings> {
+    const { expectedVersion } = settings;
     const {
       _id: incomingId,
-      __v: _version,
+      __v: _legacyVersion,
+      version: _version,
       ...fields
-    } = toPersistableSettingsFields(settings.toState());
+    } = toPersistableSettingsFields(settings.toState()) as SettingsType & { version?: number };
     const current = await this.readSettings();
 
-    if (current?._id) {
-      if (Object.keys(fields).length) {
-        await this.getCollection().updateOne({ _id: current._id }, { $set: fields });
-      }
-      return this.get();
+    if (!current?._id) {
+      return this.insertUnlessExpected(incomingId, fields, expectedVersion);
     }
 
+    const { matchedCount } = await this.getCollection().updateOne(
+      { _id: current._id, ...MongoSettingsDataSource.atVersion(expectedVersion) },
+      { ...(Object.keys(fields).length ? { $set: fields } : {}), $inc: { version: 1 } }
+    );
+    if (!matchedCount && expectedVersion !== undefined) {
+      throw new SettingsVersionConflict(expectedVersion);
+    }
+    return this.get();
+  }
+
+  /** Nothing is stored yet, so a write expecting any version finds it changed. */
+  private async insertUnlessExpected(
+    incomingId: SettingsType['_id'],
+    fields: SettingsType,
+    expectedVersion: number | undefined
+  ) {
+    if (expectedVersion !== undefined) {
+      throw new SettingsVersionConflict(expectedVersion);
+    }
     return this.insertSingleton(incomingId, fields);
+  }
+
+  /** The version is part of the filter, so a document changed since it was read matches nothing. */
+  private static atVersion(expectedVersion: number | undefined) {
+    if (expectedVersion === undefined) return {};
+    return expectedVersion === 0
+      ? { $or: [{ version: 0 }, { version: { $exists: false } }] }
+      : { version: expectedVersion };
   }
 
   async readPresentation(): Promise<Settings | null> {
@@ -193,7 +221,7 @@ export class MongoSettingsDataSource
     fields: Omit<SettingsType, '_id' | '__v'>
   ): Promise<Settings> {
     const id = resolveInsertId(incomingId);
-    await this.getCollection().insertOne({ ...fields, _id: id });
+    await this.getCollection().insertOne({ ...fields, _id: id, version: 1 } as SettingsType);
     return this.get();
   }
 }

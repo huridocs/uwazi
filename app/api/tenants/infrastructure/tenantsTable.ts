@@ -2,7 +2,13 @@ import { TENANT_FIELDS } from '../tenant.js';
 import type { TenantRecord } from '../application/contracts/TenantsDataSource.js';
 
 /** Every column that mirrors a field of the stored record, named as the Mongo field is. */
-const TENANT_RECORD_COLUMNS = [...TENANT_FIELDS, 'stats', 'healthChecks', 'metadata'] as const;
+const TENANT_RECORD_COLUMNS = [
+  ...TENANT_FIELDS,
+  'stats',
+  'healthChecks',
+  'metadata',
+  'version',
+] as const;
 
 type TenantColumn = (typeof TENANT_RECORD_COLUMNS)[number];
 

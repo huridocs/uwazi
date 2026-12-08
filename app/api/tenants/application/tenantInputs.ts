@@ -41,6 +41,12 @@ const folder = z
 
 const globalMatomo = z.object({ id: z.string(), url: z.string() }).strict();
 
+/**
+ * The version of the row the caller read. Optional: when sent, the write is refused if the row has
+ * changed since; when left out, the write goes through whatever the row's version is.
+ */
+const version = z.number().int().nonnegative().optional();
+
 /** Folder layout is a uwazi convention; callers may still pass their own. */
 const derivedPaths = (tenant: string) => ({
   uploadedDocuments: `${tenant}/documents`,
@@ -84,11 +90,12 @@ const UpdateTenantInputSchema = z
     ciMatomoActive: z.boolean().nullish(),
     ...paths,
     metadata: TenantMetadataPatchSchema.nullish(),
+    version,
   })
   .strict();
 
 const SetFeatureFlagsInputSchema = z
-  .object({ name, featureFlags: FeatureFlagsPatchSchema })
+  .object({ name, featureFlags: FeatureFlagsPatchSchema, version })
   .strict();
 
 const SetMaintenanceInputSchema = z.object({ name, maintenance: z.boolean() }).strict();

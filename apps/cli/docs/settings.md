@@ -20,6 +20,8 @@ No request. Prints the stored document as it is, including fields the settings s
 know and the `sync` targets with their credentials: treat the output as a secret. A tenant that
 has no settings document prints `{}`.
 
+The document carries its `version`; see [Concurrent changes](#concurrent-changes).
+
 ## settings update
 
 ```sh
@@ -38,9 +40,26 @@ use case as the admin settings screen.
 - **A top-level field cannot be removed.** `null` is rejected, and sending `{}` for an object
   leaves an empty object.
 - `_id` and `__v` are accepted and ignored, so a document from `settings get` can be sent back.
+- `version` is accepted and checked, never stored as sent: see below.
 
 > This differs from `tenants update`, which merges and removes with `null`. Check `--schema` when
 > in doubt.
+
+### Concurrent changes
+
+Every write to the settings document increments its `version`: this command, the admin settings
+screens, installing or removing a language, any other change. A document not written since
+versions were introduced has none, and counts as version `0`.
+
+`version` is optional in the request. When it is sent, it is the version the caller read with
+`settings get`: the save goes through only if the document is still at that version, otherwise
+nothing is saved and the command fails with `settings.version_conflict` (exit 4) — read the
+document again and retry. A document from `settings get` sent back as it is carries its version,
+so the round trip below is checked. Without `version` the save goes through whatever changed in
+between. Send it from anything that shows the document to a person, lets them edit it and saves it
+back.
+
+The admin settings screens do not check it: they ignore a `version` they send.
 
 ### Rules checked
 
@@ -84,6 +103,7 @@ unknown ones are kept as they are.
 
 Output: the whole document after saving, as `settings get` prints it.
 
-| Code                | Exit | When                                          |
-| ------------------- | ---- | --------------------------------------------- |
-| `validation.failed` | 2    | An unknown field, a wrong type, a broken rule |
+| Code                        | Exit | When                                              |
+| --------------------------- | ---- | ------------------------------------------------- |
+| `validation.failed`         | 2    | An unknown field, a wrong type, a broken rule     |
+| `settings.version_conflict` | 4    | `version` was sent and the document changed since |

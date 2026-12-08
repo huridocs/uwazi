@@ -10,8 +10,22 @@ import { assignMenuIds, removeTemplateFromFilterTree, renameFilterTree } from '.
 class Settings {
   private state: SettingsType;
 
+  private expected?: number;
+
   constructor(props: SettingsType = {}) {
     this.state = { ...props };
+  }
+
+  /**
+   * The version the next write expects to find stored. Persistence checks it atomically and refuses
+   * the write when the stored version moved on; left unset, the write is not checked.
+   */
+  get expectedVersion() {
+    return this.expected;
+  }
+
+  expectVersion(version: number | undefined): void {
+    this.expected = version;
   }
 
   get languages() {
