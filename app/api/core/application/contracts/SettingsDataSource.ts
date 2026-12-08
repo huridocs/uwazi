@@ -5,22 +5,18 @@ import { Settings as SettingsType } from '#shared/types/settingsType.js';
 type ContactMailSettings = Pick<SettingsType, 'contactEmail' | 'senderEmail' | 'site_name'>;
 type ExportFormatSettings = Pick<SettingsType, 'dateFormat' | 'site_name'>;
 
-type SettingsUpdateOptions = {
-  /**
-   * The version the caller read. When given, the write happens only if the stored document is
-   * still at that version, and fails with `SettingsVersionConflict` otherwise. Every write
-   * increments the version, whether it was checked or not; one stored without a version is at 0.
-   */
-  expectedVersion?: number;
-};
-
 export interface SettingsDataSource {
   getLanguageKeys(): Promise<LanguageISO6391[]>;
   getDefaultLanguageKey(): Promise<LanguageISO6391>;
   getInstalledLanguages(): Promise<LanguagesListSchema>;
   find(): Promise<Settings | null>;
   get(): Promise<Settings>;
-  update(settings: Settings, options?: SettingsUpdateOptions): Promise<Settings>;
+  /**
+   * Every write increments the stored version. When `settings.expectedVersion` is set, the write
+   * happens only if the stored document is still at that version, and fails with
+   * `SettingsVersionConflict` otherwise; one stored without a version is at 0.
+   */
+  update(settings: Settings): Promise<Settings>;
   readPresentation(): Promise<Settings | null>;
   readLanguages(): Promise<LanguagesListSchema | undefined>;
   readOpenPublicEndpoint(): Promise<boolean>;
@@ -41,4 +37,4 @@ export interface SettingsDataSource {
   >;
 }
 
-export type { ContactMailSettings, ExportFormatSettings, SettingsUpdateOptions };
+export type { ContactMailSettings, ExportFormatSettings };

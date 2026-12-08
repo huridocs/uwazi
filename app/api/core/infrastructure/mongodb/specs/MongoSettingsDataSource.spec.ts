@@ -133,7 +133,8 @@ describe('MongoSettingsDataSource', () => {
       const sut = createSut();
       const settings = await sut.get();
       settings.apply({ site_name: siteName }, () => 'unused');
-      return sut.update(settings, { expectedVersion });
+      settings.expectVersion(expectedVersion);
+      return sut.update(settings);
     };
 
     it('should start at 1 on the first write to a document stored without one', async () => {

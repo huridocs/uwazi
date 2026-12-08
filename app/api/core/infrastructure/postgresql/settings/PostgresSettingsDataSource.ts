@@ -1,8 +1,5 @@
 import { IdGenerator } from '#api/core/application/contracts/IdGenerator.js';
-import {
-  SettingsDataSource,
-  SettingsUpdateOptions,
-} from '#api/core/application/contracts/SettingsDataSource.js';
+import { SettingsDataSource } from '#api/core/application/contracts/SettingsDataSource.js';
 import { SettingsVersionConflict } from '#api/core/application/settings/SettingsVersionConflict.js';
 import { AccessContext } from '#api/core/domain/entityAccessPolicy/AccessContext.js';
 import { Settings } from '#api/core/domain/settings/Settings.js';
@@ -64,11 +61,9 @@ export class PostgresSettingsDataSource
     return settings;
   }
 
-  /** The version is never taken from `settings`: every write increments the stored one. */
-  async update(
-    settings: Settings,
-    { expectedVersion }: SettingsUpdateOptions = {}
-  ): Promise<Settings> {
+  /** The stored version is never taken from `settings.toState()`: every write increments it. */
+  async update(settings: Settings): Promise<Settings> {
+    const { expectedVersion } = settings;
     const current = await this.find();
     const { _id: incomingId, __v: _version, ...fields } = settings.toState();
 

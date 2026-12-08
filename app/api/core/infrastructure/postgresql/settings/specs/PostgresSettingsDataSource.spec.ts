@@ -196,7 +196,8 @@ describe('PostgresSettingsDataSource', () => {
     const rename = async (ds: PostgresSettingsDataSource, name: string, expected?: number) => {
       const current = await ds.get();
       current.apply({ site_name: name }, () => 'unused');
-      return ds.update(current, { expectedVersion: expected });
+      current.expectVersion(expected);
+      return ds.update(current);
     };
 
     it('should store 1 when it creates the singleton, and increment on every write', async () => {

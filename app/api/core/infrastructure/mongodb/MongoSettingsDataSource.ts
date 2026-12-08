@@ -5,10 +5,7 @@ import { LanguageUtils } from '#shared/language/index.js';
 import { LanguageSchema, LanguagesListSchema } from '#shared/types/commonTypes.js';
 import { Settings as SettingsType } from '#shared/types/settingsType.js';
 import { Settings } from '#api/core/domain/settings/Settings.js';
-import {
-  SettingsDataSource,
-  SettingsUpdateOptions,
-} from '../../application/contracts/SettingsDataSource.js';
+import { SettingsDataSource } from '../../application/contracts/SettingsDataSource.js';
 import { SettingsVersionConflict } from '../../application/settings/SettingsVersionConflict.js';
 import { toPersistableSettingsFields } from '../settings/persistableSettingsFields.js';
 import { DefaultLanguageMissingError } from './errors/settingsErrors.js';
@@ -63,11 +60,9 @@ export class MongoSettingsDataSource
     return settings;
   }
 
-  /** The version is never taken from `settings`: every write increments the stored one. */
-  async update(
-    settings: Settings,
-    { expectedVersion }: SettingsUpdateOptions = {}
-  ): Promise<Settings> {
+  /** The stored version is never taken from `settings.toState()`: every write increments it. */
+  async update(settings: Settings): Promise<Settings> {
+    const { expectedVersion } = settings;
     const {
       _id: incomingId,
       __v: _legacyVersion,
@@ -77,10 +72,7 @@ export class MongoSettingsDataSource
     const current = await this.readSettings();
 
     if (!current?._id) {
-      if (expectedVersion !== undefined) {
-        throw new SettingsVersionConflict(expectedVersion);
-      }
-      return this.insertSingleton(incomingId, fields);
+      return this.insertUnlessExpected(incomingId, fields, expectedVersion);
     }
 
     const { matchedCount } = await this.getCollection().updateOne(
@@ -91,6 +83,18 @@ export class MongoSettingsDataSource
       throw new SettingsVersionConflict(expectedVersion);
     }
     return this.get();
+  }
+
+  /** Nothing is stored yet, so a write expecting any version finds it changed. */
+  private async insertUnlessExpected(
+    incomingId: SettingsType['_id'],
+    fields: SettingsType,
+    expectedVersion: number | undefined
+  ) {
+    if (expectedVersion !== undefined) {
+      throw new SettingsVersionConflict(expectedVersion);
+    }
+    return this.insertSingleton(incomingId, fields);
   }
 
   /** The version is part of the filter, so a document changed since it was read matches nothing. */
