@@ -1,15 +1,10 @@
 import { LanguageISO6391 } from '#shared/types/commonTypes.js';
-import { Translation, TranslationContext } from '../domain/translation/Translation.js';
+import { Translation } from '../domain/translation/Translation.js';
+import { SYSTEM_UI_TRANSLATION_CONTEXT } from '../domain/translation/systemUITranslationContext.js';
 import { SettingsDataSource } from './contracts/SettingsDataSource.js';
 import { TranslationsDataSource } from './contracts/TranslationsDataSource.js';
 import { TransactionManager } from './contracts/TransactionManager.js';
 import { PredefinedUITranslations } from './contracts/PredefinedUITranslations.js';
-
-const SYSTEM_UI_TRANSLATION_CONTEXT: TranslationContext = {
-  id: 'System',
-  type: 'Uwazi UI',
-  label: 'User Interface',
-};
 
 const DEFAULT_SYSTEM_UI_LANGUAGE: LanguageISO6391 = 'en';
 
@@ -88,5 +83,5 @@ class SyncSystemUITranslations {
   }
 }
 
-export { SyncSystemUITranslations, SYSTEM_UI_TRANSLATION_CONTEXT };
+export { SyncSystemUITranslations };
 export type { Deps as SyncSystemUITranslationsDeps };
