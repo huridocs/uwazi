@@ -114,19 +114,41 @@
 .tw-datepicker .datepicker-cell.range:not(.selected):not(.range-start):not(.range-end) {
   background-color: color-mix(
     in srgb,
-    var(--color-theme-action-primary, #1a1a1a) 16%,
-    var(--color-paper, var(--color-theme-surface-raised, #fff))
+    var(--color-theme-action-primary, #1a1a1a) 6%,
+    var(
+      --color-theme-surface-warm,
+      var(--color-warm, var(--color-paper, var(--color-theme-surface-raised, #fff)))
+    )
   ) !important;
-  color: var(--color-theme-text-primary, #1a1a1a) !important;
   opacity: 1 !important;
 }
 
-.tw-datepicker .datepicker-cell.today:not(.selected):not(.range-start):not(.range-end) {
+.tw-datepicker
+  .datepicker-cell.today:not(.selected):not(.range-start):not(.range-end):not(.range) {
+  background-color: transparent !important;
+  box-shadow: inset 0 0 0 1px
+    color-mix(in srgb, var(--color-theme-action-primary, #1a1a1a) 28%, transparent) !important;
+  border-radius: var(--radius-md, 8px) !important;
+}
+
+.tw-datepicker
+  .datepicker-cell.focused:not(.selected):not(.range-start):not(.range-end):not(.today) {
   background-color: color-mix(
     in srgb,
-    var(--color-theme-action-primary, #1a1a1a) 10%,
+    var(--color-theme-action-primary, #1a1a1a) 4%,
     transparent
   ) !important;
+  border-radius: var(--radius-md, 8px) !important;
+}
+
+.tw-datepicker
+  .datepicker-cell.day:not(.selected):not(.range-start):not(.range-end):not(.disabled):hover {
+  background-color: color-mix(
+    in srgb,
+    var(--color-theme-action-primary, #1a1a1a) 5%,
+    transparent
+  ) !important;
+  border-radius: var(--radius-md, 8px) !important;
 }
 
 .tw-datepicker .datepicker-footer .datepicker-controls {
