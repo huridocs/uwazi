@@ -23,8 +23,11 @@ type ChipProperty = {
 const DATE_CHIP_TYPES = new Set(['date', 'multidate', 'daterange', 'multidaterange']);
 
 const formatDateChipValue = (value: string): string | undefined => {
-  const seconds = toSecondsBound(value);
-  if (seconds === null || Math.abs(seconds) < 1_000_000_000) {
+  if (!/^-?\d+(\.\d+)?$/.test(value.trim())) {
+    return undefined;
+  }
+  const seconds = toSecondsBound(value.trim());
+  if (seconds === null) {
     return undefined;
   }
   const formatted = DateTime.fromSeconds(seconds, { zone: 'utc' });

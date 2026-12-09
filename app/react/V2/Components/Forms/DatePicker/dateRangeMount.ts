@@ -34,6 +34,7 @@ const rangePickerConfig = (
   todayBtn: true,
   clearBtn: true,
   autohide: true,
+  allowOneSidedRange: true,
   ...(format && { format }),
 });
 
@@ -98,7 +99,12 @@ const mountDateRange = ({
     stop() {
       stopFrom();
       stopTo();
-      if (picker?.hide instanceof Function) picker.hide();
+      if (picker?.hide instanceof Function) {
+        picker.hide();
+      }
+      if (picker?.destroy instanceof Function) {
+        picker.destroy();
+      }
     },
   };
 };
