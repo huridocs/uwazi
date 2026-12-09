@@ -2,24 +2,50 @@ import React from 'react';
 import 'cypress-axe';
 import { mount } from 'cypress/react';
 import { DateRangePicker } from '#app/V2/Components/Forms/index.js';
+import type { DateRangePickerProps } from '../DateRangePickerComponent.js';
+
+const baseProps = {
+  id: 'drp-test',
+  language: 'es',
+  labelToday: 'Hoy',
+  labelClear: 'Limpiar',
+  placeholderStart: 'Inicio',
+  placeholderEnd: 'Fin',
+} as const;
+
+const Fixture = ({
+  from,
+  to,
+  onFromDateSelected,
+  onToDateSelected,
+  onClear,
+  dateFormat,
+}: Pick<
+  DateRangePickerProps,
+  'from' | 'to' | 'onFromDateSelected' | 'onToDateSelected' | 'onClear' | 'dateFormat'
+>) => (
+  <div className="tw-container">
+    <DateRangePicker
+      id={baseProps.id}
+      language={baseProps.language}
+      labelToday={baseProps.labelToday}
+      labelClear={baseProps.labelClear}
+      placeholderStart={baseProps.placeholderStart}
+      placeholderEnd={baseProps.placeholderEnd}
+      from={from}
+      to={to}
+      onFromDateSelected={onFromDateSelected}
+      onToDateSelected={onToDateSelected}
+      onClear={onClear}
+      dateFormat={dateFormat}
+    />
+  </div>
+);
 
 describe('DateRangePicker (V2 Forms)', () => {
-  const defaultProps = {
-    id: 'drp-test',
-    language: 'es',
-    labelToday: 'Hoy',
-    labelClear: 'Limpiar',
-    placeholderStart: 'Inicio',
-    placeholderEnd: 'Fin',
-  };
-
   it('should be accessible', () => {
     cy.injectAxe();
-    mount(
-      <div className="tw-container">
-        <DateRangePicker {...defaultProps} />
-      </div>
-    );
+    mount(<Fixture />);
     cy.checkA11y();
   });
 
@@ -27,11 +53,7 @@ describe('DateRangePicker (V2 Forms)', () => {
     const fromTimestamp = 1698537600000; // Oct 29, 2023
     const toTimestamp = 1698624000000; // Oct 30, 2023
 
-    mount(
-      <div className="tw-container">
-        <DateRangePicker {...defaultProps} from={fromTimestamp} to={toTimestamp} />
-      </div>
-    );
+    mount(<Fixture from={fromTimestamp} to={toTimestamp} />);
 
     cy.get('#drp-test-from').should('exist');
     cy.get('#drp-test-to').should('exist');
@@ -44,15 +66,7 @@ describe('DateRangePicker (V2 Forms)', () => {
     const onFromDateSelected = cy.stub().as('onFromDateSelected');
     const onToDateSelected = cy.stub().as('onToDateSelected');
 
-    mount(
-      <div className="tw-container">
-        <DateRangePicker
-          {...defaultProps}
-          onFromDateSelected={onFromDateSelected}
-          onToDateSelected={onToDateSelected}
-        />
-      </div>
-    );
+    mount(<Fixture onFromDateSelected={onFromDateSelected} onToDateSelected={onToDateSelected} />);
 
     cy.get('#drp-test-from').click();
 
@@ -66,11 +80,7 @@ describe('DateRangePicker (V2 Forms)', () => {
   it('should select a day from the calendar', () => {
     const onFromDateSelected = cy.stub().as('onFromDateSelected');
 
-    mount(
-      <div className="tw-container">
-        <DateRangePicker {...defaultProps} onFromDateSelected={onFromDateSelected} />
-      </div>
-    );
+    mount(<Fixture onFromDateSelected={onFromDateSelected} />);
 
     cy.get('#drp-test-from').click();
     cy.get('body > .datepicker.active:not(.hidden)').should('be.visible');
@@ -85,16 +95,7 @@ describe('DateRangePicker (V2 Forms)', () => {
     const fromTimestamp = 1698537600000;
     const toTimestamp = 1698624000000;
 
-    mount(
-      <div className="tw-container">
-        <DateRangePicker
-          {...defaultProps}
-          from={fromTimestamp}
-          to={toTimestamp}
-          onClear={onClear}
-        />
-      </div>
-    );
+    mount(<Fixture from={fromTimestamp} to={toTimestamp} onClear={onClear} />);
 
     cy.get('[data-testid="clear-field-button"]').first().click();
 
@@ -105,16 +106,7 @@ describe('DateRangePicker (V2 Forms)', () => {
     const fromTimestamp = 1698537600000;
     const toTimestamp = 1698624000000;
 
-    mount(
-      <div className="tw-container">
-        <DateRangePicker
-          {...defaultProps}
-          from={fromTimestamp}
-          to={toTimestamp}
-          dateFormat="yyyy-mm-dd"
-        />
-      </div>
-    );
+    mount(<Fixture from={fromTimestamp} to={toTimestamp} dateFormat="yyyy-mm-dd" />);
 
     cy.get('#drp-test-from').should('exist');
     cy.get('#drp-test-to').should('exist');
