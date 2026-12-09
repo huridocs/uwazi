@@ -1,7 +1,7 @@
 /**
  * @jest-environment node
  */
-import { weekendDayClasses } from '../datepickerChrome.js';
+import { sharedDatepickerChrome, weekendDayClasses } from '../datepickerChrome.js';
 
 describe('weekendDayClasses', () => {
   it('marks Saturday and Sunday', () => {
@@ -10,8 +10,6 @@ describe('weekendDayClasses', () => {
     expect(weekendDayClasses(new Date(2021, 4, 11))).toBeUndefined();
   });
 });
-
-import { sharedDatepickerChrome } from '../datepickerChrome.js';
 
 describe('sharedDatepickerChrome', () => {
   it('keeps Clear, hides Today, and auto-orients the calendar', () => {
