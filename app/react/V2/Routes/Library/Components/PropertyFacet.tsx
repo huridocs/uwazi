@@ -29,6 +29,7 @@ type PropertyFacetProps = {
   filters: LibraryFiltersState;
   setFilter: (key: string, values: string[]) => void;
   locale: string;
+  dateFormat?: string;
   typeIds: string[];
   andFilters: string[];
   onAndFiltersChange: (andFilters: string[]) => void;
@@ -151,6 +152,8 @@ const datePropertyFacet = (shared: PropertyFacetShared) => {
       name={shared.property.name}
       from={range.from}
       to={range.to}
+      locale={shared.locale}
+      dateFormat={shared.dateFormat}
       onChange={({ from, to }) => shared.setFilter(shared.property.name, dateToValues(from, to))}
     />
   );

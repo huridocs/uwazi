@@ -1,6 +1,8 @@
 import React, { type ReactNode } from 'react';
-import { FacetCard } from './FacetCard.js';
 import { t } from '#app/I18N/index.js';
+import { DateRangePicker } from '#V2/Components/Forms/index.js';
+import { fromPickerMs, toPickerMs } from './dateFacetBounds.js';
+import { FacetCard } from './FacetCard.js';
 
 type DateFacetProps = {
   title: ReactNode;
@@ -9,60 +11,47 @@ type DateFacetProps = {
   to?: number;
   onChange: (range: { from?: number; to?: number }) => void;
   open?: boolean;
+  locale?: string;
+  dateFormat?: string;
 };
 
-const DATE_INPUT_CLASS =
-  'h-8 min-w-0 flex-1 cursor-pointer rounded-md border border-border bg-warm px-2 text-xs font-medium text-ink-secondary placeholder:text-ink-muted transition-all focus:border-carbon/40 focus:outline-none focus:ring-2 focus:ring-carbon/20 [&::-webkit-calendar-picker-indicator]:cursor-pointer';
-
-const toInputValue = (timestamp?: number) => {
-  if (timestamp === undefined) {
-    return '';
-  }
-  const date = new Date(timestamp * 1000);
-  const year = date.getUTCFullYear();
-  const month = String(date.getUTCMonth() + 1).padStart(2, '0');
-  const day = String(date.getUTCDate()).padStart(2, '0');
-  return `${year}-${month}-${day}`;
-};
-
-const fromInputValue = (value: string): number | undefined => {
-  if (!value) {
-    return undefined;
-  }
-  const [year, month, day] = value.split('-').map(Number);
-  if (!year || !month || !day) {
-    return undefined;
-  }
-  return Math.floor(Date.UTC(year, month - 1, day) / 1000);
-};
-
-const DateFacet = ({ title, name, from, to, onChange, open = true }: DateFacetProps) => (
+const DateFacet = ({
+  title,
+  name,
+  from,
+  to,
+  onChange,
+  open = true,
+  locale = 'en',
+  dateFormat = 'dd/MM/yyyy',
+}: DateFacetProps) => (
   <FacetCard title={title} open={open} stacked>
-    <div className="flex items-center gap-1.5 px-1">
-      <input
-        id={`facet-${name}-from`}
-        type="date"
-        value={toInputValue(from)}
-        onChange={event => onChange({ from: fromInputValue(event.target.value), to })}
-        aria-label={t('System', 'From date', null, false)}
-        placeholder="dd/mm/yyyy"
-        className={DATE_INPUT_CLASS}
-      />
-      <span className="shrink-0 text-xs text-ink-tertiary" aria-hidden>
-        →
-      </span>
-      <input
-        id={`facet-${name}-to`}
-        type="date"
-        value={toInputValue(to)}
-        onChange={event => onChange({ from, to: fromInputValue(event.target.value) })}
-        aria-label={t('System', 'To date', null, false)}
-        placeholder="dd/mm/yyyy"
-        className={DATE_INPUT_CLASS}
+    <div className="px-1" data-testid={`date-facet-${name}`}>
+      <DateRangePicker
+        hideLabel
+        language={locale}
+        dateFormat={dateFormat}
+        labelToday={t('System', 'Today', null, false)}
+        labelClear={t('System', 'Clear', null, false)}
+        placeholderStart={t('System', 'From', null, false)}
+        placeholderEnd={t('System', 'To', null, false)}
+        from={toPickerMs(from)}
+        to={toPickerMs(to)}
+        className="relative z-20"
+        inputClassName="text-xs"
+        onFromDateSelected={timestamp => onChange({ from: fromPickerMs(timestamp, false), to })}
+        onToDateSelected={timestamp => onChange({ from, to: fromPickerMs(timestamp, true) })}
+        onClear={field => {
+          if (field === 'from') {
+            onChange({ from: undefined, to });
+            return;
+          }
+          onChange({ from, to: undefined });
+        }}
       />
     </div>
   </FacetCard>
 );
 
 export type { DateFacetProps };
-export { DateFacet, fromInputValue, toInputValue };
+export { DateFacet };
