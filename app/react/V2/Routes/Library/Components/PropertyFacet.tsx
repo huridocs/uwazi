@@ -50,16 +50,9 @@ const rangeFromValues = (values: string[] | undefined) => ({
   to: values?.[1] ?? '',
 });
 
-const dateSlot = (raw: string | undefined): number | undefined => {
-  if (!raw) {
-    return undefined;
-  }
-  return toSecondsBound(raw) ?? undefined;
-};
-
 const dateFromValues = (values: string[] | undefined) => ({
-  from: dateSlot(values?.[0]),
-  to: dateSlot(values?.[1]),
+  from: values?.[0] ? (toSecondsBound(values[0]) ?? undefined) : undefined,
+  to: values?.[1] ? (toSecondsBound(values[1]) ?? undefined) : undefined,
 });
 
 const rangeToValues = (from: string, to: string): string[] => {

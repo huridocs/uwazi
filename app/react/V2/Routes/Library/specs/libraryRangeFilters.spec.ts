@@ -1,5 +1,7 @@
 import {
+  clearNumericRangeBound,
   hasOpenEndedNumericRangeSlots,
+  isNumericRangeSlots,
   loneMillisecondRange,
   toRangeFilterValue,
   toSecondsBound,
@@ -12,6 +14,15 @@ describe('libraryRangeFilters', () => {
     expect(hasOpenEndedNumericRangeSlots(['', '1796083200'])).toBe(true);
     expect(hasOpenEndedNumericRangeSlots(['1796083200', '1798675200'])).toBe(false);
     expect(hasOpenEndedNumericRangeSlots(['1796083200'])).toBe(false);
+  });
+
+  it('clears one numeric range bound without collapsing to a lone scalar', () => {
+    expect(isNumericRangeSlots(['1796083200', '1798675200'])).toBe(true);
+    expect(clearNumericRangeBound(['1796083200', '1798675200'], '1796083200')).toEqual([
+      '',
+      '1798675200',
+    ]);
+    expect(clearNumericRangeBound(['1796083200', ''], '1796083200')).toEqual([]);
   });
 
   it('maps range bounds to seconds, including historical millisecond values', () => {

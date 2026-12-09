@@ -87,16 +87,14 @@ const isNestedFilterValue = (
 ): value is { properties: Record<string, NestedFilterValue> } =>
   typeof value === 'object' && 'properties' in value;
 
-const emptyNestedProperties = (): Record<string, NestedFilterValue> => ({});
-
 const setNestedFilter = (
   filters: Record<string, SearchEndpointFilterValue>,
   nested: { parent: string; child: string; values: string[] }
 ) => {
   const current = filters[nested.parent];
-  const properties = isNestedFilterValue(current)
+  const properties: Record<string, NestedFilterValue> = isNestedFilterValue(current)
     ? { ...current.properties }
-    : emptyNestedProperties();
+    : {};
   if (nested.values.length === 1 && nested.values[0] === 'any') {
     properties[nested.child] = { any: true };
   } else {

@@ -3,14 +3,30 @@ const MILLISECOND_TIMESTAMP = 9_999_999_999;
 
 const isNumericFilterValue = (value: string): boolean => NUMERIC_VALUE.test(value);
 
+const isNumericRangeSlots = (values: string[]): boolean =>
+  values.length === 2 &&
+  values.every(value => {
+    const trimmed = value.trim();
+    return trimmed === '' || isNumericFilterValue(trimmed);
+  }) &&
+  values.some(value => value.trim() !== '');
+
 const hasOpenEndedNumericRangeSlots = (values: string[]): boolean => {
-  if (values.length !== 2) {
+  if (!isNumericRangeSlots(values)) {
     return false;
   }
   const [from, to] = values.map(value => value.trim());
-  const fromEmpty = from === '';
-  const toEmpty = to === '';
-  return fromEmpty !== toEmpty && isNumericFilterValue(fromEmpty ? to : from);
+  return (from === '') !== (to === '');
+};
+
+const clearNumericRangeBound = (values: string[], value: string): string[] => {
+  const index = values.findIndex(item => item === value);
+  if (index < 0) {
+    return values;
+  }
+  const next = [...values];
+  next[index] = '';
+  return next.some(item => item !== '') ? next : [];
 };
 
 const toSecondsBound = (raw: string): number | null => {
@@ -49,8 +65,9 @@ const loneMillisecondRange = (
 };
 
 export {
+  clearNumericRangeBound,
   hasOpenEndedNumericRangeSlots,
-  isNumericFilterValue,
+  isNumericRangeSlots,
   loneMillisecondRange,
   toRangeFilterValue,
   toSecondsBound,

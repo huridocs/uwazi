@@ -7,6 +7,7 @@ import { UserRole } from '#shared/types/userSchema.js';
 import { userAtom } from '#V2/atoms/index.js';
 import type { Chip } from './Components/ActiveFiltersSheet.js';
 import { resolveFilterChipParts } from './filterChipLabel.js';
+import { clearNumericRangeBound, isNumericRangeSlots } from './libraryRangeFilters.js';
 import type { LibraryFiltersState } from './libraryUrlState.js';
 import { libraryFiltersPatch } from './pruneLibraryFilters.js';
 import { useLibraryUrlState } from './useLibraryUrlState.js';
@@ -17,7 +18,10 @@ const removeFilterValue = (
   value: string
 ): LibraryFiltersState => {
   const next = { ...filters };
-  next[key] = (next[key] ?? []).filter(item => item !== value);
+  const current = next[key] ?? [];
+  next[key] = isNumericRangeSlots(current)
+    ? clearNumericRangeBound(current, value)
+    : current.filter(item => item !== value);
   if (!next[key]?.length) {
     delete next[key];
   }
@@ -70,6 +74,9 @@ const useLibraryChips = ({
     const items: Chip[] = [];
     Object.entries(urlState.filters).forEach(([key, values]) => {
       values.forEach(value => {
+        if (value === '') {
+          return;
+        }
         items.push({
           key: `${key}:${value}`,
           label: chipLabel({
