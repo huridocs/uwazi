@@ -7,9 +7,12 @@ import { createStore, Provider } from 'jotai';
 import { localeAtom, settingsAtom } from '#V2/atoms/index.js';
 import { DatePickerComponent } from '../DatePickerComponent.js';
 
+const mockPickerElement = { classList: { add: jest.fn() } };
+
 jest.mock('flowbite-datepicker/Datepicker', () => {
   const Datepicker = Object.assign(
     jest.fn().mockImplementation(() => ({
+      picker: { element: mockPickerElement },
       setDate: jest.fn(),
       hide: jest.fn(),
       destroy: jest.fn(),
@@ -25,7 +28,7 @@ jest.mock('#app/I18N/index.js', () => ({
 }));
 
 describe('DatePickerComponent containers', () => {
-  it('keeps calendar container ids CSS-safe even when the input id has dots or spaces', () => {
+  it('keeps input ids unique and does not create tw-container hosts', () => {
     const store = createStore();
     store.set(localeAtom, 'en');
     store.set(settingsAtom, { dateFormat: 'dd/MM/yyyy', languages: [] });
@@ -36,11 +39,9 @@ describe('DatePickerComponent containers', () => {
       </Provider>
     );
 
-    const calendars = Array.from(document.body.querySelectorAll('[id$="-tw-container"]'));
-    expect(calendars).toHaveLength(2);
-    expect(calendars[0].id).not.toBe(calendars[1].id);
-    expect(calendars.every(node => /^[A-Za-z][\w-]*$/.test(node.id))).toBe(true);
-    expect(calendars.every(node => node.parentElement === document.body)).toBe(true);
+    expect(container.querySelector('[id="metadata.date.0.value"]')).toBeTruthy();
+    expect(container.querySelector('[id="One Label"]')).toBeTruthy();
+    expect(document.body.querySelectorAll('[id$="-tw-container"]')).toHaveLength(0);
     expect(container.querySelectorAll('#tw-container')).toHaveLength(0);
   });
 });

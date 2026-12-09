@@ -5,6 +5,10 @@ import { bindWeekendDowChrome, sharedDatepickerChrome } from './datepickerChrome
 import { timestampFromChange } from './timestampFromChange.js';
 import { toFlowbiteDateFormat } from './toFlowbiteDateFormat.js';
 
+const tagPickerChrome = (picker: { picker?: { element?: Element | null } }) => {
+  picker.picker?.element?.classList.add('tw-datepicker');
+};
+
 const mountDatePicker = ({
   input,
   locale,
@@ -12,7 +16,6 @@ const mountDatePicker = ({
   labelClear,
   dateFormat,
   onChange,
-  calendarContainer,
 }: {
   input: HTMLInputElement | null;
   locale: string;
@@ -20,7 +23,6 @@ const mountDatePicker = ({
   labelClear: string;
   dateFormat?: string;
   onChange?: (timestamp: number | null) => void;
-  calendarContainer: string;
 }) => {
   const format = toFlowbiteDateFormat(dateFormat);
   const localeConfig = {
@@ -29,12 +31,12 @@ const mountDatePicker = ({
   };
   Object.assign(Datepicker.locales, { [locale]: localeConfig });
   const picker = new Datepicker(input, {
-    container: calendarContainer,
     language: locale,
     locales: { [locale]: Datepicker.locales[locale] },
     ...sharedDatepickerChrome,
     ...(format && { format }),
   });
+  tagPickerChrome(picker);
   const onDateChange = (event: Event) => {
     onChange?.(timestampFromChange(event));
   };

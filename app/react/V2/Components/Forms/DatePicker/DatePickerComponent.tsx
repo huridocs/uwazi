@@ -6,7 +6,6 @@ import { Translate } from '#app/I18N/index.js';
 import { Label } from '../Label.js';
 import { InputError } from '../InputError.js';
 import { dateFormatPlaceholder } from './dateFormatPlaceholder.js';
-import { DatePickerPortal } from './DatePickerPortal.js';
 import { hasBound } from './rangeTimestamp.js';
 import { useDatePicker } from './useDatePicker.js';
 import { useResolvedDatePickerChrome } from './useResolvedDatePickerChrome.js';
@@ -96,8 +95,7 @@ const DatePickerComponent = React.forwardRef(
 
     return (
       <div className="tw-content tw-content--chrome">
-        <DatePickerPortal id={picker.containerId} className={className} />
-        <div className="tw-datepicker flex flex-col gap-1.5">
+        <div className={`tw-datepicker flex flex-col gap-1.5 ${className}`}>
           <Label htmlFor={picker.instanceId} hideLabel={hideLabel} hasErrors={showError}>
             {label}
             {labelAccessory}

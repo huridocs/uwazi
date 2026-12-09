@@ -5,8 +5,11 @@
 import Datepicker from 'flowbite-datepicker/Datepicker';
 import { mountDatePicker } from '../datePickerMount.js';
 
+const mockPickerElement = { classList: { add: jest.fn() } };
+
 jest.mock('flowbite-datepicker/Datepicker', () => {
   const Mock = jest.fn().mockImplementation(() => ({
+    picker: { element: mockPickerElement },
     setDate: jest.fn(),
     hide: jest.fn(),
     destroy: jest.fn(),
@@ -25,7 +28,6 @@ describe('datePickerMount format', () => {
       labelToday: 'Today',
       labelClear: 'Clear',
       dateFormat: 'dd/MM/yyyy',
-      calendarContainer: '#dp-format-tw-container',
     });
 
     expect(Datepicker).toHaveBeenCalledWith(

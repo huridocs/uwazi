@@ -77,7 +77,6 @@ const useDateRangePicker = ({
 }: UseDateRangePickerArgs) => {
   const instanceId = useRef(`drp${uniqueID()}`).current;
   const rangeId = id ?? instanceId;
-  const containerId = `${instanceId}-tw-container`;
   const { divRef, fromRef, toRef, onFromRef, onToRef, pickerRef, syncingRef } = usePickerElements(
     onFromDateSelected,
     onToDateSelected
@@ -88,7 +87,6 @@ const useDateRangePicker = ({
   useEffect(() => {
     const mounted = mountDateRange({
       container: divRef.current,
-      calendarContainer: `#${containerId}`,
       fromEl: fromRef.current,
       toEl: toRef.current,
       locale,
@@ -110,7 +108,6 @@ const useDateRangePicker = ({
     labelToday,
     labelClear,
     dateFormat,
-    containerId,
     divRef,
     fromRef,
     toRef,
@@ -129,7 +126,6 @@ const useDateRangePicker = ({
 
   return {
     instanceId: rangeId,
-    containerId,
     divRef,
     fromRef,
     toRef,

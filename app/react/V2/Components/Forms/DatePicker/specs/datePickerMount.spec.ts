@@ -5,8 +5,11 @@
 import Datepicker from 'flowbite-datepicker/Datepicker';
 import { mountDatePicker } from '../datePickerMount.js';
 
+const mockPickerElement = { classList: { add: jest.fn(), contains: jest.fn(() => true) } };
+
 jest.mock('flowbite-datepicker/Datepicker', () => {
   const Mock = jest.fn().mockImplementation(() => ({
+    picker: { element: mockPickerElement },
     setDate: jest.fn(),
     hide: jest.fn(),
     destroy: jest.fn(),
@@ -17,9 +20,10 @@ jest.mock('flowbite-datepicker/Datepicker', () => {
 describe('mountDatePicker', () => {
   beforeEach(() => {
     (Datepicker as unknown as jest.Mock).mockClear();
+    mockPickerElement.classList.add.mockClear();
   });
 
-  it('uses the given calendar container selector', () => {
+  it('uses Flowbite body container with orientation auto and tags chrome class', () => {
     const input = document.createElement('input');
     document.body.appendChild(input);
 
@@ -28,16 +32,16 @@ describe('mountDatePicker', () => {
       locale: 'en',
       labelToday: 'Today',
       labelClear: 'Clear',
-      calendarContainer: '#dp-test-tw-container',
     });
 
     expect(Datepicker).toHaveBeenCalledWith(
       input,
       expect.objectContaining({
-        container: '#dp-test-tw-container',
         orientation: 'auto',
       })
     );
+    expect((Datepicker as unknown as jest.Mock).mock.calls[0][1].container).toBeUndefined();
+    expect(mockPickerElement.classList.add).toHaveBeenCalledWith('tw-datepicker');
 
     input.remove();
   });

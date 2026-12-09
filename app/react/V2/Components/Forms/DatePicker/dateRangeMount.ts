@@ -26,15 +26,12 @@ const rangePickerConfig = ({
   locale,
   format,
   inputs,
-  calendarContainer,
 }: {
   locale: string;
   format: string | undefined;
   inputs: Array<HTMLInputElement | null>;
-  calendarContainer: string;
 }) => ({
   inputs,
-  container: calendarContainer,
   language: locale,
   locales: { [locale]: Datepicker.locales[locale] },
   ...sharedDatepickerChrome,
@@ -45,6 +42,14 @@ const rangePickerConfig = ({
 const boundTimestamp = (datepicker: { dates?: number[] } | undefined): number | null => {
   const value = datepicker?.dates?.[0];
   return typeof value === 'number' ? value : null;
+};
+
+const tagRangeChrome = (picker: {
+  datepickers?: Array<{ picker?: { element?: Element | null } }>;
+}) => {
+  picker.datepickers?.forEach(bound => {
+    bound.picker?.element?.classList.add('tw-datepicker');
+  });
 };
 
 const bindCoalescedBoundEmits = ({
@@ -89,7 +94,6 @@ const bindCoalescedBoundEmits = ({
 
 const mountDateRange = ({
   container,
-  calendarContainer,
   fromEl,
   toEl,
   locale,
@@ -100,7 +104,6 @@ const mountDateRange = ({
   onToDateSelected,
 }: {
   container: HTMLInputElement | null;
-  calendarContainer: string;
   fromEl: HTMLInputElement | null;
   toEl: HTMLInputElement | null;
   locale: string;
@@ -117,8 +120,9 @@ const mountDateRange = ({
   );
   const picker = new DateRangePicker(
     container,
-    rangePickerConfig({ locale, format, inputs: [fromEl, toEl], calendarContainer })
+    rangePickerConfig({ locale, format, inputs: [fromEl, toEl] })
   );
+  tagRangeChrome(picker);
   const stopEmits = bindCoalescedBoundEmits({
     picker,
     fromEl,

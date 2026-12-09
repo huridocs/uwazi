@@ -49,7 +49,6 @@ const useDatePicker = ({
 }) => {
   const instanceId = useRef(`dp${uniqueID()}`).current;
   const inputId = id ?? instanceId;
-  const containerId = `${instanceId}-tw-container`;
   const { inputRef, pickerRef, onChangeRef, valueRef, syncingRef } = usePickerRefs(onChange, value);
   const locale = validateLocale(language);
 
@@ -60,7 +59,6 @@ const useDatePicker = ({
       labelToday,
       labelClear,
       dateFormat,
-      calendarContainer: `#${containerId}`,
       onChange: timestamp => emitUnlessSyncing(syncingRef, onChangeRef.current, timestamp),
     });
     pickerRef.current = mounted.picker;
@@ -74,18 +72,7 @@ const useDatePicker = ({
       mounted.stop();
       pickerRef.current = null;
     };
-  }, [
-    locale,
-    labelToday,
-    labelClear,
-    dateFormat,
-    containerId,
-    inputRef,
-    pickerRef,
-    onChangeRef,
-    valueRef,
-    syncingRef,
-  ]);
+  }, [locale, labelToday, labelClear, dateFormat, inputRef, pickerRef, onChangeRef, valueRef, syncingRef]);
 
   useEffect(() => {
     syncingRef.current = true;
@@ -96,7 +83,7 @@ const useDatePicker = ({
     }
   }, [value, pickerRef, syncingRef]);
 
-  return { instanceId: inputId, containerId, inputRef, locale };
+  return { instanceId: inputId, inputRef, locale };
 };
 
 export { useDatePicker };
