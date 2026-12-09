@@ -1,5 +1,7 @@
+import { DateTime } from 'luxon';
 import { ClientThesaurus, Template } from '#app/apiResponseTypes.js';
 import type { LibraryAggregations, LibraryFacetBucket } from '#shared/types/librarySearch.js';
+import { toSecondsBound } from './libraryRangeFilters.js';
 import { MISSING_FACET_ID, NO_LABEL_KEY, SYSTEM_CONTEXT } from './missingFacetLabel.js';
 
 type ChipParts = {
@@ -15,6 +17,18 @@ type ChipProperty = {
   label?: string;
   name: string;
   templateId?: string;
+  type?: string;
+};
+
+const DATE_CHIP_TYPES = new Set(['date', 'multidate', 'daterange', 'multidaterange']);
+
+const formatDateChipValue = (value: string): string | undefined => {
+  const seconds = toSecondsBound(value);
+  if (seconds === null || Math.abs(seconds) < 1_000_000_000) {
+    return undefined;
+  }
+  const formatted = DateTime.fromSeconds(seconds, { zone: 'utc' });
+  return formatted.isValid ? formatted.toFormat('dd/MM/yyyy') : undefined;
 };
 
 const propertiesOf = (template: Template) => [
@@ -34,6 +48,7 @@ const matchesNamed = (templates: Template[], name: string): ChipProperty[] =>
         label: property.label,
         name: property.name,
         templateId: template._id,
+        ...(property.type ? { type: property.type } : {}),
       },
     ];
   });
@@ -181,6 +196,18 @@ const thesaurusFallbackChip = (
   };
 };
 
+const datePropertyChip = (
+  property: ChipProperty | undefined,
+  key: string,
+  value: string
+): ChipParts | undefined => {
+  if (!property?.type || !DATE_CHIP_TYPES.has(property.type)) {
+    return undefined;
+  }
+  const dateLabel = formatDateChipValue(value);
+  return dateLabel ? plainChip(property, key, dateLabel) : undefined;
+};
+
 const propertyChip = (key: string, value: string, sources: ChipSources): ChipParts => {
   const property = findProperty(sources.templates, key, sources.typeIds);
   const aggregationKey = property?.name ?? key;
@@ -195,9 +222,11 @@ const propertyChip = (key: string, value: string, sources: ChipSources): ChipPar
   if (group && value === 'any') {
     return plainChip(property, key, group);
   }
-  return thesaurusFallbackChip(property, key, { value, thesauri: sources.thesauri ?? [] });
+  return (
+    datePropertyChip(property, key, value) ??
+    thesaurusFallbackChip(property, key, { value, thesauri: sources.thesauri ?? [] })
+  );
 };
-
 const permissionChip = (
   key: string,
   value: string,

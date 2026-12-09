@@ -86,7 +86,10 @@ const mountDateRange = ({
   const format = applyFlowbiteLocale(locale, { today: labelToday, clear: labelClear }, dateFormat);
   const picker = new DateRangePicker(container, rangePickerConfig(locale, format, [fromEl, toEl]));
   if (hasBound(from) || hasBound(to)) {
-    picker.setDates(dateFromTimestamp(from), dateFromTimestamp(to));
+    picker.setDates(
+      hasBound(from) ? dateFromTimestamp(from) : { clear: true },
+      hasBound(to) ? dateFromTimestamp(to) : { clear: true }
+    );
   }
   const stopFrom = listenForDate(fromEl, onFromDateSelected);
   const stopTo = listenForDate(toEl, onToDateSelected);

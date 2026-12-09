@@ -89,11 +89,10 @@ const DateRangePickerComponent = React.forwardRef(
       if (!instance.current) {
         return;
       }
-      if (hasBound(from) || hasBound(to)) {
-        instance.current.setDates(dateFromTimestamp(from), dateFromTimestamp(to));
-        return;
-      }
-      instance.current.setDates({ clear: true }, { clear: true });
+      instance.current.setDates(
+        hasBound(from) ? dateFromTimestamp(from) : { clear: true },
+        hasBound(to) ? dateFromTimestamp(to) : { clear: true }
+      );
     }, [instance, from, to]);
 
     return (
