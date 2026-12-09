@@ -28,9 +28,6 @@ const isDateLikePropertyType = (
   propertyType === 'multidate' ||
   propertyType === 'multidaterange';
 
-const toSeconds = (value: string | number | undefined): number | null =>
-  typeof value === 'number' ? value : null;
-
 const DateBetweenInput = ({
   filter,
   chrome,
@@ -50,8 +47,8 @@ const DateBetweenInput = ({
       dateFormat={chrome.dateFormat}
       labelToday={chrome.labelToday}
       labelClear={chrome.labelClear}
-      from={toPickerMs(toSeconds(filter.from))}
-      to={toPickerMs(toSeconds(filter.to))}
+      from={toPickerMs(typeof filter.from === 'number' ? filter.from : null)}
+      to={toPickerMs(typeof filter.to === 'number' ? filter.to : null)}
       onFromDateSelected={timestamp =>
         onChange({
           from: fromPickerMs(timestamp, false) ?? undefined,
@@ -92,7 +89,7 @@ const DateBoundInput = ({
       labelToday={chrome.labelToday}
       labelClear={chrome.labelClear}
       label={isFrom ? t('System', 'From', null, false) : t('System', 'To', null, false)}
-      value={toPickerMs(toSeconds(bound))}
+      value={toPickerMs(typeof bound === 'number' ? bound : null)}
       clearFieldAction={
         typeof bound === 'number'
           ? () => onChange(isFrom ? { from: undefined } : { to: undefined })

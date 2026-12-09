@@ -1,6 +1,6 @@
 //@ts-ignore
 import Datepicker from 'flowbite-datepicker/Datepicker';
-import { datePickerOptionsByLocale } from './DatePickerComponent.js';
+import { datePickerOptionsByLocale } from './datePickerLocale.js';
 import { bindWeekendDowChrome, sharedDatepickerChrome } from './datepickerChrome.js';
 
 const timestampFromChange = (event: Event): number | null => {
@@ -19,7 +19,7 @@ const mountDatePicker = ({
   dateFormat,
   value,
   onChange,
-  calendarContainer = '#tw-container',
+  calendarContainer,
 }: {
   input: HTMLInputElement | null;
   locale: string;
@@ -28,7 +28,7 @@ const mountDatePicker = ({
   dateFormat?: string;
   value?: number;
   onChange?: (timestamp: number | null) => void;
-  calendarContainer?: string;
+  calendarContainer: string;
 }) => {
   const localeConfig = {
     ...datePickerOptionsByLocale(locale, labelToday, labelClear),

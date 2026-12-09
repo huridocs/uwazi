@@ -2,6 +2,7 @@ import React, { useRef } from 'react';
 import { Controller, FieldValues, Path, RegisterOptions, useFormContext } from 'react-hook-form';
 import { XCircleIcon } from '@heroicons/react/24/outline';
 import { Translate } from '#app/I18N/index.js';
+import uniqueID from '#shared/uniqueID.js';
 import { DateRangePicker } from '#V2/Components/Forms/DatePicker/DatePicker.js';
 import { fromPickerMs, toPickerMs } from '#V2/Components/Forms/DatePicker/datePickerBounds.js';
 import { useDatePickerChrome } from '#V2/Components/Forms/DatePicker/useDatePickerChrome.js';
@@ -36,6 +37,16 @@ const toDateRangeEntries = (value: unknown): DateRangeEntry[] => {
   return [{ value: { from: null, to: null } }];
 };
 
+const syncRowKeys = (keys: string[], length: number) => {
+  while (keys.length < length) {
+    keys.push(uniqueID());
+  }
+  if (keys.length > length) {
+    keys.length = length;
+  }
+  return keys;
+};
+
 const MultiDateRangeField = <TFormValues extends FieldValues = FieldValues>({
   context,
   label,
@@ -46,6 +57,7 @@ const MultiDateRangeField = <TFormValues extends FieldValues = FieldValues>({
   const { control } = useFormContext<TFormValues>();
   const chrome = useDatePickerChrome();
   const entriesRef = useRef<DateRangeEntry[]>([{ value: { from: null, to: null } }]);
+  const rowKeysRef = useRef<string[]>([uniqueID()]);
   const required = Boolean(registerOptions?.required);
 
   return (
@@ -84,6 +96,7 @@ const MultiDateRangeField = <TFormValues extends FieldValues = FieldValues>({
         render={({ field: { onChange, value }, fieldState }) => {
           const entries = toDateRangeEntries(value);
           entriesRef.current = entries;
+          const rowKeys = syncRowKeys(rowKeysRef.current, entries.length);
           const hasRange = entries.some(
             entry => entry.value.from !== null || entry.value.to !== null
           );
@@ -101,7 +114,10 @@ const MultiDateRangeField = <TFormValues extends FieldValues = FieldValues>({
                 />
                 {hasRange && !disabled ? (
                   <FieldClearButton
-                    onClick={() => onChange([{ value: { from: null, to: null } }])}
+                    onClick={() => {
+                      rowKeysRef.current = [uniqueID()];
+                      onChange([{ value: { from: null, to: null } }]);
+                    }}
                   />
                 ) : null}
               </div>
@@ -110,10 +126,7 @@ const MultiDateRangeField = <TFormValues extends FieldValues = FieldValues>({
                   const { from, to } = entry.value;
 
                   return (
-                    <div
-                      key={`${field}-${from ?? 'empty'}-${to ?? 'empty'}-${entries.length}`}
-                      className="flex items-center gap-2"
-                    >
+                    <div key={rowKeys[index]} className="flex items-center gap-2">
                       <div className="min-w-0 flex-1">
                         <DateRangePicker
                           id={`${field}.${index}`}
@@ -179,9 +192,13 @@ const MultiDateRangeField = <TFormValues extends FieldValues = FieldValues>({
                         disabled={disabled}
                         onClick={() => {
                           if (entries.length === 1) {
+                            rowKeysRef.current = [uniqueID()];
                             onChange([{ value: { from: null, to: null } }]);
                             return;
                           }
+                          rowKeysRef.current = rowKeys.filter(
+                            (_, currentIndex) => currentIndex !== index
+                          );
                           onChange(entries.filter((_, currentIndex) => currentIndex !== index));
                         }}
                       >
@@ -196,7 +213,10 @@ const MultiDateRangeField = <TFormValues extends FieldValues = FieldValues>({
                   <button
                     type="button"
                     disabled={disabled}
-                    onClick={() => onChange([...entries, { value: { from: null, to: null } }])}
+                    onClick={() => {
+                      rowKeysRef.current = [...rowKeys, uniqueID()];
+                      onChange([...entries, { value: { from: null, to: null } }]);
+                    }}
                     className="rounded-lg border border-border px-3 py-2 text-sm"
                   >
                     <Translate>Add date</Translate>

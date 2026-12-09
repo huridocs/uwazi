@@ -2,7 +2,7 @@
 import DateRangePicker from 'flowbite-datepicker/DateRangePicker';
 //@ts-ignore
 import Datepicker from 'flowbite-datepicker/Datepicker';
-import { datePickerOptionsByLocale } from './DatePickerComponent.js';
+import { datePickerOptionsByLocale } from './datePickerLocale.js';
 import { bindWeekendDowChrome, sharedDatepickerChrome } from './datepickerChrome.js';
 
 const applyFlowbiteLocale = (

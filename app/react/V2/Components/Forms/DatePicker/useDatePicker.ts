@@ -1,6 +1,6 @@
 import { useEffect, useRef, type MutableRefObject } from 'react';
 import uniqueID from '#shared/uniqueID.js';
-import { validateLocale } from './DatePickerComponent.js';
+import { validateLocale } from './datePickerLocale.js';
 import { mountDatePicker } from './datePickerMount.js';
 import { hasBound } from './rangeTimestamp.js';
 
