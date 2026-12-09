@@ -95,7 +95,7 @@ describe('Entity edit', () => {
       {
         field: 'Single Date',
         fieldId: 'metadata.single_date.0.value',
-        value: '2024-01-01',
+        value: '01/01/2024',
       },
       {
         field: 'Numeric property',
@@ -117,9 +117,9 @@ describe('Entity edit', () => {
 
     it('should check Multiple single dates field', () => {
       [
-        { field: 'metadata.multiple_dates.0.value', value: '2024-01-01' },
-        { field: 'metadata.multiple_dates.1.value', value: '2024-01-02' },
-        { field: 'metadata.multiple_dates.2.value', value: '2024-01-03' },
+        { field: 'metadata.multiple_dates.0', value: '01/01/2024' },
+        { field: 'metadata.multiple_dates.1', value: '02/01/2024' },
+        { field: 'metadata.multiple_dates.2', value: '03/01/2024' },
       ].forEach(({ field, value }) => {
         cy.get(`input[id="${field}"]`).should('have.value', value);
       });
@@ -129,17 +129,17 @@ describe('Entity edit', () => {
       {
         field: 'Single date range',
         values: [
-          { id: 'metadata.date_range.0.value.from', value: '2024-01-01' },
-          { id: 'metadata.date_range.0.value.to', value: '2024-01-02' },
+          { id: 'metadata.date_range.0.value-from', value: '01/01/2024' },
+          { id: 'metadata.date_range.0.value-to', value: '02/01/2024' },
         ],
       },
       {
         field: 'Multiple ranges of dates',
         values: [
-          { id: 'metadata.multiple_date_ranges.0.value.from', value: '2024-01-01' },
-          { id: 'metadata.multiple_date_ranges.0.value.to', value: '2024-01-02' },
-          { id: 'metadata.multiple_date_ranges.1.value.from', value: '2024-01-02' },
-          { id: 'metadata.multiple_date_ranges.1.value.to', value: '2024-01-03' },
+          { id: 'metadata.multiple_date_ranges.0-from', value: '01/01/2024' },
+          { id: 'metadata.multiple_date_ranges.0-to', value: '02/01/2024' },
+          { id: 'metadata.multiple_date_ranges.1-from', value: '02/01/2024' },
+          { id: 'metadata.multiple_date_ranges.1-to', value: '03/01/2024' },
         ],
       },
     ].forEach(({ field, values }) => {
@@ -263,8 +263,8 @@ describe('Entity edit', () => {
         cy.get('input[name="metadata.location_on_map.lat"]').should('have.value', '40.7128');
         cy.get('input[name="metadata.location_on_map.lon"]').should('have.value', '-74.006');
         [
-          { id: 'metadata.date_range.0.value.from', value: '2024-01-01' },
-          { id: 'metadata.date_range.0.value.to', value: '2024-01-02' },
+          { id: 'metadata.date_range.0.value-from', value: '01/01/2024' },
+          { id: 'metadata.date_range.0.value-to', value: '02/01/2024' },
         ].forEach(({ id, value }) => {
           cy.get(`input[id="${id}"]`).should('have.value', value);
         });
@@ -287,8 +287,8 @@ describe('Entity edit', () => {
         cy.get('input[name="metadata.location_on_map.lat"]').should('have.value', '40.7128');
         cy.get('input[name="metadata.location_on_map.lon"]').should('have.value', '-74.006');
         [
-          { id: 'metadata.date_range.0.value.from', value: '2024-01-01' },
-          { id: 'metadata.date_range.0.value.to', value: '2024-01-02' },
+          { id: 'metadata.date_range.0.value-from', value: '01/01/2024' },
+          { id: 'metadata.date_range.0.value-to', value: '02/01/2024' },
         ].forEach(({ id, value }) => {
           cy.get(`input[id="${id}"]`).should('have.value', value);
         });
@@ -308,9 +308,9 @@ describe('Entity edit', () => {
 
         titleField().clear();
         titleField().type('A new title');
-        cy.get('input[id="metadata.single_date.0.value"]').type('1999-11-30');
-        cy.get('input[id="metadata.multiple_date_ranges.0.value.from"]').type('1950-03-01');
-        cy.get('input[id="metadata.multiple_date_ranges.0.value.to"]').type('1950-03-30');
+        cy.get('input[id="metadata.single_date.0.value"]').clear().type('30/11/1999');
+        cy.get('input[id="metadata.multiple_date_ranges.0-from"]').clear().type('01/03/1950');
+        cy.get('input[id="metadata.multiple_date_ranges.0-to"]').clear().type('30/03/1950');
         cy.get('input[id="thes1.2"]').click();
         cy.contains('button', 'Save').click();
 
