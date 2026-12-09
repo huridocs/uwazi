@@ -29,27 +29,6 @@ const syncDates = (picker: PickerInstance | null, from?: number, to?: number) =>
   );
 };
 
-const clearBoundAction =
-  ({
-    picker,
-    field,
-    other,
-    onClear,
-  }: {
-    picker: MutableRefObject<PickerInstance | null>;
-    field: 'from' | 'to';
-    other: number | undefined;
-    onClear: (field: 'from' | 'to') => void;
-  }) =>
-  () => {
-    if (field === 'from') {
-      picker.current?.setDates({ clear: true }, dateFromTimestamp(other));
-    } else {
-      picker.current?.setDates(dateFromTimestamp(other), { clear: true });
-    }
-    onClear(field);
-  };
-
 const useBoundRefs = (from?: number, to?: number) => {
   const fromBoundRef = useRef(from);
   const toBoundRef = useRef(to);
@@ -68,9 +47,21 @@ const usePickerElements = (
   const onFromRef = useRef(onFromDateSelected);
   const onToRef = useRef(onToDateSelected);
   const pickerRef = useRef<PickerInstance | null>(null);
+  const syncingRef = useRef(false);
   onFromRef.current = onFromDateSelected;
   onToRef.current = onToDateSelected;
-  return { divRef, fromRef, toRef, onFromRef, onToRef, pickerRef };
+  return { divRef, fromRef, toRef, onFromRef, onToRef, pickerRef, syncingRef };
+};
+
+const emitUnlessSyncing = (
+  syncingRef: MutableRefObject<boolean>,
+  handler: SelectedHandler,
+  timestamp: number | null
+) => {
+  if (syncingRef.current) {
+    return;
+  }
+  handler?.(timestamp);
 };
 
 const useDateRangePicker = ({
@@ -87,9 +78,9 @@ const useDateRangePicker = ({
   onToDateSelected,
   onClear,
 }: UseDateRangePickerArgs) => {
-  const instanceId = useRef(id ?? uniqueID()).current;
+  const instanceId = useRef(id ?? `drp${uniqueID()}`).current;
   const containerId = `drp-${instanceId}-tw-container`;
-  const { divRef, fromRef, toRef, onFromRef, onToRef, pickerRef } = usePickerElements(
+  const { divRef, fromRef, toRef, onFromRef, onToRef, pickerRef, syncingRef } = usePickerElements(
     onFromDateSelected,
     onToDateSelected
   );
@@ -106,11 +97,13 @@ const useDateRangePicker = ({
       labelToday,
       labelClear,
       dateFormat,
-      onFromDateSelected: timestamp => onFromRef.current?.(timestamp),
-      onToDateSelected: timestamp => onToRef.current?.(timestamp),
+      onFromDateSelected: timestamp => emitUnlessSyncing(syncingRef, onFromRef.current, timestamp),
+      onToDateSelected: timestamp => emitUnlessSyncing(syncingRef, onToRef.current, timestamp),
     });
     pickerRef.current = mounted.picker;
+    syncingRef.current = true;
     syncDates(mounted.picker, fromBoundRef.current, toBoundRef.current);
+    syncingRef.current = false;
     return () => {
       mounted.stop();
       pickerRef.current = null;
@@ -127,13 +120,16 @@ const useDateRangePicker = ({
     onFromRef,
     onToRef,
     pickerRef,
+    syncingRef,
     fromBoundRef,
     toBoundRef,
   ]);
 
   useEffect(() => {
+    syncingRef.current = true;
     syncDates(pickerRef.current, from, to);
-  }, [from, to, pickerRef]);
+    syncingRef.current = false;
+  }, [from, to, pickerRef, syncingRef]);
 
   return {
     instanceId,
@@ -142,12 +138,8 @@ const useDateRangePicker = ({
     fromRef,
     toRef,
     fieldError: Boolean(hasErrors || errorMessage),
-    clearFrom: hasBound(from)
-      ? clearBoundAction({ picker: pickerRef, field: 'from', other: to, onClear })
-      : undefined,
-    clearTo: hasBound(to)
-      ? clearBoundAction({ picker: pickerRef, field: 'to', other: from, onClear })
-      : undefined,
+    clearFrom: hasBound(from) ? () => onClear('from') : undefined,
+    clearTo: hasBound(to) ? () => onClear('to') : undefined,
   };
 };
 
