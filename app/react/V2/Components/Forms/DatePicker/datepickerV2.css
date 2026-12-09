@@ -123,8 +123,7 @@
   opacity: 1 !important;
 }
 
-.tw-datepicker
-  .datepicker-cell.today:not(.selected):not(.range-start):not(.range-end):not(.range) {
+.tw-datepicker .datepicker-cell.today:not(.selected):not(.range-start):not(.range-end):not(.range) {
   background-color: transparent !important;
   box-shadow: inset 0 0 0 1px
     color-mix(in srgb, var(--color-theme-action-primary, #1a1a1a) 28%, transparent) !important;
