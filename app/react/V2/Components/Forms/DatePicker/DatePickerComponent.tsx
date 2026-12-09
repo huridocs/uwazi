@@ -151,7 +151,7 @@ const DatePickerComponent = React.forwardRef(
     }, [instance, value]);
 
     return (
-      <div className="tw-content">
+      <div className="tw-content tw-content--chrome">
         <div id="tw-container" className={`absolute z-50 ${className} tw-datepicker`} />
         <div className="tw-datepicker flex flex-col gap-1.5">
           <Label htmlFor={id} hideLabel={hideLabel} hasErrors={Boolean(hasErrors || errorMessage)}>
