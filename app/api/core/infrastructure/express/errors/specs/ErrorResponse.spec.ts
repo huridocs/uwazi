@@ -47,6 +47,24 @@ describe('ErrorResponse', () => {
     });
   });
 
+  describe('notFound', () => {
+    it('should answer 404 with the legacy fields and the problem details', () => {
+      expect(ErrorResponse.notFound('Template not found', requestId)).toEqual({
+        status: 404,
+        headers: {},
+        logLevel: 'debug',
+        body: {
+          error: 'Template not found',
+          prettyMessage: 'Template not found',
+          requestId,
+          type: 'not_found',
+          status: 404,
+          detail: 'Template not found',
+        },
+      });
+    });
+  });
+
   describe('ValidationError', () => {
     const error = new ValidationError([
       {

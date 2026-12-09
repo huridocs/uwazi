@@ -57,6 +57,23 @@ class ErrorResponse {
     return undefined;
   }
 
+  /** A controller that found nothing to answer with: there is no error to map. */
+  static notFound(detail: string, requestId?: string): ErrorResponse {
+    return new ErrorResponse({
+      status: 404,
+      body: {
+        error: detail,
+        prettyMessage: detail,
+        ...(requestId ? { requestId } : {}),
+        type: 'not_found',
+        status: 404,
+        detail,
+      },
+      headers: {},
+      logLevel: 'debug',
+    });
+  }
+
   private static forValidation(error: ValidationError, withRequestId: { requestId?: string }) {
     const status = HttpErrorStatus.of(error) ?? 422;
     const lines = error.errors.map(({ pointer, message }) =>

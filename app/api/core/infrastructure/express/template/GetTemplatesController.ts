@@ -1,19 +1,17 @@
 import { AbstractController } from '#api/common.v2/infrastructure/AbstractController.js';
-import { TemplatesDAOFactory } from '#api/core/infrastructure/factories/TemplatesDAOFactory.js';
-import { TemplateSchema } from '#shared/types/templateType.js';
+import { TemplatesQueryServiceFactory } from '#api/core/infrastructure/factories/TemplatesQueryServiceFactory.js';
+import type { Template } from '#shared/contracts/Template.js';
+import { TemplateWireMapper } from './TemplateWireMapper.js';
 
 type ResponseDto = {
-  rows: TemplateSchema[];
+  rows: Template[];
 };
 
 class GetTemplatesController extends AbstractController {
   protected async handle(): Promise<void> {
-    const dao = TemplatesDAOFactory.default();
-    const templates = await dao.get();
+    const templates = await TemplatesQueryServiceFactory.default().list();
 
-    const response: ResponseDto = {
-      rows: templates.map(template => ({ ...template, _id: template._id.toString() })),
-    };
+    const response: ResponseDto = { rows: templates.map(TemplateWireMapper.toWire) };
 
     this.response.json(response);
   }

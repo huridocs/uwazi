@@ -38,12 +38,43 @@ describe('templates routes', () => {
 
   afterAll(async () => testingEnvironment.tearDown());
 
+  const asWire = (template: TemplateSchema) => ({
+    ...JSON.parse(JSON.stringify(template)),
+    default: template.default ?? false,
+  });
+
   describe('GET', () => {
     it('should return all templates by default', async () => {
       const response = await request(app).get('/api/templates');
 
       expect(response).toHaveStatus(200);
-      expect(JSON.stringify(response.body.rows)).toBe(JSON.stringify(fixtures.templates));
+      expect(response.body.rows).toEqual(fixtures.templates!.map(asWire));
+    });
+  });
+
+  describe('GET /api/templates/:id', () => {
+    it('should return the template with that id', async () => {
+      const response = await request(app).get(
+        `/api/templates/${fixtureFactory.idString('template2')}`
+      );
+
+      expect(response).toHaveStatus(200);
+      expect(response.body).toEqual(asWire(fixtures.templates![1]));
+    });
+
+    it('should answer 404 when no template has that id', async () => {
+      const response = await request(app).get(
+        `/api/templates/${fixtureFactory.idString('missing template')}`
+      );
+
+      expect(response).toHaveStatus(404);
+      expect(response.body).toMatchObject({ type: 'not_found', status: 404 });
+    });
+
+    it('should answer 422 when the id is not an ObjectId', async () => {
+      const response = await request(app).get('/api/templates/not-an-id');
+
+      expect(response).toHaveStatus(422);
     });
   });
 
@@ -155,7 +186,9 @@ describe('templates routes', () => {
       it('should allow specific (non valid) properties for backwards compatibility', async () => {
         const allTemplates = await requestAllTemplates();
 
-        const nonDefaultTemplate = allTemplates.find((t: TemplateSchema) => t.default === false);
+        const nonDefaultTemplate = allTemplates.find(
+          (t: TemplateSchema) => t.name === 'template_without_properties'
+        );
 
         const response = await request(app)
           .post('/api/templates')
