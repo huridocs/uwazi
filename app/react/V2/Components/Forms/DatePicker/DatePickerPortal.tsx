@@ -12,7 +12,7 @@ const DatePickerPortal = ({ id, className = '', testId }: DatePickerPortalProps)
     <div
       id={id}
       data-test-id={testId}
-      className={`tw-datepicker tw-datepicker-portal absolute z-[1100] ${className}`.trim()}
+      className={`tw-datepicker tw-datepicker-portal fixed inset-0 z-[1100] pointer-events-none ${className}`.trim()}
     />,
     document.body
   );

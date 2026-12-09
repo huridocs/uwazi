@@ -55,7 +55,9 @@ describe('DatePicker calendar portal', () => {
     expect(portals).toHaveLength(2);
     expect(portals.every(node => node.parentElement === document.body)).toBe(true);
     expect(container.querySelectorAll('[id$="-tw-container"]')).toHaveLength(0);
-    expect(portals.every(node => node.className.includes('tw-datepicker'))).toBe(true);
+    expect(portals.every(node => node.className.includes('tw-datepicker-portal'))).toBe(true);
+    expect(portals.every(node => node.className.includes('fixed'))).toBe(true);
+    expect(portals.every(node => node.className.includes('inset-0'))).toBe(true);
 
     unmount();
     expect(document.body.querySelectorAll('[id$="-tw-container"]')).toHaveLength(0);
