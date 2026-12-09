@@ -35,7 +35,6 @@ const DateFacet = ({
           dateFormat={dateFormat}
           from={toPickerMs(from)}
           to={toPickerMs(to)}
-          className="relative z-20"
           onFromDateSelected={timestamp => {
             const next = {
               from: fromPickerMs(timestamp, false) ?? undefined,

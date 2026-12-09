@@ -7,6 +7,7 @@ import { InputError } from '../InputError.js';
 import { DatePickerProps } from './DatePickerComponent.js';
 import { DateRangeBoundField } from './DateRangeBoundField.js';
 import { dateFormatPlaceholder } from './dateFormatPlaceholder.js';
+import { DatePickerPortal } from './DatePickerPortal.js';
 import { useDateRangePicker } from './useDateRangePicker.js';
 import { useResolvedDatePickerChrome } from './useResolvedDatePickerChrome.js';
 
@@ -72,13 +73,17 @@ const DateRangePickerComponent = React.forwardRef(
 
     return (
       <div className="tw-content tw-content--chrome">
-        <div
+        <DatePickerPortal
           id={picker.containerId}
-          className={`${className} absolute tw-datepicker z-50`}
-          data-test-id={picker.instanceId}
+          className={className}
+          testId={picker.instanceId}
         />
         <div className="flex flex-col gap-1.5">
-          <Label htmlFor={picker.instanceId} hideLabel={hideLabel} hasErrors={picker.fieldError}>
+          <Label
+            htmlFor={`${picker.instanceId}-from`}
+            hideLabel={hideLabel}
+            hasErrors={picker.fieldError}
+          >
             {label}
           </Label>
           <div

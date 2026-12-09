@@ -53,6 +53,7 @@ const sharedDatepickerChrome = {
   todayBtn: false,
   todayHighlight: true,
   autohide: true,
+  orientation: 'auto',
   beforeShowDay: weekendDayClasses,
 };
 

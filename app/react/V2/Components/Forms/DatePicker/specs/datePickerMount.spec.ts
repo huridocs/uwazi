@@ -33,7 +33,10 @@ describe('mountDatePicker', () => {
 
     expect(Datepicker).toHaveBeenCalledWith(
       input,
-      expect.objectContaining({ container: '#dp-test-tw-container' })
+      expect.objectContaining({
+        container: '#dp-test-tw-container',
+        orientation: 'auto',
+      })
     );
 
     input.remove();

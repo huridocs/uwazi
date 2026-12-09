@@ -95,7 +95,7 @@ const MultiDateRangeField = <TFormValues extends FieldValues = FieldValues>({
             <div className="flex flex-col gap-1.5">
               <div className="flex items-start justify-between gap-2">
                 <EntityFieldLabel
-                  htmlFor={`${field}.0`}
+                  htmlFor={`${field}.0-from`}
                   context={context}
                   label={label}
                   required={Boolean(registerOptions?.required)}

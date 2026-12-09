@@ -14,8 +14,9 @@ describe('weekendDayClasses', () => {
 import { sharedDatepickerChrome } from '../datepickerChrome.js';
 
 describe('sharedDatepickerChrome', () => {
-  it('keeps Clear and hides Today', () => {
+  it('keeps Clear, hides Today, and auto-orients the calendar', () => {
     expect(sharedDatepickerChrome.clearBtn).toBe(true);
     expect(sharedDatepickerChrome.todayBtn).toBe(false);
+    expect(sharedDatepickerChrome.orientation).toBe('auto');
   });
 });

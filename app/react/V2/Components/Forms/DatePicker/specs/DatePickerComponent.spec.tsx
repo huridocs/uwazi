@@ -36,10 +36,11 @@ describe('DatePickerComponent containers', () => {
       </Provider>
     );
 
-    const calendars = Array.from(container.querySelectorAll('[id$="-tw-container"]'));
+    const calendars = Array.from(document.body.querySelectorAll('[id$="-tw-container"]'));
     expect(calendars).toHaveLength(2);
     expect(calendars[0].id).not.toBe(calendars[1].id);
     expect(calendars.every(node => /^[A-Za-z][\w-]*$/.test(node.id))).toBe(true);
+    expect(calendars.every(node => node.parentElement === document.body)).toBe(true);
     expect(container.querySelectorAll('#tw-container')).toHaveLength(0);
   });
 });
