@@ -7,9 +7,11 @@ import type {
   LibrarySearchResult,
 } from '#shared/types/librarySearch.js';
 import type { EntitySchema } from '#shared/types/entityType.js';
+import { normalizeTimestamp } from '#V2/Components/Metadata/display/formatMetadataTimestamp.js';
 import { libraryFacetIcon } from './libraryFacetIcon.js';
 
 const NUMERIC_VALUE = /^-?\d+(\.\d+)?$/;
+const UNIX_TIMESTAMP_SECONDS = 1_000_000_000;
 
 const HIDDEN_AGGREGATION_KEYS = new Set([
   '_types',
@@ -25,7 +27,7 @@ type NestedFilterValue = { values?: string[]; any?: boolean };
 type SearchEndpointFilterValue =
   | string
   | { values: string[]; and?: boolean }
-  | { from: number; to: number }
+  | { from: number | null; to: number | null }
   | { properties: Record<string, NestedFilterValue> };
 
 type SearchEndpointQuery = {
@@ -89,16 +91,46 @@ const statusToEndpointFlags = (status: LibraryPublishedStatus | undefined) => {
 const usableFilterValues = (values: string[]): string[] =>
   values.map(value => value.trim()).filter(Boolean);
 
+const toRangeBound = (raw: string): number | null =>
+  raw === '' ? null : normalizeTimestamp(Number(raw));
+
+const toRangeFilterValue = (
+  fromRaw: string,
+  toRaw: string
+): SearchEndpointFilterValue | undefined => {
+  if (
+    (fromRaw !== '' && !NUMERIC_VALUE.test(fromRaw)) ||
+    (toRaw !== '' && !NUMERIC_VALUE.test(toRaw)) ||
+    (fromRaw === '' && toRaw === '')
+  ) {
+    return undefined;
+  }
+  return { from: toRangeBound(fromRaw), to: toRangeBound(toRaw) };
+};
+
 const toEndpointFilterValue = (
   values: string[],
   and = false
 ): SearchEndpointFilterValue | undefined => {
+  if (values.length === 2) {
+    const range = toRangeFilterValue(values[0]?.trim() ?? '', values[1]?.trim() ?? '');
+    if (range) {
+      return range;
+    }
+  }
   const usable = usableFilterValues(values);
   if (!usable.length) {
     return undefined;
   }
   if (usable.length === 2 && usable.every(value => NUMERIC_VALUE.test(value))) {
-    return { from: Number(usable[0]), to: Number(usable[1]) };
+    return toRangeFilterValue(usable[0], usable[1]);
+  }
+  if (
+    usable.length === 1 &&
+    NUMERIC_VALUE.test(usable[0]) &&
+    Math.abs(Number(usable[0])) >= UNIX_TIMESTAMP_SECONDS
+  ) {
+    return { from: normalizeTimestamp(Number(usable[0])), to: null };
   }
   if (and) {
     return { values: usable, and: true };

@@ -152,6 +152,32 @@ describe('librarySearchEndpoint', () => {
     ).toEqual({});
   });
 
+  it('maps open-ended date ranges to V1 {from,to} with nulls and seconds', () => {
+    expect(
+      toSearchEndpointQuery({
+        filters: { daterange: ['1796083200000', ''] },
+      }).filters
+    ).toEqual({ daterange: { from: 1796083200, to: null } });
+    expect(
+      toSearchEndpointQuery({
+        filters: { date: ['', '1796083200'] },
+      }).filters
+    ).toEqual({ date: { from: null, to: 1796083200 } });
+    expect(
+      toSearchEndpointQuery({
+        filters: { date: ['1704067200', '1735689600'] },
+      }).filters
+    ).toEqual({ date: { from: 1704067200, to: 1735689600 } });
+  });
+
+  it('treats a lone date timestamp as an open-ended from bound (legacy compact URL)', () => {
+    expect(
+      toSearchEndpointQuery({
+        filters: { daterange: ['1796083200000'] },
+      }).filters
+    ).toEqual({ daterange: { from: 1796083200, to: null } });
+  });
+
   it('sends a single text value as a string, matching V1 /api/search text filters', () => {
     expect(toSearchEndpointQuery({ filters: { method: ['oral hearing'] } }).filters).toEqual({
       method: 'oral hearing',
