@@ -19,6 +19,7 @@ const mountDatePicker = ({
   dateFormat,
   value,
   onChange,
+  calendarContainer = '#tw-container',
 }: {
   input: HTMLInputElement | null;
   locale: string;
@@ -27,6 +28,7 @@ const mountDatePicker = ({
   dateFormat?: string;
   value?: number;
   onChange?: (timestamp: number | null) => void;
+  calendarContainer?: string;
 }) => {
   const localeConfig = {
     ...datePickerOptionsByLocale(locale, labelToday, labelClear),
@@ -34,7 +36,7 @@ const mountDatePicker = ({
   };
   Object.assign(Datepicker.locales, { [locale]: localeConfig });
   const picker = new Datepicker(input, {
-    container: '#tw-container',
+    container: calendarContainer,
     language: locale,
     locales: { [locale]: Datepicker.locales[locale] },
     ...sharedDatepickerChrome,

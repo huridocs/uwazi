@@ -1,7 +1,7 @@
 import React, { useRef, type ReactNode } from 'react';
 import { t } from '#app/I18N/index.js';
 import { DateRangePicker } from '#V2/Components/Forms/index.js';
-import { fromPickerMs, toPickerMs } from './dateFacetBounds.js';
+import { fromPickerMs, toPickerMs } from '#V2/Components/Forms/DatePicker/datePickerBounds.js';
 import { FacetCard } from './FacetCard.js';
 
 type DateFacetProps = {
@@ -40,10 +40,16 @@ const DateFacet = ({
           to={toPickerMs(to)}
           className="relative z-20"
           onFromDateSelected={timestamp =>
-            onChange({ from: fromPickerMs(timestamp, false), to: rangeRef.current.to })
+            onChange({
+              from: fromPickerMs(timestamp, false) ?? undefined,
+              to: rangeRef.current.to,
+            })
           }
           onToDateSelected={timestamp =>
-            onChange({ from: rangeRef.current.from, to: fromPickerMs(timestamp, true) })
+            onChange({
+              from: rangeRef.current.from,
+              to: fromPickerMs(timestamp, true) ?? undefined,
+            })
           }
           onClear={field => {
             const { from: currentFrom, to: currentTo } = rangeRef.current;

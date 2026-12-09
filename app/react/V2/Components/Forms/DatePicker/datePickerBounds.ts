@@ -1,7 +1,7 @@
 import { DateTime } from 'luxon';
 
-const toPickerMs = (seconds?: number): number | undefined => {
-  if (seconds === undefined) {
+const toPickerMs = (seconds?: number | null): number | undefined => {
+  if (seconds === undefined || seconds === null) {
     return undefined;
   }
   const miliseconds = seconds * 1000;
@@ -11,9 +11,9 @@ const toPickerMs = (seconds?: number): number | undefined => {
   return value.toMillis();
 };
 
-const fromPickerMs = (ms: number | null, endOfDay: boolean): number | undefined => {
+const fromPickerMs = (ms: number | null, endOfDay: boolean): number | null => {
   if (ms === null) {
-    return undefined;
+    return null;
   }
   const picked = new Date(ms);
   let value = DateTime.fromJSDate(picked, { zone: 'utc' });

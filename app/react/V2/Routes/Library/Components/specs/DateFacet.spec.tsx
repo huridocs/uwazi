@@ -3,7 +3,7 @@
  */
 import React from 'react';
 import { render, screen } from '@testing-library/react';
-import { toPickerMs } from '../dateFacetBounds.js';
+import { toPickerMs } from '#V2/Components/Forms/DatePicker/datePickerBounds.js';
 import { DateFacet } from '../DateFacet.js';
 
 jest.mock('#V2/Components/Forms/index.js', () => ({
