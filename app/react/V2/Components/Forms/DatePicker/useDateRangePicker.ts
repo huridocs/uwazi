@@ -30,6 +30,13 @@ const syncDates = (picker: PickerInstance | null, from?: number, to?: number) =>
   );
 };
 
+const holdSyncingForQueuedEmits = (syncingRef: { current: boolean }) => {
+  syncingRef.current = true;
+  queueMicrotask(() => {
+    syncingRef.current = false;
+  });
+};
+
 const useBoundRefs = (from?: number, to?: number) => {
   const fromBoundRef = useRef(from);
   const toBoundRef = useRef(to);
@@ -92,12 +99,8 @@ const useDateRangePicker = ({
       onToDateSelected: timestamp => emitUnlessSyncing(syncingRef, onToRef.current, timestamp),
     });
     pickerRef.current = mounted.picker;
-    syncingRef.current = true;
-    try {
-      syncDates(mounted.picker, fromBoundRef.current, toBoundRef.current);
-    } finally {
-      syncingRef.current = false;
-    }
+    syncDates(mounted.picker, fromBoundRef.current, toBoundRef.current);
+    holdSyncingForQueuedEmits(syncingRef);
     return () => {
       mounted.stop();
       pickerRef.current = null;
@@ -120,12 +123,8 @@ const useDateRangePicker = ({
   ]);
 
   useEffect(() => {
-    syncingRef.current = true;
-    try {
-      syncDates(pickerRef.current, from, to);
-    } finally {
-      syncingRef.current = false;
-    }
+    syncDates(pickerRef.current, from, to);
+    holdSyncingForQueuedEmits(syncingRef);
   }, [from, to, pickerRef, syncingRef]);
 
   return {

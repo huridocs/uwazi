@@ -80,15 +80,19 @@ const mountDateRange = ({
     rangePickerConfig({ locale, format, inputs: [fromEl, toEl], calendarContainer })
   );
 
+  let stopped = false;
   let emitScheduled = false;
   const emitBoundsFromPicker = () => {
     emitScheduled = false;
+    if (stopped) {
+      return;
+    }
     const [fromPicker, toPicker] = picker.datepickers ?? [];
     onFromDateSelected?.(boundTimestamp(fromPicker));
     onToDateSelected?.(boundTimestamp(toPicker));
   };
   const scheduleEmit = () => {
-    if (emitScheduled) {
+    if (stopped || emitScheduled) {
       return;
     }
     emitScheduled = true;
@@ -102,6 +106,7 @@ const mountDateRange = ({
   return {
     picker,
     stop() {
+      stopped = true;
       fromEl?.removeEventListener('changeDate', scheduleEmit);
       toEl?.removeEventListener('changeDate', scheduleEmit);
       stopFromChrome?.();
