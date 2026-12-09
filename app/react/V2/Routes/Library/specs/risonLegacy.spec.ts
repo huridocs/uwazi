@@ -49,6 +49,16 @@ describe('risonLegacy', () => {
     });
   });
 
+  it('keeps open-ended V1 date ranges as from/to slots', () => {
+    expect(
+      legacyRisonToLibraryUrlState('(filters:(daterange:(from:1796083200,to:!n)),limit:30)')
+        .filters.daterange
+    ).toEqual(['1796083200', '']);
+    expect(
+      legacyRisonToLibraryUrlState('(filters:(date:(from:!n,to:1796083200)),limit:30)').filters.date
+    ).toEqual(['', '1796083200']);
+  });
+
   it('turns a V1 from offset into a page', () => {
     expect(legacyRisonToLibraryUrlState('(from:60,limit:30)').page).toBe(3);
     expect(serializeLibrarySearchString(legacyRisonToLibraryUrlState('(from:60,limit:30)'))).toBe(

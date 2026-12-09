@@ -13,6 +13,7 @@ import { MISSING_FACET_ID } from '../missingFacetLabel.js';
 import { publishedStatusFromFilters, type LibraryFiltersState } from '../libraryUrlState.js';
 import { filterPropertyType, isDateFilterType } from '../filterPropertyType.js';
 import { lookupAggregation } from '../lookupAggregation.js';
+import { toSecondsBound } from '../libraryRangeFilters.js';
 import { type FacetMode } from './FacetCard.js';
 import { KeywordFacet } from './KeywordFacet.js';
 import { RelationshipFacet } from './RelationshipFacet.js';
@@ -49,9 +50,16 @@ const rangeFromValues = (values: string[] | undefined) => ({
   to: values?.[1] ?? '',
 });
 
+const dateSlot = (raw: string | undefined): number | undefined => {
+  if (!raw) {
+    return undefined;
+  }
+  return toSecondsBound(raw) ?? undefined;
+};
+
 const dateFromValues = (values: string[] | undefined) => ({
-  from: values?.[0] ? Number(values[0]) : undefined,
-  to: values?.[1] ? Number(values[1]) : undefined,
+  from: dateSlot(values?.[0]),
+  to: dateSlot(values?.[1]),
 });
 
 const rangeToValues = (from: string, to: string): string[] => {

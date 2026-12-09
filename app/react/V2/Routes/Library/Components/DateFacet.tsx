@@ -15,7 +15,7 @@ const toInputValue = (timestamp?: number) => {
   if (timestamp === undefined) {
     return '';
   }
-  const date = new Date(timestamp);
+  const date = new Date(timestamp * 1000);
   const year = date.getUTCFullYear();
   const month = String(date.getUTCMonth() + 1).padStart(2, '0');
   const day = String(date.getUTCDate()).padStart(2, '0');
@@ -30,7 +30,7 @@ const fromInputValue = (value: string): number | undefined => {
   if (!year || !month || !day) {
     return undefined;
   }
-  return Date.UTC(year, month - 1, day);
+  return Math.floor(Date.UTC(year, month - 1, day) / 1000);
 };
 
 const DateBox = ({

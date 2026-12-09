@@ -170,12 +170,20 @@ describe('librarySearchEndpoint', () => {
     ).toEqual({ date: { from: 1704067200, to: 1735689600 } });
   });
 
-  it('treats a lone date timestamp as an open-ended from bound (legacy compact URL)', () => {
+  it('treats a lone millisecond date timestamp as an open-ended from bound (legacy compact URL)', () => {
     expect(
       toSearchEndpointQuery({
         filters: { daterange: ['1796083200000'] },
       }).filters
     ).toEqual({ daterange: { from: 1796083200, to: null } });
+  });
+
+  it('does not treat a lone seconds-scale numeric as a date range', () => {
+    expect(
+      toSearchEndpointQuery({
+        filters: { amount: ['1796083200'] },
+      }).filters
+    ).toEqual({ amount: '1796083200' });
   });
 
   it('sends a single text value as a string, matching V1 /api/search text filters', () => {
