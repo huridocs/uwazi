@@ -16,19 +16,23 @@ const titleFormat = (locale: string) => {
   }
 };
 
+const sundayFirst = (mondayFirst: string[]) => [mondayFirst[6], ...mondayFirst.slice(0, 6)];
+
+const flowbiteWeekStart = (locale: string) => Info.getStartOfWeek({ locale }) % 7;
+
 const datePickerOptionsByLocale = (language: string, labelToday: string, labelClear: string) => {
   const isRTL = ['ar', 'dv', 'ha', 'he', 'ks', 'ku', 'ps', 'fa', 'ur', 'yi'].includes(language);
   const locale = language || 'en';
   return {
-    days: Info.weekdays('long', { locale }),
-    daysShort: Info.weekdays('short', { locale }),
-    daysMin: Info.weekdays('narrow', { locale }),
+    days: sundayFirst(Info.weekdays('long', { locale })),
+    daysShort: sundayFirst(Info.weekdays('short', { locale })),
+    daysMin: sundayFirst(Info.weekdays('narrow', { locale })),
     months: Info.months('long', { locale }),
     monthsShort: Info.months('short', { locale }),
     today: labelToday,
     monthsTitle: t('System', 'Months', null, false),
     clear: labelClear,
-    weekStart: Info.getStartOfWeek({ locale }) - 1,
+    weekStart: flowbiteWeekStart(locale),
     format: 'dd/mm/yyyy',
     titleFormat: titleFormat(language),
     rtl: isRTL,

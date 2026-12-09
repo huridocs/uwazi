@@ -72,7 +72,17 @@ const useDatePicker = ({
       mounted.stop();
       pickerRef.current = null;
     };
-  }, [locale, labelToday, labelClear, dateFormat, inputRef, pickerRef, onChangeRef, valueRef, syncingRef]);
+  }, [
+    locale,
+    labelToday,
+    labelClear,
+    dateFormat,
+    inputRef,
+    pickerRef,
+    onChangeRef,
+    valueRef,
+    syncingRef,
+  ]);
 
   useEffect(() => {
     syncingRef.current = true;
