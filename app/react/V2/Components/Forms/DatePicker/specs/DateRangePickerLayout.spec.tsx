@@ -16,7 +16,7 @@ jest.mock('../dateRangeMount', () => ({
 }));
 
 describe('DateRangePickerComponent V2 layout', () => {
-  it('renders two bordered inputs, a range arrow, and format placeholders', () => {
+  it('renders two bordered inputs, a range arrow, and format placeholders', async () => {
     render(
       <DateRangePickerComponent
         label="Daterange"
@@ -33,9 +33,9 @@ describe('DateRangePickerComponent V2 layout', () => {
     expect(screen.getByText('→')).toBeInTheDocument();
     const inputs = screen.getAllByPlaceholderText('dd / mm / yyyy');
     expect(inputs).toHaveLength(2);
-    inputs.forEach(input => {
-      expect(input.className).toMatch(/border/);
-      expect(input.className).toMatch(/accent-supporting/);
-    });
+    await expect(inputs[0]?.className).toMatch(/border/);
+    await expect(inputs[0]?.className).toMatch(/accent-supporting/);
+    await expect(inputs[1]?.className).toMatch(/border/);
+    await expect(inputs[1]?.className).toMatch(/accent-supporting/);
   });
 });

@@ -5,6 +5,7 @@ import { DateRangePicker } from '#app/V2/Components/Forms/index.js';
 
 describe('DateRangePicker (V2 Forms)', () => {
   const defaultProps = {
+    id: 'drp-test',
     language: 'es',
     labelToday: 'Hoy',
     labelClear: 'Limpiar',
@@ -32,12 +33,10 @@ describe('DateRangePicker (V2 Forms)', () => {
       </div>
     );
 
-    // Both inputs should exist and be able to open
-    cy.get('#from').should('exist');
-    cy.get('#to').should('exist');
+    cy.get('#drp-test-from').should('exist');
+    cy.get('#drp-test-to').should('exist');
 
-    // Click to verify datepicker opens
-    cy.get('#from').click();
+    cy.get('#drp-test-from').click();
     cy.get('.datepicker').should('be.visible');
   });
 
@@ -55,20 +54,13 @@ describe('DateRangePicker (V2 Forms)', () => {
       </div>
     );
 
-    // Click on from input to open datepicker
-    cy.get('#from').click();
+    cy.get('#drp-test-from').click();
 
-    // Select a date
     cy.get('.datepicker').should('be.visible');
     cy.get('.days .day').contains('15').click({ force: true });
 
-    // Verify callback was called with a timestamp (number)
     cy.get('@onFromDateSelected').should('have.been.calledOnce');
-    cy.get('@onFromDateSelected').then(stub => {
-      const callArg = (stub as any).getCall(0).args[0];
-      expect(callArg).to.be.a('number');
-      expect(callArg).to.be.greaterThan(0);
-    });
+    cy.get('@onFromDateSelected').its('args.0.0').should('be.a', 'number').and('be.gt', 0);
   });
 
   it('should select a day from the calendar', () => {
@@ -80,7 +72,7 @@ describe('DateRangePicker (V2 Forms)', () => {
       </div>
     );
 
-    cy.get('#from').click();
+    cy.get('#drp-test-from').click();
     cy.get('.datepicker').should('be.visible');
     cy.get('.datepicker-cell.day:not(.prev):not(.next)').first().click();
     cy.get('@onFromDateSelected').should('have.been.called');
@@ -102,10 +94,8 @@ describe('DateRangePicker (V2 Forms)', () => {
       </div>
     );
 
-    // Click the clear button for the from field (using InputField's data-testid)
     cy.get('[data-testid="clear-field-button"]').first().click();
 
-    // Verify callback was called
     cy.get('@onClear').should('have.been.calledWith', 'from');
   });
 
@@ -113,7 +103,6 @@ describe('DateRangePicker (V2 Forms)', () => {
     const fromTimestamp = 1698537600000;
     const toTimestamp = 1698624000000;
 
-    // Test that dateFormat still works when explicitly provided
     mount(
       <div className="tw-container">
         <DateRangePicker
@@ -125,12 +114,10 @@ describe('DateRangePicker (V2 Forms)', () => {
       </div>
     );
 
-    // Component should render without errors
-    cy.get('#from').should('exist');
-    cy.get('#to').should('exist');
+    cy.get('#drp-test-from').should('exist');
+    cy.get('#drp-test-to').should('exist');
 
-    // Should be able to open the datepicker
-    cy.get('#from').click();
+    cy.get('#drp-test-from').click();
     cy.get('.datepicker').should('be.visible');
   });
 });
