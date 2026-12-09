@@ -1,12 +1,13 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { Controller, FieldValues, Path, RegisterOptions, useFormContext } from 'react-hook-form';
-import { secondsToISODate, parseLocalizedDate } from '#V2/shared/dateHelpers.js';
+import { DateRangePicker } from '#V2/Components/Forms/DatePicker/DatePicker.js';
+import { fromPickerMs, toPickerMs } from '#V2/Components/Forms/DatePicker/datePickerBounds.js';
+import { useDatePickerChrome } from '#V2/Components/Forms/DatePicker/useDatePickerChrome.js';
 import {
   EntityFieldError,
   EntityFieldLabel,
   getFieldErrorState,
 } from '../functions/fieldErrorState.js';
-import { DateRangeInputs } from './DateRangeInputs.js';
 import { EntityField } from './EntityField.js';
 import { FieldClearButton } from './FieldClearButton.js';
 
@@ -18,9 +19,11 @@ type DateRangeFieldProps<TFormValues extends FieldValues = FieldValues> = {
   disabled?: boolean;
 };
 
-const toRangeValue = (value: { from: number; to: number } | undefined) => ({
-  from: value?.from ?? undefined,
-  to: value?.to ?? undefined,
+type RangeValue = { from: number | null; to: number | null };
+
+const toRangeValue = (value: RangeValue | undefined): RangeValue => ({
+  from: value?.from ?? null,
+  to: value?.to ?? null,
 });
 
 const DateRangeField = <TFormValues extends FieldValues = FieldValues>({
@@ -31,6 +34,8 @@ const DateRangeField = <TFormValues extends FieldValues = FieldValues>({
   disabled,
 }: DateRangeFieldProps<TFormValues>) => {
   const { control } = useFormContext<TFormValues>();
+  const chrome = useDatePickerChrome();
+  const rangeRef = useRef<RangeValue>({ from: null, to: null });
   const required = Boolean(registerOptions?.required);
 
   return (
@@ -42,18 +47,17 @@ const DateRangeField = <TFormValues extends FieldValues = FieldValues>({
           ...registerOptions,
           required: required ? 'Required' : false,
         }}
-        render={({ field: { onChange, onBlur, value, ref }, fieldState }) => {
-          const { from, to } = toRangeValue(value);
-          const hasRange = typeof from === 'number' || typeof to === 'number';
-          const fromISODate = typeof from === 'number' ? secondsToISODate(from) : undefined;
-          const toISODate = typeof to === 'number' ? secondsToISODate(to) : undefined;
+        render={({ field: { onChange, value }, fieldState }) => {
+          const range = toRangeValue(value);
+          rangeRef.current = range;
+          const hasRange = typeof range.from === 'number' || typeof range.to === 'number';
           const { showError, message } = getFieldErrorState(fieldState);
 
           return (
             <div className="flex flex-col gap-1.5">
               <div className="flex items-start justify-between gap-2">
                 <EntityFieldLabel
-                  htmlFor={`${field}.from`}
+                  htmlFor={`${field}-from`}
                   context={context}
                   label={label}
                   required={Boolean(registerOptions?.required)}
@@ -63,28 +67,34 @@ const DateRangeField = <TFormValues extends FieldValues = FieldValues>({
                   <FieldClearButton onClick={() => onChange({ from: null, to: null })} />
                 ) : null}
               </div>
-              <div className="flex gap-2">
-                <DateRangeInputs
-                  fromId={`${field}.from`}
-                  toId={`${field}.to`}
-                  fromValue={fromISODate || ''}
-                  toValue={toISODate || ''}
-                  disabled={disabled}
-                  fromRef={ref}
-                  onBlur={onBlur}
-                  hasErrors={showError}
-                  fromMax={toISODate ?? undefined}
-                  toMin={fromISODate ?? undefined}
-                  onFromChange={e => {
-                    const seconds = e.target.value ? parseLocalizedDate(e.target.value) : null;
-                    onChange({ from: seconds, to });
-                  }}
-                  onToChange={e => {
-                    const seconds = e.target.value ? parseLocalizedDate(e.target.value) : null;
-                    onChange({ from, to: seconds });
-                  }}
-                />
-              </div>
+              <DateRangePicker
+                id={field}
+                hideLabel
+                language={chrome.language}
+                dateFormat={chrome.dateFormat}
+                labelToday={chrome.labelToday}
+                labelClear={chrome.labelClear}
+                disabled={disabled}
+                hasErrors={showError}
+                from={toPickerMs(range.from)}
+                to={toPickerMs(range.to)}
+                onFromDateSelected={timestamp =>
+                  onChange({
+                    from: fromPickerMs(timestamp, false),
+                    to: rangeRef.current.to,
+                  })
+                }
+                onToDateSelected={timestamp =>
+                  onChange({
+                    from: rangeRef.current.from,
+                    to: fromPickerMs(timestamp, true),
+                  })
+                }
+                onClear={bound => {
+                  const { from, to } = rangeRef.current;
+                  onChange(bound === 'from' ? { from: null, to } : { from, to: null });
+                }}
+              />
               <EntityFieldError showError={showError} message={message} />
             </div>
           );
