@@ -5,7 +5,7 @@ import { ObjectIdAsString } from '#api/utils/ajvSchemas.js';
 import { LanguageISO6391Schema } from '#shared/types/commonSchemas.js';
 import { EntityNotFoundError } from '#api/core/domain/entity/errors.js';
 import { mapErrors } from '#api/core/infrastructure/express/errors/mapErrors.js';
-import { RelationTypesQueryServiceFactory } from '#api/relationships/query/factory/RelationTypesQueryServiceFactory.js';
+import { CountRelationshipsByTypeController } from '#api/core/infrastructure/express/relationshipType/CountRelationshipsByTypeController.js';
 import relationships from './relationships.js';
 import { validation } from '../utils/index.js';
 import needsAuthorization from '../auth/authMiddleware.js';
@@ -180,25 +180,6 @@ export default app => {
 
   app.get(
     '/api/references/count_by_relationtype',
-    validation.validateRequest({
-      type: 'object',
-      properties: {
-        query: {
-          type: 'object',
-          additionalProperties: false,
-          properties: {
-            relationtypeId: ObjectIdAsString,
-          },
-        },
-      },
-      required: ['query'],
-    }),
-    (req, res, next) => {
-      const counts = RelationTypesQueryServiceFactory.default();
-      const { relationtypeId } = req.query;
-      void (relationtypeId ? counts.countByType({ relationtypeId }) : counts.countByTypes())
-        .then(response => res.json(response))
-        .catch(next);
-    }
+    CountRelationshipsByTypeController.createHandler()
   );
 };
