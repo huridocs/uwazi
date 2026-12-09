@@ -9,6 +9,9 @@ const MIN_MID_RANGE_BG_LUMINANCE = 0.88;
 
 const visiblePicker = () => cy.get('body > .datepicker.active:not(.hidden)');
 const visibleSelectedCells = () => visiblePicker().find('.datepicker-cell.selected');
+const midRangeCells = () =>
+  visiblePicker().find('.datepicker-cell.range:not(.selected):not(.range-start):not(.range-end)');
+const weekendColor = 'var(--color-theme-accent-emphasis, #e8432a)';
 
 const assertSelectedCellVisible = ($cell: JQuery<HTMLElement>) => {
   const el = $cell[0];
@@ -72,8 +75,7 @@ describe('DatePicker selected styles (V2 Forms)', () => {
         assertSelectedCellVisible($cell);
       });
 
-    visiblePicker()
-      .find('.datepicker-cell.range:not(.selected):not(.range-start):not(.range-end)')
+    midRangeCells()
       .should('have.length.at.least', 1)
       .first()
       .then($cell => {
@@ -81,16 +83,18 @@ describe('DatePicker selected styles (V2 Forms)', () => {
         expect(bgLum, 'soft mid-range tint').to.be.at.least(MIN_MID_RANGE_BG_LUMINANCE);
       });
 
-    visiblePicker()
-      .find('.datepicker-cell.range.uwazi-weekend:not(.selected):not(.range-start):not(.range-end)')
+    midRangeCells()
+      .filter('.uwazi-weekend')
       .should('have.length.at.least', 1)
       .first()
       .then($cell => {
-        const color = window.getComputedStyle($cell[0]).color;
-        expect(color).to.match(/rgb\(\s*\d+/);
-        const [r, g, b] = color.match(/\d+/g)!.map(Number);
-        expect(r, `weekend red channel for ${color}`).to.be.greaterThan(g + 20);
-        expect(r, `weekend red channel for ${color}`).to.be.greaterThan(b + 20);
+        const actual = window.getComputedStyle($cell[0]).color;
+        const probe = document.createElement('span');
+        probe.style.color = weekendColor;
+        document.body.appendChild(probe);
+        const expected = window.getComputedStyle(probe).color;
+        probe.remove();
+        expect(actual, 'weekend text inside range').to.equal(expected);
       });
 
     cy.screenshot('daterange-selected-day', { overwrite: true });
