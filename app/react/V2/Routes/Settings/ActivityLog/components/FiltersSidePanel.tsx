@@ -117,7 +117,6 @@ const FiltersSidePanel = ({ isOpen, onClose, onSubmit, appliedFilters }: Filters
                     key="activity-log-range"
                     label={<Translate translationKey="property daterange" />}
                     language={locale}
-                    className="pt-4 -top-4"
                     placeholderStart={t('System', 'From', null, false)}
                     placeholderEnd={t('System', 'To', null, false)}
                     labelToday={t('System', 'Today', null, false)}
@@ -127,15 +126,9 @@ const FiltersSidePanel = ({ isOpen, onClose, onSubmit, appliedFilters }: Filters
                     to={value?.to ?? undefined}
                     onFromDateSelected={timestamp => {
                       setValue('dateRange.from', timestamp);
-                      if (getValues('dateRange.to') == null) {
-                        setValue('dateRange.to', timestamp);
-                      }
                     }}
                     onToDateSelected={timestamp => {
                       setValue('dateRange.to', timestamp);
-                      if (getValues('dateRange.from') == null) {
-                        setValue('dateRange.from', timestamp);
-                      }
                     }}
                     onClear={(field: 'from' | 'to') => {
                       const dateRange = clearedDateRange(getValues('dateRange'), field);
