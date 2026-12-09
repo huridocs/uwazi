@@ -40,6 +40,14 @@ class ClientErrorController extends AbstractController {
   }
 }
 
+class HeadersObjectController extends AbstractController {
+  protected async handle() {
+    this.response.status(404);
+    this.response.set({ 'Retry-After': '1' });
+    this.response.json({ message: 'not here' });
+  }
+}
+
 class InvalidDomainInput extends ValidationError {
   constructor() {
     super([{ pointer: '/field', code: 'invalid', template: 'invalid domain input' }], {
@@ -207,6 +215,13 @@ describe('ControllerInvoker', () => {
       message: 'bad input',
       body: { message: 'bad input' },
     });
+  });
+
+  it('should accept headers set as an object, as Express does', async () => {
+    const error = await rejectionOf(run(async () => invoke(HeadersObjectController)));
+
+    expect(error).toBeInstanceOf(ServerApiError);
+    expect(error).toMatchObject({ status: 404, body: { message: 'not here' } });
   });
 
   it('should let a failed request validation propagate as the controller threw it', async () => {

@@ -37,8 +37,12 @@ class CapturingResponse {
     return this;
   }
 
-  set(name: string, value: unknown) {
-    this.capturedHeaders[name.toLowerCase()] = value;
+  /** Both Express forms: `set(name, value)` and `set({ name: value, ... })`. */
+  set(nameOrHeaders: string | Record<string, unknown>, value?: unknown) {
+    const headers = typeof nameOrHeaders === 'string' ? { [nameOrHeaders]: value } : nameOrHeaders;
+    Object.entries(headers).forEach(([name, headerValue]) => {
+      this.capturedHeaders[name.toLowerCase()] = headerValue;
+    });
     return this;
   }
 
