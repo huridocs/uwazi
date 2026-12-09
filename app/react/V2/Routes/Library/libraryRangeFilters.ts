@@ -67,6 +67,7 @@ const loneMillisecondRange = (
 export {
   clearNumericRangeBound,
   hasOpenEndedNumericRangeSlots,
+  isNumericFilterValue,
   isNumericRangeSlots,
   loneMillisecondRange,
   toRangeFilterValue,

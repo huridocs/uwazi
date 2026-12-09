@@ -1,7 +1,8 @@
 import { DateTime } from 'luxon';
 import { ClientThesaurus, Template } from '#app/apiResponseTypes.js';
 import type { LibraryAggregations, LibraryFacetBucket } from '#shared/types/librarySearch.js';
-import { toSecondsBound } from './libraryRangeFilters.js';
+import { isNumericFilterValue, toSecondsBound } from './libraryRangeFilters.js';
+import { isDateFilterType } from './filterPropertyType.js';
 import { MISSING_FACET_ID, NO_LABEL_KEY, SYSTEM_CONTEXT } from './missingFacetLabel.js';
 
 type ChipParts = {
@@ -20,13 +21,12 @@ type ChipProperty = {
   type?: string;
 };
 
-const DATE_CHIP_TYPES = new Set(['date', 'multidate', 'daterange', 'multidaterange']);
-
 const formatDateChipValue = (value: string): string | undefined => {
-  if (!/^-?\d+(\.\d+)?$/.test(value.trim())) {
+  const trimmed = value.trim();
+  if (!isNumericFilterValue(trimmed)) {
     return undefined;
   }
-  const seconds = toSecondsBound(value.trim());
+  const seconds = toSecondsBound(trimmed);
   if (seconds === null) {
     return undefined;
   }
@@ -204,7 +204,7 @@ const datePropertyChip = (
   key: string,
   value: string
 ): ChipParts | undefined => {
-  if (!property?.type || !DATE_CHIP_TYPES.has(property.type)) {
+  if (!property?.type || !isDateFilterType(property.type)) {
     return undefined;
   }
   const dateLabel = formatDateChipValue(value);

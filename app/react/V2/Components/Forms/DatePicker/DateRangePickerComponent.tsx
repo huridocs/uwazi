@@ -56,7 +56,10 @@ const DateRangePickerComponent = React.forwardRef(
       onToDateSelected,
       onClear,
     });
-    useImperativeHandle(forwardedRef, () => picker.divRef.current);
+    useImperativeHandle<HTMLInputElement | null, HTMLInputElement | null>(
+      forwardedRef,
+      () => picker.divRef.current
+    );
 
     return (
       <div className="tw-content">

@@ -50,6 +50,14 @@ const clearBoundAction =
     onClear(field);
   };
 
+const useBoundRefs = (from?: number, to?: number) => {
+  const fromBoundRef = useRef(from);
+  const toBoundRef = useRef(to);
+  fromBoundRef.current = from;
+  toBoundRef.current = to;
+  return { fromBoundRef, toBoundRef };
+};
+
 const usePickerElements = (
   onFromDateSelected: SelectedHandler,
   onToDateSelected: SelectedHandler
@@ -80,11 +88,12 @@ const useDateRangePicker = ({
   onClear,
 }: UseDateRangePickerArgs) => {
   const instanceId = useRef(id ?? uniqueID()).current;
-  const containerId = `${instanceId}-tw-container`;
+  const containerId = `drp-${instanceId}-tw-container`;
   const { divRef, fromRef, toRef, onFromRef, onToRef, pickerRef } = usePickerElements(
     onFromDateSelected,
     onToDateSelected
   );
+  const { fromBoundRef, toBoundRef } = useBoundRefs(from, to);
   const locale = validateLocale(language);
 
   useEffect(() => {
@@ -101,8 +110,10 @@ const useDateRangePicker = ({
       onToDateSelected: timestamp => onToRef.current?.(timestamp),
     });
     pickerRef.current = mounted.picker;
+    syncDates(mounted.picker, fromBoundRef.current, toBoundRef.current);
     return () => {
       mounted.stop();
+      pickerRef.current = null;
     };
   }, [
     locale,
@@ -116,6 +127,8 @@ const useDateRangePicker = ({
     onFromRef,
     onToRef,
     pickerRef,
+    fromBoundRef,
+    toBoundRef,
   ]);
 
   useEffect(() => {
