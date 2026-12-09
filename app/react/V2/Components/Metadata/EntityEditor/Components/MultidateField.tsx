@@ -2,8 +2,9 @@ import React from 'react';
 import { Controller, FieldValues, Path, RegisterOptions, useFormContext } from 'react-hook-form';
 import { XCircleIcon } from '@heroicons/react/24/outline';
 import { Translate } from '#app/I18N/index.js';
-import { InputField } from '#V2/Components/Forms/index.js';
-import { secondsToISODate, parseLocalizedDate } from '#V2/shared/dateHelpers.js';
+import { DatePicker } from '#V2/Components/Forms/DatePicker/DatePicker.js';
+import { fromPickerMs, toPickerMs } from '#V2/Components/Forms/DatePicker/datePickerBounds.js';
+import { useDatePickerChrome } from '#V2/Components/Forms/DatePicker/useDatePickerChrome.js';
 import {
   EntityFieldError,
   EntityFieldLabel,
@@ -33,6 +34,7 @@ const MultidateField = <TFormValues extends FieldValues = FieldValues>({
   disabled,
 }: MultidateFieldProps<TFormValues>) => {
   const { control } = useFormContext<TFormValues>();
+  const chrome = useDatePickerChrome();
   const required = Boolean(registerOptions?.required);
 
   return (
@@ -52,7 +54,7 @@ const MultidateField = <TFormValues extends FieldValues = FieldValues>({
             return entries.some(entry => entry.value !== null) || 'Required';
           },
         }}
-        render={({ field: { onChange, onBlur, value, ref }, fieldState }) => {
+        render={({ field: { onChange, value }, fieldState }) => {
           const entries = toDateEntries(value);
           const hasDate = entries.some(entry => entry.value !== null);
           const { showError, message } = getFieldErrorState(fieldState);
@@ -61,7 +63,7 @@ const MultidateField = <TFormValues extends FieldValues = FieldValues>({
             <div className="flex flex-col gap-1.5">
               <div className="flex items-start justify-between gap-2">
                 <EntityFieldLabel
-                  htmlFor={`${field}.0.value`}
+                  htmlFor={`${field}.0`}
                   context={context}
                   label={label}
                   required={Boolean(registerOptions?.required)}
@@ -77,24 +79,42 @@ const MultidateField = <TFormValues extends FieldValues = FieldValues>({
                     key={`${field}-${entry.value ?? 'empty'}-${entries.length}`}
                     className="flex items-center gap-2"
                   >
-                    <InputField
-                      id={`${field}.${currentIndex}.value`}
-                      hideLabel
-                      type="date"
-                      disabled={disabled}
-                      ref={currentIndex === 0 ? ref : undefined}
-                      onBlur={onBlur}
-                      value={entry.value !== null ? (secondsToISODate(entry.value) ?? '') : ''}
-                      hasErrors={showError}
-                      className="max-w-48"
-                      onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-                        const seconds = e.target.value ? parseLocalizedDate(e.target.value) : null;
-                        const nextEntries = entries.map((current, indexToUpdate) =>
-                          indexToUpdate === currentIndex ? { ...current, value: seconds } : current
-                        );
-                        onChange(nextEntries);
-                      }}
-                    />
+                    <div className="min-w-0 flex-1">
+                      <DatePicker
+                        id={`${field}.${currentIndex}`}
+                        hideLabel
+                        language={chrome.language}
+                        dateFormat={chrome.dateFormat}
+                        labelToday={chrome.labelToday}
+                        labelClear={chrome.labelClear}
+                        disabled={disabled}
+                        hasErrors={showError}
+                        value={toPickerMs(entry.value)}
+                        clearFieldAction={
+                          !disabled && entry.value !== null
+                            ? () => {
+                                onChange(
+                                  entries.map((current, indexToUpdate) =>
+                                    indexToUpdate === currentIndex
+                                      ? { ...current, value: null }
+                                      : current
+                                  )
+                                );
+                              }
+                            : undefined
+                        }
+                        onChange={timestamp => {
+                          const seconds = fromPickerMs(timestamp, false);
+                          onChange(
+                            entries.map((current, indexToUpdate) =>
+                              indexToUpdate === currentIndex
+                                ? { ...current, value: seconds }
+                                : current
+                            )
+                          );
+                        }}
+                      />
+                    </div>
                     <button
                       type="button"
                       disabled={disabled}
