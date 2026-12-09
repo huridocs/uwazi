@@ -92,7 +92,7 @@ describe('parseThemeInstanceImportJson', () => {
     const next = themeVarsFromInstanceImport(
       { 'light:--color-theme-accent-primary': '#112233' },
       'simple',
-      'legacy'
+      { presetId: 'legacy' }
     );
     expect(next['light:--color-theme-bg-primary']).toBe('#FFFFFF');
     expect(next.__themeSimpleBase).toBe('legacy');
@@ -146,7 +146,7 @@ describe('themeVarsFromInstanceImport', () => {
     const next = themeVarsFromInstanceImport(
       { 'light:--color-theme-accent-primary': '#112233' },
       'advanced',
-      'default'
+      { presetId: 'default' }
     );
     expect(next.__themeSimpleBase).toBe('default');
     expect(next.__themeEditorMode).toBe('advanced');
@@ -156,12 +156,12 @@ describe('themeVarsFromInstanceImport', () => {
     const legacy = themeVarsFromInstanceImport(
       { 'light:--color-theme-accent-primary': '#112233' },
       'simple',
-      'legacy'
+      { presetId: 'legacy' }
     );
     const next = themeVarsFromInstanceImport(
       { 'light:--color-theme-accent-primary': '#112233' },
       'simple',
-      simpleBaseFromFile('custom', 'legacy')
+      { presetId: simpleBaseFromFile('custom', 'legacy') }
     );
     expect(simpleBaseFromFile('default', 'legacy')).toBe('default');
     expect(next.__themeSimpleBase).toBe('legacy');

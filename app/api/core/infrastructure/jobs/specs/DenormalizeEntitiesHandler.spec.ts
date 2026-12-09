@@ -5,6 +5,7 @@ import { testingEnvironment } from '#api/utils/testingEnvironment.js';
 
 import { DefaultDispatcher } from '#api/core/libs/queue/configuration/factories.js';
 import { tenants } from '#api/tenants/index.js';
+import { testingTenants } from '#api/utils/testingTenants.js';
 import {
   DenormalizeEntitiesHandler,
   computeReferencingClosure,
@@ -12,6 +13,8 @@ import {
 import { TransactionManagerFactory } from '../../factories/TransactionManagerFactory.js';
 import { getSharedConnection } from '../../mongodb/common/getConnectionForCurrentTenant.js';
 import { EntitiesDataSourceFactory } from '../../factories/EntitiesDataSourceFactory.js';
+import { TemplatesDataSourceFactory } from '../../factories/TemplatesDataSourceFactory.js';
+import type { EntityChangesProps } from '#api/core/domain/entity/EntityChanges.js';
 
 const factory = getFixturesFactory();
 
@@ -176,11 +179,12 @@ const createSut = () => {
   const transactionManager = TransactionManagerFactory.default();
   const jobsDispatcher = DefaultDispatcher(tenants.current().name, transactionManager);
 
-  const entitiesDS = testingEnvironment.runWithContext(() =>
-    EntitiesDataSourceFactory.default({ transactionManager })
-  );
+  const { entitiesDS, templatesDS } = testingEnvironment.runWithContext(() => ({
+    entitiesDS: EntitiesDataSourceFactory.default({ transactionManager }),
+    templatesDS: TemplatesDataSourceFactory.default({ transactionManager }),
+  }));
 
-  const sut = new DenormalizeEntitiesHandler({ jobsDispatcher, entitiesDS });
+  const sut = new DenormalizeEntitiesHandler({ jobsDispatcher, entitiesDS, templatesDS });
 
   return { sut };
 };
@@ -189,7 +193,7 @@ describe('DenormalizeEntitiesHandler', () => {
   const getJobs = async () => getSharedConnection().collection('jobs').find().toArray();
 
   beforeAll(async () => {
-    await testingEnvironment.setUp({});
+    await testingEnvironment.setUp({}, { postgres: true });
   });
 
   beforeEach(async () => {
@@ -265,6 +269,80 @@ describe('DenormalizeEntitiesHandler', () => {
     expect([...jobs[0].params.sharedIds].sort()).toEqual(['entity_10', 'entity_6', 'entity_9']);
   });
 
+  describe.each([
+    { backend: 'Mongo', postgresCore: false },
+    { backend: 'Postgres', postgresCore: true },
+  ])('when the job carries what changed in each entity ($backend)', ({ postgresCore }) => {
+    beforeEach(async () => {
+      testingTenants.changeCurrentTenant({ featureFlags: { postgresCore } });
+      await testingEnvironment.setFixtures(fixtures);
+    });
+
+    afterEach(() => {
+      testingTenants.changeCurrentTenant({ featureFlags: { postgresCore: false } });
+    });
+
+    const noChanges: Omit<EntityChangesProps, 'sharedId'> = {
+      title: false,
+      icon: false,
+      template: false,
+      propertyIds: [],
+    };
+
+    const denormalizeRelationships = async (
+      changes: Array<Pick<EntityChangesProps, 'sharedId'> & Partial<EntityChangesProps>>
+    ) => {
+      const { sut } = createSut();
+      await sut.handleDispatch(
+        jest.fn(),
+        {
+          kind: 'relationships',
+          userId: new ObjectId().toHexString(),
+          sharedIds: changes.map(change => change.sharedId),
+          changes: changes.map(change => ({ ...noChanges, ...change })),
+        },
+        { namespace: tenants.current().name, maxRetries: 3, retryCount: 0 }
+      );
+      return getJobs();
+    };
+
+    it('should skip entities whose changed properties no template inherits', async () => {
+      const jobs = await denormalizeRelationships([
+        { sharedId: 'entity_1', propertyIds: [factory.id('multiselect').toString()] },
+      ]);
+
+      expect(jobs).toEqual([]);
+    });
+
+    it.each([
+      ['the title', { title: true }],
+      ['the icon', { icon: true }],
+      ['the template', { template: true }],
+      ['an inherited property', { propertyIds: [factory.id('select').toString()] }],
+    ])('should denormalize the referencers when %s changed', async (_case, change) => {
+      const jobs = await denormalizeRelationships([{ sharedId: 'entity_1', ...change }]);
+
+      expect(jobs).toHaveLength(1);
+      expect([...jobs[0].params.sharedIds].sort()).toEqual(['entity_10', 'entity_6', 'entity_9']);
+    });
+
+    it('should denormalize only the referencers of the entities whose changes matter', async () => {
+      const jobs = await denormalizeRelationships([
+        { sharedId: 'entity_1', propertyIds: [factory.id('multiselect').toString()] },
+        { sharedId: 'entity_6', title: true },
+      ]);
+
+      expect(jobs).toHaveLength(1);
+      expect(jobs[0].params.sharedIds).toEqual(['entity_10']);
+    });
+
+    it('should not pass the changes on to the chunk jobs', async () => {
+      const jobs = await denormalizeRelationships([{ sharedId: 'entity_1', title: true }]);
+
+      expect(jobs[0].params).not.toHaveProperty('changes');
+    });
+  });
+
   it('should do nothing when there are no affected entities', async () => {
     const { sut } = createSut();
 
@@ -303,6 +381,7 @@ describe('DenormalizeEntitiesHandler', () => {
 
     const sut = new DenormalizeEntitiesHandler({
       entitiesDS: entitiesDS as any,
+      templatesDS: {} as any,
       jobsDispatcher: jobsDispatcher as any,
     });
 

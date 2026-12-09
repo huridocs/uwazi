@@ -34,8 +34,6 @@ const LegacyBeacon = ({
     controlsId,
   });
 
-  const showChrome = showVeil;
-
   return (
     <BeaconShell
       overallStatus={overallStatus}
@@ -58,10 +56,9 @@ const LegacyBeacon = ({
         transitionProperty: 'max-width, box-shadow',
         transitionDuration: '0.42s',
       }}
-      pillClassName=""
       buttonClassName="bg-transparent hover:bg-transparent"
       leftVeil={
-        showChrome ? (
+        showVeil ? (
           <div
             aria-hidden
             className="beacon-header-veil pointer-events-none absolute inset-e-full top-1/2 -translate-y-1/2"
@@ -69,7 +66,7 @@ const LegacyBeacon = ({
         ) : undefined
       }
       buttonFade={
-        showChrome ? (
+        showVeil ? (
           <div
             aria-hidden
             className="beacon-header-fade-rail pointer-events-none absolute inset-0 z-0 rtl:scale-x-[-1]"

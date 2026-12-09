@@ -300,6 +300,7 @@ combine or exclude terms,검색어 결합 또는 제외
 Comfortable,편안하게
 Common sources,일반적인 출처
 Compact,촘촘하게
+"Compact has its own height, 40 px.",컴팩트는 자체 높이 40px를 사용합니다.
 Compare side by side,나란히 비교
 Completed,완료됨
 Completed with errors,오류가 있는 상태로 완료됨
@@ -710,6 +711,8 @@ Header bar background,헤더 바 배경
 Header bar divider,헤더 바 구분선
 Header bar hover background,헤더 바 마우스 오버 시 배경색
 Header bar text,헤더 바 텍스트
+Header height,헤더 높이
+Header layout,헤더 레이아웃
 "Header title, language, library and settings","헤더 제목, 언어, 라이브러리, 설정"
 help,도움말
 here,여기
@@ -725,6 +728,7 @@ Hide the matches in,일치 항목 숨기기:
 Hide toolbar,도구 모음 숨기기
 Hold Shift and click to select from the last record through this one.,Shift를 누른 채 클릭하면 마지막 레코드부터 이 레코드까지 선택됩니다.
 Hours,시간
+How the header arranges its items on desktops and tablets. Every layout keeps the collection menu (Settings › Menu) in the bar. Phones keep their own bar and list the menu in their menu sheet.,데스크톱과 태블릿에서 헤더 항목이 어떻게 배열되는지입니다. 모든 레이아웃은 컬렉션 메뉴(설정 › 메뉴)를 바에 유지합니다. 휴대폰은 자체 바를 유지하고 메뉴 시트에 메뉴를 표시합니다.
 How to combine sources,소스 결합 방법
 HTML,HTML
 https://yourdomain,전체경로: https://yourdomain
@@ -1265,6 +1269,7 @@ Publish release,릴리스 게시
 Published,공개 게시물
 Published and unpublished entities are counted.,공개 및 비공개 엔티티가 모두 집계됩니다.
 Published view,게시된 보기
+px bar. The logo and the controls keep their size.,px 바. 로고와 컨트롤 크기는 그대로입니다.
 QR Code,QR 코드
 qr code,QR 코드
 Query,검사
@@ -1977,3 +1982,13 @@ Zoom in,확대
 Zoom in library view,라이브러리 뷰 확대
 Zoom out,축소
 Zoom out library view,라이브러리 뷰 축소
+Standard,표준
+Menu centred,메뉴 가운데
+Menu at end,메뉴 끝
+Tall,높음
+Extra tall,매우 높음
+Header bar active link,헤더 활성 링크
+"Logo and the collection menu at the start, utilities at the end. The default arrangement.","시작에 로고와 컬렉션 메뉴, 끝에 유틸리티. 기본 배치입니다."
+"Logo at the start, the collection's menu centred in the bar, utilities at the end.","시작에 로고, 바 가운데에 컬렉션 메뉴, 끝에 유틸리티."
+"Logo at the start; the collection's menu, then the utilities, at the end.",시작에 로고; 끝에 컬렉션 메뉴와 유틸리티.
+"A shorter bar: the collection's menu after the logo at a smaller size, utilities at the end.","더 짧은 바: 로고 뒤에 더 작은 컬렉션 메뉴, 끝에 유틸리티."

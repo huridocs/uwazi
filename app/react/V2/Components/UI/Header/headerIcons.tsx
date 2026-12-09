@@ -14,6 +14,14 @@ type HeaderIconName =
 const headerChipClass =
   'header-bar-button flex items-center gap-1.5 rounded-md px-3 py-1 text-tab font-medium transition-colors';
 
+const headerChipFor = (size: 'regular' | 'small', shrink = false) => {
+  const base =
+    size === 'small'
+      ? 'header-bar-button relative flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium transition-colors'
+      : `relative ${headerChipClass}`;
+  return shrink ? `${base} shrink-0` : base;
+};
+
 const headerIconButtonClass =
   'header-bar-icon-button flex h-9 w-9 items-center justify-center rounded-md transition-colors';
 
@@ -99,5 +107,5 @@ const HeaderIcon = ({ name, className = '' }: { name: HeaderIconName; className?
   </svg>
 );
 
-export { HeaderIcon, headerChipClass, headerIconButtonClass, joinActive };
+export { HeaderIcon, headerChipClass, headerChipFor, headerIconButtonClass, joinActive };
 export type { HeaderIconName };

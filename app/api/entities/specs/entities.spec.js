@@ -12,6 +12,7 @@ import { RelationshipSyncJob } from '#api/core/infrastructure/jobs/RelationshipS
 import { DenormalizeEntitiesHandler } from '#api/core/infrastructure/jobs/DenormalizeEntitiesHandler.js';
 import { DenormalizeEntitiesChunkHandler } from '#api/core/infrastructure/jobs/DenormalizeEntitiesChunkHandler.js';
 import { EntitiesDataSourceFactory } from '#api/core/infrastructure/factories/EntitiesDataSourceFactory.js';
+import { TemplatesDataSourceFactory } from '#api/core/infrastructure/factories/TemplatesDataSourceFactory.js';
 import { DenormalizeThesaurusEntitiesUseCaseFactory } from '#api/core/infrastructure/factories/DenormalizeThesaurusEntitiesUseCaseFactory.js';
 import { DenormalizeRelationshipsUseCaseFactory } from '#api/core/infrastructure/factories/DenormalizeRelationshipsUseCaseFactory.js';
 import { ProcessRelationshipAfterEntityUpdatedListener } from '#api/core/infrastructure/listeners/ProcessRelationshipAfterEntityUpdatedListener.js';
@@ -60,6 +61,7 @@ const saveEntityWithEventing = async (doc, options = {}) => {
     [DenormalizeEntitiesHandler.name]: async () =>
       new DenormalizeEntitiesHandler({
         entitiesDS: EntitiesDataSourceFactory.default(),
+        templatesDS: TemplatesDataSourceFactory.default(),
         jobsDispatcher,
       }),
     [DenormalizeEntitiesChunkHandler.name]: async () =>
