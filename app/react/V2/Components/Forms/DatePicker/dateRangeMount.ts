@@ -3,6 +3,7 @@ import DateRangePicker from 'flowbite-datepicker/DateRangePicker';
 //@ts-ignore
 import Datepicker from 'flowbite-datepicker/Datepicker';
 import { datePickerOptionsByLocale } from './DatePickerComponent.js';
+import { bindWeekendDowChrome, sharedDatepickerChrome } from './datepickerChrome.js';
 
 const applyFlowbiteLocale = (
   locale: string,
@@ -10,13 +11,14 @@ const applyFlowbiteLocale = (
   dateFormat?: string
 ) => {
   const format = dateFormat?.replace(/YYYY/g, 'yyyy').replace(/DD/g, 'dd').toLowerCase();
+  const localeOptions = datePickerOptionsByLocale(locale, labels.today, labels.clear);
   Object.assign(Datepicker.locales, {
     [locale]: {
-      ...datePickerOptionsByLocale(locale, labels.today, labels.clear),
+      ...localeOptions,
       ...(format && { format }),
     },
   });
-  return format;
+  return { format, weekStart: localeOptions.weekStart as number };
 };
 
 const rangePickerConfig = ({
@@ -34,12 +36,7 @@ const rangePickerConfig = ({
   container: calendarContainer,
   language: locale,
   locales: { [locale]: Datepicker.locales[locale] },
-  Mode: 1,
-  todayBtnMode: 1,
-  todayBtn: true,
-  clearBtn: true,
-  autohide: true,
-  allowOneSidedRange: true,
+  ...sharedDatepickerChrome,
   ...(format && { format }),
 });
 
@@ -87,18 +84,26 @@ const mountDateRange = ({
   onFromDateSelected?: (timestamp: number | null) => void;
   onToDateSelected?: (timestamp: number | null) => void;
 }) => {
-  const format = applyFlowbiteLocale(locale, { today: labelToday, clear: labelClear }, dateFormat);
+  const { format, weekStart } = applyFlowbiteLocale(
+    locale,
+    { today: labelToday, clear: labelClear },
+    dateFormat
+  );
   const picker = new DateRangePicker(
     container,
     rangePickerConfig({ locale, format, inputs: [fromEl, toEl], calendarContainer })
   );
   const stopFrom = listenForDate(fromEl, onFromDateSelected);
   const stopTo = listenForDate(toEl, onToDateSelected);
+  const stopFromChrome = bindWeekendDowChrome(fromEl, weekStart);
+  const stopToChrome = bindWeekendDowChrome(toEl, weekStart);
   return {
     picker,
     stop() {
       stopFrom();
       stopTo();
+      stopFromChrome?.();
+      stopToChrome?.();
       if (picker?.hide instanceof Function) {
         picker.hide();
       }

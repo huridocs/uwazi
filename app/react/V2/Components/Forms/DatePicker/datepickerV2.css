@@ -1,13 +1,81 @@
+.tw-datepicker .datepicker-picker {
+  border: 1px solid var(--color-theme-control-border) !important;
+  border-radius: 12px !important;
+  box-shadow:
+    0 4px 6px -1px rgb(0 0 0 / 0.08),
+    0 2px 4px -2px rgb(0 0 0 / 0.05) !important;
+  padding: 0.75rem !important;
+  background-color: var(--color-theme-control-bg, #fff) !important;
+}
+
+.tw-datepicker .datepicker-header .datepicker-controls {
+  margin-bottom: 0.5rem !important;
+}
+
+.tw-datepicker .prev-btn,
+.tw-datepicker .next-btn {
+  color: var(--color-theme-control-text) !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0.35rem !important;
+}
+
+.tw-datepicker .view-switch {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.35rem !important;
+  border: 1px solid var(--color-theme-control-border) !important;
+  border-radius: 0.5rem !important;
+  background-color: var(--color-theme-control-bg, #fff) !important;
+  color: var(--color-theme-control-text) !important;
+  font-weight: 600 !important;
+  padding: 0.35rem 0.65rem !important;
+  box-shadow: none !important;
+}
+
+.tw-datepicker .view-switch::after {
+  content: '';
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 5px solid var(--color-theme-control-text-muted);
+}
+
+.tw-datepicker .days-of-week .dow {
+  color: var(--color-theme-control-text-muted) !important;
+  font-weight: 500 !important;
+}
+
+.tw-datepicker .days-of-week .dow.uwazi-weekend {
+  color: var(--color-theme-accent-emphasis, #e8432a) !important;
+}
+
+.tw-datepicker .datepicker-cell.prev,
+.tw-datepicker .datepicker-cell.next {
+  color: var(--color-theme-control-text-muted) !important;
+  opacity: 0.55 !important;
+}
+
+.tw-datepicker .datepicker-cell.uwazi-weekend:not(.selected):not(.range-start):not(.range-end) {
+  color: var(--color-theme-accent-emphasis, #e8432a) !important;
+}
+
 .tw-datepicker .datepicker-cell.selected,
 .tw-datepicker .datepicker-cell.selected:hover {
   background-color: var(--color-theme-accent-supporting) !important;
   color: #fff !important;
+  border-radius: 0.375rem !important;
+  box-shadow:
+    0 0 0 2px var(--color-theme-control-bg, #fff),
+    0 0 0 4px color-mix(in srgb, var(--color-theme-accent-supporting) 70%, #000) !important;
 }
 
 .tw-datepicker .datepicker-cell.range-start,
 .tw-datepicker .datepicker-cell.range-end {
-  background-color: var(--color-theme-accent-supporting-tint) !important;
-  color: var(--color-theme-text-primary) !important;
+  background-color: var(--color-theme-accent-supporting) !important;
+  color: #fff !important;
 }
 
 .tw-datepicker .datepicker-cell.range {
@@ -18,23 +86,28 @@
   ) !important;
 }
 
-.tw-datepicker .today-btn {
-  background-color: var(--color-theme-accent-supporting) !important;
-  border-color: var(--color-theme-accent-supporting) !important;
+.tw-datepicker .datepicker-cell.today:not(.selected) {
+  background-color: var(--color-theme-accent-supporting-tint) !important;
 }
 
-.tw-datepicker .today-btn:hover {
-  background-color: color-mix(in srgb, var(--color-theme-accent-supporting) 85%, #000) !important;
+.tw-datepicker .datepicker-footer .datepicker-controls {
+  justify-content: flex-start !important;
+}
+
+.tw-datepicker .today-btn {
+  display: none !important;
 }
 
 .tw-datepicker .clear-btn {
-  border-color: var(--color-theme-control-border) !important;
+  width: auto !important;
+  min-width: 4.5rem !important;
+  border: 1px solid var(--color-theme-control-border) !important;
+  border-radius: 0.5rem !important;
+  background-color: var(
+    --color-theme-surface-warm,
+    var(--color-theme-control-bg, #f9fafb)
+  ) !important;
   color: var(--color-theme-control-text) !important;
-  background-color: var(--color-theme-control-bg) !important;
-}
-
-.tw-datepicker .prev-btn,
-.tw-datepicker .next-btn,
-.tw-datepicker .view-switch {
-  color: var(--color-theme-control-text) !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
 }
