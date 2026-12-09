@@ -59,4 +59,28 @@ describe('ConnectionsMigrationConfig', () => {
 
     expect(mapped.range).toBe('"range1"');
   });
+
+  it('should strip null bytes from metadata and reference', () => {
+    const mapped = ConnectionsMigrationConfig.mapDocument({
+      _id: new ObjectId(),
+      entity: 'entity1',
+      hub: new ObjectId(),
+      metadata: { note: 'meta\u0000data' },
+      reference: { text: 'of\u0000cial' },
+    });
+
+    expect(mapped.metadata).toEqual({ note: 'metadata' });
+    expect(mapped.reference).toEqual({ text: 'ofcial' });
+  });
+
+  it('should strip null bytes from a string range before json-encoding', () => {
+    const mapped = ConnectionsMigrationConfig.mapDocument({
+      _id: new ObjectId(),
+      entity: 'entity1',
+      hub: new ObjectId(),
+      range: 'ra\u0000nge1',
+    });
+
+    expect(mapped.range).toBe('"range1"');
+  });
 });

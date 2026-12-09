@@ -198,6 +198,7 @@ class EntitiesService {
     if (context.denormalizeRelationships !== false) {
       await this.deps.dispatcher.denormalizeRelationships({
         sharedIds: updatedSharedIds,
+        changes: changedEntities.map(entity => entity.changes.asDTO),
       });
     }
 

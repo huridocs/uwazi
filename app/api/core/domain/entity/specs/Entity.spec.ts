@@ -1819,6 +1819,95 @@ describe('Entity', () => {
     });
   });
 
+  describe('changes', () => {
+    const createLoadedEntity = () =>
+      new Entity({
+        sharedId: 'sharedId',
+        template: createSampleTemplate(),
+        icon: { id: 'icon-1', type: 'Icons', label: 'Icon' },
+        translations: [
+          {
+            language: 'en',
+            id: 'id_en',
+            metadata: {
+              title: {
+                isTranslatable: true,
+                name: 'title',
+                type: 'text',
+                value: [{ value: 'Title' }],
+              },
+            },
+          },
+          { language: 'es', id: 'id_es' },
+        ],
+      });
+
+    it('should report nothing when the entity is unchanged', () => {
+      expect(createLoadedEntity().changes.asDTO).toEqual({
+        sharedId: 'sharedId',
+        title: false,
+        icon: false,
+        template: false,
+        propertyIds: [],
+      });
+    });
+
+    it('should report the ids of the properties whose value changed in any language', () => {
+      const entity = createLoadedEntity();
+
+      entity.setPropertyAssignments(
+        [entity.template.createPropertyAssignment('text', { value: [{ value: 'New text' }] })],
+        'es'
+      );
+
+      const { asDTO } = entity.changes;
+      expect(asDTO.propertyIds).toContain('text');
+      expect(asDTO.propertyIds).not.toContain('numeric');
+      expect(asDTO).toMatchObject({ title: false, icon: false, template: false });
+    });
+
+    it('should report a title change', () => {
+      const entity = createLoadedEntity();
+
+      entity.setPropertyAssignments(
+        [entity.template.createPropertyAssignment('title', { value: [{ value: 'New title' }] })],
+        'en'
+      );
+
+      expect(entity.changes.asDTO.title).toBe(true);
+    });
+
+    it('should report an icon change', () => {
+      const entity = createLoadedEntity();
+
+      entity.update({ icon: { id: 'icon-2', type: 'Icons', label: 'Other icon' } });
+
+      expect(entity.changes.asDTO.icon).toBe(true);
+    });
+
+    it('should not report an icon set to an equal one', () => {
+      const entity = createLoadedEntity();
+
+      entity.update({ icon: { id: 'icon-1', type: 'Icons', label: 'Icon' } });
+
+      expect(entity.changes.asDTO.icon).toBe(false);
+    });
+
+    it('should report a template change', () => {
+      const entity = createLoadedEntity();
+
+      entity.changeTemplate(
+        TemplateBuilder.aTemplate({ id: 'other-template' })
+          .withProperties([
+            new TextProperty({ id: 'text', template: 'other-template', label: 'Text' }),
+          ])
+          .build()
+      );
+
+      expect(entity.changes.asDTO.template).toBe(true);
+    });
+  });
+
   describe('changedLanguages', () => {
     const createLoadedEntity = () =>
       new Entity({

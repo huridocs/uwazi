@@ -987,6 +987,14 @@ describe('EntitiesService', () => {
 
         expect(dispatcher.denormalizeRelationships).toHaveBeenCalledWith({
           sharedIds: ['entity-1'],
+          changes: [
+            expect.objectContaining({
+              sharedId: 'entity-1',
+              title: false,
+              icon: true,
+              template: false,
+            }),
+          ],
         });
       });
 

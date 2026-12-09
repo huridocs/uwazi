@@ -987,6 +987,49 @@ describe('EntitiesDataSource', () => {
         expect([...sharedIds].sort()).toEqual(['ref-inherited', 'ref-multiselect', 'ref-value1']);
       });
 
+      it('should handle more value ids × properties than a single query can bind', async () => {
+        await testingEnvironment.setFixtures({
+          settings: [{ languages: [{ default: true, key: 'en', label: 'English' }] }],
+          templates: [
+            factory.template('SelectTemplate', [
+              factory.property('select', 'select', {
+                content: factory.id('thesaurus1').toString(),
+              }),
+              factory.property('multiselect', 'multiselect', {
+                content: factory.id('thesaurus1').toString(),
+              }),
+            ]),
+            factory.template('InheritTemplate', [
+              factory.inherit('rel', 'SelectTemplate', 'select'),
+            ]),
+          ],
+          entities: [
+            factory.entity('ref-multiselect', 'SelectTemplate', {
+              multiselect: [{ value: 'value-29999', label: 'value-29999' }],
+            }),
+            factory.entity('ref-inherited', 'InheritTemplate', {
+              rel: [
+                {
+                  value: 'ref-multiselect',
+                  label: 'ref-multiselect',
+                  inheritedValue: [{ value: 'value-0', label: 'value-0' }],
+                },
+              ],
+            }),
+          ],
+        });
+        const valueIds = Array.from({ length: 30000 }, (_, i) => `value-${i}`);
+
+        const { sut } = createSut();
+
+        const sharedIds = await sut.getSharedIdsUsingThesaurus(
+          factory.id('thesaurus1').toString(),
+          valueIds
+        );
+
+        expect([...sharedIds].sort()).toEqual(['ref-inherited', 'ref-multiselect']);
+      });
+
       it('should return no sharedIds when no value ids are provided', async () => {
         await testingEnvironment.setFixtures({
           settings: [{ languages: [{ default: true, key: 'en', label: 'English' }] }],
@@ -1115,6 +1158,28 @@ describe('EntitiesDataSource', () => {
         const { sut } = createSut();
 
         expect(await sut.getSharedIdsReferencing([])).toEqual([]);
+      });
+
+      it('should handle more sharedIds × relationship properties than a single query can bind', async () => {
+        await testingEnvironment.setFixtures({
+          settings: [{ languages: [{ default: true, key: 'en', label: 'English' }] }],
+          templates: [
+            factory.template('RefTemplate', [
+              factory.relationshipProp('rel1'),
+              factory.relationshipProp('rel2'),
+            ]),
+          ],
+          entities: [
+            factory.entity('referencer', 'RefTemplate', {
+              rel2: [{ value: 'target-39999', label: 'target-39999' }],
+            }),
+          ],
+        });
+        const sharedIds = Array.from({ length: 40000 }, (_, i) => `target-${i}`);
+
+        const { sut } = createSut();
+
+        expect(await sut.getSharedIdsReferencing(sharedIds)).toEqual(['referencer']);
       });
 
       it('should return no sharedIds when no template has relationship properties', async () => {

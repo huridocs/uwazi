@@ -1,4 +1,5 @@
 import { LanguageISO6391 } from '#shared/types/commonTypes.js';
+import type { EntityChangesProps } from '#api/core/domain/entity/EntityChanges.js';
 
 type SyncRelationshipsParams = {
   sharedId: string;
@@ -33,6 +34,8 @@ type DenormalizeThesaurusParams = {
 
 type DenormalizeRelationshipsParams = {
   sharedIds: string[];
+  /** What changed in each entity, so the job can skip those no referencer copies from. */
+  changes: EntityChangesProps[];
 };
 
 type CloneLanguageEntitiesParams = {
