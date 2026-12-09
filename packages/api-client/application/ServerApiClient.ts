@@ -1,6 +1,11 @@
 import type { ActivityLogQuery, ActivityLogResponse } from './contracts/ActivityLog.js';
 import type { DatavizDefinitionResponse, DatavizListResponse } from './contracts/Dataviz.js';
-import type { EntitiesResponse, EntityQuery } from './contracts/Entities.js';
+import type {
+  EntitiesResponse,
+  EntityCountByTemplateQuery,
+  EntityCountsByTemplateResponse,
+  EntityQuery,
+} from './contracts/Entities.js';
 import type { PageQuery, PageResponse, PagesQuery, PagesResponse } from './contracts/Pages.js';
 import type {
   PXEntityParagraphsQuery,
@@ -15,9 +20,12 @@ import type {
   RelationshipsSummaryQuery,
   RelationshipsSummaryResponse,
 } from './contracts/Relationships.js';
-import type { RelationshipTypesResponse } from './contracts/RelationshipTypes.js';
+import type {
+  RelationshipCountsByTypeResponse,
+  RelationshipTypesResponse,
+} from './contracts/RelationshipTypes.js';
 import type { SettingsLinksResponse, SettingsResponse } from './contracts/Settings.js';
-import type { TemplatesResponse } from './contracts/Templates.js';
+import type { TemplateResponse, TemplatesResponse } from './contracts/Templates.js';
 import type { ThesauriQuery, ThesauriResponse } from './contracts/Thesauri.js';
 import type {
   LegacyTranslationsQuery,
@@ -34,6 +42,7 @@ interface SettingsResource {
 
 interface TemplatesResource {
   getAll(): Promise<TemplatesResponse>;
+  getById(id: string): Promise<TemplateResponse>;
 }
 
 interface ThesauriResource {
@@ -42,6 +51,7 @@ interface ThesauriResource {
 
 interface RelationshipTypesResource {
   getAll(): Promise<RelationshipTypesResponse>;
+  countByTypes(): Promise<RelationshipCountsByTypeResponse>;
 }
 
 interface TranslationsResource {
@@ -60,6 +70,8 @@ interface UserGroupsResource {
 
 interface EntitiesResource {
   get(query: EntityQuery): Promise<EntitiesResponse>;
+  countByTemplates(): Promise<EntityCountsByTemplateResponse>;
+  countByTemplate(query: EntityCountByTemplateQuery): Promise<number>;
 }
 
 interface RelationshipsResource {
