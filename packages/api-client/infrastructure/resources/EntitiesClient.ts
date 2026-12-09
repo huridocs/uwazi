@@ -1,7 +1,6 @@
 import { CountEntitiesByTemplateController } from '#api/core/infrastructure/express/entity/CountEntitiesByTemplateController.js';
 import { GetEntityController } from '#api/core/infrastructure/express/entity/GetEntityController.js';
 
-import type { EntitiesResource } from '../../application/ServerApiClient.js';
 import type {
   EntitiesResponse,
   EntityCountByTemplateQuery,
@@ -10,7 +9,7 @@ import type {
 } from '../../application/contracts/Entities.js';
 import type { ControllerInvoker } from '../ControllerInvoker.js';
 
-class EntitiesClient implements EntitiesResource {
+class EntitiesClient {
   constructor(private readonly invoker: ControllerInvoker) {}
 
   async get(query: EntityQuery) {

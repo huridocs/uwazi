@@ -7,22 +7,31 @@ have sent: same body, same JSON shape, same errors.
 
 ## Getting a client
 
-Create one client per page request, in server-only code:
+There is one client, `serverApiClient`. It holds no per-request state: it acts as the page whose
+request is in scope. The SSR route opens that scope once, around the render, and nothing below it
+needs the request:
 
 ```ts
-import { createServerApiClient } from '#api-client/server';
+// The SSR route: once per page request
+import { PageRequestScope } from '#api-client/server';
+
+await PageRequestScope.run(req, async () => render(req, res));
+```
+
+```ts
+// Anywhere server-side, during that render
+import { serverApiClient } from '#api-client/server';
 import { ServerApiError } from '#api-client';
 
-const api = createServerApiClient(req); // req: the Express request being rendered
-
-const { rows: templates } = await api.templates.getAll();
-const settings = await api.settings.get();
+const { rows: templates } = await serverApiClient.templates.getAll();
+const settings = await serverApiClient.settings.get();
 ```
 
 - Every call acts as `req.user`, in `req.language`, and sees the request's headers and cookies.
 - The client must be used inside the request's handling (the SSR route): it needs the request's
-  execution context and throws if there is none.
+  execution context and a page request in scope, and throws if either is missing.
 - Calls can run in parallel. Each one gets its own context and transaction.
+- `ServerApiClient` (the client's type) is exported from `#api-client` for `import type` use.
 
 ## Server-only
 
@@ -80,7 +89,7 @@ A method resolves with the response body, or rejects in one of two ways.
 
 ```ts
 try {
-  const users = await api.users.getAll();
+  const users = await serverApiClient.users.getAll();
 } catch (error) {
   if (error instanceof ServerApiError && error.status === 401) {
     // not allowed: render without the list

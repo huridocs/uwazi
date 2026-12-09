@@ -6,6 +6,7 @@ import { ExecutionContext } from '#api/core/libs/ExecutionContext.js';
 
 import { ServerApiError } from '../application/ServerApiError.js';
 import { CapturingResponse } from './CapturingResponse.js';
+import { PageRequestScope } from './PageRequestScope.js';
 import { type Params, type Query, SyntheticRequest } from './SyntheticRequest.js';
 
 type ControllerClass = {
@@ -22,15 +23,15 @@ const messageOf = (status: number, body: unknown) => {
 };
 
 /**
- * Calls an AbstractController in-process on behalf of a server-rendered page, as if the page had
- * made the HTTP request itself, and returns the JSON body it would have sent.
+ * Calls an AbstractController in-process on behalf of the server-rendered page in scope (see
+ * PageRequestScope), as if the page had made the HTTP request itself, and returns the JSON body it
+ * would have sent.
  *
  * An error status the controller answers with becomes a ServerApiError. Anything the controller
  * throws propagates untouched, for the server side render error handling to deal with.
  */
 class ControllerInvoker {
-  constructor(private readonly pageRequest: Request) {}
-
+  // eslint-disable-next-line class-methods-use-this
   async invoke<T>(controller: ControllerClass, query?: Query, params?: Params): Promise<T> {
     const pageContext = ExecutionContext.getStore();
     if (!pageContext) {
@@ -39,6 +40,7 @@ class ControllerInvoker {
       );
     }
 
+    const request = SyntheticRequest.from(PageRequestScope.current(), query, params);
     const collector = ExecutionContext.telemetryCollector;
 
     return ExecutionContextFactory.run(
@@ -50,14 +52,13 @@ class ControllerInvoker {
         telemetry: { kind: 'http_request' },
         overrides: { telemetryCollector: () => collector },
       },
-      async () => this.call<T>(controller, query, params)
+      async () => ControllerInvoker.call<T>(request, controller)
     );
   }
 
-  private async call<T>(controller: ControllerClass, query?: Query, params?: Params): Promise<T> {
-    await this.ensureInstanceAccess();
+  private static async call<T>(request: Request, controller: ControllerClass): Promise<T> {
+    await ControllerInvoker.ensureInstanceAccess(request);
 
-    const request = SyntheticRequest.from(this.pageRequest, query, params);
     const response = new CapturingResponse();
 
     await controller.createHandler()(request, response.asExpressResponse());
@@ -76,8 +77,8 @@ class ControllerInvoker {
   }
 
   /** Mirrors PrivateInstanceMiddleware for `/api/*`. */
-  private async ensureInstanceAccess() {
-    if (this.pageRequest.user) return;
+  private static async ensureInstanceAccess(request: Request) {
+    if (request.user) return;
 
     const settings = await SettingsDataSourceFactory.cached().get();
     if (settings.isPrivate) {

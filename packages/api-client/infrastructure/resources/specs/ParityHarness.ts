@@ -8,8 +8,8 @@ import { User } from '#api/users.v2/model/User.js';
 import { UserRole } from '#shared/types/userSchema.js';
 
 import { ServerApiError } from '../../../application/ServerApiError.js';
-import type { ServerApiClient } from '../../../application/ServerApiClient.js';
-import { createServerApiClient } from '../../createServerApiClient.js';
+import { PageRequestScope } from '../../PageRequestScope.js';
+import { type ServerApiClient, serverApiClient } from '../../ServerApiClient.js';
 
 type Caller = Request['user'] | undefined;
 
@@ -123,9 +123,10 @@ class ParityHarness {
       get: () => undefined,
     } as unknown as Request;
 
-    return testingEnvironment.runWithContext(async () => call(createServerApiClient(pageRequest)), {
-      actor: User.createFrom(caller ?? null),
-    });
+    return testingEnvironment.runWithContext(
+      async () => PageRequestScope.run(pageRequest, async () => call(serverApiClient)),
+      { actor: User.createFrom(caller ?? null) }
+    );
   }
 }
 
