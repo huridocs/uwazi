@@ -27,6 +27,19 @@ import { ArrayUtils } from '#api/common.v2/utils/Array.js';
 
 type TemplatesDAO = Awaited<ReturnType<typeof TemplatesDAOFactory.default>>;
 
+/** The elements of a JSONB array; none when the value is not an array. */
+const arrayElements = (json: string) =>
+  `jsonb_array_elements(CASE WHEN jsonb_typeof(${json}) = 'array' THEN ${json} ELSE '[]'::jsonb END)`;
+
+/**
+ * Every value of every metadata property of the current row, as `prop` (key, value) and `item`
+ * (one element of the value list). Reference lookups match on these with `= ANY(array)`, which
+ * Postgres hashes: the row's metadata is read once and every id is one bind parameter in total.
+ * One `metadata @>` per property × id instead tested P × N conditions on every row of the tenant
+ * and spent one bind parameter on each, so a large enough lookup could not even be sent.
+ */
+const METADATA_ITEMS = `jsonb_each(metadata) AS prop CROSS JOIN LATERAL ${arrayElements('prop.value')} AS item`;
+
 type Deps = PostgresDataSourceDeps & {
   transactionManager: TransactionManager;
   templatesDAO: TemplatesDAO;
@@ -206,20 +219,23 @@ export class PostgresEntitiesDataSource
     const { selectPropertyNames, inheritedPropertyNames } =
       await this.templatesDAO.findPropertyNamesUsingThesaurus(thesaurusId);
 
-    const conditions = [
-      ...selectPropertyNames.flatMap(name => valueIds.map(id => ({ [name]: [{ value: id }] }))),
-      ...inheritedPropertyNames.flatMap(name =>
-        valueIds.map(id => ({ [name]: [{ inheritedValue: [{ value: id }] }] }))
-      ),
-    ];
-
-    if (conditions.length === 0) {
+    if (selectPropertyNames.length === 0 && inheritedPropertyNames.length === 0) {
       return [];
     }
 
     const rows = await this.table
       .where({ language: defaultLanguage })
-      .whereJsonSupersetOfAny('metadata', conditions)
+      .whereRaw(
+        `EXISTS (
+          SELECT 1 FROM ${METADATA_ITEMS}
+          WHERE (prop.key = ANY(?::text[]) AND item->>'value' = ANY(?::text[]))
+             OR (prop.key = ANY(?::text[]) AND EXISTS (
+                  SELECT 1 FROM ${arrayElements("item->'inheritedValue'")} AS inherited
+                  WHERE inherited->>'value' = ANY(?::text[])
+                ))
+        )`,
+        [selectPropertyNames, valueIds, inheritedPropertyNames, valueIds]
+      )
       .select(['sharedId'])
       .all();
 
@@ -266,17 +282,19 @@ export class PostgresEntitiesDataSource
     relationshipPropertyNames: string[];
     sharedIds: string[];
   }) {
-    const conditions = relationshipPropertyNames.flatMap(name =>
-      sharedIds.map(id => ({ [name]: [{ value: id }] }))
-    );
-
-    if (conditions.length === 0) {
+    if (relationshipPropertyNames.length === 0) {
       return [];
     }
 
     const rows = await this.table
       .where({ language: defaultLanguage })
-      .whereJsonSupersetOfAny('metadata', conditions)
+      .whereRaw(
+        `EXISTS (
+          SELECT 1 FROM ${METADATA_ITEMS}
+          WHERE prop.key = ANY(?::text[]) AND item->>'value' = ANY(?::text[])
+        )`,
+        [relationshipPropertyNames, sharedIds]
+      )
       .select(['sharedId'])
       .all();
 
