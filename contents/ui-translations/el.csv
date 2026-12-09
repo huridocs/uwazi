@@ -302,6 +302,7 @@ combine or exclude terms,συνδυάστε ή εξαιρέστε όρους
 Comfortable,Άνετη
 Common sources,Κοινές πηγές
 Compact,Συμπαγής
+"Compact has its own height, 40 px.","Το Compact έχει το δικό του ύψος, 40 px."
 Compare side by side,Σύγκριση δίπλα-δίπλα
 Completed,Ολοκληρώθηκε
 Completed with errors,Ολοκληρώθηκε με λάθη
@@ -712,6 +713,8 @@ Header bar background,Φόντο της γραμμής κεφαλίδας
 Header bar divider,Διαχωριστικό γραμμής κεφαλίδας
 Header bar hover background,Φόντο της γραμμής κεφαλίδας κατά την τοποθέτηση του ποντικιού πάνω της
 Header bar text,Κείμενο της γραμμής κεφαλίδας
+Header height,Ύψος κεφαλίδας
+Header layout,Διάταξη κεφαλίδας
 "Header title, language, library and settings","Τίτλος κεφαλίδας, γλώσσα, βιβλιοθήκη και ρυθμίσεις"
 help,βοήθεια
 here,εδώ
@@ -727,6 +730,7 @@ Hide the matches in,Απόκρυψη των αντιστοιχίσεων σε
 Hide toolbar,Απόκρυψη γραμμής εργαλείων
 Hold Shift and click to select from the last record through this one.,Κρατήστε πατημένο το Shift και κάντε κλικ για να επιλέξετε από την τελευταία εγγραφή μέχρι αυτή.
 Hours,Ώρες
+How the header arranges its items on desktops and tablets. Every layout keeps the collection menu (Settings › Menu) in the bar. Phones keep their own bar and list the menu in their menu sheet.,Πώς η κεφαλίδα διατάσσει τα στοιχεία της σε επιτραπέζιους και tablets. Κάθε διάταξη διατηρεί το μενού της συλλογής (Ρυθμίσεις › Μενού) στη γραμμή. Τα τηλέφωνα κρατούν τη δική τους γραμμή και εμφανίζουν το μενού στο φύλλο μενού τους.
 How to combine sources,Πώς να συνδυάσετε πηγές
 HTML,HTML
 https://yourdomain,https://yourdomain
@@ -1272,6 +1276,7 @@ Publish release,Δημοσίευση έκδοσης
 Published,Δημοσιευμένα
 Published and unpublished entities are counted.,Λαμβάνονται υπόψη τόσο οι δημοσιευμένες όσο και οι αδημοσίευτες οντότητες.
 Published view,Δημοσιευμένη προβολή
+px bar. The logo and the controls keep their size.,px μπάρα. Το λογότυπο και τα στοιχεία ελέγχου κρατούν το μέγεθός τους.
 QR Code,Κωδικός QR
 qr code,Κωδικός QR
 Query,Ερώτημα
@@ -1984,3 +1989,13 @@ Zoom in,Μεγέθυνση
 Zoom in library view,Μεγέθυνση προβολής βιβλιοθήκης
 Zoom out,Σμίκρυνση
 Zoom out library view,Σμίκρυνση προβολής βιβλιοθήκης
+Standard,Τυπική
+Menu centred,Μενού στο κέντρο
+Menu at end,Μενού στο τέλος
+Tall,Ψηλή
+Extra tall,Πολύ ψηλή
+Header bar active link,Ενεργός σύνδεσμος κεφαλίδας
+"Logo and the collection menu at the start, utilities at the end. The default arrangement.","Λογότυπο και μενού συλλογής στην αρχή, βοηθητικά στο τέλος. Η προεπιλεγμένη διάταξη."
+"Logo at the start, the collection's menu centred in the bar, utilities at the end.","Λογότυπο στην αρχή, μενού συλλογής στο κέντρο της μπάρας, βοηθητικά στο τέλος."
+"Logo at the start; the collection's menu, then the utilities, at the end.",Λογότυπο στην αρχή· το μενού συλλογής και μετά τα βοηθητικά στο τέλος.
+"A shorter bar: the collection's menu after the logo at a smaller size, utilities at the end.","Πιο κοντή μπάρα: το μενού συλλογής μετά το λογότυπο σε μικρότερο μέγεθος, βοηθητικά στο τέλος."

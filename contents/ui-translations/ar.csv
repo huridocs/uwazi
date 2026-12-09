@@ -302,6 +302,7 @@ combine or exclude terms,دمج المصطلحات أو استبعادها
 Comfortable,مريح
 Common sources,المصادر الشائعة
 Compact,مضغوط
+"Compact has its own height, 40 px.",التخطيط المضغوط له ارتفاعه الخاص، 40 بكسل.
 Compare side by side,مقارنة جنباً إلى جنب
 Completed,مكتمل
 Completed with errors,مكتمل مع وجود أخطاء
@@ -712,6 +713,8 @@ Header bar background,خلفية شريط العنوان
 Header bar divider,فاصل شريط العنوان
 Header bar hover background,خلفية شريط العنوان عند تمرير المؤشر فوقه
 Header bar text,نص شريط العنوان
+Header height,ارتفاع الترويسة
+Header layout,تخطيط الترويسة
 "Header title, language, library and settings",عنوان الترويسة واللغة والمكتبة والإعدادات
 help,مساعدة
 here,هنا
@@ -727,6 +730,7 @@ Hide the matches in,إخفاء المطابقات في
 Hide toolbar,إخفاء شريط الأدوات
 Hold Shift and click to select from the last record through this one.,اضغط باستمرار على Shift وانقر لتحديد السجلات من آخر سجل حتى هذا.
 Hours,ساعات
+How the header arranges its items on desktops and tablets. Every layout keeps the collection menu (Settings › Menu) in the bar. Phones keep their own bar and list the menu in their menu sheet.,كيف ترتب الترويسة عناصرها على أجهزة سطح المكتب والأجهزة اللوحية. كل تخطيط يُبقي قائمة المجموعة (الإعدادات › القائمة) في الشريط. الهواتف تحتفظ بشريطها الخاص وتعرض القائمة في ورقة قائمتها.
 How to combine sources,كيفية دمج المصادر
 HTML,HTML
 https://yourdomain,https://yourdomain
@@ -1272,6 +1276,7 @@ Publish release,نشر الإصدار
 Published,منشور
 Published and unpublished entities are counted.,يتم احتساب الكيانات المنشورة وغير المنشورة.
 Published view,العرض المنشور
+px bar. The logo and the controls keep their size.,بكسل للشريط. يبقى الشعار وعناصر التحكم بحجمهماا.
 QR Code,رمز الاستجابة السريعة
 qr code,رمز QR
 Query,استعلام
@@ -1984,3 +1989,13 @@ Zoom in,تكبير
 Zoom in library view,تكبير في المعاينة المكتبية
 Zoom out,تصغير
 Zoom out library view,تصغير في المعاينة المكتبية
+Standard,قياسي
+Menu centred,قائمة في الوسط
+Menu at end,قائمة في النهاية
+Tall,مرتفع
+Extra tall,مرتفع جداً
+Header bar active link,رابط نشط في شريط الترويسة
+"Logo and the collection menu at the start, utilities at the end. The default arrangement.",الشعار وقائمة المجموعة في البداية، والأدوات في النهاية. الترتيب الافتراضي.
+"Logo at the start, the collection's menu centred in the bar, utilities at the end.",الشعار في البداية، قائمة المجموعة في وسط الشريط، والأدوات في النهاية.
+"Logo at the start; the collection's menu, then the utilities, at the end.",الشعار في البداية؛ قائمة المجموعة ثم الأدوات في النهاية.
+"A shorter bar: the collection's menu after the logo at a smaller size, utilities at the end.",شريط أقصر: قائمة المجموعة بعد الشعار بحجم أصغر، والأدوات في النهاية.

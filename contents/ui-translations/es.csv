@@ -301,6 +301,7 @@ combine or exclude terms,combinar o excluir términos
 Comfortable,Cómoda
 Common sources,Fuentes habituales
 Compact,Compacta
+"Compact has its own height, 40 px.","Compacto tiene su propia altura, 40 px."
 Compare side by side,Comparar en paralelo
 Completed,Finalizado
 Completed with errors,Finalizado con errores
@@ -711,6 +712,8 @@ Header bar background,Fondo de la barra de encabezado
 Header bar divider,Separador de la barra de encabezado
 Header bar hover background,Fondo de la barra de encabezado al pasar el cursor por encima
 Header bar text,Texto de la barra de encabezado
+Header height,Altura del encabezado
+Header layout,Diseño del encabezado
 "Header title, language, library and settings","Título del encabezado, idioma, biblioteca y configuración"
 help,ayuda
 here,aquí
@@ -726,6 +729,7 @@ Hide the matches in,Ocultar las coincidencias en
 Hide toolbar,Ocultar barra de herramientas
 Hold Shift and click to select from the last record through this one.,Mantén Shift y haz clic para seleccionar desde el último registro hasta este.
 Hours,Horas
+How the header arranges its items on desktops and tablets. Every layout keeps the collection menu (Settings › Menu) in the bar. Phones keep their own bar and list the menu in their menu sheet.,Cómo el encabezado organiza sus elementos en escritorios y tabletas. Todos los diseños mantienen el menú de la colección (Ajustes › Menú) en la barra. Los teléfonos conservan su propia barra y muestran el menú en su hoja de menú.
 How to combine sources,Cómo combinar fuentes
 HTML,HTML
 https://yourdomain,https://tudominio
@@ -1270,6 +1274,7 @@ Publish release,Publicar versión
 Published,Publicado
 Published and unpublished entities are counted.,Se contabilizan tanto las entidades publicadas como las no publicadas.
 Published view,Vista publicada
+px bar. The logo and the controls keep their size.,px de barra. El logo y los controles mantienen su tamaño.
 QR Code,Código QR
 qr code,Código QR
 Query,Consulta
@@ -1979,3 +1984,13 @@ Zoom in,Aumentar zoom
 Zoom in library view,Aumentar zoom en la colección
 Zoom out,Reducir zoom
 Zoom out library view,Reducir zoom en la colección
+Standard,Estándar
+Menu centred,Menú centrado
+Menu at end,Menú al final
+Tall,Alta
+Extra tall,Extra alta
+Header bar active link,Enlace activo de la barra
+"Logo and the collection menu at the start, utilities at the end. The default arrangement.","Logo y el menú de la colección al inicio, utilidades al final. La disposición predeterminada."
+"Logo at the start, the collection's menu centred in the bar, utilities at the end.","Logo al inicio, el menú de la colección centrado en la barra, utilidades al final."
+"Logo at the start; the collection's menu, then the utilities, at the end.",Logo al inicio; el menú de la colección y luego las utilidades al final.
+"A shorter bar: the collection's menu after the logo at a smaller size, utilities at the end.","Una barra más baja: el menú de la colección tras el logo a menor tamaño, utilidades al final."

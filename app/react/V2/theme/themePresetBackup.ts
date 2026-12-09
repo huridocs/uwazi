@@ -1,9 +1,11 @@
+import { HEADER_HEIGHT_KEY, HEADER_LAYOUT_KEY } from './headerLayout.js';
 import { getPresetId, getPresetVars, THEME_PRESET_KEY } from './themes.js';
 import type { ThemePresetId } from './themes.js';
 
 type ThemeVars = Record<string, string | undefined>;
 
 const CUSTOM_BACKUP_PREFIX = 'backup:';
+const PRESET_KEEP_KEYS = [HEADER_LAYOUT_KEY, HEADER_HEIGHT_KEY] as const;
 
 const isCustomBackupKey = (key: string) => key.startsWith(CUSTOM_BACKUP_PREFIX);
 
@@ -22,6 +24,15 @@ const keptBackup = (themeVars: ThemeVars) => {
     if (value && isCustomBackupKey(key)) backup[key] = value;
   });
   return backup;
+};
+
+const keptHeaderKeys = (themeVars: ThemeVars) => {
+  const kept: Record<string, string> = {};
+  PRESET_KEEP_KEYS.forEach(key => {
+    const value = themeVars[key];
+    if (value) kept[key] = value;
+  });
+  return kept;
 };
 
 const restoredCustom = (themeVars: ThemeVars) => {
@@ -54,7 +65,7 @@ const selectThemePreset = (
   }
   const backup =
     getPresetId(themeVars, true) === 'custom' ? snapshotCustom(themeVars) : keptBackup(themeVars);
-  return { ...getPresetVars(presetId), ...backup };
+  return { ...getPresetVars(presetId), ...backup, ...keptHeaderKeys(themeVars) };
 };
 
 const themeVarsForInstanceExport = (themeVars: ThemeVars) =>

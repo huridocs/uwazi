@@ -6,21 +6,25 @@ const useIsomorphicLayoutEffect = typeof document !== 'undefined' ? useLayoutEff
 const useCompactBar = () => {
   const viewportMobile = Boolean(useIsMobile());
   const barRef = useRef<HTMLDivElement>(null);
-  const [width, setWidth] = useState(0);
+  const [isMobile, setIsMobile] = useState(viewportMobile);
 
   useIsomorphicLayoutEffect(() => {
     const element = barRef.current;
     if (!element) return undefined;
-    const measure = () => setWidth(element.clientWidth);
+    const measure = () => {
+      const width = element.clientWidth;
+      if (width <= 0) return;
+      const next = width <= MOBILE_VIEW_MAX_WIDTH;
+      setIsMobile(prev => (prev === next ? prev : next));
+    };
     measure();
     if (typeof ResizeObserver === 'undefined') return undefined;
     const observer = new ResizeObserver(measure);
-    observer.observe(element);
+    observer.observe(element, { box: 'border-box' });
     return () => observer.disconnect();
   }, []);
 
-  const compact = width > 0 ? width <= MOBILE_VIEW_MAX_WIDTH : viewportMobile;
-  return { barRef, compact };
+  return { barRef, isMobile };
 };
 
 export { useCompactBar };

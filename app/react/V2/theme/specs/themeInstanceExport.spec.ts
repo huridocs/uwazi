@@ -86,7 +86,7 @@ describe('buildThemeInstanceExport', () => {
     const imported = themeVarsFromInstanceImport(
       { 'light:--color-theme-accent-primary': '#112233' },
       'simple',
-      'legacy'
+      { presetId: 'legacy' }
     );
     const parked = selectThemePreset(imported, 'default');
     const file = buildThemeInstanceExport(parked);
@@ -109,6 +109,38 @@ describe('buildThemeInstanceExport', () => {
     expect(
       themeExportValue({ '--color-theme-bg-primary': '#F5F0E8' }, '--color-theme-bg-muted')
     ).toBe(undefined);
+  });
+
+  it('exports header layout, height and accent at the top level', () => {
+    const file = buildThemeInstanceExport({
+      __headerLayout: 'menu-end',
+      __headerHeight: 'extra-tall',
+      'light:--color-theme-chrome-app-bar-accent': '#E8432A',
+      'dark:--color-theme-chrome-app-bar-accent': '#F5EED7',
+    });
+    expect(file).toContain('"__headerLayout": "menu-end"');
+    expect(file).toContain('"__headerHeight": "extra-tall"');
+    expect(file).toContain('"__headerAccent": { "light": "#E8432A", "dark": "#F5EED7" }');
+    const parsed = parseThemeInstanceImportText(file);
+    expect('headerLayout' in parsed && parsed.headerLayout).toBe('menu-end');
+    expect('headerHeight' in parsed && parsed.headerHeight).toBe('extra-tall');
+    if ('flat' in parsed) {
+      expect(parsed.flat['light:--color-theme-chrome-app-bar-accent']).toBe('#E8432A');
+    }
+    const roundTrip = themeVarsFromInstanceImport('flat' in parsed ? parsed.flat : {}, 'simple', {
+      presetId: 'default',
+      headerLayout: 'headerLayout' in parsed ? parsed.headerLayout : 'standard',
+      headerHeight: 'headerHeight' in parsed ? parsed.headerHeight : 'default',
+    });
+    expect(roundTrip.__headerLayout).toBe('menu-end');
+    expect(roundTrip.__headerHeight).toBe('extra-tall');
+  });
+
+  it('defaults missing layout and height lines to Standard and Default', () => {
+    const file = headerSample();
+    expect(file).toContain('"__headerLayout": "standard"');
+    expect(file).toContain('"__headerHeight": "default"');
+    expect(file).not.toContain('"__headerAccent"');
   });
 });
 
@@ -156,6 +188,57 @@ describe('mergeScopedThemeAndChrome', () => {
     expect(merged['--color-theme-chrome-app-bar-separator']).toBe(
       derived['--color-theme-chrome-app-bar-separator']
     );
+    expect(merged['--header-chip-hover']).toBe(derived['--header-chip-hover']);
+    expect(merged['--beacon-pill-rest']).toBe('var(--color-theme-chrome-app-bar-hover)');
+    expect(merged['--beacon-pill-open']).toBe('var(--color-theme-chrome-app-bar-active)');
+  });
+
+  it('leaves default chip hover vars when no header chrome is stored', () => {
+    const merged = mergeScopedThemeAndChrome(
+      {
+        '--header-chip-hover': 'var(--color-theme-surface-parchment)',
+        '--beacon-pill-rest': 'var(--color-theme-surface-warm, var(--color-theme-bg-warm))',
+      },
+      {},
+      appliedTheme({}, 'light', true)
+    );
+    expect(merged['--header-chip-hover']).toBe('var(--color-theme-surface-parchment)');
+    expect(merged['--beacon-pill-rest']).toBe(
+      'var(--color-theme-surface-warm, var(--color-theme-bg-warm))'
+    );
+  });
+
+  it('does not remap chip vars for accent or ink-only chrome', () => {
+    const merged = mergeScopedThemeAndChrome(
+      {
+        '--header-chip-hover': 'var(--color-theme-surface-parchment)',
+        '--beacon-pill-rest': 'var(--color-theme-surface-warm, var(--color-theme-bg-warm))',
+      },
+      {
+        '--color-theme-chrome-app-bar-accent': '#E8432A',
+        '--color-theme-chrome-app-bar-fg': '#111111',
+        '--color-theme-chrome-app-bar-separator': '#DDDDDD',
+      },
+      appliedTheme({}, 'light', true)
+    );
+    expect(merged['--header-chip-hover']).toBe('var(--color-theme-surface-parchment)');
+    expect(merged['--beacon-pill-rest']).toBe(
+      'var(--color-theme-surface-warm, var(--color-theme-bg-warm))'
+    );
+    expect(merged['--header-accent']).toBe('#E8432A');
+  });
+
+  it('derives mid chip hover from stored rest and open when bar is missing', () => {
+    const merged = mergeScopedThemeAndChrome(
+      { '--header-chip-hover': 'var(--color-theme-surface-parchment)' },
+      {
+        '--color-theme-chrome-app-bar-hover': '#fa7878',
+        '--color-theme-chrome-app-bar-active': '#ee7272',
+      },
+      appliedTheme({}, 'light', true)
+    );
+    expect(merged['--header-chip-hover']).toBe('#f47575');
+    expect(merged['--beacon-pill-rest']).toBe('var(--color-theme-chrome-app-bar-hover)');
   });
 
   it('splits a stored single header ink into rest and hover', () => {

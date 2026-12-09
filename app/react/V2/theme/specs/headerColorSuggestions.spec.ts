@@ -27,13 +27,14 @@ describe('headerColorSuggestions', () => {
     expect(checkContrast(active, '#f5f0e8').passesAA).toBe(true);
   });
 
-  it('uses the design dark hover and ink when the bar is the prototype surface', () => {
+  it('uses the design dark rest and ink when the bar is the prototype surface', () => {
     const next = headerColorsFromBar({}, 'light', '#242424');
-    expect(next['light:--color-theme-chrome-app-bar-hover']).toBe('#1a1a1a');
+    expect(next['light:--color-theme-chrome-app-bar-hover']).toBe('#2a2a2a');
+    expect(next['light:--color-theme-chrome-app-bar-active']).toBe('#333333');
     expect(next['light:--color-theme-chrome-app-bar-fg']).toBe('#D4CDB8');
     expect(next['light:--color-theme-chrome-app-bar-fg-hover']).toBe('#F5F0E8');
     expect(checkContrast('#242424', '#D4CDB8').passesAA).toBe(true);
-    expect(checkContrast('#1a1a1a', '#f5f0e8').passesAA).toBe(true);
+    expect(checkContrast('#2a2a2a', '#f5f0e8').passesAA).toBe(true);
   });
 
   it('replaces a previous automatic text color when the bar changes', () => {
@@ -76,7 +77,7 @@ describe('headerColorSuggestions', () => {
       bar: '#242424',
       text: '#D4CDB8',
     });
-    expect(picker[0]).toBe('#1a1a1a');
+    expect(picker[0]).toBe('#2a2a2a');
     expect(picker).not.toContain('#FFFFFF');
   });
 

@@ -23,7 +23,12 @@ describe('ThemeSelector', () => {
       screen.getByText('Theme presets').closest('section')?.querySelector('div')?.className
     ).toBe('grid grid-cols-3 gap-3');
     expect(text.indexOf('Theme logo')).toBeGreaterThan(text.indexOf('Legacy Uwazi'));
+    expect(text.indexOf('Header layout')).toBeGreaterThan(text.indexOf('Legacy Uwazi'));
+    expect(text.indexOf('Theme logo')).toBeGreaterThan(text.indexOf('Header layout'));
     expect(text.indexOf('Advanced colors')).toBeGreaterThan(text.indexOf('Theme logo'));
+    expect(screen.getByText('Standard')).toBeInTheDocument();
+    expect(screen.getByText('Menu centred')).toBeInTheDocument();
+    expect(screen.getByText('Header height')).toBeInTheDocument();
   });
 
   it('parks the latest custom color when a named preset is chosen', () => {

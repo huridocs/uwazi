@@ -22,5 +22,21 @@ describe('MenuLinks', () => {
     expect(html).toContain('overflow-x-auto');
     expect(html).toContain('href="/about"');
     expect(html).toContain('href="/methodology"');
+    expect(html).toContain('data-menu-align="start"');
+  });
+
+  it('marks centred and compact variants in markup', () => {
+    const html = renderToString(
+      <MemoryRouter>
+        <MenuLinks
+          align="center"
+          size="small"
+          links={[{ title: 'About', url: '/about', type: 'link' }]}
+        />
+      </MemoryRouter>
+    );
+    expect(html).toContain('data-menu-align="center"');
+    expect(html).toContain('data-menu-size="small"');
+    expect(html).toContain('text-xs');
   });
 });

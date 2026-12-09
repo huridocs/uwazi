@@ -9,6 +9,8 @@ import {
   SEMANTIC_VAR_LABELS,
   CHROME_VAR_HINTS,
   CHROME_VAR_LABELS,
+  HEADER_ACCENT_KEY,
+  HEADER_BAR_KEY,
   headerPickerColors,
   relatedPickerColors,
   relatedPickerSpec,
@@ -62,6 +64,7 @@ type ThemeSimpleColorsSectionProps = {
 const simpleHeaderKeys: readonly ChromeOverrideVarKey[] = [
   '--color-theme-chrome-app-bar-fg',
   '--color-theme-chrome-app-bar-hover',
+  HEADER_ACCENT_KEY,
 ];
 
 const pickerOptions = (displayValue: string, colorOptions: string[]) =>
@@ -94,7 +97,7 @@ const ThemeSimpleColorsSection = ({
     );
   };
 
-  const chromeBarKey = '--color-theme-chrome-app-bar' as const;
+  const chromeBarKey = HEADER_BAR_KEY;
   const chromeStorage = themeStorageKey(previewMode, chromeBarKey);
   const chromeOverride = themeVars[chromeStorage];
   const chromeDisplay = resolvedMergedPreview[chromeBarKey] ?? '#000000';

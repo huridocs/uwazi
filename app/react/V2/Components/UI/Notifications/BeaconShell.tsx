@@ -13,8 +13,8 @@ interface BeaconShellProps {
   controlsId: string;
   popKey?: number;
   boxStyle: React.CSSProperties;
-  pillClassName: string;
-  buttonClassName: string;
+  pillClassName?: string;
+  buttonClassName?: string;
   anchorStyle?: React.CSSProperties;
   leftVeil?: React.ReactNode;
   pillBacking?: React.ReactNode;
@@ -22,6 +22,7 @@ interface BeaconShellProps {
   onMouseEnter: () => void;
   onMouseLeave: () => void;
   shellClassName?: string;
+  showFlash?: boolean;
   children: React.ReactNode;
 }
 
@@ -34,18 +35,19 @@ const BeaconShell = ({
   controlsId,
   popKey,
   boxStyle,
-  pillClassName,
-  buttonClassName,
+  pillClassName = '',
+  buttonClassName = '',
   anchorStyle,
   leftVeil,
   pillBacking,
   buttonFade,
   onMouseEnter,
   onMouseLeave,
-  shellClassName,
+  shellClassName = '',
+  showFlash = false,
   children,
 }: BeaconShellProps) => (
-  <div dir="ltr" className={`relative flex shrink-0 items-center gap-1.5 ${shellClassName ?? ''}`}>
+  <div dir="ltr" className={`relative flex shrink-0 items-center gap-1.5 ${shellClassName}`}>
     {!isConnected && <DisconnectWarning tooltipId="disconnect-tooltip" />}
 
     <div className="relative h-7 w-7 shrink-0">
@@ -65,6 +67,7 @@ const BeaconShell = ({
             <button
               type="button"
               data-testid="status-dot"
+              data-flash={showFlash || undefined}
               onClick={onClick}
               aria-label={buildAriaLabel(overallStatus, isConnected, hasRunningTasks)}
               aria-controls={controlsId}

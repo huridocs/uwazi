@@ -300,6 +300,7 @@ combine or exclude terms,စကားလုံးများကို ပေါ
 Comfortable,သက်တောင့်သက်သာ
 Common sources,အထွေထွေ ရင်းမြစ်များ
 Compact,သိပ်သည်းသော
+"Compact has its own height, 40 px.",ကျစ်လစ်သည် ကိုယ်ပိုင်အမြင့် ၄၀ px ရှိသည်။
 Compare side by side,ဘေးချင်းယှဉ် နှိုင်းယှဉ်ရန်
 Completed,ပြီးစီးပြီးပါပြီ
 Completed with errors,အမှားများပါဝင်ပြီး ပြီးစီးထားသည်။
@@ -706,6 +707,8 @@ Header bar background,ခေါင်းစီးဘား နောက်ခံ
 Header bar divider,ခေါင်းစီးဘား ခွဲခြားတံ
 Header bar hover background,ခေါင်းစီးဘား hover နောက်ခံ
 Header bar text,ခေါင်းစီးဘား စာသား
+Header height,ခေါင်းစီး အမြင့်
+Header layout,ခေါင်းစီး အပြင်အဆင်
 "Header title, language, library and settings",ခေါင်းစီးခေါင်းစဉ်၊ ဘာသာစကား၊ စာကြည့်တိုက်နှင့် ဆက်တင်
 help,အကူအညီ
 here,ဒီမှာ
@@ -721,6 +724,7 @@ Hide the matches in,ကိုက်ညီမှုများကို ဖျ�
 Hide toolbar,ကိရိယာတန်းကို ဖျောက်ရန်
 Hold Shift and click to select from the last record through this one.,Shift ကိုဖိထားပြီး နှိပ်ပါ။ နောက်ဆုံးမှတ်တမ်းမှ ဤမှတ်တမ်းအထိ ရွေးသည်။
 Hours,နာရီ
+How the header arranges its items on desktops and tablets. Every layout keeps the collection menu (Settings › Menu) in the bar. Phones keep their own bar and list the menu in their menu sheet.,ဒက်စတော့နှင့် တက်ဘလက်များတွင် ခေါင်းစီးက အရာများကို မည်သို့ စီစဉ်သည်။ အပြင်အဆင်တိုင်းသည် စုစည်းမှု မီနူး (ဆက်တင်များ › မီနူး) ကို ဘားတွင် ထားရှိသည်။ ဖုန်းများသည် ၎င်းတို့၏ ကိုယ်ပိုင် ဘားကို ထားရှိပြီး မီနူးစာရွက်တွင် မီနူးကို ပြသည်။
 How to combine sources,ရင်းမြစ်များ ပေါင်းစည်းပုံ
 HTML,HTML
 https://yourdomain,https://yourdomain
@@ -1257,6 +1261,7 @@ Publish release,ထုတ်ပြန်ချက် ထုတ်ဝေခြင
 Published,ထုတ်ဝေပြီး
 Published and unpublished entities are counted.,ထုတ်ဝေပြီးသောနှင့် မထုတ်ဝေထားသေးသော အဖွဲ့အစည်းများအားလုံးကို ရေတွက်သည်။
 Published view,Published view
+px bar. The logo and the controls keep their size.,px ဘား။ လိုဂိုနှင့် ထိန်းချုပ်မှုများသည် အရွယ်အစားကို ထိန်းထားသည်။
 QR Code,QR ကုဒ်
 qr code,QR ကုဒ်
 Query,မေးခွန်း
@@ -1956,3 +1961,13 @@ Zoom in,ချုံ့သည်
 Zoom in library view,စာကြည့်တိုက် မြင်ကွင်းကို ချုံ့သည်
 Zoom out,ချဲ့သည်
 Zoom out library view,စာကြည့်တိုက် မြင်ကွင်းကို ချဲ့သည်
+Standard,စံ
+Menu centred,မီနူး အလယ်
+Menu at end,မီနူး အဆုံး
+Tall,မြင့်
+Extra tall,အလွန်မြင့်
+Header bar active link,ခေါင်းစီး လင့်ခ် အသက်ဝင်
+"Logo and the collection menu at the start, utilities at the end. The default arrangement.",အစတွင် လိုဂိုနှင့် စုစည်းမှု မီနူး၊ အဆုံးတွင် အသုံးအဆောင်များ။ ပုံမှန် စီစဉ်မှု။
+"Logo at the start, the collection's menu centred in the bar, utilities at the end.",အစတွင် လိုဂို၊ ဘားအလယ်တွင် စုစည်းမှု မီနူး၊ အဆုံးတွင် အသုံးအဆောင်များ။
+"Logo at the start; the collection's menu, then the utilities, at the end.",အစတွင် လိုဂို၊ အဆုံးတွင် စုစည်းမှု မီနူးနှင့် အသုံးအဆောင်များ။
+"A shorter bar: the collection's menu after the logo at a smaller size, utilities at the end.",ပိုတိုသော ဘား- လိုဂိုနောက်တွင် ပိုသေးသော စုစည်းမှု မီနူး၊ အဆုံးတွင် အသုံးအဆောင်များ။

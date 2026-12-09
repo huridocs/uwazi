@@ -3,16 +3,14 @@ import { t, Translate } from '#app/I18N/index.js';
 import { I18NLink } from '#app/I18N/I18NLinkV2.js';
 import { BaseDropdown } from './BaseDropdown.js';
 import { HeaderIcon, headerIconButtonClass, joinActive } from './headerIcons.js';
-
-type HeaderLink = {
-  id?: string;
-  _id?: string;
-  localId?: string;
-  title: string;
-  url?: string;
-  type: 'link' | 'group';
-  sublinks?: HeaderLink[];
-};
+import {
+  linkKey,
+  menuLabel,
+  panelRoundClass,
+  renderHeaderMenuLink,
+  toDropdownItem,
+  type HeaderLink,
+} from './menuLinkHelpers.js';
 
 type MobileMenuAction = {
   id: string;
@@ -27,15 +25,6 @@ interface MobileMenuDropdownProps {
   links?: HeaderLink[];
   actions?: MobileMenuAction[];
 }
-
-const linkKey = (link: HeaderLink) => String(link.id ?? link._id ?? link.localId ?? link.title);
-
-const roundedClass = (isFirst: boolean, isLast: boolean) => {
-  if (isFirst && isLast) return 'rounded-md';
-  if (isFirst) return 'rounded-t-md';
-  if (isLast) return 'rounded-b-md';
-  return '';
-};
 
 const flattenLinks = (linkList: HeaderLink[] = [], level = 0): FlatLink[] => {
   const flattened: FlatLink[] = [];
@@ -56,7 +45,6 @@ const renderMobileLink = (
   menu: { isOpen: boolean; close: () => void }
 ) => {
   const paddingLeft = (link.level ?? 0) > 0 ? 'pl-8' : 'pl-4';
-  const url = link.url || '/';
   const itemClass = [
     'header-bar-panel-item block py-2.5 text-sm transition-colors',
     paddingLeft,
@@ -69,40 +57,20 @@ const renderMobileLink = (
         <div
           className={`header-bar-panel-group py-2 ${paddingLeft} text-[0.6875rem] font-semibold uppercase tracking-wider ${roundedClasses}`}
         >
-          {t('Menu', link.title)}
+          {menuLabel(link.title)}
         </div>
       </li>
     );
   }
 
-  const row = url.startsWith('http') ? (
-    <a
-      href={url}
-      className={itemClass}
-      target="_blank"
-      rel="noreferrer"
-      onClick={menu.close}
-      role="menuitem"
-      tabIndex={menu.isOpen ? 0 : -1}
-    >
-      {t('Menu', link.title)}
-    </a>
-  ) : (
-    <I18NLink
-      to={url}
-      className={itemClass}
-      activeClassname="header-bar-panel-item-active"
-      onClick={menu.close}
-      role="menuitem"
-      tabIndex={menu.isOpen ? 0 : -1}
-    >
-      {t('Menu', link.title)}
-    </I18NLink>
-  );
-
   return (
     <li key={`mobile-link-${linkKey(link)}`} role="none">
-      {row}
+      {renderHeaderMenuLink({
+        item: toDropdownItem(link),
+        className: itemClass,
+        isOpen: menu.isOpen,
+        onNavigate: menu.close,
+      })}
     </li>
   );
 };
@@ -142,7 +110,7 @@ const MobileMenuDropdown: React.FC<MobileMenuDropdownProps> = ({ links, actions 
         </li>
       ))}
       {flatLinks.map((link, index) =>
-        renderMobileLink(link, roundedClass(index === 0, index === flatLinks.length - 1), {
+        renderMobileLink(link, panelRoundClass(index === 0, index === flatLinks.length - 1), {
           isOpen,
           close: () => setIsOpen(false),
         })
