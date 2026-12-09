@@ -30,9 +30,10 @@ const mountDatePicker = ({
   onChange?: (timestamp: number | null) => void;
   calendarContainer: string;
 }) => {
+  const format = dateFormat?.replace(/YYYY/g, 'yyyy').replace(/DD/g, 'dd').toLowerCase();
   const localeConfig = {
     ...datePickerOptionsByLocale(locale, labelToday, labelClear),
-    ...(dateFormat && { format: dateFormat }),
+    ...(format && { format }),
   };
   Object.assign(Datepicker.locales, { [locale]: localeConfig });
   const picker = new Datepicker(input, {
@@ -40,7 +41,7 @@ const mountDatePicker = ({
     language: locale,
     locales: { [locale]: Datepicker.locales[locale] },
     ...sharedDatepickerChrome,
-    ...(dateFormat && { format: dateFormat }),
+    ...(format && { format }),
   });
   if (value) {
     picker.setDate(new Date(value));

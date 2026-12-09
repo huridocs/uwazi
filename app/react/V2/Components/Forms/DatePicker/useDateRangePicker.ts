@@ -78,8 +78,9 @@ const useDateRangePicker = ({
   onToDateSelected,
   onClear,
 }: UseDateRangePickerArgs) => {
-  const instanceId = useRef(id ?? `drp${uniqueID()}`).current;
-  const containerId = `drp-${instanceId}-tw-container`;
+  const instanceId = useRef(`drp${uniqueID()}`).current;
+  const rangeId = id ?? instanceId;
+  const containerId = `${instanceId}-tw-container`;
   const { divRef, fromRef, toRef, onFromRef, onToRef, pickerRef, syncingRef } = usePickerElements(
     onFromDateSelected,
     onToDateSelected
@@ -138,7 +139,7 @@ const useDateRangePicker = ({
   }, [from, to, pickerRef, syncingRef]);
 
   return {
-    instanceId,
+    instanceId: rangeId,
     containerId,
     divRef,
     fromRef,

@@ -57,8 +57,9 @@ const useDatePicker = ({
   value?: number;
   onChange?: (timestamp: number | null) => void;
 }) => {
-  const instanceId = useRef(id ?? `dp${uniqueID()}`).current;
-  const containerId = `dp-${instanceId}-tw-container`;
+  const instanceId = useRef(`dp${uniqueID()}`).current;
+  const inputId = id ?? instanceId;
+  const containerId = `${instanceId}-tw-container`;
   const { inputRef, pickerRef, onChangeRef, valueRef, syncingRef } = usePickerRefs(onChange, value);
   const locale = validateLocale(language);
 
@@ -105,7 +106,7 @@ const useDatePicker = ({
     }
   }, [value, pickerRef, syncingRef]);
 
-  return { instanceId, containerId, inputRef, locale };
+  return { instanceId: inputId, containerId, inputRef, locale };
 };
 
 export { useDatePicker };

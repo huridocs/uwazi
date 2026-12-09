@@ -162,7 +162,7 @@ const useThesaurusOptions = (filter: DatavizFilter, sources: DatavizSource[]) =>
   }, [filter.property, filter.sourceAlias, sources, templates, thesauri]);
 };
 
-const ThesaurusOrDefaultInput = ({
+const SelectFamilyInput = ({
   filter,
   thesaurusOptions,
   onChange,
@@ -183,7 +183,7 @@ const ThesaurusOrDefaultInput = ({
       />
     );
   }
-  if (filter.operator === 'eq' || filter.operator === 'ne') {
+  if (filter.propertyType === 'select' && (filter.operator === 'eq' || filter.operator === 'ne')) {
     return (
       <Select
         id={`filter-value-${filter.id}`}
@@ -226,11 +226,7 @@ const FilterValueInput = ({ filter, sources, onChange }: FilterValueInputProps) 
   }
   if (filter.propertyType === 'select' || filter.propertyType === 'multiselect') {
     return (
-      <ThesaurusOrDefaultInput
-        filter={filter}
-        thesaurusOptions={thesaurusOptions}
-        onChange={onChange}
-      />
+      <SelectFamilyInput filter={filter} thesaurusOptions={thesaurusOptions} onChange={onChange} />
     );
   }
   return (

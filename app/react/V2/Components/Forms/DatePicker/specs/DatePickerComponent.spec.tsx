@@ -23,16 +23,26 @@ jest.mock('#app/I18N/index.js', () => ({
 }));
 
 describe('DatePickerComponent containers', () => {
-  it('renders a unique calendar container per instance', () => {
+  it('keeps calendar container ids CSS-safe even when the input id has dots or spaces', () => {
     const { container } = render(
       <>
-        <DatePickerComponent id="one" language="en" labelToday="Today" labelClear="Clear" />
-        <DatePickerComponent id="two" language="en" labelToday="Today" labelClear="Clear" />
+        <DatePickerComponent
+          id="metadata.date.0.value"
+          language="en"
+          labelToday="Today"
+          labelClear="Clear"
+        />
+        <DatePickerComponent id="One Label" language="en" labelToday="Today" labelClear="Clear" />
       </>
     );
 
-    expect(container.querySelector('#dp-one-tw-container')).not.toBeNull();
-    expect(container.querySelector('#dp-two-tw-container')).not.toBeNull();
+    const calendars = Array.from(container.querySelectorAll('[id$="-tw-container"]'));
+    expect(calendars).toHaveLength(2);
+    expect(calendars[0].id).not.toBe(calendars[1].id);
+    calendars.forEach(node => {
+      expect(node.id).toMatch(/^[A-Za-z][\w-]*$/);
+      expect(container.querySelector(`#${node.id}`)).toBe(node);
+    });
     expect(container.querySelectorAll('#tw-container')).toHaveLength(0);
   });
 });
