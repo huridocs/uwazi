@@ -10,3 +10,12 @@ describe('weekendDayClasses', () => {
     expect(weekendDayClasses(new Date(2021, 4, 11))).toBeUndefined();
   });
 });
+
+import { sharedDatepickerChrome } from '../datepickerChrome.js';
+
+describe('sharedDatepickerChrome', () => {
+  it('keeps Clear and hides Today', () => {
+    expect(sharedDatepickerChrome.clearBtn).toBe(true);
+    expect(sharedDatepickerChrome.todayBtn).toBe(false);
+  });
+});

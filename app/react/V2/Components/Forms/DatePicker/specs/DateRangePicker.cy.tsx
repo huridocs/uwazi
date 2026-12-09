@@ -71,7 +71,7 @@ describe('DateRangePicker (V2 Forms)', () => {
     });
   });
 
-  it('should select today using today button', () => {
+  it('should select a day from the calendar', () => {
     const onFromDateSelected = cy.stub().as('onFromDateSelected');
 
     mount(
@@ -80,14 +80,9 @@ describe('DateRangePicker (V2 Forms)', () => {
       </div>
     );
 
-    // Click on from input to open datepicker
     cy.get('#from').click();
     cy.get('.datepicker').should('be.visible');
-
-    // Click the today button (Spanish: "Hoy")
-    cy.contains('button', 'Hoy').click();
-
-    // Callback should be called with a timestamp
+    cy.get('.datepicker-cell.day:not(.prev):not(.next)').first().click();
     cy.get('@onFromDateSelected').should('have.been.called');
   });
 

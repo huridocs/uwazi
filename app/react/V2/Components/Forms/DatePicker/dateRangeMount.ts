@@ -37,6 +37,7 @@ const rangePickerConfig = ({
   language: locale,
   locales: { [locale]: Datepicker.locales[locale] },
   ...sharedDatepickerChrome,
+  allowOneSidedRange: true,
   ...(format && { format }),
 });
 
