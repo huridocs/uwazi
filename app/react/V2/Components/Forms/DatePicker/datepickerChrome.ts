@@ -96,7 +96,7 @@ const sharedDatepickerChrome = {
 
 const tagDatepickerChrome = (
   bound: { picker?: { element?: Element | null } },
-  host?: HTMLElement
+  host?: HTMLElement | null
 ) => {
   const element = bound.picker?.element;
   if (!(element instanceof HTMLElement)) {

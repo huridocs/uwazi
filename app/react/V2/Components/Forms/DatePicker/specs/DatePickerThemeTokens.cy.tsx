@@ -1,15 +1,15 @@
-import React, { type CSSProperties } from 'react';
+import React from 'react';
 import { DatePicker, DateRangePicker } from '#V2/Components/Forms/index.js';
 import { mountThemed, visiblePicker } from './datepickerCyHelpers.js';
 
 const SELECTED_BG = 'rgb(16, 185, 129)';
 const WEEKEND_FG = 'rgb(37, 99, 235)';
 
-const themeOverrides = {
+const themeOverrides: Record<string, string> = {
   '--color-theme-action-primary': SELECTED_BG,
   '--color-theme-action-primary-fg': 'rgb(255, 255, 255)',
   '--color-theme-accent-emphasis': WEEKEND_FG,
-} as CSSProperties;
+};
 
 describe('DatePicker theme tokens (V2 Forms)', () => {
   it('follows overridden theme variables for selected cell and weekend color', () => {
