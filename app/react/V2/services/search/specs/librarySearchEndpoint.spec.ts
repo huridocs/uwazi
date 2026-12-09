@@ -1,6 +1,6 @@
 import { fromSearchEndpointResult, toSearchEndpointQuery } from '../librarySearchEndpoint.js';
 
-describe('librarySearchEndpoint', () => {
+describe('librarySearchEndpoint query', () => {
   it('maps compact library query to GET /api/search', () => {
     expect(
       toSearchEndpointQuery({
@@ -30,7 +30,6 @@ describe('librarySearchEndpoint', () => {
       include: ['permissions'],
     });
   });
-
   it('maps published and restricted to includeUnpublished / unpublished', () => {
     expect(toSearchEndpointQuery({ publishedStatus: 'published' })).toMatchObject({
       includeUnpublished: false,
@@ -41,7 +40,107 @@ describe('librarySearchEndpoint', () => {
       unpublished: true,
     });
   });
+  it('maps nested dotted URL filters to the search endpoint nested shape', () => {
+    expect(
+      toSearchEndpointQuery({
+        filters: { 'causa.numero': ['1.1', '2.1'], country: ['ES'] },
+      })
+    ).toMatchObject({
+      filters: {
+        causa: { properties: { numero: { values: ['1.1', '2.1'] } } },
+        country: 'ES',
+      },
+    });
+  });
+  it('omits empty and whitespace-only filter values so GET /api/search is not sent values:[""]', () => {
+    expect(
+      toSearchEndpointQuery({
+        filters: { method: [''], title: ['   '], country: ['ES', ''] },
+      })
+    ).toEqual(
+      expect.objectContaining({
+        filters: { country: 'ES' },
+      })
+    );
+    expect(
+      toSearchEndpointQuery({
+        filters: { method: [''], 'causa.numero': [''] },
+      }).filters
+    ).toEqual({});
+  });
+  it('sends a single text value as a string, matching V1 /api/search text filters', () => {
+    expect(toSearchEndpointQuery({ filters: { method: ['oral hearing'] } }).filters).toEqual({
+      method: 'oral hearing',
+    });
+  });
+  it('passes geolocation through to GET /api/search', () => {
+    expect(toSearchEndpointQuery({ geolocation: true, from: 0, limit: 9999 })).toMatchObject({
+      geolocation: true,
+      from: 0,
+      limit: 9999,
+    });
+    expect(toSearchEndpointQuery({ searchTerm: 'batman' }).geolocation).toBeUndefined();
+  });
+  it('sets and:true on list filters named in andFilters (V1 AND)', () => {
+    expect(
+      toSearchEndpointQuery({
+        filters: { descriptores: ['d1', 'd2'], country: ['ES'] },
+        andFilters: ['descriptores'],
+      })
+    ).toMatchObject({
+      filters: {
+        descriptores: { values: ['d1', 'd2'], and: true },
+        country: 'ES',
+      },
+    });
+  });
+  it('sends assignee permissions as customFilters and asks admins for user aggregations', () => {
+    expect(
+      toSearchEndpointQuery({
+        permissionFilters: [
+          { refId: 'user1', level: 'read' },
+          { refId: 'group1', level: 'write' },
+        ],
+        permissionsAnd: true,
+        aggregatePermissionsByUsers: true,
+      })
+    ).toMatchObject({
+      aggregatePermissionsByUsers: true,
+      customFilters: {
+        permissions: {
+          and: true,
+          values: [
+            { refId: 'user1', level: 'read' },
+            { refId: 'group1', level: 'write' },
+          ],
+        },
+      },
+    });
+  });
+  it('forwards field projection and includeFiles to GET /api/search', () => {
+    expect(
+      toSearchEndpointQuery({
+        searchTerm: 'Colom',
+        templateIds: ['country'],
+        fields: ['title', 'sharedId', 'template'],
+      })
+    ).toMatchObject({
+      searchTerm: 'Colom',
+      types: ['country'],
+      fields: ['title', 'sharedId', 'template'],
+    });
+    expect(
+      toSearchEndpointQuery({
+        fields: ['title', 'sharedId'],
+        includeFiles: true,
+      })
+    ).toMatchObject({
+      fields: ['title', 'sharedId', 'documents', 'attachments'],
+    });
+  });
+});
 
+describe('librarySearchEndpoint aggregations', () => {
   it('maps search aggregations to library facet labels', () => {
     expect(
       fromSearchEndpointResult({
@@ -94,7 +193,6 @@ describe('librarySearchEndpoint', () => {
       },
     });
   });
-
   it('keeps nested aggregations under the parent property instead of leaking keys', () => {
     const result = fromSearchEndpointResult({
       aggregations: {
@@ -121,90 +219,6 @@ describe('librarySearchEndpoint', () => {
       { id: 'fecha', label: 'fecha', count: 2, values: [{ id: '2020', count: 2 }] },
     ]);
   });
-
-  it('maps nested dotted URL filters to the search endpoint nested shape', () => {
-    expect(
-      toSearchEndpointQuery({
-        filters: { 'causa.numero': ['1.1', '2.1'], country: ['ES'] },
-      })
-    ).toMatchObject({
-      filters: {
-        causa: { properties: { numero: { values: ['1.1', '2.1'] } } },
-        country: 'ES',
-      },
-    });
-  });
-
-  it('omits empty and whitespace-only filter values so GET /api/search is not sent values:[""]', () => {
-    expect(
-      toSearchEndpointQuery({
-        filters: { method: [''], title: ['   '], country: ['ES', ''] },
-      })
-    ).toEqual(
-      expect.objectContaining({
-        filters: { country: 'ES' },
-      })
-    );
-    expect(
-      toSearchEndpointQuery({
-        filters: { method: [''], 'causa.numero': [''] },
-      }).filters
-    ).toEqual({});
-  });
-
-  it('sends a single text value as a string, matching V1 /api/search text filters', () => {
-    expect(toSearchEndpointQuery({ filters: { method: ['oral hearing'] } }).filters).toEqual({
-      method: 'oral hearing',
-    });
-  });
-
-  it('passes geolocation through to GET /api/search', () => {
-    expect(toSearchEndpointQuery({ geolocation: true, from: 0, limit: 9999 })).toMatchObject({
-      geolocation: true,
-      from: 0,
-      limit: 9999,
-    });
-    expect(toSearchEndpointQuery({ searchTerm: 'batman' }).geolocation).toBeUndefined();
-  });
-
-  it('sets and:true on list filters named in andFilters (V1 AND)', () => {
-    expect(
-      toSearchEndpointQuery({
-        filters: { descriptores: ['d1', 'd2'], country: ['ES'] },
-        andFilters: ['descriptores'],
-      })
-    ).toMatchObject({
-      filters: {
-        descriptores: { values: ['d1', 'd2'], and: true },
-        country: 'ES',
-      },
-    });
-  });
-
-  it('sends assignee permissions as customFilters and asks admins for user aggregations', () => {
-    expect(
-      toSearchEndpointQuery({
-        permissionFilters: [
-          { refId: 'user1', level: 'read' },
-          { refId: 'group1', level: 'write' },
-        ],
-        permissionsAnd: true,
-        aggregatePermissionsByUsers: true,
-      })
-    ).toMatchObject({
-      aggregatePermissionsByUsers: true,
-      customFilters: {
-        permissions: {
-          and: true,
-          values: [
-            { refId: 'user1', level: 'read' },
-            { refId: 'group1', level: 'write' },
-          ],
-        },
-      },
-    });
-  });
-
   it('maps permission aggregations and keeps them out of property facets', () => {
     const result = fromSearchEndpointResult({
       aggregations: {
@@ -232,28 +246,6 @@ describe('librarySearchEndpoint', () => {
         { id: 'group1', label: 'Litigation', count: 2, group: true },
       ],
       write: [{ id: 'group1', label: 'Litigation', count: 1, group: true }],
-    });
-  });
-
-  it('forwards field projection and includeFiles to GET /api/search', () => {
-    expect(
-      toSearchEndpointQuery({
-        searchTerm: 'Colom',
-        templateIds: ['country'],
-        fields: ['title', 'sharedId', 'template'],
-      })
-    ).toMatchObject({
-      searchTerm: 'Colom',
-      types: ['country'],
-      fields: ['title', 'sharedId', 'template'],
-    });
-    expect(
-      toSearchEndpointQuery({
-        fields: ['title', 'sharedId'],
-        includeFiles: true,
-      })
-    ).toMatchObject({
-      fields: ['title', 'sharedId', 'documents', 'attachments'],
     });
   });
 });
@@ -287,7 +279,6 @@ describe('library facet icons', () => {
     ]);
   });
 });
-
 describe('librarySearchEndpoint missing filter', () => {
   it('sends a selected missing id as a scalar filter', () => {
     expect(toSearchEndpointQuery({ filters: { country: ['missing'] } }).filters).toEqual({

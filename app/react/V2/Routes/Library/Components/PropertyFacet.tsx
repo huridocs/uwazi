@@ -13,6 +13,7 @@ import { MISSING_FACET_ID } from '../missingFacetLabel.js';
 import { publishedStatusFromFilters, type LibraryFiltersState } from '../libraryUrlState.js';
 import { filterPropertyType, isDateFilterType } from '../filterPropertyType.js';
 import { lookupAggregation } from '../lookupAggregation.js';
+import { toSecondsBound } from '../libraryRangeFilters.js';
 import { type FacetMode } from './FacetCard.js';
 import { KeywordFacet } from './KeywordFacet.js';
 import { RelationshipFacet } from './RelationshipFacet.js';
@@ -28,6 +29,7 @@ type PropertyFacetProps = {
   filters: LibraryFiltersState;
   setFilter: (key: string, values: string[]) => void;
   locale: string;
+  dateFormat?: string;
   typeIds: string[];
   andFilters: string[];
   onAndFiltersChange: (andFilters: string[]) => void;
@@ -50,8 +52,8 @@ const rangeFromValues = (values: string[] | undefined) => ({
 });
 
 const dateFromValues = (values: string[] | undefined) => ({
-  from: values?.[0] ? Number(values[0]) : undefined,
-  to: values?.[1] ? Number(values[1]) : undefined,
+  from: values?.[0] ? (toSecondsBound(values[0]) ?? undefined) : undefined,
+  to: values?.[1] ? (toSecondsBound(values[1]) ?? undefined) : undefined,
 });
 
 const rangeToValues = (from: string, to: string): string[] => {
@@ -150,6 +152,8 @@ const datePropertyFacet = (shared: PropertyFacetShared) => {
       name={shared.property.name}
       from={range.from}
       to={range.to}
+      locale={shared.locale}
+      dateFormat={shared.dateFormat}
       onChange={({ from, to }) => shared.setFilter(shared.property.name, dateToValues(from, to))}
     />
   );

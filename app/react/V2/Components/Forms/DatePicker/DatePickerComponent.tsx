@@ -4,9 +4,11 @@ import { Info } from 'luxon';
 //@ts-ignore
 import Datepicker from 'flowbite-datepicker/Datepicker';
 import 'flowbite/dist/flowbite.min.css';
+import './datepickerV2.css';
 import uniqueID from '#shared/uniqueID.js';
 import { t } from '#app/I18N/index.js';
 import { Label } from '../Label.js';
+import { mountDatePicker } from './datePickerMount.js';
 import { InputError } from '../InputError.js';
 
 interface DatePickerProps {
@@ -93,7 +95,7 @@ const DatePickerComponent = React.forwardRef(
       className = '',
       name = 'datePicker',
       onChange,
-      clearFieldAction = () => {},
+      clearFieldAction: _clearFieldAction = () => {},
     }: DatePickerProps,
     forwardedRef: Ref<HTMLInputElement | null>
   ) => {
@@ -123,50 +125,20 @@ const DatePickerComponent = React.forwardRef(
     const locale = validateLocale(language);
 
     useEffect(() => {
-      const localeConfig = {
-        ...datePickerOptionsByLocale(locale, labelToday, labelClear),
-        ...(dateFormat && { format: dateFormat }),
-      };
-      Object.assign(Datepicker.locales, {
-        [locale]: localeConfig,
-      });
-
-      const datepickerConfig = {
-        container: '#tw-container',
-        language: locale,
+      const mounted = mountDatePicker({
+        input: ref.current,
+        locale,
         labelToday,
         labelClear,
-        locales: { [locale]: Datepicker.locales[locale] },
-        todayBtnMode: 1,
-        todayBtn: true,
-        clearBtn: true,
-        autohide: true,
-        clearFieldAction,
-        ...(dateFormat && { format: dateFormat }),
-      };
-
-      instance.current = new Datepicker(ref.current, datepickerConfig);
-
-      // Set initial value from timestamp - Flowbite accepts Date objects
-      if (value) {
-        instance.current.setDate(new Date(value));
-      }
-
-      // Listen to Flowbite's changeDate event which provides a Date object
-      const el = ref.current;
-      const changeHandler = (e: any) => {
-        const date = e.detail?.date;
-        const timestamp = date ? date.getTime() : null;
-        onChange?.(timestamp);
-      };
-
-      el?.addEventListener('changeDate', changeHandler);
-
+        dateFormat,
+        value,
+        onChange,
+      });
+      instance.current = mounted.picker;
       return () => {
-        el?.removeEventListener('changeDate', changeHandler);
-        if (instance?.current?.hide instanceof Function) instance?.current?.hide();
+        mounted.stop();
       };
-    }, [id, locale, labelToday, labelClear, dateFormat, clearFieldAction, value, onChange]);
+    }, [id, locale, labelToday, labelClear, dateFormat, value, onChange]);
 
     useEffect(() => {
       if (instance?.current) {
@@ -179,7 +151,7 @@ const DatePickerComponent = React.forwardRef(
     }, [instance, value]);
 
     return (
-      <div className="tw-content">
+      <div className="tw-content tw-content--chrome">
         <div id="tw-container" className={`absolute z-50 ${className} tw-datepicker`} />
         <div className="tw-datepicker flex flex-col gap-1.5">
           <Label htmlFor={id} hideLabel={hideLabel} hasErrors={Boolean(hasErrors || errorMessage)}>

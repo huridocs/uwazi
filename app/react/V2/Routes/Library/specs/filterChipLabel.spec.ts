@@ -221,3 +221,26 @@ describe('resolveFilterChipParts', () => {
     });
   });
 });
+
+describe('resolveFilterChipParts dateFormat', () => {
+  const dateTemplates = [
+    {
+      _id: 'tpl-date',
+      name: 'Dated',
+      properties: [{ name: 'event_date', label: 'Event', type: 'date' }],
+    },
+  ] as Template[];
+
+  it('formats date chips with settings dateFormat', () => {
+    expect(
+      resolveFilterChipParts('event_date', '1796083200', {
+        templates: dateTemplates,
+        dateFormat: 'yyyy-MM-dd',
+      })
+    ).toMatchObject({
+      propertyLabel: 'Event',
+      valueLabel: '2026-12-01',
+      translateValue: false,
+    });
+  });
+});
