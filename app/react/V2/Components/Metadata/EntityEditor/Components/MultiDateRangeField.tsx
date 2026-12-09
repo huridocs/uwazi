@@ -69,7 +69,7 @@ const MultiDateRangeField = <TFormValues extends FieldValues = FieldValues>({
                 return entry.value.from > entry.value.to;
               })
             ) {
-              return false;
+              return 'Invalid date range';
             }
 
             if (!required) {

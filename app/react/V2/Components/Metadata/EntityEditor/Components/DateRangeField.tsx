@@ -47,7 +47,7 @@ const DateRangeField = <TFormValues extends FieldValues = FieldValues>({
           validate: value => {
             const range = toRangeValue(value);
             if (range.from !== null && range.to !== null && range.from > range.to) {
-              return false;
+              return 'Invalid date range';
             }
             return true;
           },

@@ -4,7 +4,6 @@ import DateRangePicker from 'flowbite-datepicker/DateRangePicker';
 import Datepicker from 'flowbite-datepicker/Datepicker';
 import { datePickerOptionsByLocale } from './datePickerLocale.js';
 import { bindWeekendDowChrome, sharedDatepickerChrome } from './datepickerChrome.js';
-import { timestampFromChange } from './timestampFromChange.js';
 import { toFlowbiteDateFormat } from './toFlowbiteDateFormat.js';
 
 const applyFlowbiteLocale = (
@@ -43,17 +42,9 @@ const rangePickerConfig = ({
   ...(format && { format }),
 });
 
-const listenForDate = (
-  element: HTMLInputElement | null,
-  onSelected?: (timestamp: number | null) => void
-) => {
-  const handler = (event: Event) => {
-    onSelected?.(timestampFromChange(event));
-  };
-  element?.addEventListener('changeDate', handler);
-  return () => {
-    element?.removeEventListener('changeDate', handler);
-  };
+const boundTimestamp = (datepicker: { dates?: number[] } | undefined): number | null => {
+  const value = datepicker?.dates?.[0];
+  return typeof value === 'number' ? value : null;
 };
 
 const mountDateRange = ({
@@ -88,15 +79,31 @@ const mountDateRange = ({
     container,
     rangePickerConfig({ locale, format, inputs: [fromEl, toEl], calendarContainer })
   );
-  const stopFrom = listenForDate(fromEl, onFromDateSelected);
-  const stopTo = listenForDate(toEl, onToDateSelected);
+
+  let emitScheduled = false;
+  const emitBoundsFromPicker = () => {
+    emitScheduled = false;
+    const [fromPicker, toPicker] = picker.datepickers ?? [];
+    onFromDateSelected?.(boundTimestamp(fromPicker));
+    onToDateSelected?.(boundTimestamp(toPicker));
+  };
+  const scheduleEmit = () => {
+    if (emitScheduled) {
+      return;
+    }
+    emitScheduled = true;
+    queueMicrotask(emitBoundsFromPicker);
+  };
+
+  fromEl?.addEventListener('changeDate', scheduleEmit);
+  toEl?.addEventListener('changeDate', scheduleEmit);
   const stopFromChrome = bindWeekendDowChrome(fromEl, weekStart);
   const stopToChrome = bindWeekendDowChrome(toEl, weekStart);
   return {
     picker,
     stop() {
-      stopFrom();
-      stopTo();
+      fromEl?.removeEventListener('changeDate', scheduleEmit);
+      toEl?.removeEventListener('changeDate', scheduleEmit);
       stopFromChrome?.();
       stopToChrome?.();
       if (picker?.hide instanceof Function) {
