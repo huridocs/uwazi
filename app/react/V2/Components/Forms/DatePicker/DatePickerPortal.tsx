@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
 
 type DatePickerPortalProps = {
@@ -7,12 +7,20 @@ type DatePickerPortalProps = {
   testId?: string;
 };
 
+const portalStyle: CSSProperties = {
+  position: 'fixed',
+  inset: 0,
+  zIndex: 1100,
+  pointerEvents: 'none',
+};
+
 const DatePickerPortal = ({ id, className = '', testId }: DatePickerPortalProps) =>
   createPortal(
     <div
       id={id}
       data-test-id={testId}
-      className={`tw-datepicker tw-datepicker-portal fixed inset-0 z-[1100] pointer-events-none ${className}`.trim()}
+      style={portalStyle}
+      className={`tw-datepicker tw-datepicker-portal ${className}`.trim()}
     />,
     document.body
   );

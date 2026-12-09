@@ -56,8 +56,19 @@ describe('DatePicker calendar portal', () => {
     expect(portals.every(node => node.parentElement === document.body)).toBe(true);
     expect(container.querySelectorAll('[id$="-tw-container"]')).toHaveLength(0);
     expect(portals.every(node => node.className.includes('tw-datepicker-portal'))).toBe(true);
-    expect(portals.every(node => node.className.includes('fixed'))).toBe(true);
-    expect(portals.every(node => node.className.includes('inset-0'))).toBe(true);
+    expect(
+      portals.every(node => {
+        const { position, top, right, bottom, left, pointerEvents } = getComputedStyle(node);
+        return (
+          position === 'fixed' &&
+          top === '0px' &&
+          right === '0px' &&
+          bottom === '0px' &&
+          left === '0px' &&
+          pointerEvents === 'none'
+        );
+      })
+    ).toBe(true);
 
     unmount();
     expect(document.body.querySelectorAll('[id$="-tw-container"]')).toHaveLength(0);
