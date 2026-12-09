@@ -41,14 +41,18 @@ const settings = await api.settings.get();
 | `settings`            | `get()`                            | `GET /api/settings`                              | anyone (admins see more)     |
 |                       | `getLinks()`                       | `GET /api/settings/links`                        | anyone                       |
 | `templates`           | `getAll()`                         | `GET /api/templates`                             | anyone                       |
+|                       | `getById(id)`                      | `GET /api/templates/:id`                         | anyone                       |
 | `thesauri`            | `getAll({ _id? })`                 | `GET /api/dictionaries`                          | anyone                       |
 | `relationshipTypes`   | `getAll()`                         | `GET /api/relationtypes`                         | anyone                       |
+|                       | `countByTypes()`                   | `GET /api/references/count_by_relationtype`      | anyone                       |
 | `translations`        | `getLegacy({ context?, locale? })` | `GET /api/translations`                          | anyone                       |
 |                       | `getEntries()`                     | `GET /api/v2/translations`                       | anyone                       |
 | `users`               | `getAll()`                         | `GET /api/users`                                 | admins                       |
 |                       | `getCurrent()`                     | `GET /api/user`                                  | anyone (`{}` if anonymous)   |
 | `userGroups`          | `getAll()`                         | `GET /api/usergroups`                            | admins                       |
 | `entities`            | `get(query)`                       | `GET /api/entities`                              | anyone (permission-filtered) |
+|                       | `countByTemplates()`               | `GET /api/v2/entities/count_by_template`         | anyone (permission-filtered) |
+|                       | `countByTemplate({ templateId })`  | `GET /api/v2/entities/count_by_template`         | anyone (permission-filtered) |
 | `relationships`       | `getSummary({ sharedId })`         | `GET /api/relationships/summary`                 | anyone (permission-filtered) |
 |                       | `getAnchors({ sharedId, file })`   | `GET /api/relationships/anchors`                 | anyone (permission-filtered) |
 | `pages`               | `list({ sharedId? })`              | `GET /api/pages`                                 | anyone                       |
@@ -97,7 +101,8 @@ Statuses to expect:
   in (the same rule `PrivateInstanceMiddleware` applies to `/api/*`).
 - **403** — the feature behind the resource is off for this tenant (paragraph extraction).
 - **404** — the thing asked for does not exist. `entities.get` rejects with 404 (body
-  `{ rows: [] }`) for an entity that is missing or not readable by the user.
+  `{ rows: [] }`) for an entity that is missing or not readable by the user; `templates.getById`
+  rejects with 404 for a template that does not exist.
 
 **The controller threw** → the thrown error, untouched. This covers an invalid query (the
 validation error the error middleware would answer 400 or 422 for) and anything that failed on
