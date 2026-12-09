@@ -96,13 +96,8 @@
   color: var(--color-theme-accent-emphasis, #e8432a) !important;
 }
 
-.tw-datepicker .datepicker-cell.selected,
-.tw-datepicker .datepicker-cell.selected:hover,
-.tw-datepicker .datepicker-cell.selected:focus,
-.tw-datepicker .datepicker-cell.range-start,
-.tw-datepicker .datepicker-cell.range-start:hover,
-.tw-datepicker .datepicker-cell.range-end,
-.tw-datepicker .datepicker-cell.range-end:hover {
+.tw-datepicker .datepicker-cell:is(.selected, .range-start, .range-end),
+.tw-datepicker .datepicker-cell:is(.selected, .range-start, .range-end):hover {
   background-color: var(--color-theme-action-primary, #1a1a1a) !important;
   background-image: none !important;
   color: var(--color-theme-action-primary-fg, #ffffff) !important;
@@ -111,10 +106,8 @@
   box-shadow: none !important;
 }
 
-.tw-datepicker .datepicker-cell.selected.focused,
-.tw-datepicker .datepicker-cell.range-start.focused,
-.tw-datepicker .datepicker-cell.range-end.focused {
-  outline: 2px solid var(--color-theme-control-ring, var(--color-theme-action-primary, #1a1a1a)) !important;
+.tw-datepicker .datepicker-cell:is(.selected, .range-start, .range-end).focused {
+  outline: 2px solid var(--color-theme-control-ring, var(--color-theme-accent-supporting)) !important;
   outline-offset: 1px !important;
 }
 

@@ -1,14 +1,13 @@
 import React from 'react';
 import { mount } from 'cypress/react';
 import { DatePicker, DateRangePicker } from '#V2/Components/Forms/index.js';
+import { getLuminance } from '#V2/utils/contrastColor.js';
 
-const rgb = (value: string) => {
-  const match = value.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
-  expect(match, `parse ${value}`).to.not.equal(null);
-  return match
-    ? ([Number(match[1]), Number(match[2]), Number(match[3])] as const)
-    : ([0, 0, 0] as const);
-};
+const MAX_SELECTED_BG_LUMINANCE = 0.55;
+const MIN_SELECTED_CONTRAST = 3;
+
+const visibleSelectedCells = () =>
+  cy.get('body > .datepicker.active:not(.hidden) .datepicker-cell.selected');
 
 const assertSelectedCellVisible = ($cell: JQuery<HTMLElement>) => {
   const el = $cell[0];
@@ -18,12 +17,14 @@ const assertSelectedCellVisible = ($cell: JQuery<HTMLElement>) => {
   expect(bg, 'selected background').to.not.equal('rgba(0, 0, 0, 0)');
   expect(bg, 'selected background').to.not.equal('transparent');
   expect(el.textContent?.trim().length ?? 0, 'selected label').to.be.greaterThan(0);
-  const [br, bgG, bb] = rgb(bg);
-  const [fr, fg, fb] = rgb(color);
-  const bgLum = (br + bgG + bb) / 3;
-  expect(bgLum, `selected bg luminance for ${bg}`).to.be.lessThan(220);
-  const contrast = Math.abs(br - fr) + Math.abs(bgG - fg) + Math.abs(bb - fb);
-  expect(contrast, `contrast between ${bg} and ${color}`).to.be.greaterThan(120);
+  const bgLum = getLuminance(bg);
+  const fgLum = getLuminance(color);
+  expect(bgLum, `selected bg luminance for ${bg}`).to.be.lessThan(MAX_SELECTED_BG_LUMINANCE);
+  const lighter = Math.max(bgLum, fgLum);
+  const darker = Math.min(bgLum, fgLum);
+  expect((lighter + 0.05) / (darker + 0.05), `contrast ${bg} vs ${color}`).to.be.at.least(
+    MIN_SELECTED_CONTRAST
+  );
 };
 
 describe('DatePicker selected styles (V2 Forms)', () => {
@@ -42,10 +43,7 @@ describe('DatePicker selected styles (V2 Forms)', () => {
     );
 
     cy.get('#selected-date').click();
-    cy.get('body > .datepicker.active:not(.hidden) .datepicker-cell.selected')
-      .should('be.visible')
-      .and('contain', '2')
-      .then(assertSelectedCellVisible);
+    visibleSelectedCells().should('be.visible').and('contain', '2').then(assertSelectedCellVisible);
     cy.screenshot('datepicker-selected-day', { overwrite: true });
   });
 
@@ -66,12 +64,12 @@ describe('DatePicker selected styles (V2 Forms)', () => {
     );
 
     cy.get('#selected-range-to').click();
-    cy.get('body > .datepicker.active:not(.hidden) .datepicker-cell.selected')
+    visibleSelectedCells()
       .should('have.length.at.least', 1)
+      .and('contain', '29')
       .each($cell => {
         assertSelectedCellVisible($cell);
       });
-    cy.get('body > .datepicker.active:not(.hidden) .datepicker-cell.selected').contains('29');
     cy.screenshot('daterange-selected-day', { overwrite: true });
   });
 });
