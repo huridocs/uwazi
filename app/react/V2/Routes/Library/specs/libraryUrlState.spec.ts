@@ -67,6 +67,21 @@ describe('libraryUrlState', () => {
       });
     });
 
+    it('keeps open-ended numeric range slots so from/to stay distinct', () => {
+      expect(normalizeFilters({ daterange: ['1796083200', ''] })).toEqual({
+        daterange: ['1796083200', ''],
+      });
+      expect(normalizeFilters({ date: ['', '1796083200'] })).toEqual({
+        date: ['', '1796083200'],
+      });
+      expect(serializeCompactFilters(normalizeFilters({ daterange: ['1796083200', ''] }))).toBe(
+        "(daterange:(1796083200,''))"
+      );
+      expect(parseCompactFilters("(daterange:(1796083200,''))")).toEqual({
+        daterange: ['1796083200', ''],
+      });
+    });
+
     it('maps omitted status to all, and single values to published or restricted', () => {
       expect(publishedStatusFromFilters(undefined)).toBe('all');
       expect(publishedStatusFromFilters(['published', 'restricted'])).toBe('all');

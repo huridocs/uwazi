@@ -1,6 +1,8 @@
-import React, { type ReactNode } from 'react';
-import { FacetCard } from './FacetCard.js';
+import React, { useRef, type ReactNode } from 'react';
 import { t } from '#app/I18N/index.js';
+import { DateRangePicker } from '#V2/Components/Forms/index.js';
+import { fromPickerMs, toPickerMs } from './dateFacetBounds.js';
+import { FacetCard } from './FacetCard.js';
 
 type DateFacetProps = {
   title: ReactNode;
@@ -9,73 +11,53 @@ type DateFacetProps = {
   to?: number;
   onChange: (range: { from?: number; to?: number }) => void;
   open?: boolean;
+  locale?: string;
+  dateFormat?: string;
 };
 
-const toInputValue = (timestamp?: number) => {
-  if (timestamp === undefined) {
-    return '';
-  }
-  const date = new Date(timestamp);
-  const year = date.getUTCFullYear();
-  const month = String(date.getUTCMonth() + 1).padStart(2, '0');
-  const day = String(date.getUTCDate()).padStart(2, '0');
-  return `${year}-${month}-${day}`;
-};
-
-const fromInputValue = (value: string): number | undefined => {
-  if (!value) {
-    return undefined;
-  }
-  const [year, month, day] = value.split('-').map(Number);
-  if (!year || !month || !day) {
-    return undefined;
-  }
-  return Date.UTC(year, month - 1, day);
-};
-
-const DateBox = ({
-  id,
-  value,
+const DateFacet = ({
+  title,
+  name,
+  from,
+  to,
   onChange,
-  ariaLabel,
-}: {
-  id: string;
-  value?: number;
-  onChange: (timestamp?: number) => void;
-  ariaLabel: string;
-}) => (
-  <input
-    id={id}
-    type="date"
-    value={toInputValue(value)}
-    onChange={event => onChange(fromInputValue(event.target.value))}
-    aria-label={ariaLabel}
-    placeholder="dd/mm/yyyy"
-    className="h-8 min-w-0 flex-1 cursor-pointer rounded-md border border-border bg-warm px-2 text-xs font-medium text-ink-secondary placeholder:text-ink-muted transition-all focus:border-carbon/40 focus:outline-none focus:ring-2 focus:ring-carbon/20 [&::-webkit-calendar-picker-indicator]:cursor-pointer"
-  />
-);
-
-const DateFacet = ({ title, name, from, to, onChange, open = true }: DateFacetProps) => (
-  <FacetCard title={title} open={open} stacked>
-    <div className="flex items-center gap-1.5 px-1">
-      <DateBox
-        id={`facet-${name}-from`}
-        value={from}
-        onChange={timestamp => onChange({ from: timestamp, to })}
-        ariaLabel={t('System', 'From date', null, false)}
-      />
-      <span className="shrink-0 text-xs text-ink-tertiary" aria-hidden>
-        →
-      </span>
-      <DateBox
-        id={`facet-${name}-to`}
-        value={to}
-        onChange={timestamp => onChange({ from, to: timestamp })}
-        ariaLabel={t('System', 'To date', null, false)}
-      />
-    </div>
-  </FacetCard>
-);
+  open = true,
+  locale = 'en',
+  dateFormat = 'dd/MM/yyyy',
+}: DateFacetProps) => {
+  const rangeRef = useRef({ from, to });
+  rangeRef.current = { from, to };
+  return (
+    <FacetCard title={title} open={open} stacked>
+      <div className="px-1" data-testid={`date-facet-${name}`}>
+        <DateRangePicker
+          hideLabel
+          language={locale}
+          dateFormat={dateFormat}
+          labelToday={t('System', 'Today', null, false)}
+          labelClear={t('System', 'Clear', null, false)}
+          from={toPickerMs(from)}
+          to={toPickerMs(to)}
+          className="relative z-20"
+          onFromDateSelected={timestamp =>
+            onChange({ from: fromPickerMs(timestamp, false), to: rangeRef.current.to })
+          }
+          onToDateSelected={timestamp =>
+            onChange({ from: rangeRef.current.from, to: fromPickerMs(timestamp, true) })
+          }
+          onClear={field => {
+            const { from: currentFrom, to: currentTo } = rangeRef.current;
+            if (field === 'from') {
+              onChange({ from: undefined, to: currentTo });
+              return;
+            }
+            onChange({ from: currentFrom, to: undefined });
+          }}
+        />
+      </div>
+    </FacetCard>
+  );
+};
 
 export type { DateFacetProps };
-export { DateFacet, fromInputValue, toInputValue };
+export { DateFacet };
