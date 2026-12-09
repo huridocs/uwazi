@@ -10,19 +10,15 @@ jest.mock('#V2/Components/Forms/index.js', () => ({
   DateRangePicker: ({
     from,
     to,
-    placeholderStart,
-    placeholderEnd,
     onClear,
   }: {
     from?: number;
     to?: number;
-    placeholderStart?: string;
-    placeholderEnd?: string;
     onClear?: (field: 'from' | 'to') => void;
   }) => (
     <div>
-      <input aria-label={placeholderStart} readOnly value={from ? String(from) : ''} />
-      <input aria-label={placeholderEnd} readOnly value={to ? String(to) : ''} />
+      <input aria-label="From" readOnly value={from ? String(from) : ''} />
+      <input aria-label="To" readOnly value={to ? String(to) : ''} />
       <button type="button" onClick={() => onClear?.('from')}>
         clear-from
       </button>

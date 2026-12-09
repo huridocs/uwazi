@@ -1,5 +1,6 @@
-import React, { type Ref } from 'react';
-import { InputField } from '../InputField.js';
+import React, { type CSSProperties, type Ref } from 'react';
+import { XMarkIcon } from '@heroicons/react/20/solid';
+import { Translate } from '#app/I18N/index.js';
 import { hasBound } from './rangeTimestamp.js';
 
 type DateRangeBoundFieldProps = {
@@ -11,7 +12,18 @@ type DateRangeBoundFieldProps = {
   fieldStyles: string;
   inputRef: Ref<HTMLInputElement>;
   onClearBound?: () => void;
+  ariaLabel?: string;
 };
+
+const boundFieldStyle = (hasErrors: boolean): CSSProperties => ({
+  borderColor: hasErrors
+    ? 'var(--color-theme-control-border-error)'
+    : 'var(--color-theme-control-border)',
+  backgroundColor: hasErrors
+    ? 'var(--color-theme-control-bg-error)'
+    : 'var(--color-theme-control-bg)',
+  color: hasErrors ? 'var(--color-theme-control-text-error)' : 'var(--color-theme-control-text)',
+});
 
 const DateRangeBoundField = ({
   id,
@@ -22,37 +34,60 @@ const DateRangeBoundField = ({
   fieldStyles,
   inputRef,
   onClearBound,
-}: DateRangeBoundFieldProps) => (
-  <div className="relative">
-    <div className="absolute inset-y-0 flex items-center pointer-events-none inset-s-0 ps-3">
-      <svg
-        className="z-3 h-4 w-4 text-(--color-theme-control-text-muted)"
-        aria-hidden="true"
-        xmlns="http://www.w3.org/2000/svg"
-        fill="currentColor"
-        viewBox="0 0 20 20"
-      >
-        <path d="M20 4a2 2 0 0 0-2-2h-2V1a1 1 0 0 0-2 0v1h-3V1a1 1 0 0 0-2 0v1H6V1a1 1 0 0 0-2 0v1H2a2 2 0 0 0-2 2v2h20V4ZM0 18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8H0v10Zm5-8h10a1 1 0 0 1 0 2H5a1 1 0 0 1 0-2Z" />
-      </svg>
+  ariaLabel,
+}: DateRangeBoundFieldProps) => {
+  const showClear = Boolean(onClearBound) && hasBound(value);
+  return (
+    <div className="relative min-w-0 flex-1">
+      <input
+        id={id}
+        // @ts-ignore
+        datepicker
+        datepicker-autohide
+        datepicker-buttons
+        datepicker-autoselect-today
+        type="text"
+        disabled={disabled}
+        ref={inputRef}
+        aria-label={ariaLabel}
+        placeholder={placeholder}
+        className={`block w-full rounded-lg border p-2.5 text-sm placeholder:text-(--color-theme-control-placeholder) focus:outline-hidden disabled:text-(--color-theme-control-text-disabled) ${
+          hasErrors
+            ? 'focus:border-(--color-theme-control-border-error) focus:[box-shadow:0_0_0_4px_var(--color-theme-control-error-ring)]'
+            : 'focus:border-(--color-theme-control-border-focus) focus:[box-shadow:0_0_0_4px_var(--color-theme-control-ring)]'
+        } ${showClear ? 'pr-16' : 'pr-10'} ${fieldStyles}`}
+        style={boundFieldStyle(hasErrors)}
+      />
+      {showClear ? (
+        <button
+          type="button"
+          onClick={onClearBound}
+          disabled={disabled}
+          data-testid="clear-field-button"
+          className="absolute right-8 top-1/2 z-10 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-md hover:cursor-pointer focus:outline-hidden enabled:hover:text-ink-secondary disabled:opacity-50"
+        >
+          <XMarkIcon className="h-3.5 w-3.5 text-ink-muted" />
+          <Translate className="sr-only">Clear</Translate>
+        </button>
+      ) : null}
+      <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3">
+        <svg
+          aria-hidden="true"
+          className="h-5 w-5 text-(--color-theme-control-text-muted)"
+          fill="currentColor"
+          viewBox="0 0 20 20"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            fillRule="evenodd"
+            d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z"
+            clipRule="evenodd"
+          />
+        </svg>
+      </div>
     </div>
-    <InputField
-      id={id}
-      // @ts-ignore
-      datepicker
-      datepicker-autohide
-      datepicker-buttons
-      datepicker-autoselect-today
-      type="text"
-      disabled={disabled}
-      hasErrors={hasErrors}
-      className={`[&>div>*:nth-child(odd)]:bg-transparent [&>div>*:nth-child(odd)]:border-0 [&>div>*:nth-child(odd)]:pl-8 ${fieldStyles}`}
-      placeholder={placeholder}
-      ref={inputRef}
-      showClear={hasBound(value)}
-      clearFieldAction={onClearBound}
-    />
-  </div>
-);
+  );
+};
 
 export type { DateRangeBoundFieldProps };
 export { DateRangeBoundField };

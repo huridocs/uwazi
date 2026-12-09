@@ -11,6 +11,7 @@ jest.mock('flowbite-datepicker/DateRangePicker', () => ({}));
 
 jest.mock('#app/I18N/index.js', () => ({
   Translate: ({ children }: { children: React.ReactNode }) => <>{children}</>,
+  t: (_ctx: string, key: string) => key,
 }));
 
 jest.mock('../dateRangeMount', () => ({

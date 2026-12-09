@@ -1,9 +1,11 @@
 import React, { Ref, useImperativeHandle } from 'react';
 import 'flowbite/dist/flowbite.min.css';
+import { t } from '#app/I18N/index.js';
 import { Label } from '../Label.js';
 import { InputError } from '../InputError.js';
 import { DatePickerProps } from './DatePickerComponent.js';
 import { DateRangeBoundField } from './DateRangeBoundField.js';
+import { dateFormatPlaceholder } from './dateFormatPlaceholder.js';
 import { useDateRangePicker } from './useDateRangePicker.js';
 
 interface DateRangePickerProps extends Omit<DatePickerProps, 'dateFormat'> {
@@ -24,13 +26,13 @@ const DateRangePickerComponent = React.forwardRef(
       labelClear,
       label,
       disabled,
-      placeholderStart = 'Select start',
-      placeholderEnd = 'Select end',
+      placeholderStart,
+      placeholderEnd,
       hasErrors,
       errorMessage,
       id,
       language = 'en',
-      dateFormat,
+      dateFormat = 'dd/MM/yyyy',
       hideLabel = false,
       inputClassName = '',
       className = '',
@@ -42,6 +44,9 @@ const DateRangePickerComponent = React.forwardRef(
     }: DateRangePickerProps,
     forwardedRef: Ref<HTMLInputElement | null>
   ) => {
+    const formatPlaceholder = dateFormatPlaceholder(dateFormat);
+    const startPlaceholder = placeholderStart ?? formatPlaceholder;
+    const endPlaceholder = placeholderEnd ?? formatPlaceholder;
     const picker = useDateRangePicker({
       id,
       language,
@@ -78,27 +83,32 @@ const DateRangePickerComponent = React.forwardRef(
             date-rangepicker="true"
             datepicker-buttons="true"
             datepicker-autoselect-today="true"
-            className="flex items-center gap-4"
+            className="flex items-center gap-2"
           >
             <DateRangeBoundField
               id={`${picker.instanceId}-from`}
               value={from}
-              placeholder={placeholderStart}
+              placeholder={startPlaceholder}
               disabled={disabled}
               hasErrors={picker.fieldError}
               fieldStyles={inputClassName}
               inputRef={picker.fromRef}
               onClearBound={picker.clearFrom}
+              ariaLabel={t('System', 'From', null, false)}
             />
+            <span aria-hidden="true" className="shrink-0 text-sm text-ink">
+              →
+            </span>
             <DateRangeBoundField
               id={`${picker.instanceId}-to`}
               value={to}
-              placeholder={placeholderEnd}
+              placeholder={endPlaceholder}
               disabled={disabled}
               hasErrors={picker.fieldError}
               fieldStyles={inputClassName}
               inputRef={picker.toRef}
               onClearBound={picker.clearTo}
+              ariaLabel={t('System', 'To', null, false)}
             />
           </div>
           {errorMessage && <InputError>{errorMessage}</InputError>}

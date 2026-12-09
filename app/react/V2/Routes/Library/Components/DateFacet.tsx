@@ -36,12 +36,9 @@ const DateFacet = ({
           dateFormat={dateFormat}
           labelToday={t('System', 'Today', null, false)}
           labelClear={t('System', 'Clear', null, false)}
-          placeholderStart={t('System', 'From', null, false)}
-          placeholderEnd={t('System', 'To', null, false)}
           from={toPickerMs(from)}
           to={toPickerMs(to)}
           className="relative z-20"
-          inputClassName="text-xs"
           onFromDateSelected={timestamp =>
             onChange({ from: fromPickerMs(timestamp, false), to: rangeRef.current.to })
           }
