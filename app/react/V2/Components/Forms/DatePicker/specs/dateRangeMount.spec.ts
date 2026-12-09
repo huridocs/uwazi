@@ -5,8 +5,7 @@
 import DateRangePicker from 'flowbite-datepicker/DateRangePicker';
 import { mountDateRange } from '../dateRangeMount.js';
 
-const mockFromElement = { classList: { add: jest.fn() } };
-const mockToElement = { classList: { add: jest.fn() } };
+type MockDateRange = jest.Mock;
 
 jest.mock('flowbite-datepicker/Datepicker', () => {
   const Mock = jest.fn().mockImplementation(() => ({
@@ -18,7 +17,14 @@ jest.mock('flowbite-datepicker/Datepicker', () => {
 });
 
 jest.mock('flowbite-datepicker/DateRangePicker', () => {
-  const Mock = jest.fn().mockImplementation(() => ({
+  const Mock = jest.fn();
+  return { __esModule: true, default: Mock };
+});
+
+const rangeMock = () => DateRangePicker as unknown as MockDateRange;
+
+const stubRangePicker = (mockFromElement: HTMLElement, mockToElement: HTMLElement) => {
+  rangeMock().mockImplementation(() => ({
     datepickers: [
       { dates: [1_700_000_000_000], picker: { element: mockFromElement } },
       { dates: [1_700_086_400_000], picker: { element: mockToElement } },
@@ -26,20 +32,27 @@ jest.mock('flowbite-datepicker/DateRangePicker', () => {
     hide: jest.fn(),
     destroy: jest.fn(),
   }));
-  return { __esModule: true, default: Mock };
-});
+};
 
-const mountTestRange = () => {
+const createRangeDom = () => {
   const fromEl = document.createElement('input');
   const toEl = document.createElement('input');
   const container = document.createElement('div');
+  const mockFromElement = document.createElement('div');
+  const mockToElement = document.createElement('div');
+  document.body.append(container, fromEl, toEl);
+  return { fromEl, toEl, container, mockFromElement, mockToElement };
+};
+
+const mountTestRange = () => {
+  const dom = createRangeDom();
   const onFromDateSelected = jest.fn();
   const onToDateSelected = jest.fn();
-  document.body.append(container, fromEl, toEl);
+  stubRangePicker(dom.mockFromElement, dom.mockToElement);
   mountDateRange({
-    container: container as unknown as HTMLInputElement,
-    fromEl,
-    toEl,
+    container: dom.container as unknown as HTMLInputElement,
+    fromEl: dom.fromEl,
+    toEl: dom.toEl,
     locale: 'en',
     labelToday: 'Today',
     labelClear: 'Clear',
@@ -47,7 +60,21 @@ const mountTestRange = () => {
     onFromDateSelected,
     onToDateSelected,
   });
-  return { fromEl, toEl, container, onFromDateSelected, onToDateSelected };
+  return { ...dom, onFromDateSelected, onToDateSelected };
+};
+
+const removeRangeDom = ({
+  fromEl,
+  toEl,
+  container,
+}: {
+  fromEl: HTMLElement;
+  toEl: HTMLElement;
+  container: HTMLElement;
+}) => {
+  fromEl.remove();
+  toEl.remove();
+  container.remove();
 };
 
 const expectCoalescedBounds = (onFromDateSelected: jest.Mock, onToDateSelected: jest.Mock) => {
@@ -58,31 +85,29 @@ const expectCoalescedBounds = (onFromDateSelected: jest.Mock, onToDateSelected: 
   expect(onToDateSelected).toHaveBeenCalledWith(1_700_086_400_000);
 };
 
+const expectChromeTagged = (mockFromElement: HTMLElement, mockToElement: HTMLElement) => {
+  expect(rangeMock().mock.calls[0][1].container).toBeUndefined();
+  expect(mockFromElement.classList.contains('tw-datepicker')).toBe(true);
+  expect(mockToElement.classList.contains('tw-datepicker')).toBe(true);
+};
+
 describe('mountDateRange', () => {
   beforeEach(() => {
-    (DateRangePicker as unknown as jest.Mock).mockClear();
-    mockFromElement.classList.add.mockClear();
-    mockToElement.classList.add.mockClear();
+    rangeMock().mockReset();
   });
 
   it('emits both bounds from picker state after changeDate settles', async () => {
-    const { fromEl, toEl, container, onFromDateSelected, onToDateSelected } = mountTestRange();
-    fromEl.dispatchEvent(new CustomEvent('changeDate'));
-    toEl.dispatchEvent(new CustomEvent('changeDate'));
+    const mounted = mountTestRange();
+    mounted.fromEl.dispatchEvent(new CustomEvent('changeDate'));
+    mounted.toEl.dispatchEvent(new CustomEvent('changeDate'));
     await Promise.resolve();
-    expectCoalescedBounds(onFromDateSelected, onToDateSelected);
-    fromEl.remove();
-    toEl.remove();
-    container.remove();
+    expectCoalescedBounds(mounted.onFromDateSelected, mounted.onToDateSelected);
+    removeRangeDom(mounted);
   });
 
   it('uses body container defaults and tags chrome on bound pickers', () => {
-    const { fromEl, toEl, container } = mountTestRange();
-    expect((DateRangePicker as unknown as jest.Mock).mock.calls[0][1].container).toBeUndefined();
-    expect(mockFromElement.classList.add).toHaveBeenCalledWith('tw-datepicker');
-    expect(mockToElement.classList.add).toHaveBeenCalledWith('tw-datepicker');
-    fromEl.remove();
-    toEl.remove();
-    container.remove();
+    const mounted = mountTestRange();
+    expectChromeTagged(mounted.mockFromElement, mounted.mockToElement);
+    removeRangeDom(mounted);
   });
 });

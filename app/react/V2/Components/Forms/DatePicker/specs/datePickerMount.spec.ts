@@ -5,22 +5,27 @@
 import Datepicker from 'flowbite-datepicker/Datepicker';
 import { mountDatePicker } from '../datePickerMount.js';
 
-const mockPickerElement = { classList: { add: jest.fn() } };
+type MockDatepicker = jest.Mock;
 
 jest.mock('flowbite-datepicker/Datepicker', () => {
-  const Mock = jest.fn().mockImplementation(() => ({
-    picker: { element: mockPickerElement },
-    setDate: jest.fn(),
-    hide: jest.fn(),
-    destroy: jest.fn(),
-  }));
+  const Mock = jest.fn();
   return { __esModule: true, default: Object.assign(Mock, { locales: {} }) };
 });
 
+const datepickerMock = () => Datepicker as unknown as MockDatepicker;
+
 describe('mountDatePicker', () => {
+  let mockPickerElement: HTMLElement;
+
   beforeEach(() => {
-    (Datepicker as unknown as jest.Mock).mockClear();
-    mockPickerElement.classList.add.mockClear();
+    mockPickerElement = document.createElement('div');
+    datepickerMock().mockReset();
+    datepickerMock().mockImplementation(() => ({
+      picker: { element: mockPickerElement },
+      setDate: jest.fn(),
+      hide: jest.fn(),
+      destroy: jest.fn(),
+    }));
   });
 
   it('uses Flowbite body container with orientation auto and tags chrome class', () => {
@@ -41,8 +46,8 @@ describe('mountDatePicker', () => {
         orientation: 'auto',
       })
     );
-    expect((Datepicker as unknown as jest.Mock).mock.calls[0][1].container).toBeUndefined();
-    expect(mockPickerElement.classList.add).toHaveBeenCalledWith('tw-datepicker');
+    expect(datepickerMock().mock.calls[0][1].container).toBeUndefined();
+    expect(mockPickerElement.classList.contains('tw-datepicker')).toBe(true);
 
     input.remove();
   });

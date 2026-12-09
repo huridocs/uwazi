@@ -3,15 +3,7 @@ import 'cypress-axe';
 import { mount } from 'cypress/react';
 import { DateRangePicker } from '#app/V2/Components/Forms/index.js';
 import type { DateRangePickerProps } from '../DateRangePickerComponent.js';
-
-const baseProps = {
-  id: 'drp-test',
-  language: 'es',
-  labelToday: 'Hoy',
-  labelClear: 'Limpiar',
-  placeholderStart: 'Inicio',
-  placeholderEnd: 'Fin',
-} as const;
+import { visiblePicker } from './datepickerCyHelpers.js';
 
 const Fixture = ({
   from,
@@ -26,12 +18,12 @@ const Fixture = ({
 >) => (
   <div className="tw-container">
     <DateRangePicker
-      id={baseProps.id}
-      language={baseProps.language}
-      labelToday={baseProps.labelToday}
-      labelClear={baseProps.labelClear}
-      placeholderStart={baseProps.placeholderStart}
-      placeholderEnd={baseProps.placeholderEnd}
+      id="drp-test"
+      language="es"
+      labelToday="Hoy"
+      labelClear="Limpiar"
+      placeholderStart="Inicio"
+      placeholderEnd="Fin"
       from={from}
       to={to}
       onFromDateSelected={onFromDateSelected}
@@ -83,8 +75,9 @@ describe('DateRangePicker (V2 Forms)', () => {
     mount(<Fixture onFromDateSelected={onFromDateSelected} />);
 
     cy.get('#drp-test-from').click();
-    cy.get('body > .datepicker.active:not(.hidden)').should('be.visible');
-    cy.get('body > .datepicker.active:not(.hidden) .datepicker-cell.day:not(.prev):not(.next)')
+    visiblePicker().should('be.visible');
+    visiblePicker()
+      .find('.datepicker-cell.day:not(.prev):not(.next)')
       .first()
       .click({ force: true });
     cy.get('@onFromDateSelected').should('have.been.called');
