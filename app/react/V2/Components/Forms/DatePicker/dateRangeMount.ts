@@ -103,7 +103,9 @@ const mountDateRange = ({
     container,
     rangePickerConfig({ locale, format, inputs: [fromEl, toEl] })
   );
-  picker.datepickers?.forEach(tagDatepickerChrome);
+  picker.datepickers?.forEach((bound, index) => {
+    tagDatepickerChrome(bound, index === 0 ? fromEl : toEl);
+  });
   const stopEmits = bindCoalescedBoundEmits({
     picker,
     fromEl,

@@ -67,9 +67,9 @@ const DateRangeBoundField = ({
           onClick={onClearBound}
           disabled={disabled}
           data-testid="clear-field-button"
-          className="absolute right-8 top-1/2 z-10 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-md hover:cursor-pointer focus:outline-hidden enabled:hover:text-ink-secondary disabled:opacity-50"
+          className="absolute right-8 top-1/2 z-10 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-md text-(--color-theme-control-clear-fg) hover:cursor-pointer hover:text-(--color-theme-control-clear-hover-fg) focus:outline-hidden disabled:opacity-50"
         >
-          <XMarkIcon className="h-3.5 w-3.5 text-ink-muted" />
+          <XMarkIcon className="h-3.5 w-3.5" />
           <Translate className="sr-only">Clear</Translate>
         </button>
       ) : null}

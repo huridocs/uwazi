@@ -36,7 +36,7 @@ const mountDatePicker = ({
     ...sharedDatepickerChrome,
     ...(format && { format }),
   });
-  tagDatepickerChrome(picker);
+  tagDatepickerChrome(picker, input);
   const onDateChange = (event: Event) => {
     onChange?.(timestampFromChange(event));
   };

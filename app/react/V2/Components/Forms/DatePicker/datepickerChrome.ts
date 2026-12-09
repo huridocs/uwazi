@@ -1,3 +1,5 @@
+import { copyThemeScopeStyle } from '#V2/theme/copyThemeScopeStyle.js';
+
 const CHEVRON_PREV =
   '<svg class="w-4 h-4 rtl:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 8 14"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 1 1.5 7 7 13"/></svg>';
 
@@ -23,6 +25,24 @@ type DatepickerHost = HTMLElement & {
   datepicker?: { picker?: { element?: ParentNode } };
 };
 
+const applyThemeScopeToPicker = (pickerEl: HTMLElement, from: HTMLElement | null) => {
+  const theme = copyThemeScopeStyle(from);
+  Object.entries(theme).forEach(([key, value]) => {
+    if (key.startsWith('--')) {
+      pickerEl.style.setProperty(key, value);
+      return;
+    }
+    if (key === 'colorScheme') {
+      pickerEl.style.colorScheme = value;
+    }
+  });
+};
+
+const pickerElement = (host: DatepickerHost) => {
+  const element = host.datepicker?.picker?.element;
+  return element instanceof HTMLElement ? element : null;
+};
+
 const bindWeekendDowChrome = (
   element: HTMLElement | null,
   weekStart: number
@@ -32,7 +52,11 @@ const bindWeekendDowChrome = (
   }
   const host = element as DatepickerHost;
   const refresh = () => {
-    markWeekendDows(host.datepicker?.picker?.element ?? null, weekStart);
+    const picker = pickerElement(host);
+    if (picker) {
+      applyThemeScopeToPicker(picker, element);
+      markWeekendDows(picker, weekStart);
+    }
   };
   const events = ['show', 'changeView', 'changeMonth', 'changeYear'] as const;
   events.forEach(name => {
@@ -57,8 +81,22 @@ const sharedDatepickerChrome = {
   beforeShowDay: weekendDayClasses,
 };
 
-const tagDatepickerChrome = (bound: { picker?: { element?: Element | null } }) => {
-  bound.picker?.element?.classList.add('tw-datepicker');
+const tagDatepickerChrome = (
+  bound: { picker?: { element?: Element | null } },
+  host?: HTMLElement | null
+) => {
+  const element = bound.picker?.element;
+  if (!(element instanceof HTMLElement)) {
+    return;
+  }
+  element.classList.add('tw-datepicker');
+  applyThemeScopeToPicker(element, host ?? null);
 };
 
-export { bindWeekendDowChrome, sharedDatepickerChrome, tagDatepickerChrome, weekendDayClasses };
+export {
+  applyThemeScopeToPicker,
+  bindWeekendDowChrome,
+  sharedDatepickerChrome,
+  tagDatepickerChrome,
+  weekendDayClasses,
+};

@@ -100,7 +100,10 @@ const DateRangePickerComponent = React.forwardRef(
               onBlur={onBlur}
               ariaLabel={t('System', 'From', null, false)}
             />
-            <span aria-hidden="true" className="shrink-0 text-sm text-ink">
+            <span
+              aria-hidden="true"
+              className="shrink-0 text-sm text-(--color-theme-control-text,var(--color-theme-text-primary))"
+            >
               →
             </span>
             <DateRangeBoundField

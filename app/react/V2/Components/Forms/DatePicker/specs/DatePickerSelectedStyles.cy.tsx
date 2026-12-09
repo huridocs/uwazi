@@ -1,17 +1,30 @@
 import React from 'react';
 import { mount } from 'cypress/react';
+import { Provider } from 'jotai';
 import { DatePicker, DateRangePicker } from '#V2/Components/Forms/index.js';
+import { ThemeProvider } from '#V2/theme/ThemeProvider.js';
 import { getLuminance } from '#V2/utils/contrastColor.js';
+import { getStore } from '#shared/atomStore/index.js';
 
 const MAX_SELECTED_BG_LUMINANCE = 0.55;
 const MIN_SELECTED_CONTRAST = 3;
 const MIN_MID_RANGE_BG_LUMINANCE = 0.88;
+const weekendColor = 'var(--color-theme-accent-emphasis)';
 
 const visiblePicker = () => cy.get('body > .datepicker.active:not(.hidden)');
 const visibleSelectedCells = () => visiblePicker().find('.datepicker-cell.selected');
 const midRangeCells = () =>
   visiblePicker().find('.datepicker-cell.range:not(.selected):not(.range-start):not(.range-end)');
-const weekendColor = 'var(--color-theme-accent-emphasis, #e8432a)';
+
+const mountThemed = (ui: React.ReactNode) => {
+  mount(
+    <Provider store={getStore()}>
+      <ThemeProvider>
+        <div style={{ padding: 24 }}>{ui}</div>
+      </ThemeProvider>
+    </Provider>
+  );
+};
 
 const assertSelectedCellVisible = ($cell: JQuery<HTMLElement>) => {
   const el = $cell[0];
@@ -34,16 +47,14 @@ const assertSelectedCellVisible = ($cell: JQuery<HTMLElement>) => {
 describe('DatePicker selected styles (V2 Forms)', () => {
   it('keeps selected day background and text visible on DatePicker', () => {
     const timestamp = Date.UTC(2026, 11, 2);
-    mount(
-      <div style={{ padding: 24 }}>
-        <DatePicker
-          language="en"
-          labelToday="Today"
-          labelClear="Clear"
-          id="selected-date"
-          value={timestamp}
-        />
-      </div>
+    mountThemed(
+      <DatePicker
+        language="en"
+        labelToday="Today"
+        labelClear="Clear"
+        id="selected-date"
+        value={timestamp}
+      />
     );
 
     cy.get('#selected-date').click();
@@ -54,17 +65,15 @@ describe('DatePicker selected styles (V2 Forms)', () => {
   it('softens mid-range tint and keeps weekend text red', () => {
     const from = Date.UTC(2026, 11, 2);
     const to = Date.UTC(2026, 11, 29);
-    mount(
-      <div style={{ padding: 24 }}>
-        <DateRangePicker
-          id="selected-range"
-          language="en"
-          labelToday="Today"
-          labelClear="Clear"
-          from={from}
-          to={to}
-        />
-      </div>
+    mountThemed(
+      <DateRangePicker
+        id="selected-range"
+        language="en"
+        labelToday="Today"
+        labelClear="Clear"
+        from={from}
+        to={to}
+      />
     );
 
     cy.get('#selected-range-to').click();
