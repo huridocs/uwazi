@@ -81,6 +81,7 @@ const DatePickerComponent = React.forwardRef(
       language: chrome.language,
       labelToday: chrome.labelToday,
       labelClear: chrome.labelClear,
+      monthsTitle: chrome.monthsTitle,
       dateFormat: chrome.dateFormat,
       value,
       onChange,

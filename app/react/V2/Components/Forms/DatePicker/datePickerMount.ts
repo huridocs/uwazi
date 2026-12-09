@@ -1,19 +1,19 @@
 //@ts-ignore
 import Datepicker from 'flowbite-datepicker/Datepicker';
-import { datePickerOptionsByLocale } from './datePickerLocale.js';
+import { applyFlowbiteLocale } from './applyFlowbiteLocale.js';
 import {
   bindWeekendDowChrome,
   sharedDatepickerChrome,
   tagDatepickerChrome,
 } from './datepickerChrome.js';
 import { timestampFromChange } from './timestampFromChange.js';
-import { toFlowbiteDateFormat } from './toFlowbiteDateFormat.js';
 
 const mountDatePicker = ({
   input,
   locale,
   labelToday,
   labelClear,
+  monthsTitle,
   dateFormat,
   onChange,
 }: {
@@ -21,15 +21,15 @@ const mountDatePicker = ({
   locale: string;
   labelToday: string;
   labelClear: string;
+  monthsTitle: string;
   dateFormat?: string;
   onChange?: (timestamp: number | null) => void;
 }) => {
-  const format = toFlowbiteDateFormat(dateFormat);
-  const localeConfig = {
-    ...datePickerOptionsByLocale(locale, labelToday, labelClear),
-    ...(format && { format }),
-  };
-  Object.assign(Datepicker.locales, { [locale]: localeConfig });
+  const { format, weekStart } = applyFlowbiteLocale(
+    locale,
+    { today: labelToday, clear: labelClear, monthsTitle },
+    dateFormat
+  );
   const picker = new Datepicker(input, {
     language: locale,
     locales: { [locale]: Datepicker.locales[locale] },
@@ -41,7 +41,7 @@ const mountDatePicker = ({
     onChange?.(timestampFromChange(event));
   };
   input?.addEventListener('changeDate', onDateChange);
-  const stopChrome = bindWeekendDowChrome(input, localeConfig.weekStart);
+  const stopChrome = bindWeekendDowChrome(input, weekStart);
   return {
     picker,
     stop() {

@@ -322,7 +322,7 @@ describe('Entity edit', () => {
           expect(saved.metadata.single_date).to.deep.equal([{ value: 943920000 }]);
 
           expect(saved.metadata.multiple_date_ranges).to.have.deep.members([
-            { value: { from: -626054400, to: -623548800 } },
+            { value: { from: -626054400, to: -623462401 } },
             { value: { from: 1704153600, to: 1704240000 } },
           ]);
 

@@ -32,6 +32,7 @@ describe('mountDatePicker', () => {
       locale: 'en',
       labelToday: 'Today',
       labelClear: 'Clear',
+      monthsTitle: 'Months',
     });
 
     expect(Datepicker).toHaveBeenCalledWith(

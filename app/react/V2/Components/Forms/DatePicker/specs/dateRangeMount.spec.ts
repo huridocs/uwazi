@@ -43,6 +43,7 @@ const mountTestRange = () => {
     locale: 'en',
     labelToday: 'Today',
     labelClear: 'Clear',
+    monthsTitle: 'Months',
     onFromDateSelected,
     onToDateSelected,
   });

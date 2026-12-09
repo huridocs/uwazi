@@ -4,8 +4,10 @@ import { Provider } from 'jotai';
 import { DatePicker } from '#V2/Components/Forms/index.js';
 import { localeAtom, settingsAtom, translationsAtom } from '#V2/atoms/index.js';
 import { getStore } from '#shared/atomStore/index.js';
+import type { ClientTranslationSchema } from '#app/istore.js';
+import type { ClientSettings } from '#app/apiResponseTypes.js';
 
-const spanishTranslations = [
+const spanishTranslations: ClientTranslationSchema[] = [
   {
     locale: 'es',
     contexts: [
@@ -24,11 +26,23 @@ const spanishTranslations = [
 
 describe('DatePicker locale (V2 Forms)', () => {
   const atomStore = getStore();
+  let previousLocale: string;
+  let previousTranslations: ClientTranslationSchema[];
+  let previousSettings: ClientSettings;
 
   beforeEach(() => {
+    previousLocale = atomStore.get(localeAtom);
+    previousTranslations = atomStore.get(translationsAtom);
+    previousSettings = atomStore.get(settingsAtom);
     atomStore.set(localeAtom, 'es');
-    atomStore.set(settingsAtom, { dateFormat: 'dd/MM/yyyy', languages: [] });
+    atomStore.set(settingsAtom, { ...previousSettings, dateFormat: 'dd/MM/yyyy' });
     atomStore.set(translationsAtom, spanishTranslations);
+  });
+
+  afterEach(() => {
+    atomStore.set(localeAtom, previousLocale);
+    atomStore.set(translationsAtom, previousTranslations);
+    atomStore.set(settingsAtom, previousSettings);
   });
 
   it('localizes month title and Clear label for Spanish UI locale', () => {
@@ -49,7 +63,7 @@ describe('DatePicker locale (V2 Forms)', () => {
     cy.get('body > .datepicker.active:not(.hidden) .days-of-week .dow')
       .first()
       .should($el => {
-        expect($el.text().toLowerCase()).to.match(/l|lu/);
+        expect($el.text().trim().toLowerCase().startsWith('l')).to.eq(true);
       });
     cy.screenshot('datepicker-locale-es', { overwrite: true });
   });

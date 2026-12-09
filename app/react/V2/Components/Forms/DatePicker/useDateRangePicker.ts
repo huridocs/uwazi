@@ -13,6 +13,7 @@ type UseDateRangePickerArgs = {
   language?: string;
   labelToday: string;
   labelClear: string;
+  monthsTitle: string;
   dateFormat?: string;
   from?: number;
   to?: number;
@@ -66,6 +67,7 @@ const useDateRangePicker = ({
   language = 'en',
   labelToday,
   labelClear,
+  monthsTitle,
   dateFormat,
   from,
   to,
@@ -92,6 +94,7 @@ const useDateRangePicker = ({
       locale,
       labelToday,
       labelClear,
+      monthsTitle,
       dateFormat,
       onFromDateSelected: timestamp => emitUnlessSyncing(syncingRef, onFromRef.current, timestamp),
       onToDateSelected: timestamp => emitUnlessSyncing(syncingRef, onToRef.current, timestamp),
@@ -107,6 +110,7 @@ const useDateRangePicker = ({
     locale,
     labelToday,
     labelClear,
+    monthsTitle,
     dateFormat,
     divRef,
     fromRef,

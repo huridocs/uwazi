@@ -2,29 +2,12 @@
 import DateRangePicker from 'flowbite-datepicker/DateRangePicker';
 //@ts-ignore
 import Datepicker from 'flowbite-datepicker/Datepicker';
-import { datePickerOptionsByLocale } from './datePickerLocale.js';
+import { applyFlowbiteLocale } from './applyFlowbiteLocale.js';
 import {
   bindWeekendDowChrome,
   sharedDatepickerChrome,
   tagDatepickerChrome,
 } from './datepickerChrome.js';
-import { toFlowbiteDateFormat } from './toFlowbiteDateFormat.js';
-
-const applyFlowbiteLocale = (
-  locale: string,
-  labels: { today: string; clear: string },
-  dateFormat?: string
-) => {
-  const format = toFlowbiteDateFormat(dateFormat);
-  const localeOptions = datePickerOptionsByLocale(locale, labels.today, labels.clear);
-  Object.assign(Datepicker.locales, {
-    [locale]: {
-      ...localeOptions,
-      ...(format && { format }),
-    },
-  });
-  return { format, weekStart: localeOptions.weekStart as number };
-};
 
 const rangePickerConfig = ({
   locale,
@@ -95,6 +78,7 @@ const mountDateRange = ({
   locale,
   labelToday,
   labelClear,
+  monthsTitle,
   dateFormat,
   onFromDateSelected,
   onToDateSelected,
@@ -105,13 +89,14 @@ const mountDateRange = ({
   locale: string;
   labelToday: string;
   labelClear: string;
+  monthsTitle: string;
   dateFormat?: string;
   onFromDateSelected?: (timestamp: number | null) => void;
   onToDateSelected?: (timestamp: number | null) => void;
 }) => {
   const { format, weekStart } = applyFlowbiteLocale(
     locale,
-    { today: labelToday, clear: labelClear },
+    { today: labelToday, clear: labelClear, monthsTitle },
     dateFormat
   );
   const picker = new DateRangePicker(

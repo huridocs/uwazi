@@ -27,6 +27,7 @@ describe('datePickerMount format', () => {
       locale: 'en',
       labelToday: 'Today',
       labelClear: 'Clear',
+      monthsTitle: 'Months',
       dateFormat: 'dd/MM/yyyy',
     });
 

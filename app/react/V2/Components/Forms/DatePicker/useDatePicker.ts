@@ -35,6 +35,7 @@ const useDatePicker = ({
   language = 'en',
   labelToday,
   labelClear,
+  monthsTitle,
   dateFormat,
   value,
   onChange,
@@ -43,6 +44,7 @@ const useDatePicker = ({
   language?: string;
   labelToday: string;
   labelClear: string;
+  monthsTitle: string;
   dateFormat?: string;
   value?: number;
   onChange?: (timestamp: number | null) => void;
@@ -58,6 +60,7 @@ const useDatePicker = ({
       locale,
       labelToday,
       labelClear,
+      monthsTitle,
       dateFormat,
       onChange: timestamp => emitUnlessSyncing(syncingRef, onChangeRef.current, timestamp),
     });
@@ -76,6 +79,7 @@ const useDatePicker = ({
     locale,
     labelToday,
     labelClear,
+    monthsTitle,
     dateFormat,
     inputRef,
     pickerRef,

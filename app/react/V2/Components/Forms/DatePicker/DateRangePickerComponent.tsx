@@ -10,8 +10,7 @@ import { dateFormatPlaceholder } from './dateFormatPlaceholder.js';
 import { useDateRangePicker } from './useDateRangePicker.js';
 import { useResolvedDatePickerChrome } from './useResolvedDatePickerChrome.js';
 
-interface DateRangePickerProps extends Omit<DatePickerProps, 'dateFormat'> {
-  dateFormat?: string;
+interface DateRangePickerProps extends DatePickerProps {
   placeholderStart?: string;
   placeholderEnd?: string;
   onFromDateSelected?: (timestamp: number | null) => void;
@@ -56,6 +55,7 @@ const DateRangePickerComponent = React.forwardRef(
       language: chrome.language,
       labelToday: chrome.labelToday,
       labelClear: chrome.labelClear,
+      monthsTitle: chrome.monthsTitle,
       dateFormat: chrome.dateFormat,
       from,
       to,
