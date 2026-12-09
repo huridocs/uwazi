@@ -102,8 +102,11 @@ const useDateRangePicker = ({
     });
     pickerRef.current = mounted.picker;
     syncingRef.current = true;
-    syncDates(mounted.picker, fromBoundRef.current, toBoundRef.current);
-    syncingRef.current = false;
+    try {
+      syncDates(mounted.picker, fromBoundRef.current, toBoundRef.current);
+    } finally {
+      syncingRef.current = false;
+    }
     return () => {
       mounted.stop();
       pickerRef.current = null;
@@ -127,8 +130,11 @@ const useDateRangePicker = ({
 
   useEffect(() => {
     syncingRef.current = true;
-    syncDates(pickerRef.current, from, to);
-    syncingRef.current = false;
+    try {
+      syncDates(pickerRef.current, from, to);
+    } finally {
+      syncingRef.current = false;
+    }
   }, [from, to, pickerRef, syncingRef]);
 
   return {
