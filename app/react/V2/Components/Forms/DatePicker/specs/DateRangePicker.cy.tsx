@@ -73,8 +73,10 @@ describe('DateRangePicker (V2 Forms)', () => {
     );
 
     cy.get('#drp-test-from').click();
-    cy.get('.datepicker').should('be.visible');
-    cy.get('.datepicker-cell.day:not(.prev):not(.next)').first().click();
+    cy.get('body > .datepicker.active:not(.hidden)').should('be.visible');
+    cy.get('body > .datepicker.active:not(.hidden) .datepicker-cell.day:not(.prev):not(.next)')
+      .first()
+      .click({ force: true });
     cy.get('@onFromDateSelected').should('have.been.called');
   });
 
