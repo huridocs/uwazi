@@ -1,3 +1,8 @@
+.tw-datepicker.datepicker-dropdown {
+  position: absolute !important;
+  z-index: 50;
+}
+
 .tw-datepicker .datepicker-picker {
   border: 1px solid var(--color-theme-control-border) !important;
   border-radius: var(--radius-2xl, 12px) !important;
