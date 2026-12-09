@@ -1,5 +1,6 @@
 import { ObjectId } from 'mongodb';
 import { MigrationConfig } from '../MigrateCollectionToPostgres.js';
+import { sanitizeForJsonb } from './sanitizeForJsonb.js';
 
 const toIdString = (value: unknown): string | null => {
   if (value === undefined || value === null) return null;
@@ -21,11 +22,11 @@ export const ConnectionsMigrationConfig: MigrationConfig = {
       hub: toIdString(doc.hub),
       template: toIdString(doc.template),
       file: toIdString(doc.file),
-      metadata: doc.metadata ?? {},
-      reference: doc.reference ?? null,
+      metadata: sanitizeForJsonb(doc.metadata ?? {}),
+      reference: sanitizeForJsonb(doc.reference ?? null),
       sharedId: toIdString(doc.sharedId),
       filename: typeof doc.filename === 'string' ? doc.filename : null,
-      range: toJsonbValue(doc.range),
+      range: toJsonbValue(sanitizeForJsonb(doc.range)),
     };
   },
 };
