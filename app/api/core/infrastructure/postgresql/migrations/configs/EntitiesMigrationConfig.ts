@@ -1,5 +1,6 @@
 import { ObjectId } from 'mongodb';
 import { MigrationConfig } from '../MigrateCollectionToPostgres.js';
+import { sanitizeForJsonb } from './sanitizeForJsonb.js';
 
 export const EntitiesMigrationConfig: MigrationConfig = {
   mongoCollection: 'entities',
@@ -18,12 +19,12 @@ export const EntitiesMigrationConfig: MigrationConfig = {
       template,
       published: doc.published,
       generatedToc: doc.generatedToc ?? null,
-      icon: doc.icon || { _id: null, type: '' },
+      icon: sanitizeForJsonb(doc.icon || { _id: null, type: '' }),
       creationDate: doc.creationDate,
       editDate: doc.editDate,
-      metadata: doc.metadata || {},
+      metadata: sanitizeForJsonb(doc.metadata || {}),
       user,
-      permissions: doc.permissions || [],
+      permissions: sanitizeForJsonb(doc.permissions || []),
       preview: doc.preview ?? null,
     };
   },
