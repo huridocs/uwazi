@@ -47,6 +47,46 @@ const boundTimestamp = (datepicker: { dates?: number[] } | undefined): number | 
   return typeof value === 'number' ? value : null;
 };
 
+const bindCoalescedBoundEmits = ({
+  picker,
+  fromEl,
+  toEl,
+  onFromDateSelected,
+  onToDateSelected,
+}: {
+  picker: { datepickers?: Array<{ dates?: number[] }> };
+  fromEl: HTMLInputElement | null;
+  toEl: HTMLInputElement | null;
+  onFromDateSelected?: (timestamp: number | null) => void;
+  onToDateSelected?: (timestamp: number | null) => void;
+}) => {
+  let stopped = false;
+  let emitScheduled = false;
+  const emitBoundsFromPicker = () => {
+    emitScheduled = false;
+    if (stopped) {
+      return;
+    }
+    const [fromPicker, toPicker] = picker.datepickers ?? [];
+    onFromDateSelected?.(boundTimestamp(fromPicker));
+    onToDateSelected?.(boundTimestamp(toPicker));
+  };
+  const scheduleEmit = () => {
+    if (stopped || emitScheduled) {
+      return;
+    }
+    emitScheduled = true;
+    queueMicrotask(emitBoundsFromPicker);
+  };
+  fromEl?.addEventListener('changeDate', scheduleEmit);
+  toEl?.addEventListener('changeDate', scheduleEmit);
+  return () => {
+    stopped = true;
+    fromEl?.removeEventListener('changeDate', scheduleEmit);
+    toEl?.removeEventListener('changeDate', scheduleEmit);
+  };
+};
+
 const mountDateRange = ({
   container,
   calendarContainer,
@@ -79,36 +119,19 @@ const mountDateRange = ({
     container,
     rangePickerConfig({ locale, format, inputs: [fromEl, toEl], calendarContainer })
   );
-
-  let stopped = false;
-  let emitScheduled = false;
-  const emitBoundsFromPicker = () => {
-    emitScheduled = false;
-    if (stopped) {
-      return;
-    }
-    const [fromPicker, toPicker] = picker.datepickers ?? [];
-    onFromDateSelected?.(boundTimestamp(fromPicker));
-    onToDateSelected?.(boundTimestamp(toPicker));
-  };
-  const scheduleEmit = () => {
-    if (stopped || emitScheduled) {
-      return;
-    }
-    emitScheduled = true;
-    queueMicrotask(emitBoundsFromPicker);
-  };
-
-  fromEl?.addEventListener('changeDate', scheduleEmit);
-  toEl?.addEventListener('changeDate', scheduleEmit);
+  const stopEmits = bindCoalescedBoundEmits({
+    picker,
+    fromEl,
+    toEl,
+    onFromDateSelected,
+    onToDateSelected,
+  });
   const stopFromChrome = bindWeekendDowChrome(fromEl, weekStart);
   const stopToChrome = bindWeekendDowChrome(toEl, weekStart);
   return {
     picker,
     stop() {
-      stopped = true;
-      fromEl?.removeEventListener('changeDate', scheduleEmit);
-      toEl?.removeEventListener('changeDate', scheduleEmit);
+      stopEmits();
       stopFromChrome?.();
       stopToChrome?.();
       if (picker?.hide instanceof Function) {
