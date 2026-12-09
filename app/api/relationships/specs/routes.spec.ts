@@ -51,6 +51,33 @@ describe('relationships routes', () => {
     });
   });
 
+  it('returns the count of one relation type when its id is passed', async () => {
+    await testingEnvironment.setUp({
+      settings: [{ languages: [{ key: 'en', label: 'EN', default: true }] }],
+      relationtypes: [factory.relationType('rel1'), factory.relationType('rel2')],
+      connections: factory.bidirectionalHub('hub1', { entity: 'e1', template: 'rel1' }, [
+        { entity: 'e2', template: 'rel1' },
+        { entity: 'e3', template: 'rel2' },
+      ]),
+    });
+
+    const { body, status } = await request(app)
+      .get('/api/references/count_by_relationtype')
+      .query({ relationtypeId: factory.idString('rel1') });
+
+    expect(status).toBe(200);
+    expect(body).toBe(2);
+  });
+
+  it('answers 422 when the relation type id is not an ObjectId', async () => {
+    const { body, status } = await request(app)
+      .get('/api/references/count_by_relationtype')
+      .query({ relationtypeId: 'invalid-id' });
+
+    expect(status).toBe(422);
+    expect(body).toMatchObject({ type: 'validation_error', error: 'validation failed' });
+  });
+
   describe('POST/bulk', () => {
     it('should validate connections', async () => {
       const { body, status } = await request(app)
