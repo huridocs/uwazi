@@ -25,7 +25,10 @@ describe('#api-client/server entry guard', () => {
     await jest.isolateModulesAsync(async () => {
       const entry = await import('../server.js');
 
-      expect(entry.createServerApiClient).toBeInstanceOf(Function);
+      const { ServerApiClient } = await import('../infrastructure/ServerApiClient.js');
+
+      expect(entry.serverApiClient).toBeInstanceOf(ServerApiClient);
+      expect(entry.PageRequestScope.run).toBeInstanceOf(Function);
     });
   });
 });

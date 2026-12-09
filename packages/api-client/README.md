@@ -7,22 +7,31 @@ have sent: same body, same JSON shape, same errors.
 
 ## Getting a client
 
-Create one client per page request, in server-only code:
+There is one client, `serverApiClient`. It holds no per-request state: it acts as the page whose
+request is in scope. The SSR route opens that scope once, around the render, and nothing below it
+needs the request:
 
 ```ts
-import { createServerApiClient } from '#api-client/server';
+// The SSR route: once per page request
+import { PageRequestScope } from '#api-client/server';
+
+await PageRequestScope.run(req, async () => render(req, res));
+```
+
+```ts
+// Anywhere server-side, during that render
+import { serverApiClient } from '#api-client/server';
 import { ServerApiError } from '#api-client';
 
-const api = createServerApiClient(req); // req: the Express request being rendered
-
-const { rows: templates } = await api.templates.getAll();
-const settings = await api.settings.get();
+const { rows: templates } = await serverApiClient.templates.getAll();
+const settings = await serverApiClient.settings.get();
 ```
 
 - Every call acts as `req.user`, in `req.language`, and sees the request's headers and cookies.
 - The client must be used inside the request's handling (the SSR route): it needs the request's
-  execution context and throws if there is none.
+  execution context and a page request in scope, and throws if either is missing.
 - Calls can run in parallel. Each one gets its own context and transaction.
+- `ServerApiClient` (the client's type) is exported from `#api-client` for `import type` use.
 
 ## Server-only
 
@@ -41,14 +50,18 @@ const settings = await api.settings.get();
 | `settings`            | `get()`                            | `GET /api/settings`                              | anyone (admins see more)     |
 |                       | `getLinks()`                       | `GET /api/settings/links`                        | anyone                       |
 | `templates`           | `getAll()`                         | `GET /api/templates`                             | anyone                       |
+|                       | `getById(id)`                      | `GET /api/templates/:id`                         | anyone                       |
 | `thesauri`            | `getAll({ _id? })`                 | `GET /api/dictionaries`                          | anyone                       |
 | `relationshipTypes`   | `getAll()`                         | `GET /api/relationtypes`                         | anyone                       |
+|                       | `countByTypes()`                   | `GET /api/references/count_by_relationtype`      | anyone                       |
 | `translations`        | `getLegacy({ context?, locale? })` | `GET /api/translations`                          | anyone                       |
 |                       | `getEntries()`                     | `GET /api/v2/translations`                       | anyone                       |
 | `users`               | `getAll()`                         | `GET /api/users`                                 | admins                       |
 |                       | `getCurrent()`                     | `GET /api/user`                                  | anyone (`{}` if anonymous)   |
 | `userGroups`          | `getAll()`                         | `GET /api/usergroups`                            | admins                       |
 | `entities`            | `get(query)`                       | `GET /api/entities`                              | anyone (permission-filtered) |
+|                       | `countByTemplates()`               | `GET /api/v2/entities/count_by_template`         | anyone (permission-filtered) |
+|                       | `countByTemplate({ templateId })`  | `GET /api/v2/entities/count_by_template`         | anyone (permission-filtered) |
 | `relationships`       | `getSummary({ sharedId })`         | `GET /api/relationships/summary`                 | anyone (permission-filtered) |
 |                       | `getAnchors({ sharedId, file })`   | `GET /api/relationships/anchors`                 | anyone (permission-filtered) |
 | `pages`               | `list({ sharedId? })`              | `GET /api/pages`                                 | anyone                       |
@@ -76,7 +89,7 @@ A method resolves with the response body, or rejects in one of two ways.
 
 ```ts
 try {
-  const users = await api.users.getAll();
+  const users = await serverApiClient.users.getAll();
 } catch (error) {
   if (error instanceof ServerApiError && error.status === 401) {
     // not allowed: render without the list
@@ -97,7 +110,8 @@ Statuses to expect:
   in (the same rule `PrivateInstanceMiddleware` applies to `/api/*`).
 - **403** — the feature behind the resource is off for this tenant (paragraph extraction).
 - **404** — the thing asked for does not exist. `entities.get` rejects with 404 (body
-  `{ rows: [] }`) for an entity that is missing or not readable by the user.
+  `{ rows: [] }`) for an entity that is missing or not readable by the user; `templates.getById`
+  rejects with 404 for a template that does not exist.
 
 **The controller threw** → the thrown error, untouched. This covers an invalid query (the
 validation error the error middleware would answer 400 or 422 for) and anything that failed on

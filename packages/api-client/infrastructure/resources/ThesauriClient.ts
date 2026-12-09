@@ -1,10 +1,9 @@
 import { GetThesauriController } from '#api/core/infrastructure/express/thesaurus/GetThesauriController.js';
 
-import type { ThesauriResource } from '../../application/ServerApiClient.js';
 import type { ThesauriQuery, ThesauriResponse } from '../../application/contracts/Thesauri.js';
 import type { ControllerInvoker } from '../ControllerInvoker.js';
 
-class ThesauriClient implements ThesauriResource {
+class ThesauriClient {
   constructor(private readonly invoker: ControllerInvoker) {}
 
   async getAll(query: ThesauriQuery = {}) {

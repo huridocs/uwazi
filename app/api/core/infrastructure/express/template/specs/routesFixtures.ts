@@ -67,6 +67,7 @@ const fixtures: DBFixture = {
         content: fixtureFactory.id('select_thesaurus'),
       }),
     ]),
+    fixtureFactory.template('template_without_properties', [], { default: false }),
     fixtureFactory.template('template_with_select_id', [
       fixtureFactory.property('select_property', 'select', {
         content: fixtureFactory.id('123456789').toHexString(),

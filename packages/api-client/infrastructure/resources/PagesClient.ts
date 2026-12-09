@@ -1,7 +1,6 @@
 import { GetPageController } from '#api/pages.v2/infrastructure/http/GetPageController.js';
 import { ListPagesController } from '#api/pages.v2/infrastructure/http/ListPagesController.js';
 
-import type { PagesResource } from '../../application/ServerApiClient.js';
 import type {
   PageQuery,
   PageResponse,
@@ -10,7 +9,7 @@ import type {
 } from '../../application/contracts/Pages.js';
 import type { ControllerInvoker } from '../ControllerInvoker.js';
 
-class PagesClient implements PagesResource {
+class PagesClient {
   constructor(private readonly invoker: ControllerInvoker) {}
 
   async list(query: PagesQuery = {}) {

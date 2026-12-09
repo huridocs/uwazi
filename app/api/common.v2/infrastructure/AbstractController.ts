@@ -4,6 +4,7 @@ import type { Request, Response } from 'express';
 import { LanguageISO6391 } from '#shared/types/commonTypes.js';
 import { tenants } from '#api/tenants/index.js';
 import { ZodValidationError } from '#api/core/infrastructure/express/errors/ZodValidationError.js';
+import { ErrorResponse } from '#api/core/infrastructure/express/errors/ErrorResponse.js';
 import { User } from '#api/users.v2/model/User.js';
 
 export type Dependencies<RequestBody = any> = {
@@ -72,5 +73,10 @@ export abstract class AbstractController<RequestBody = any> {
 
   protected ok() {
     this.response.status(200).send();
+  }
+
+  protected notFound(detail = 'Not found') {
+    const { status, body } = ErrorResponse.notFound(detail);
+    this.response.status(status).json(body);
   }
 }
