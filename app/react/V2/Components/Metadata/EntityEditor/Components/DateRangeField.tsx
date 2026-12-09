@@ -2,7 +2,6 @@ import React, { useRef } from 'react';
 import { Controller, FieldValues, Path, RegisterOptions, useFormContext } from 'react-hook-form';
 import { DateRangePicker } from '#V2/Components/Forms/DatePicker/DatePicker.js';
 import { fromPickerMs, toPickerMs } from '#V2/Components/Forms/DatePicker/datePickerBounds.js';
-import { useDatePickerChrome } from '#V2/Components/Forms/DatePicker/useDatePickerChrome.js';
 import {
   EntityFieldError,
   EntityFieldLabel,
@@ -34,7 +33,6 @@ const DateRangeField = <TFormValues extends FieldValues = FieldValues>({
   disabled,
 }: DateRangeFieldProps<TFormValues>) => {
   const { control } = useFormContext<TFormValues>();
-  const chrome = useDatePickerChrome();
   const rangeRef = useRef<RangeValue>({ from: null, to: null });
   const required = Boolean(registerOptions?.required);
 
@@ -46,6 +44,13 @@ const DateRangeField = <TFormValues extends FieldValues = FieldValues>({
         rules={{
           ...registerOptions,
           required: required ? 'Required' : false,
+          validate: value => {
+            const range = toRangeValue(value);
+            if (range.from !== null && range.to !== null && range.from > range.to) {
+              return false;
+            }
+            return true;
+          },
         }}
         render={({ field: { onChange, onBlur, value, ref }, fieldState }) => {
           const range = toRangeValue(value);
@@ -70,31 +75,33 @@ const DateRangeField = <TFormValues extends FieldValues = FieldValues>({
               <DateRangePicker
                 id={field}
                 hideLabel
-                language={chrome.language}
-                dateFormat={chrome.dateFormat}
-                labelToday={chrome.labelToday}
-                labelClear={chrome.labelClear}
                 disabled={disabled}
                 hasErrors={showError}
                 from={toPickerMs(range.from)}
                 to={toPickerMs(range.to)}
                 onBlur={onBlur}
                 ref={ref}
-                onFromDateSelected={timestamp =>
-                  onChange({
+                onFromDateSelected={timestamp => {
+                  const next = {
                     from: fromPickerMs(timestamp, false),
                     to: rangeRef.current.to,
-                  })
-                }
-                onToDateSelected={timestamp =>
-                  onChange({
+                  };
+                  rangeRef.current = next;
+                  onChange(next);
+                }}
+                onToDateSelected={timestamp => {
+                  const next = {
                     from: rangeRef.current.from,
                     to: fromPickerMs(timestamp, true),
-                  })
-                }
+                  };
+                  rangeRef.current = next;
+                  onChange(next);
+                }}
                 onClear={bound => {
                   const { from, to } = rangeRef.current;
-                  onChange(bound === 'from' ? { from: null, to } : { from, to: null });
+                  const next = bound === 'from' ? { from: null, to } : { from, to: null };
+                  rangeRef.current = next;
+                  onChange(next);
                 }}
               />
               <EntityFieldError showError={showError} message={message} />

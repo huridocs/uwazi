@@ -4,13 +4,15 @@ import DateRangePicker from 'flowbite-datepicker/DateRangePicker';
 import Datepicker from 'flowbite-datepicker/Datepicker';
 import { datePickerOptionsByLocale } from './datePickerLocale.js';
 import { bindWeekendDowChrome, sharedDatepickerChrome } from './datepickerChrome.js';
+import { timestampFromChange } from './timestampFromChange.js';
+import { toFlowbiteDateFormat } from './toFlowbiteDateFormat.js';
 
 const applyFlowbiteLocale = (
   locale: string,
   labels: { today: string; clear: string },
   dateFormat?: string
 ) => {
-  const format = dateFormat?.replace(/YYYY/g, 'yyyy').replace(/DD/g, 'dd').toLowerCase();
+  const format = toFlowbiteDateFormat(dateFormat);
   const localeOptions = datePickerOptionsByLocale(locale, labels.today, labels.clear);
   Object.assign(Datepicker.locales, {
     [locale]: {
@@ -41,14 +43,6 @@ const rangePickerConfig = ({
   ...(format && { format }),
 });
 
-const timestampFromChange = (event: Event): number | null => {
-  if (!(event instanceof CustomEvent)) return null;
-  const { detail } = event;
-  if (typeof detail !== 'object' || detail === null || !('date' in detail)) return null;
-  const { date } = detail;
-  return date instanceof Date ? date.getTime() : null;
-};
-
 const listenForDate = (
   element: HTMLInputElement | null,
   onSelected?: (timestamp: number | null) => void
@@ -64,7 +58,7 @@ const listenForDate = (
 
 const mountDateRange = ({
   container,
-  calendarContainer = '#tw-container',
+  calendarContainer,
   fromEl,
   toEl,
   locale,
@@ -75,7 +69,7 @@ const mountDateRange = ({
   onToDateSelected,
 }: {
   container: HTMLInputElement | null;
-  calendarContainer?: string;
+  calendarContainer: string;
   fromEl: HTMLInputElement | null;
   toEl: HTMLInputElement | null;
   locale: string;

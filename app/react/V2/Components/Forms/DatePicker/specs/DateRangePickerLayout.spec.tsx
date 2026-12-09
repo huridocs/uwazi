@@ -3,6 +3,8 @@
  */
 import React from 'react';
 import { render, screen } from '@testing-library/react';
+import { createStore, Provider } from 'jotai';
+import { localeAtom, settingsAtom } from '#V2/atoms/index.js';
 import { DateRangePickerComponent } from '../DateRangePickerComponent.js';
 
 jest.mock('flowbite-datepicker/Datepicker', () => ({}));
@@ -16,26 +18,29 @@ jest.mock('../dateRangeMount', () => ({
 }));
 
 describe('DateRangePickerComponent V2 layout', () => {
-  it('renders two bordered inputs, a range arrow, and format placeholders', async () => {
+  it('renders two bordered inputs, a range arrow, and format placeholders', () => {
+    const store = createStore();
+    store.set(localeAtom, 'en');
+    store.set(settingsAtom, { dateFormat: 'dd/MM/yyyy', languages: [] });
     render(
-      <DateRangePickerComponent
-        label="Daterange"
-        language="en"
-        dateFormat="dd/MM/yyyy"
-        labelToday="Today"
-        labelClear="Clear"
-        placeholderStart="dd / mm / yyyy"
-        placeholderEnd="dd / mm / yyyy"
-      />
+      <Provider store={store}>
+        <DateRangePickerComponent
+          label="Daterange"
+          language="en"
+          dateFormat="dd/MM/yyyy"
+          labelToday="Today"
+          labelClear="Clear"
+          placeholderStart="dd / mm / yyyy"
+          placeholderEnd="dd / mm / yyyy"
+        />
+      </Provider>
     );
 
+    const inputs = screen.getAllByPlaceholderText('dd / mm / yyyy');
     expect(screen.getByText('Daterange')).toBeInTheDocument();
     expect(screen.getByText('→')).toBeInTheDocument();
-    const inputs = screen.getAllByPlaceholderText('dd / mm / yyyy');
     expect(inputs).toHaveLength(2);
-    await expect(inputs[0]?.className).toMatch(/border/);
-    await expect(inputs[0]?.className).toMatch(/accent-supporting/);
-    await expect(inputs[1]?.className).toMatch(/border/);
-    await expect(inputs[1]?.className).toMatch(/accent-supporting/);
+    expect(inputs.every(input => /border/.test(input.className))).toBe(true);
+    expect(inputs.every(input => /accent-supporting/.test(input.className))).toBe(true);
   });
 });

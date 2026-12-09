@@ -5,12 +5,12 @@ import { Translate } from '#app/I18N/index.js';
 import uniqueID from '#shared/uniqueID.js';
 import { DatePicker } from '#V2/Components/Forms/DatePicker/DatePicker.js';
 import { fromPickerMs, toPickerMs } from '#V2/Components/Forms/DatePicker/datePickerBounds.js';
-import { useDatePickerChrome } from '#V2/Components/Forms/DatePicker/useDatePickerChrome.js';
 import {
   EntityFieldError,
   EntityFieldLabel,
   getFieldErrorState,
 } from '../functions/fieldErrorState.js';
+import { syncRowKeys } from '../functions/syncRowKeys.js';
 import { EntityField } from './EntityField.js';
 import { FieldClearButton } from './FieldClearButton.js';
 
@@ -27,16 +27,6 @@ type DateEntry = { value: number | null };
 const toDateEntries = (value: unknown): DateEntry[] =>
   Array.isArray(value) && value.length ? (value as DateEntry[]) : [{ value: null }];
 
-const syncRowKeys = (keys: string[], length: number) => {
-  while (keys.length < length) {
-    keys.push(uniqueID());
-  }
-  if (keys.length > length) {
-    keys.length = length;
-  }
-  return keys;
-};
-
 const MultidateField = <TFormValues extends FieldValues = FieldValues>({
   context,
   label,
@@ -45,7 +35,6 @@ const MultidateField = <TFormValues extends FieldValues = FieldValues>({
   disabled,
 }: MultidateFieldProps<TFormValues>) => {
   const { control } = useFormContext<TFormValues>();
-  const chrome = useDatePickerChrome();
   const entriesRef = useRef<DateEntry[]>([{ value: null }]);
   const rowKeysRef = useRef<string[]>([uniqueID()]);
   const required = Boolean(registerOptions?.required);
@@ -100,10 +89,6 @@ const MultidateField = <TFormValues extends FieldValues = FieldValues>({
                       <DatePicker
                         id={`${field}.${currentIndex}`}
                         hideLabel
-                        language={chrome.language}
-                        dateFormat={chrome.dateFormat}
-                        labelToday={chrome.labelToday}
-                        labelClear={chrome.labelClear}
                         disabled={disabled}
                         hasErrors={showError}
                         value={toPickerMs(entry.value)}

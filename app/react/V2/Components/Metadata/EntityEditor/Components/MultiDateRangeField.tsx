@@ -5,12 +5,12 @@ import { Translate } from '#app/I18N/index.js';
 import uniqueID from '#shared/uniqueID.js';
 import { DateRangePicker } from '#V2/Components/Forms/DatePicker/DatePicker.js';
 import { fromPickerMs, toPickerMs } from '#V2/Components/Forms/DatePicker/datePickerBounds.js';
-import { useDatePickerChrome } from '#V2/Components/Forms/DatePicker/useDatePickerChrome.js';
 import {
   EntityFieldError,
   EntityFieldLabel,
   getFieldErrorState,
 } from '../functions/fieldErrorState.js';
+import { syncRowKeys } from '../functions/syncRowKeys.js';
 import { EntityField } from './EntityField.js';
 import { FieldClearButton } from './FieldClearButton.js';
 
@@ -37,16 +37,6 @@ const toDateRangeEntries = (value: unknown): DateRangeEntry[] => {
   return [{ value: { from: null, to: null } }];
 };
 
-const syncRowKeys = (keys: string[], length: number) => {
-  while (keys.length < length) {
-    keys.push(uniqueID());
-  }
-  if (keys.length > length) {
-    keys.length = length;
-  }
-  return keys;
-};
-
 const MultiDateRangeField = <TFormValues extends FieldValues = FieldValues>({
   context,
   label,
@@ -55,7 +45,6 @@ const MultiDateRangeField = <TFormValues extends FieldValues = FieldValues>({
   disabled,
 }: MultiDateRangeFieldProps<TFormValues>) => {
   const { control } = useFormContext<TFormValues>();
-  const chrome = useDatePickerChrome();
   const entriesRef = useRef<DateRangeEntry[]>([{ value: { from: null, to: null } }]);
   const rowKeysRef = useRef<string[]>([uniqueID()]);
   const required = Boolean(registerOptions?.required);
@@ -131,10 +120,6 @@ const MultiDateRangeField = <TFormValues extends FieldValues = FieldValues>({
                         <DateRangePicker
                           id={`${field}.${index}`}
                           hideLabel
-                          language={chrome.language}
-                          dateFormat={chrome.dateFormat}
-                          labelToday={chrome.labelToday}
-                          labelClear={chrome.labelClear}
                           disabled={disabled}
                           hasErrors={showError}
                           from={toPickerMs(from)}
@@ -142,50 +127,47 @@ const MultiDateRangeField = <TFormValues extends FieldValues = FieldValues>({
                           onBlur={onBlur}
                           ref={index === 0 ? ref : undefined}
                           onFromDateSelected={timestamp => {
-                            const latest = entriesRef.current;
-                            onChange(
-                              latest.map((current, currentIndex) =>
-                                currentIndex === index
-                                  ? {
-                                      value: {
-                                        from: fromPickerMs(timestamp, false),
-                                        to: current.value.to,
-                                      },
-                                    }
-                                  : current
-                              )
+                            const next = entriesRef.current.map((current, currentIndex) =>
+                              currentIndex === index
+                                ? {
+                                    value: {
+                                      from: fromPickerMs(timestamp, false),
+                                      to: current.value.to,
+                                    },
+                                  }
+                                : current
                             );
+                            entriesRef.current = next;
+                            onChange(next);
                           }}
                           onToDateSelected={timestamp => {
-                            const latest = entriesRef.current;
-                            onChange(
-                              latest.map((current, currentIndex) =>
-                                currentIndex === index
-                                  ? {
-                                      value: {
-                                        from: current.value.from,
-                                        to: fromPickerMs(timestamp, true),
-                                      },
-                                    }
-                                  : current
-                              )
+                            const next = entriesRef.current.map((current, currentIndex) =>
+                              currentIndex === index
+                                ? {
+                                    value: {
+                                      from: current.value.from,
+                                      to: fromPickerMs(timestamp, true),
+                                    },
+                                  }
+                                : current
                             );
+                            entriesRef.current = next;
+                            onChange(next);
                           }}
                           onClear={bound => {
-                            const latest = entriesRef.current;
-                            onChange(
-                              latest.map((current, currentIndex) => {
-                                if (currentIndex !== index) {
-                                  return current;
-                                }
-                                return {
-                                  value:
-                                    bound === 'from'
-                                      ? { from: null, to: current.value.to }
-                                      : { from: current.value.from, to: null },
-                                };
-                              })
-                            );
+                            const next = entriesRef.current.map((current, currentIndex) => {
+                              if (currentIndex !== index) {
+                                return current;
+                              }
+                              return {
+                                value:
+                                  bound === 'from'
+                                    ? { from: null, to: current.value.to }
+                                    : { from: current.value.from, to: null },
+                              };
+                            });
+                            entriesRef.current = next;
+                            onChange(next);
                           }}
                         />
                       </div>

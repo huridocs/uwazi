@@ -3,7 +3,6 @@ import { Controller, FieldValues, Path, RegisterOptions, useFormContext } from '
 import { Translate } from '#app/I18N/index.js';
 import { DatePicker } from '#V2/Components/Forms/DatePicker/DatePicker.js';
 import { fromPickerMs, toPickerMs } from '#V2/Components/Forms/DatePicker/datePickerBounds.js';
-import { useDatePickerChrome } from '#V2/Components/Forms/DatePicker/useDatePickerChrome.js';
 import { getFieldErrorState } from '../functions/fieldErrorState.js';
 import { EntityPdfFillField, type PdfFillTarget } from './EntityPdfFillField.js';
 
@@ -25,7 +24,6 @@ const DateField = <TFormValues extends FieldValues = FieldValues>({
   pdfFill,
 }: DateFieldProps<TFormValues>) => {
   const { control, setValue } = useFormContext<TFormValues>();
-  const chrome = useDatePickerChrome();
 
   return (
     <EntityPdfFillField
@@ -49,10 +47,6 @@ const DateField = <TFormValues extends FieldValues = FieldValues>({
               <DatePicker
                 id={field}
                 name={field}
-                language={chrome.language}
-                dateFormat={chrome.dateFormat}
-                labelToday={chrome.labelToday}
-                labelClear={chrome.labelClear}
                 hideLabel={false}
                 label={
                   <>

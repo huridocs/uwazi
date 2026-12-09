@@ -8,6 +8,7 @@ import { DatePickerProps } from './DatePickerComponent.js';
 import { DateRangeBoundField } from './DateRangeBoundField.js';
 import { dateFormatPlaceholder } from './dateFormatPlaceholder.js';
 import { useDateRangePicker } from './useDateRangePicker.js';
+import { useResolvedDatePickerChrome } from './useResolvedDatePickerChrome.js';
 
 interface DateRangePickerProps extends Omit<DatePickerProps, 'dateFormat'> {
   dateFormat?: string;
@@ -32,8 +33,8 @@ const DateRangePickerComponent = React.forwardRef(
       hasErrors,
       errorMessage,
       id,
-      language = 'en',
-      dateFormat = 'dd/MM/yyyy',
+      language,
+      dateFormat,
       hideLabel = false,
       inputClassName = '',
       className = '',
@@ -46,15 +47,16 @@ const DateRangePickerComponent = React.forwardRef(
     }: DateRangePickerProps,
     forwardedRef: Ref<HTMLInputElement | null>
   ) => {
-    const formatPlaceholder = dateFormatPlaceholder(dateFormat);
+    const chrome = useResolvedDatePickerChrome({ language, dateFormat, labelToday, labelClear });
+    const formatPlaceholder = dateFormatPlaceholder(chrome.dateFormat);
     const startPlaceholder = placeholderStart ?? formatPlaceholder;
     const endPlaceholder = placeholderEnd ?? formatPlaceholder;
     const picker = useDateRangePicker({
       id,
-      language,
-      labelToday,
-      labelClear,
-      dateFormat,
+      language: chrome.language,
+      labelToday: chrome.labelToday,
+      labelClear: chrome.labelClear,
+      dateFormat: chrome.dateFormat,
       from,
       to,
       hasErrors,

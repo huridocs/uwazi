@@ -6,7 +6,6 @@ import { Select } from '#V2/Components/Forms/Select.js';
 import { MultiSelect } from '#V2/Components/Forms/MultiSelect.js';
 import { DatePicker, DateRangePicker } from '#V2/Components/Forms/DatePicker/DatePicker.js';
 import { fromPickerMs, toPickerMs } from '#V2/Components/Forms/DatePicker/datePickerBounds.js';
-import { useDatePickerChrome } from '#V2/Components/Forms/DatePicker/useDatePickerChrome.js';
 import { templatesAtom, thesauriAtom } from '#V2/atoms/index.js';
 import type { DatavizFilter, DatavizSource } from '#V2/Dataviz/types/definition.js';
 import { usesMultipleValues } from '#V2/Dataviz/utils/filterOperators.js';
@@ -18,8 +17,6 @@ type FilterValueInputProps = {
   onChange: (patch: Partial<DatavizFilter>) => void;
 };
 
-type Chrome = ReturnType<typeof useDatePickerChrome>;
-
 const isDateLikePropertyType = (
   propertyType: DatavizFilter['propertyType']
 ): propertyType is 'date' | 'daterange' | 'multidate' | 'multidaterange' =>
@@ -30,11 +27,9 @@ const isDateLikePropertyType = (
 
 const DateBetweenInput = ({
   filter,
-  chrome,
   onChange,
 }: {
   filter: DatavizFilter;
-  chrome: Chrome;
   onChange: FilterValueInputProps['onChange'];
 }) => {
   const rangeRef = useRef({ from: filter.from, to: filter.to });
@@ -43,27 +38,29 @@ const DateBetweenInput = ({
     <DateRangePicker
       id={`filter-range-${filter.id}`}
       hideLabel
-      language={chrome.language}
-      dateFormat={chrome.dateFormat}
-      labelToday={chrome.labelToday}
-      labelClear={chrome.labelClear}
       from={toPickerMs(typeof filter.from === 'number' ? filter.from : null)}
       to={toPickerMs(typeof filter.to === 'number' ? filter.to : null)}
-      onFromDateSelected={timestamp =>
-        onChange({
+      onFromDateSelected={timestamp => {
+        const next = {
           from: fromPickerMs(timestamp, false) ?? undefined,
           to: rangeRef.current.to,
-        })
-      }
-      onToDateSelected={timestamp =>
-        onChange({
+        };
+        rangeRef.current = next;
+        onChange(next);
+      }}
+      onToDateSelected={timestamp => {
+        const next = {
           from: rangeRef.current.from,
           to: fromPickerMs(timestamp, true) ?? undefined,
-        })
-      }
+        };
+        rangeRef.current = next;
+        onChange(next);
+      }}
       onClear={bound => {
         const { from, to } = rangeRef.current;
-        onChange(bound === 'from' ? { from: undefined, to } : { from, to: undefined });
+        const next = bound === 'from' ? { from: undefined, to } : { from, to: undefined };
+        rangeRef.current = next;
+        onChange(next);
       }}
     />
   );
@@ -71,11 +68,9 @@ const DateBetweenInput = ({
 
 const DateBoundInput = ({
   filter,
-  chrome,
   onChange,
 }: {
   filter: DatavizFilter;
-  chrome: Chrome;
   onChange: FilterValueInputProps['onChange'];
 }) => {
   const isFrom = filter.operator === 'gte';
@@ -84,10 +79,6 @@ const DateBoundInput = ({
     <DatePicker
       id={`filter-bound-${filter.id}`}
       hideLabel
-      language={chrome.language}
-      dateFormat={chrome.dateFormat}
-      labelToday={chrome.labelToday}
-      labelClear={chrome.labelClear}
       label={isFrom ? t('System', 'From', null, false) : t('System', 'To', null, false)}
       value={toPickerMs(typeof bound === 'number' ? bound : null)}
       clearFieldAction={
@@ -206,20 +197,19 @@ const SelectFamilyInput = ({
 };
 
 const FilterValueInput = ({ filter, sources, onChange }: FilterValueInputProps) => {
-  const chrome = useDatePickerChrome();
   const thesaurusOptions = useThesaurusOptions(filter, sources);
   const dateLike = isDateLikePropertyType(filter.propertyType);
 
   if (filter.operator === 'between') {
     return dateLike ? (
-      <DateBetweenInput filter={filter} chrome={chrome} onChange={onChange} />
+      <DateBetweenInput filter={filter} onChange={onChange} />
     ) : (
       <NumericBetweenInput filter={filter} onChange={onChange} />
     );
   }
   if (filter.operator === 'gte' || filter.operator === 'lte') {
     return dateLike ? (
-      <DateBoundInput filter={filter} chrome={chrome} onChange={onChange} />
+      <DateBoundInput filter={filter} onChange={onChange} />
     ) : (
       <ScalarBoundInput filter={filter} onChange={onChange} />
     );

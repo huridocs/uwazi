@@ -16,7 +16,6 @@ import {
 } from '#V2/Components/Forms/index.js';
 import { DatePicker } from '#V2/Components/Forms/DatePicker/DatePicker.js';
 import { fromPickerMs, toPickerMs } from '#V2/Components/Forms/DatePicker/datePickerBounds.js';
-import { useDatePickerChrome } from '#V2/Components/Forms/DatePicker/useDatePickerChrome.js';
 import { Button } from '#V2/Components/UI/index.js';
 import { thesauriAtom } from '#V2/atoms/index.js';
 import { ClientIXExtractorType } from '#V2/shared/types.js';
@@ -387,17 +386,12 @@ const DatePropertyInput = ({
   onClear: () => void;
   onSet: (value: number | '') => void;
 }) => {
-  const chrome = useDatePickerChrome();
   const seconds = typeof fieldValue === 'number' ? fieldValue : null;
   return (
     <DatePicker
       id={property.label}
       name="field"
       hideLabel
-      language={chrome.language}
-      dateFormat={chrome.dateFormat}
-      labelToday={chrome.labelToday}
-      labelClear={chrome.labelClear}
       label={<Translate context={templateId}>{property.label}</Translate>}
       value={toPickerMs(seconds)}
       hasErrors={hasFieldError}

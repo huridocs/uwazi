@@ -1,6 +1,7 @@
-import { useEffect, useRef, type MutableRefObject, type ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import uniqueID from '#shared/uniqueID.js';
 import { validateLocale } from './datePickerLocale.js';
+import { emitUnlessSyncing } from './emitUnlessSyncing.js';
 import { mountDateRange } from './dateRangeMount.js';
 import { dateFromTimestamp, hasBound } from './rangeTimestamp.js';
 
@@ -51,17 +52,6 @@ const usePickerElements = (
   onFromRef.current = onFromDateSelected;
   onToRef.current = onToDateSelected;
   return { divRef, fromRef, toRef, onFromRef, onToRef, pickerRef, syncingRef };
-};
-
-const emitUnlessSyncing = (
-  syncingRef: MutableRefObject<boolean>,
-  handler: SelectedHandler,
-  timestamp: number | null
-) => {
-  if (syncingRef.current) {
-    return;
-  }
-  handler?.(timestamp);
 };
 
 const useDateRangePicker = ({

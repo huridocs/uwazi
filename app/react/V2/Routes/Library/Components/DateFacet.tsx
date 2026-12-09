@@ -1,7 +1,6 @@
 import React, { useRef, type ReactNode } from 'react';
 import { DateRangePicker } from '#V2/Components/Forms/index.js';
 import { fromPickerMs, toPickerMs } from '#V2/Components/Forms/DatePicker/datePickerBounds.js';
-import { useDatePickerChrome } from '#V2/Components/Forms/DatePicker/useDatePickerChrome.js';
 import { FacetCard } from './FacetCard.js';
 
 type DateFacetProps = {
@@ -25,7 +24,6 @@ const DateFacet = ({
   locale,
   dateFormat,
 }: DateFacetProps) => {
-  const chrome = useDatePickerChrome();
   const rangeRef = useRef({ from, to });
   rangeRef.current = { from, to };
   return (
@@ -33,32 +31,35 @@ const DateFacet = ({
       <div className="px-1" data-testid={`date-facet-${name}`}>
         <DateRangePicker
           hideLabel
-          language={locale || chrome.language}
-          dateFormat={dateFormat || chrome.dateFormat}
-          labelToday={chrome.labelToday}
-          labelClear={chrome.labelClear}
+          language={locale}
+          dateFormat={dateFormat}
           from={toPickerMs(from)}
           to={toPickerMs(to)}
           className="relative z-20"
-          onFromDateSelected={timestamp =>
-            onChange({
+          onFromDateSelected={timestamp => {
+            const next = {
               from: fromPickerMs(timestamp, false) ?? undefined,
               to: rangeRef.current.to,
-            })
-          }
-          onToDateSelected={timestamp =>
-            onChange({
+            };
+            rangeRef.current = next;
+            onChange(next);
+          }}
+          onToDateSelected={timestamp => {
+            const next = {
               from: rangeRef.current.from,
               to: fromPickerMs(timestamp, true) ?? undefined,
-            })
-          }
+            };
+            rangeRef.current = next;
+            onChange(next);
+          }}
           onClear={field => {
             const { from: currentFrom, to: currentTo } = rangeRef.current;
-            if (field === 'from') {
-              onChange({ from: undefined, to: currentTo });
-              return;
-            }
-            onChange({ from: currentFrom, to: undefined });
+            const next =
+              field === 'from'
+                ? { from: undefined, to: currentTo }
+                : { from: currentFrom, to: undefined };
+            rangeRef.current = next;
+            onChange(next);
           }}
         />
       </div>

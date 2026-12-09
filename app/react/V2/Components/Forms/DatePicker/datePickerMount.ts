@@ -2,14 +2,8 @@
 import Datepicker from 'flowbite-datepicker/Datepicker';
 import { datePickerOptionsByLocale } from './datePickerLocale.js';
 import { bindWeekendDowChrome, sharedDatepickerChrome } from './datepickerChrome.js';
-
-const timestampFromChange = (event: Event): number | null => {
-  if (!(event instanceof CustomEvent)) return null;
-  const { detail } = event;
-  if (typeof detail !== 'object' || detail === null || !('date' in detail)) return null;
-  const { date } = detail;
-  return date instanceof Date ? date.getTime() : null;
-};
+import { timestampFromChange } from './timestampFromChange.js';
+import { toFlowbiteDateFormat } from './toFlowbiteDateFormat.js';
 
 const mountDatePicker = ({
   input,
@@ -17,7 +11,6 @@ const mountDatePicker = ({
   labelToday,
   labelClear,
   dateFormat,
-  value,
   onChange,
   calendarContainer,
 }: {
@@ -26,11 +19,10 @@ const mountDatePicker = ({
   labelToday: string;
   labelClear: string;
   dateFormat?: string;
-  value?: number;
   onChange?: (timestamp: number | null) => void;
   calendarContainer: string;
 }) => {
-  const format = dateFormat?.replace(/YYYY/g, 'yyyy').replace(/DD/g, 'dd').toLowerCase();
+  const format = toFlowbiteDateFormat(dateFormat);
   const localeConfig = {
     ...datePickerOptionsByLocale(locale, labelToday, labelClear),
     ...(format && { format }),
@@ -43,9 +35,6 @@ const mountDatePicker = ({
     ...sharedDatepickerChrome,
     ...(format && { format }),
   });
-  if (value) {
-    picker.setDate(new Date(value));
-  }
   const onDateChange = (event: Event) => {
     onChange?.(timestampFromChange(event));
   };

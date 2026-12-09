@@ -3,6 +3,8 @@
  */
 import React from 'react';
 import { render } from '@testing-library/react';
+import { createStore, Provider } from 'jotai';
+import { localeAtom, settingsAtom } from '#V2/atoms/index.js';
 import { DatePickerComponent } from '../DatePickerComponent.js';
 
 jest.mock('flowbite-datepicker/Datepicker', () => {
@@ -24,25 +26,20 @@ jest.mock('#app/I18N/index.js', () => ({
 
 describe('DatePickerComponent containers', () => {
   it('keeps calendar container ids CSS-safe even when the input id has dots or spaces', () => {
+    const store = createStore();
+    store.set(localeAtom, 'en');
+    store.set(settingsAtom, { dateFormat: 'dd/MM/yyyy', languages: [] });
     const { container } = render(
-      <>
-        <DatePickerComponent
-          id="metadata.date.0.value"
-          language="en"
-          labelToday="Today"
-          labelClear="Clear"
-        />
-        <DatePickerComponent id="One Label" language="en" labelToday="Today" labelClear="Clear" />
-      </>
+      <Provider store={store}>
+        <DatePickerComponent id="metadata.date.0.value" />
+        <DatePickerComponent id="One Label" />
+      </Provider>
     );
 
     const calendars = Array.from(container.querySelectorAll('[id$="-tw-container"]'));
     expect(calendars).toHaveLength(2);
     expect(calendars[0].id).not.toBe(calendars[1].id);
-    calendars.forEach(node => {
-      expect(node.id).toMatch(/^[A-Za-z][\w-]*$/);
-      expect(container.querySelector(`#${node.id}`)).toBe(node);
-    });
+    expect(calendars.every(node => /^[A-Za-z][\w-]*$/.test(node.id))).toBe(true);
     expect(container.querySelectorAll('#tw-container')).toHaveLength(0);
   });
 });

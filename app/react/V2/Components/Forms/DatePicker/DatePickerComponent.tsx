@@ -6,15 +6,15 @@ import { Translate } from '#app/I18N/index.js';
 import { Label } from '../Label.js';
 import { InputError } from '../InputError.js';
 import { dateFormatPlaceholder } from './dateFormatPlaceholder.js';
-import { datePickerOptionsByLocale, validateLocale } from './datePickerLocale.js';
 import { hasBound } from './rangeTimestamp.js';
 import { useDatePicker } from './useDatePicker.js';
+import { useResolvedDatePickerChrome } from './useResolvedDatePickerChrome.js';
 
 interface DatePickerProps {
   dateFormat?: string;
-  language: string;
-  labelToday: string;
-  labelClear: string;
+  language?: string;
+  labelToday?: string;
+  labelClear?: string;
   id?: string;
   label?: string | React.ReactNode;
   disabled?: boolean;
@@ -59,8 +59,8 @@ const DatePickerComponent = React.forwardRef(
       value,
       autoComplete = 'off',
       id,
-      language = 'en',
-      dateFormat = 'dd/MM/yyyy',
+      language,
+      dateFormat,
       hideLabel = true,
       inputClassName = '',
       className = '',
@@ -75,12 +75,13 @@ const DatePickerComponent = React.forwardRef(
     }: DatePickerProps,
     forwardedRef: Ref<HTMLInputElement | null>
   ) => {
+    const chrome = useResolvedDatePickerChrome({ language, dateFormat, labelToday, labelClear });
     const picker = useDatePicker({
       id,
-      language,
-      labelToday,
-      labelClear,
-      dateFormat,
+      language: chrome.language,
+      labelToday: chrome.labelToday,
+      labelClear: chrome.labelClear,
+      dateFormat: chrome.dateFormat,
       value,
       onChange,
     });
@@ -123,7 +124,7 @@ const DatePickerComponent = React.forwardRef(
                   : 'focus:border-(--color-theme-accent-supporting) focus:[box-shadow:0_0_0_4px_color-mix(in_srgb,var(--color-theme-accent-supporting)_25%,transparent)]'
               } ${showClear ? 'pr-16' : 'pr-10'} ${fieldStyles} disabled:text-(--color-theme-control-text-disabled)`}
               style={fieldChromeStyle(showError)}
-              placeholder={placeholder ?? dateFormatPlaceholder(dateFormat)}
+              placeholder={placeholder ?? dateFormatPlaceholder(chrome.dateFormat)}
               autoComplete={autoComplete}
             />
             {showClear ? (
@@ -162,4 +163,4 @@ const DatePickerComponent = React.forwardRef(
 );
 
 export type { DatePickerProps };
-export { DatePickerComponent, datePickerOptionsByLocale, validateLocale };
+export { DatePickerComponent };
