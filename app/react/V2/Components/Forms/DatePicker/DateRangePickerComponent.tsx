@@ -74,7 +74,7 @@ const DateRangePickerComponent = React.forwardRef(
           className={`${className} absolute tw-datepicker z-50`}
           data-test-id={picker.instanceId}
         />
-        <div className="flex flex-col gap-1.5 bg-transparent">
+        <div className="flex flex-col gap-1.5">
           <Label htmlFor={picker.instanceId} hideLabel={hideLabel} hasErrors={picker.fieldError}>
             {label}
           </Label>
@@ -84,7 +84,7 @@ const DateRangePickerComponent = React.forwardRef(
             date-rangepicker="true"
             datepicker-buttons="true"
             datepicker-autoselect-today="true"
-            className="flex items-center gap-2 bg-transparent"
+            className="flex items-center gap-2"
           >
             <DateRangeBoundField
               id={`${picker.instanceId}-from`}
@@ -97,7 +97,7 @@ const DateRangePickerComponent = React.forwardRef(
               onClearBound={picker.clearFrom}
               ariaLabel={t('System', 'From', null, false)}
             />
-            <span aria-hidden="true" className="shrink-0 bg-transparent text-sm text-ink">
+            <span aria-hidden="true" className="shrink-0 text-sm text-ink">
               →
             </span>
             <DateRangeBoundField
