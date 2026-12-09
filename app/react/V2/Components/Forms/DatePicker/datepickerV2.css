@@ -97,31 +97,43 @@
 }
 
 .tw-datepicker .datepicker-cell.selected,
-.tw-datepicker .datepicker-cell.selected:hover {
-  background-color: var(--color-theme-accent-supporting) !important;
-  color: #fff !important;
-  border-radius: var(--radius-md, 8px) !important;
-  box-shadow:
-    0 0 0 2px var(--color-paper, var(--color-theme-surface-raised, #fff)),
-    0 0 0 4px color-mix(in srgb, var(--color-theme-accent-supporting) 70%, #000) !important;
-}
-
+.tw-datepicker .datepicker-cell.selected:hover,
+.tw-datepicker .datepicker-cell.selected:focus,
 .tw-datepicker .datepicker-cell.range-start,
-.tw-datepicker .datepicker-cell.range-end {
-  background-color: var(--color-theme-accent-supporting) !important;
-  color: #fff !important;
+.tw-datepicker .datepicker-cell.range-start:hover,
+.tw-datepicker .datepicker-cell.range-end,
+.tw-datepicker .datepicker-cell.range-end:hover {
+  background-color: var(--color-theme-action-primary, #1a1a1a) !important;
+  background-image: none !important;
+  color: var(--color-theme-action-primary-fg, #ffffff) !important;
+  border-radius: var(--radius-md, 8px) !important;
+  opacity: 1 !important;
+  box-shadow: none !important;
 }
 
-.tw-datepicker .datepicker-cell.range {
+.tw-datepicker .datepicker-cell.selected.focused,
+.tw-datepicker .datepicker-cell.range-start.focused,
+.tw-datepicker .datepicker-cell.range-end.focused {
+  outline: 2px solid var(--color-theme-control-ring, var(--color-theme-action-primary, #1a1a1a)) !important;
+  outline-offset: 1px !important;
+}
+
+.tw-datepicker .datepicker-cell.range:not(.selected):not(.range-start):not(.range-end) {
   background-color: color-mix(
     in srgb,
-    var(--color-theme-accent-supporting) 18%,
-    transparent
+    var(--color-theme-action-primary, #1a1a1a) 16%,
+    var(--color-paper, var(--color-theme-surface-raised, #fff))
   ) !important;
+  color: var(--color-theme-text-primary, #1a1a1a) !important;
+  opacity: 1 !important;
 }
 
-.tw-datepicker .datepicker-cell.today:not(.selected) {
-  background-color: var(--color-theme-accent-supporting-tint) !important;
+.tw-datepicker .datepicker-cell.today:not(.selected):not(.range-start):not(.range-end) {
+  background-color: color-mix(
+    in srgb,
+    var(--color-theme-action-primary, #1a1a1a) 10%,
+    transparent
+  ) !important;
 }
 
 .tw-datepicker .datepicker-footer .datepicker-controls {
