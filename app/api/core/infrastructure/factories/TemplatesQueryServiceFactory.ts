@@ -1,4 +1,4 @@
-import type { TemplatesQueryService } from '#api/core/application/contracts/TemplatesQueryService.js';
+import type { TemplatesQueryService } from '#api/core/infrastructure/template/TemplatesQueryService.js';
 import { ExecutionContext } from '#api/core/libs/ExecutionContext.js';
 import { getConnection } from '../mongodb/common/getConnectionForCurrentTenant.js';
 import { MongoTemplatesDAO } from '../mongodb/template/MongoTemplatesDAO.js';

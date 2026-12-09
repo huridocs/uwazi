@@ -3,7 +3,7 @@ import { getFixturesFactory } from '#api/utils/fixturesFactory.js';
 import { testingEnvironment } from '#api/utils/testingEnvironment.js';
 import { testingTenants } from '#api/utils/testingTenants.js';
 import type { DBFixture } from '#api/utils/testing_db.js';
-import type { TemplateView } from '../contracts/TemplateReadModels.js';
+import type { TemplateView } from '../TemplatesQueryService.js';
 
 const f = getFixturesFactory();
 

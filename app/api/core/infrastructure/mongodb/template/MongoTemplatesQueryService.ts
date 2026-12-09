@@ -1,9 +1,9 @@
 import { ObjectId } from 'mongodb';
-import type { TemplatesQueryService } from '#api/core/application/contracts/TemplatesQueryService.js';
 import type {
   TemplatePropertyView,
+  TemplatesQueryService,
   TemplateView,
-} from '#api/core/application/contracts/TemplateReadModels.js';
+} from '#api/core/infrastructure/template/TemplatesQueryService.js';
 import type { PropertySchema } from '#shared/types/commonTypes.js';
 import type { TemplateDBO } from './DBOs/TemplateDBO.js';
 import type { MongoTemplatesDAO } from './MongoTemplatesDAO.js';

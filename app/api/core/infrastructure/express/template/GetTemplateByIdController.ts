@@ -2,12 +2,8 @@ import { z } from 'zod';
 import { AbstractController } from '#api/common.v2/infrastructure/AbstractController.js';
 import { TemplatesQueryServiceFactory } from '#api/core/infrastructure/factories/TemplatesQueryServiceFactory.js';
 import { IdSchema } from '#api/core/libs/Id.js';
-import type { Template } from '#shared/contracts/Template.js';
-import { TemplateWireMapper } from './TemplateWireMapper.js';
 
 const RequestSchema = z.object({ id: IdSchema });
-
-type ResponseDto = Template;
 
 class GetTemplateByIdController extends AbstractController {
   protected async handle(): Promise<void> {
@@ -19,9 +15,7 @@ class GetTemplateByIdController extends AbstractController {
       return;
     }
 
-    const response: ResponseDto = TemplateWireMapper.toWire(template);
-
-    this.response.json(response);
+    this.response.json(template);
   }
 }
 
