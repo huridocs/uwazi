@@ -5,13 +5,10 @@
 
 .tw-datepicker .datepicker-picker {
   border: 1px solid var(--color-theme-control-border) !important;
-  border-radius: var(--radius-2xl, var(--radius-md)) !important;
+  border-radius: var(--radius-xl, var(--radius-md)) !important;
   box-shadow: var(--color-theme-shadow-md) !important;
   padding: 0.75rem !important;
-  background-color: var(
-    --color-theme-surface-raised,
-    var(--color-theme-bg-surface)
-  ) !important;
+  background-color: var(--color-theme-surface-raised, var(--color-theme-bg-surface)) !important;
   color: var(--color-theme-control-text, var(--color-theme-text-primary)) !important;
 }
 
@@ -22,18 +19,14 @@
 .tw-datepicker .prev-btn,
 .tw-datepicker .next-btn,
 .tw-datepicker .view-switch,
-.tw-datepicker .clear-btn,
-.tw-datepicker .today-btn {
+.tw-datepicker .clear-btn {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
   gap: 0.375rem !important;
   border: 0 !important;
   border-radius: var(--radius-md) !important;
-  background-color: var(
-    --color-theme-surface-warm,
-    var(--color-theme-bg-warm)
-  ) !important;
+  background-color: var(--color-theme-surface-warm, var(--color-theme-bg-warm)) !important;
   color: var(--color-theme-text-secondary) !important;
   font-size: var(--text-xs, 0.75rem) !important;
   font-weight: 500 !important;
@@ -55,8 +48,7 @@
 .tw-datepicker .prev-btn:hover,
 .tw-datepicker .next-btn:hover,
 .tw-datepicker .view-switch:hover,
-.tw-datepicker .clear-btn:hover,
-.tw-datepicker .today-btn:hover {
+.tw-datepicker .clear-btn:hover {
   background-color: var(
     --color-theme-surface-parchment,
     var(--color-theme-surface-page, var(--color-theme-bg-primary))
@@ -67,8 +59,7 @@
 .tw-datepicker .prev-btn:focus-visible,
 .tw-datepicker .next-btn:focus-visible,
 .tw-datepicker .view-switch:focus-visible,
-.tw-datepicker .clear-btn:focus-visible,
-.tw-datepicker .today-btn:focus-visible {
+.tw-datepicker .clear-btn:focus-visible {
   outline: 2px solid var(--color-theme-control-ring, var(--color-theme-accent-supporting)) !important;
   outline-offset: 1px !important;
 }
@@ -109,10 +100,7 @@
 
 .tw-datepicker .datepicker-cell:is(.selected, .range-start, .range-end),
 .tw-datepicker .datepicker-cell:is(.selected, .range-start, .range-end):hover {
-  background-color: var(
-    --color-theme-action-primary,
-    var(--color-theme-text-primary)
-  ) !important;
+  background-color: var(--color-theme-action-primary, var(--color-theme-text-primary)) !important;
   background-image: none !important;
   color: var(
     --color-theme-action-primary-fg,
@@ -168,8 +156,7 @@
   justify-content: flex-start !important;
 }
 
-.tw-datepicker .clear-btn,
-.tw-datepicker .today-btn {
+.tw-datepicker .clear-btn {
   width: auto !important;
   min-width: 4.5rem !important;
 }

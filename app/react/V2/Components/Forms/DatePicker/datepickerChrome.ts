@@ -43,6 +43,20 @@ const pickerElement = (host: DatepickerHost) => {
   return element instanceof HTMLElement ? element : null;
 };
 
+const bindPickerChromeEvents = (
+  element: HTMLElement,
+  onShow: () => void,
+  onViewChange: () => void
+) => {
+  const viewEvents = ['changeView', 'changeMonth', 'changeYear'] as const;
+  element.addEventListener('show', onShow);
+  viewEvents.forEach(name => element.addEventListener(name, onViewChange));
+  return () => {
+    element.removeEventListener('show', onShow);
+    viewEvents.forEach(name => element.removeEventListener(name, onViewChange));
+  };
+};
+
 const bindWeekendDowChrome = (
   element: HTMLElement | null,
   weekStart: number
@@ -51,23 +65,18 @@ const bindWeekendDowChrome = (
     return undefined;
   }
   const host = element as DatepickerHost;
-  const refresh = () => {
+  const refreshTheme = () => {
     const picker = pickerElement(host);
-    if (picker) {
-      applyThemeScopeToPicker(picker, element);
-      markWeekendDows(picker, weekStart);
-    }
+    if (picker) applyThemeScopeToPicker(picker, element);
   };
-  const events = ['show', 'changeView', 'changeMonth', 'changeYear'] as const;
-  events.forEach(name => {
-    element.addEventListener(name, refresh);
-  });
-  refresh();
-  return () => {
-    events.forEach(name => {
-      element.removeEventListener(name, refresh);
-    });
+  const refreshWeekend = () => markWeekendDows(pickerElement(host), weekStart);
+  const onShow = () => {
+    refreshTheme();
+    refreshWeekend();
   };
+  const stop = bindPickerChromeEvents(element, onShow, refreshWeekend);
+  onShow();
+  return stop;
 };
 
 const sharedDatepickerChrome = {
@@ -83,7 +92,7 @@ const sharedDatepickerChrome = {
 
 const tagDatepickerChrome = (
   bound: { picker?: { element?: Element | null } },
-  host?: HTMLElement | null
+  host?: HTMLElement
 ) => {
   const element = bound.picker?.element;
   if (!(element instanceof HTMLElement)) {
@@ -93,10 +102,4 @@ const tagDatepickerChrome = (
   applyThemeScopeToPicker(element, host ?? null);
 };
 
-export {
-  applyThemeScopeToPicker,
-  bindWeekendDowChrome,
-  sharedDatepickerChrome,
-  tagDatepickerChrome,
-  weekendDayClasses,
-};
+export { bindWeekendDowChrome, sharedDatepickerChrome, tagDatepickerChrome, weekendDayClasses };

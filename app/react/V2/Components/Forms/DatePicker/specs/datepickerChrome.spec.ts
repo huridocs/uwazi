@@ -2,11 +2,28 @@
  * @jest-environment jsdom
  */
 import {
-  applyThemeScopeToPicker,
   sharedDatepickerChrome,
   tagDatepickerChrome,
   weekendDayClasses,
 } from '../datepickerChrome.js';
+
+const themedScope = () => {
+  const scope = document.createElement('div');
+  scope.className = 'tw-content';
+  scope.setAttribute('data-theme-mode', 'light');
+  scope.style.setProperty('--color-theme-action-primary', 'rgb(16, 185, 129)');
+  return scope;
+};
+
+const nestedHost = (scope: HTMLElement) => {
+  const nested = document.createElement('div');
+  nested.className = 'tw-content tw-content--chrome';
+  const host = document.createElement('input');
+  nested.appendChild(host);
+  scope.appendChild(nested);
+  document.body.appendChild(scope);
+  return host;
+};
 
 describe('weekendDayClasses', () => {
   it('marks Saturday and Sunday', () => {
@@ -25,29 +42,16 @@ describe('sharedDatepickerChrome', () => {
 });
 
 describe('tagDatepickerChrome', () => {
-  it('tags the picker and copies theme CSS variables from the host scope', () => {
-    const scope = document.createElement('div');
-    scope.className = 'tw-content';
-    scope.style.setProperty('--color-theme-action-primary', 'rgb(16, 185, 129)');
-    const host = document.createElement('input');
-    scope.appendChild(host);
-    document.body.appendChild(scope);
-
+  it('tags the picker and copies theme CSS variables past nested chrome wrappers', () => {
+    const scope = themedScope();
+    const host = nestedHost(scope);
     const pickerEl = document.createElement('div');
     document.body.appendChild(pickerEl);
     tagDatepickerChrome({ picker: { element: pickerEl } }, host);
-
     expect(pickerEl.classList.contains('tw-datepicker')).toBe(true);
     expect(pickerEl.style.getPropertyValue('--color-theme-action-primary')).toBe(
       'rgb(16, 185, 129)'
     );
-
-    pickerEl.style.removeProperty('--color-theme-action-primary');
-    applyThemeScopeToPicker(pickerEl, host);
-    expect(pickerEl.style.getPropertyValue('--color-theme-action-primary')).toBe(
-      'rgb(16, 185, 129)'
-    );
-
     scope.remove();
     pickerEl.remove();
   });

@@ -98,9 +98,13 @@ describe('DatePicker selected styles (V2 Forms)', () => {
       .first()
       .then($cell => {
         const actual = window.getComputedStyle($cell[0]).color;
+        const picker = $cell[0].closest('.datepicker');
+        if (!(picker instanceof HTMLElement)) {
+          throw new Error('expected themed picker host');
+        }
         const probe = document.createElement('span');
         probe.style.color = weekendColor;
-        document.body.appendChild(probe);
+        picker.appendChild(probe);
         const expected = window.getComputedStyle(probe).color;
         probe.remove();
         expect(actual, 'weekend text inside range').to.equal(expected);

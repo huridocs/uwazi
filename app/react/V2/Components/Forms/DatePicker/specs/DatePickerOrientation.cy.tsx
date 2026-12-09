@@ -14,7 +14,14 @@ describe('DatePicker orientation (V2 Forms)', () => {
   it('opens down near the top of an overflow panel', () => {
     cy.viewport(1280, 720);
     mount(
-      <div id="overflow-panel" style={{ height: 720, overflow: 'auto', border: '1px solid #ccc' }}>
+      <div
+        id="overflow-panel"
+        style={{
+          height: 720,
+          overflow: 'auto',
+          border: '1px solid var(--color-theme-border-primary)',
+        }}
+      >
         <div style={{ height: 1440, padding: 16 }}>
           <DatePicker
             language={chrome.language}
@@ -52,8 +59,8 @@ describe('DatePicker orientation (V2 Forms)', () => {
           right: 16,
           bottom: 8,
           overflow: 'auto',
-          border: '1px solid #ccc',
-          background: '#fff',
+          border: '1px solid var(--color-theme-border-primary)',
+          background: 'var(--color-theme-bg-surface)',
           padding: 16,
         }}
       >
