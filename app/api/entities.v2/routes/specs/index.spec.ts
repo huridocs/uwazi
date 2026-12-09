@@ -120,9 +120,10 @@ describe('entities countByTemplate V2 routes', () => {
         .query({ templateId: 'invalid-id' })
         .set('Accept-Language', 'en');
 
-      expect(response.status).toBe(400);
+      expect(response.status).toBe(422);
       expect(response.body).toEqual(
         expect.objectContaining({
+          type: 'validation_error',
           error: 'validation failed',
           prettyMessage: expect.stringMatching(/^validation failed\n.+/),
         })

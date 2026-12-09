@@ -1,13 +1,12 @@
 import { ListActivityLogController } from '#activitylog/composition';
 
-import type { ActivityLogResource } from '../../application/ServerApiClient.js';
 import type {
   ActivityLogQuery,
   ActivityLogResponse,
 } from '../../application/contracts/ActivityLog.js';
 import type { ControllerInvoker } from '../ControllerInvoker.js';
 
-class ActivityLogClient implements ActivityLogResource {
+class ActivityLogClient {
   constructor(private readonly invoker: ControllerInvoker) {}
 
   async list(query: ActivityLogQuery = {}) {

@@ -1,14 +1,13 @@
 import { GetSettingsController } from '#api/core/infrastructure/express/settings/GetSettingsController.js';
 import { GetSettingsLinksController } from '#api/core/infrastructure/express/settings/GetSettingsLinksController.js';
 
-import type { SettingsResource } from '../../application/ServerApiClient.js';
 import type {
   SettingsLinksResponse,
   SettingsResponse,
 } from '../../application/contracts/Settings.js';
 import type { ControllerInvoker } from '../ControllerInvoker.js';
 
-class SettingsClient implements SettingsResource {
+class SettingsClient {
   constructor(private readonly invoker: ControllerInvoker) {}
 
   async get() {

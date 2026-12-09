@@ -10,6 +10,7 @@ import { UserRole } from '#shared/types/userSchema.js';
 
 import { ServerApiError } from '../../application/ServerApiError.js';
 import { ControllerInvoker } from '../ControllerInvoker.js';
+import { PageRequestScope } from '../PageRequestScope.js';
 import { UnsupportedInSsrClientError } from '../UnsupportedInSsrClientError.js';
 import { ValidationError } from '#errors';
 
@@ -37,6 +38,14 @@ class RichBodyController extends AbstractController {
 class ClientErrorController extends AbstractController {
   protected async handle() {
     this.response.status(400).json({ message: 'bad input' });
+  }
+}
+
+class HeadersObjectController extends AbstractController {
+  protected async handle() {
+    this.response.status(404);
+    this.response.set({ 'Retry-After': '1' });
+    this.response.json({ message: 'not here' });
   }
 }
 
@@ -128,7 +137,10 @@ const invoke = async <T = unknown>(
   controller: typeof AbstractController,
   { query, params }: { query?: Record<string, unknown>; params?: Record<string, string> } = {},
   request: Request = pageRequest({ user: admin as Request['user'] })
-) => new ControllerInvoker(request).invoke<T>(controller, query, params);
+) =>
+  PageRequestScope.run(request, async () =>
+    new ControllerInvoker().invoke<T>(controller, query, params)
+  );
 
 const rejectionOf = async (promise: Promise<unknown>): Promise<ServerApiError> =>
   promise.then(
@@ -207,6 +219,13 @@ describe('ControllerInvoker', () => {
       message: 'bad input',
       body: { message: 'bad input' },
     });
+  });
+
+  it('should accept headers set as an object, as Express does', async () => {
+    const error = await rejectionOf(run(async () => invoke(HeadersObjectController)));
+
+    expect(error).toBeInstanceOf(ServerApiError);
+    expect(error).toMatchObject({ status: 404, body: { message: 'not here' } });
   });
 
   it('should let a failed request validation propagate as the controller threw it', async () => {
@@ -307,6 +326,28 @@ describe('ControllerInvoker', () => {
 
     expect(expected.actor).toBeDefined();
     expect(seen).toEqual({ ...expected, sessionId: 'page-session' });
+  });
+
+  it('should require a page request in scope', async () => {
+    await expect(run(async () => new ControllerInvoker().invoke(EchoController))).rejects.toThrow(
+      'No page request in scope'
+    );
+  });
+
+  it('should keep each page request to its own scope', async () => {
+    const alice = pageRequest({ user: { ...admin, username: 'alice' } as Request['user'] });
+    const bob = pageRequest({ user: { ...admin, username: 'bob' } as Request['user'] });
+
+    const bodies = await run(async () =>
+      Promise.all([
+        invoke<{ user: string }>(ContextRecordingController, {}, alice).then(async () =>
+          invoke<{ user: string }>(EchoController, {}, alice)
+        ),
+        invoke<{ user: string }>(EchoController, {}, bob),
+      ])
+    );
+
+    expect(bodies.map(body => body.user)).toEqual(['alice', 'bob']);
   });
 
   it('should require a page execution context', async () => {

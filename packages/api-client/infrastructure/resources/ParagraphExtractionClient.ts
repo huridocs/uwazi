@@ -2,7 +2,6 @@ import { PXGetEntityParagraphsController } from '#api/paragraphExtraction/adapte
 import { PXGetExtractorStatusesController } from '#api/paragraphExtraction/adapters/PXGetExtractorStatusesController.js';
 import { PXGetExtractorsController } from '#api/paragraphExtraction/adapters/PXGetExtractorsController.js';
 
-import type { ParagraphExtractionResource } from '../../application/ServerApiClient.js';
 import type {
   PXEntityParagraphsQuery,
   PXEntityParagraphsResponse,
@@ -12,7 +11,7 @@ import type {
 } from '../../application/contracts/ParagraphExtraction.js';
 import type { ControllerInvoker } from '../ControllerInvoker.js';
 
-class ParagraphExtractionClient implements ParagraphExtractionResource {
+class ParagraphExtractionClient {
   constructor(private readonly invoker: ControllerInvoker) {}
 
   async getExtractors() {
