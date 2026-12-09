@@ -3,28 +3,35 @@ import {
   getChromeStyleOverrides,
   getPresetId,
   mergeScopedThemeAndChrome,
+  THEME_MODES,
+  themeStorageKey,
   type ThemeAssetPresetId,
 } from './themes.js';
 import { getScopedThemeVars } from './themeScopedVars.js';
-import { CHROME_VAR_HINTS } from './themeChromeOverrides.js';
+import {
+  CHROME_VAR_HINTS,
+  HEADER_ACCENT_FILE_KEY,
+  HEADER_ACCENT_KEY,
+  HEADER_EXPORT_CHROME_VAR_KEYS,
+  SETTINGS_CHROME_VAR_KEYS,
+} from './themeChromeOverrides.js';
 import { SEMANTIC_VAR_HINTS } from './tokens.js';
 import type { ThemeMode } from './tokens.js';
 import { themeVarsForInstanceExport } from './themePresetBackup.js';
-import { THEME_SIMPLE_BASE_KEY } from './themeSimpleDerivation.js';
+import { THEME_EDITOR_MODE_KEY, THEME_SIMPLE_BASE_KEY } from './themeSimpleDerivation.js';
+import {
+  HEADER_HEIGHT_KEY,
+  HEADER_LAYOUT_KEY,
+  headerHeightOf,
+  headerLayoutOf,
+} from './headerLayout.js';
 
 type ThemeVars = Record<string, string | undefined>;
 
 const GROUPS = [
   {
     name: 'header',
-    keys: [
-      '--color-theme-chrome-app-bar',
-      '--color-theme-chrome-app-bar-fg',
-      '--color-theme-chrome-app-bar-fg-hover',
-      '--color-theme-chrome-app-bar-hover',
-      '--color-theme-chrome-app-bar-active',
-      '--color-theme-chrome-app-bar-separator',
-    ],
+    keys: HEADER_EXPORT_CHROME_VAR_KEYS,
   },
   {
     name: 'actions',
@@ -56,10 +63,7 @@ const GROUPS = [
   },
   {
     name: 'settings',
-    keys: [
-      '--color-theme-chrome-settings-rail-bg',
-      '--color-theme-chrome-settings-nav-item-active-bg',
-    ],
+    keys: SETTINGS_CHROME_VAR_KEYS,
   },
 ] as const;
 
@@ -94,10 +98,18 @@ const groupBlock = (colors: Record<string, string>) =>
   }).join('\n');
 
 const editorModeOf = (themeVars: ThemeVars) =>
-  themeVars.__themeEditorMode === 'advanced' ? 'advanced' : 'simple';
+  themeVars[THEME_EDITOR_MODE_KEY] === 'advanced' ? 'advanced' : 'simple';
 
 const colorPreset = (value: string | undefined) =>
   value === 'legacy' || value === 'default' ? value : undefined;
+
+const accentExportLine = (source: ThemeVars) => {
+  const accents = THEME_MODES.flatMap(mode => {
+    const hex = source[themeStorageKey(mode, HEADER_ACCENT_KEY)];
+    return hex ? [`"${mode}": "${hex}"`] : [];
+  });
+  return accents.length ? `,\n  "${HEADER_ACCENT_FILE_KEY}": { ${accents.join(', ')} }` : '';
+};
 
 const buildThemeInstanceExport = (themeVars: ThemeVars, assetPreset?: ThemeAssetPresetId) => {
   const source = themeVarsForInstanceExport(themeVars);
@@ -106,9 +118,10 @@ const buildThemeInstanceExport = (themeVars: ThemeVars, assetPreset?: ThemeAsset
     colorPreset(source.__preset) ??
     (assetPreset === 'legacy' ? 'legacy' : 'custom');
   const assetLine = assetPreset ? `,\n  "assetPreset": "${assetPreset}"` : '';
+  const layoutLine = `,\n  "${HEADER_LAYOUT_KEY}": "${headerLayoutOf(source)}",\n  "${HEADER_HEIGHT_KEY}": "${headerHeightOf(source)}"${accentExportLine(source)}`;
   return `{
   "id": "${id}",
-  "editorMode": "${editorModeOf(source)}"${assetLine},
+  "editorMode": "${editorModeOf(source)}"${assetLine}${layoutLine},
   "light": {
 ${groupBlock(resolvedColors(source, 'light'))}
   },

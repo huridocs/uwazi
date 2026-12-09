@@ -303,6 +303,7 @@ combine or exclude terms,terimleri birleştirmek veya hariç tutmak
 Comfortable,Rahat
 Common sources,Yaygın kaynaklar
 Compact,Kompakt
+"Compact has its own height, 40 px.","Kompaktın kendi yüksekliği vardır, 40 px."
 Compare side by side,Yan yana karşılaştır
 Completed,Tamamlandı
 Completed with errors,Hatalarla tamamlandı
@@ -713,6 +714,8 @@ Header bar background,Başlık çubuğunun arka planı
 Header bar divider,Başlık çubuğu ayırıcısı
 Header bar hover background,Başlık çubuğunun fareyle üzerine gelindiğinde görünen arka plan
 Header bar text,Başlık çubuğu metni
+Header height,Üst bilgi yüksekliği
+Header layout,Üst bilgi düzeni
 "Header title, language, library and settings","Üst başlık, dil, kitaplık ve ayarlar"
 help,yardım
 here,burada
@@ -728,6 +731,7 @@ Hide the matches in,Eşleşmeleri gizle:
 Hide toolbar,Araç çubuğunu gizle
 Hold Shift and click to select from the last record through this one.,Son kayıttan buna kadar seçmek için Shift'e basılı tutup tıklayın.
 Hours,Saat
+How the header arranges its items on desktops and tablets. Every layout keeps the collection menu (Settings › Menu) in the bar. Phones keep their own bar and list the menu in their menu sheet.,"Üst bilginin masaüstü ve tabletlerde öğeleri nasıl düzenlediği. Her düzen, koleksiyon menüsünü (Ayarlar › Menü) çubukta tutar. Telefonlar kendi çubuklarını korur ve menüyü menü sayfalarında listeler."
 How to combine sources,Kaynaklar nasıl birleştirilir
 HTML,HTML
 https://yourdomain,https://yourdomain
@@ -1272,6 +1276,7 @@ Publish release,Sürümü yayınla
 Published,Yayınlanan
 Published and unpublished entities are counted.,Yayınlanmış ve yayınlanmamış varlıklar sayılmaktadır.
 Published view,Yayımlanmış görünüm
+px bar. The logo and the controls keep their size.,px çubuk. Logo ve denetimler boyutunu korur.
 QR Code,QR Kodu
 qr code,QR kodu
 Query,Sorgulama
@@ -1984,3 +1989,13 @@ Zoom in,Yakınlaştır
 Zoom in library view,Kütüphane görünümünü yakınlaştır
 Zoom out,Uzaklaştır
 Zoom out library view,Kütüphane görünümünü uzaklaştır
+Standard,Standart
+Menu centred,Ortalanmış menü
+Menu at end,Sonda menü
+Tall,Yüksek
+Extra tall,Çok yüksek
+Header bar active link,Üst bilgi etkin bağlantısı
+"Logo and the collection menu at the start, utilities at the end. The default arrangement.","Başta logo ve koleksiyon menüsü, sonda yardımcılar. Varsayılan düzen."
+"Logo at the start, the collection's menu centred in the bar, utilities at the end.","Başta logo, çubuğun ortasında koleksiyon menüsü, sonda yardımcılar."
+"Logo at the start; the collection's menu, then the utilities, at the end.","Başta logo; sonda koleksiyon menüsü, ardından yardımcılar."
+"A shorter bar: the collection's menu after the logo at a smaller size, utilities at the end.","Daha kısa bir çubuk: logodan sonra daha küçük koleksiyon menüsü, sonda yardımcılar."

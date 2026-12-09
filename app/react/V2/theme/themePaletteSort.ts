@@ -2,6 +2,10 @@ type Lab = { L: number; a: number; b: number };
 
 const isValidHex = (s: string) => /^#([0-9a-fA-F]{6})$/.test(s);
 const normalizeHex = (s: string) => (s.startsWith('#') ? s : `#${s}`).slice(0, 7);
+const sameHex = (left: string | undefined, right: string | undefined) =>
+  left !== undefined &&
+  right !== undefined &&
+  normalizeHex(left).toUpperCase() === normalizeHex(right).toUpperCase();
 
 const hexToRgbForSort = (hex: string): { r: number; g: number; b: number } | null => {
   const m = /^#([0-9a-fA-F]{6})$/.exec(hex);
@@ -110,4 +114,4 @@ const sortPaletteHexColors = (hexes: string[]): string[] => {
   return orderHexesByLabProximity(labs);
 };
 
-export { isValidHex, normalizeHex, sortPaletteHexColors };
+export { isValidHex, normalizeHex, sameHex, sortPaletteHexColors };

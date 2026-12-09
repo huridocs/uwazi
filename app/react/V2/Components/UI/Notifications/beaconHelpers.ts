@@ -37,11 +37,6 @@ const averageProgress = (runningTasks: StatusTask[]): number | null => {
   return Math.round(defined.reduce((sum, t) => sum + (t.progress ?? 0), 0) / defined.length);
 };
 
-const getThemedButtonSurface = (showFlash: boolean, isPanelOpen: boolean): string => {
-  if (showFlash) return isPanelOpen ? 'bg-vellum hover:bg-vellum' : 'bg-warm hover:bg-warm';
-  return isPanelOpen ? 'bg-vellum hover:bg-parchment' : 'bg-warm hover:bg-parchment';
-};
-
 const deriveBeaconDisplay = (
   tasks: StatusTask[],
   notifications: StatusNotification[],
@@ -79,9 +74,8 @@ const deriveBeaconDisplay = (
     taskProgress: averageProgress(runningTasks),
     latest: notifications[notifications.length - 1],
     moreCount: notifications.length - 1,
-    themedButtonSurface: getThemedButtonSurface(showFlash, options.isPanelOpen),
   };
 };
 
-export { buildAriaLabel, deriveBeaconDisplay, getThemedButtonSurface };
+export { buildAriaLabel, deriveBeaconDisplay };
 export type { FlashState };

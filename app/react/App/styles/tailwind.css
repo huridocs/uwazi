@@ -733,6 +733,22 @@
   color: inherit;
 }
 
+:root {
+  --header-height: 3.25rem;
+  --header-accent: var(--color-theme-chrome-app-bar-fg, var(--color-theme-text-primary));
+  --header-chip-hover: var(--color-theme-surface-parchment, var(--color-theme-bg-primary));
+  --beacon-pill-rest: var(--color-theme-surface-warm, var(--color-theme-bg-warm));
+  --beacon-pill-open: var(--color-theme-surface-muted, var(--color-theme-bg-muted));
+}
+html #app:has(.header-bar[data-uwazi-header]) {
+  padding-top: calc(var(--header-height, 3.25rem) + var(--live-translate-banner, 0px));
+}
+.header-bar[data-uwazi-header][data-layout='compact'] .logo-img {
+  max-height: 1.5rem;
+  max-width: 7rem;
+  height: 1.5rem;
+}
+
 /* Header bar: uses header-scoped appearance vars rather than the tenant accent pipeline. */
 .tw-content .header-bar[data-uwazi-header] {
   background: var(--color-theme-chrome-app-bar, var(--color-theme-bg-surface));
@@ -791,24 +807,84 @@ header button svg:not([class*='notification-kind-icon']),
 }
 .tw-content .header-bar[data-uwazi-header] .header-bar-button,
 .tw-content .header-bar[data-uwazi-header] .header-bar-icon-button {
-  background-color: color-mix(
-    in srgb,
-    var(--color-theme-chrome-app-bar) 97.26%,
-    var(--color-theme-chrome-app-bar-fg-hover, var(--color-theme-chrome-app-bar-fg))
-  );
+  background-color: var(--color-theme-chrome-app-bar-hover, var(--color-theme-bg-warm));
   color: var(--color-theme-chrome-app-bar-fg);
   outline: none;
 }
-.tw-content .header-bar[data-uwazi-header] .header-bar-button:hover,
-.tw-content .header-bar[data-uwazi-header] .header-bar-button:focus-visible,
-.tw-content .header-bar[data-uwazi-header] .header-bar-icon-button:hover,
-.tw-content .header-bar[data-uwazi-header] .header-bar-icon-button:focus-visible {
-  background-color: var(--color-theme-chrome-app-bar-hover);
+.tw-content
+  .header-bar[data-uwazi-header]
+  .header-bar-button:hover:not(:where(nav[data-menu-align] a.header-bar-button-active)),
+.tw-content .header-bar[data-uwazi-header] .header-bar-icon-button:hover {
+  background-color: var(--header-chip-hover);
   color: var(--color-theme-chrome-app-bar-fg-hover, var(--color-theme-chrome-app-bar-fg));
 }
-.tw-content .header-bar[data-uwazi-header] .header-bar-button-active {
+.tw-content
+  .header-bar[data-uwazi-header]
+  .header-bar-button:focus-visible:not(:where(nav[data-menu-align] a.header-bar-button-active)),
+.tw-content .header-bar[data-uwazi-header] .header-bar-icon-button:focus-visible {
+  background-color: var(--header-chip-hover);
+  color: var(--color-theme-chrome-app-bar-fg-hover, var(--color-theme-chrome-app-bar-fg));
+  outline: 2px solid
+    var(--color-theme-chrome-app-bar-fg-hover, var(--color-theme-chrome-app-bar-fg));
+  outline-offset: 2px;
+}
+.tw-content
+  .header-bar[data-uwazi-header]
+  .header-bar-button-active:not(:is(nav[data-menu-align] a)),
+.tw-content
+  .header-bar[data-uwazi-header]
+  .header-bar-button-active:not(:is(nav[data-menu-align] a)):hover,
+.tw-content
+  .header-bar[data-uwazi-header]
+  .header-bar-button-active:not(:is(nav[data-menu-align] a)):focus-visible {
   background-color: var(--color-theme-chrome-app-bar-active);
   color: var(--color-theme-chrome-app-bar-fg-hover, var(--color-theme-chrome-app-bar-fg));
+}
+.tw-content .header-bar[data-uwazi-header] nav[data-menu-align] a.header-bar-button-active,
+.tw-content .header-bar[data-uwazi-header] nav[data-menu-align] a.header-bar-button-active:hover,
+.tw-content
+  .header-bar[data-uwazi-header]
+  nav[data-menu-align]
+  a.header-bar-button-active:focus-visible {
+  color: var(--header-accent);
+}
+.tw-content
+  .header-bar[data-uwazi-header]
+  nav[data-menu-align]
+  a.header-bar-button-active:focus-visible {
+  outline: 2px solid
+    var(--color-theme-chrome-app-bar-fg-hover, var(--color-theme-chrome-app-bar-fg));
+  outline-offset: 2px;
+}
+.tw-content .header-bar[data-uwazi-header] nav[data-menu-align] a.header-bar-button-active::after {
+  content: '';
+  position: absolute;
+  left: 0.625rem;
+  right: 0.625rem;
+  bottom: 0.125rem;
+  height: 2px;
+  background: var(--header-accent);
+  pointer-events: none;
+}
+.tw-content
+  .header-bar[data-uwazi-header]
+  nav[data-menu-align][data-menu-size='small']
+  a.header-bar-button-active::after {
+  left: 0.5rem;
+  right: 0.5rem;
+  bottom: 0.0625rem;
+}
+.tw-content .beacon-themed button[data-testid='status-dot'] {
+  background-color: var(--beacon-pill-rest);
+}
+.tw-content .beacon-themed button[data-testid='status-dot']:hover,
+.tw-content .beacon-themed button[data-testid='status-dot'][aria-expanded='true'] {
+  background-color: var(--beacon-pill-open);
+}
+.tw-content
+  .beacon-themed
+  button[data-testid='status-dot'][data-flash]:not([aria-expanded='true']):hover {
+  background-color: var(--beacon-pill-rest);
 }
 .tw-content .header-bar[data-uwazi-header] .header-bar-separator {
   background-color: var(--color-theme-chrome-app-bar-separator, var(--color-theme-border-primary));
@@ -1063,7 +1139,7 @@ header button svg:not([class*='notification-kind-icon']),
 
 /* Full-height solid chrome behind the pill — blanks menu items in padding-y */
 .beacon-chrome-backing {
-  height: 3.25rem;
+  height: var(--header-height, 3.25rem);
   background-color: var(--color-theme-chrome-app-bar, var(--color-theme-bg-surface, #ffffff));
 }
 

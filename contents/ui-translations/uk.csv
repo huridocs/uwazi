@@ -303,6 +303,7 @@ combine or exclude terms,об’єднати або виключити терм�
 Comfortable,Комфортна
 Common sources,Загальні джерела
 Compact,Компактна
+"Compact has its own height, 40 px.",У компактного макета своя висота — 40 px.
 Compare side by side,Порівняти поряд
 Completed,Завершено
 Completed with errors,Завершено з помилками
@@ -713,6 +714,8 @@ Header bar background,Фон верхньої панелі
 Header bar divider,Розділювач верхньої панелі
 Header bar hover background,Фон верхньої панелі при наведенні курсору
 Header bar text,Текст у верхній панелі
+Header height,Висота заголовка
+Header layout,Макет заголовка
 "Header title, language, library and settings","Заголовок, мова, бібліотека й налаштування"
 help,допомога
 here,тут.
@@ -728,6 +731,7 @@ Hide the matches in,Сховати збіги в
 Hide toolbar,Приховати панель інструментів
 Hold Shift and click to select from the last record through this one.,"Утримуйте Shift і клацніть, щоб вибрати від останнього запису до цього."
 Hours,Години
+How the header arranges its items on desktops and tablets. Every layout keeps the collection menu (Settings › Menu) in the bar. Phones keep their own bar and list the menu in their menu sheet.,Як заголовок розташовує елементи на комп’ютерах і планшетах. У кожному макеті меню колекції (Налаштування › Меню) лишається на панелі. Телефони зберігають свою панель і показують меню у своєму аркуші меню.
 How to combine sources,Як поєднати джерела
 HTML,HTML
 https://yourdomain,https://вашдомен
@@ -1273,6 +1277,7 @@ Publish release,Опублікувати реліз
 Published,У відкритому доступі
 Published and unpublished entities are counted.,"До підрахунку включаються як опубліковані, так і неопубліковані об’єкти."
 Published view,Опублікований вигляд
+px bar. The logo and the controls keep their size.,px панель. Логотип і елементи керування зберігають розмір.
 QR Code,QR-код
 qr code,QR-код
 Query,Запит
@@ -1985,3 +1990,13 @@ Zoom in,Збільшити масштаб
 Zoom in library view,Збільшити масштаб перегляду бібліотеки
 Zoom out,Зменшити масштаб
 Zoom out library view,Зменшити масштаб перегляду бібліотеки
+Standard,Стандарт
+Menu centred,Меню по центру
+Menu at end,Меню в кінці
+Tall,Висока
+Extra tall,Дуже висока
+Header bar active link,Активне посилання заголовка
+"Logo and the collection menu at the start, utilities at the end. The default arrangement.","Логотип і меню колекції на початку, службові елементи в кінці. Типове розташування."
+"Logo at the start, the collection's menu centred in the bar, utilities at the end.","Логотип на початку, меню колекції по центру панелі, службові елементи в кінці."
+"Logo at the start; the collection's menu, then the utilities, at the end.","Логотип на початку; меню колекції, потім службові елементи — в кінці."
+"A shorter bar: the collection's menu after the logo at a smaller size, utilities at the end.","Нижча панель: меню колекції після меншого логотипа, службові елементи в кінці."

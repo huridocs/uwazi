@@ -59,7 +59,7 @@ const AuthLayout = ({ component, children }: { component: string; children: Reac
         )}
       </div>
       <div data-part="panel" className="flex min-h-0 w-full flex-1 flex-col md:w-auto">
-        <div className="login-panel-header flex min-h-13 shrink-0 items-center justify-between px-3">
+        <div className="login-panel-header flex min-h-[var(--header-height,3.25rem)] shrink-0 items-center justify-between px-3">
           <I18NLink
             to="/"
             aria-label={t('System', 'Back', null, false)}

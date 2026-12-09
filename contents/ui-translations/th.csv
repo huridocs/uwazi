@@ -303,6 +303,7 @@ combine or exclude terms,รวมหรือยกเว้นคำค้น�
 Comfortable,สบาย
 Common sources,แหล่งข้อมูลทั่วไป
 Compact,กระชับ
+"Compact has its own height, 40 px.",แบบกะทัดรัดมีความสูงของตัวเอง 40 px
 Compare side by side,เปรียบเทียบข้างกัน
 Completed,เสร็จแล้ว
 Completed with errors,เสร็จสิ้นแล้ว แต่มีข้อผิดพลาด
@@ -713,6 +714,8 @@ Header bar background,พื้นหลังของแถบหัวเร�
 Header bar divider,เส้นแบ่งแถบหัวเรื่อง
 Header bar hover background,พื้นหลังเมื่อนำเมาส์ไปวางบนแถบหัวเรื่อง
 Header bar text,ข้อความบนแถบหัวเรื่อง
+Header height,ความสูงส่วนหัว
+Header layout,รูปแบบส่วนหัว
 "Header title, language, library and settings",ชื่อส่วนหัว ภาษา คลัง และการตั้งค่า
 help,ช่วยเหลือ
 here,ที่นี่
@@ -728,6 +731,7 @@ Hide the matches in,ซ่อนรายการที่ตรงกันใ
 Hide toolbar,ซ่อนแถบเครื่องมือ
 Hold Shift and click to select from the last record through this one.,กด Shift ค้างไว้แล้วคลิก เพื่อเลือกตั้งแต่ระเบียนล่าสุดจนถึงระเบียนนี้
 Hours,ชั่วโมง
+How the header arranges its items on desktops and tablets. Every layout keeps the collection menu (Settings › Menu) in the bar. Phones keep their own bar and list the menu in their menu sheet.,ส่วนหัวจัดเรียงรายการอย่างไรบนเดสก์ท็อปและแท็บเล็ต ทุกรูปแบบยังคงแสดงเมนูคอลเลกชัน (การตั้งค่า › เมนู) บนแถบ โทรศัพท์ใช้แถบของตัวเองและแสดงเมนูในแผ่นเมนู
 How to combine sources,วิธีรวมแหล่งข้อมูล
 HTML,HTML
 https://yourdomain,https://yourdomain
@@ -1273,6 +1277,7 @@ Publish release,เผยแพร่เวอร์ชัน
 Published,ตีพิมพ์แล้ว
 Published and unpublished entities are counted.,นับทั้งเอนทิตีที่ได้รับการเผยแพร่และที่ยังไม่ได้รับการเผยแพร่
 Published view,มุมมองที่เผยแพร่
+px bar. The logo and the controls keep their size.,px ของแถบ โลโก้และตัวควบคุมคงขนาดเดิม
 QR Code,รหัส QR
 qr code,คิวอาร์โค้ด
 Query,สืบค้น
@@ -1985,3 +1990,13 @@ Zoom in,ขยายเข้า
 Zoom in library view,ขยายเข้าไปยังมุมมองไลบรารี
 Zoom out,ขยายออก
 Zoom out library view,ขยายออกไปยังมุมมองไลบรารี
+Standard,มาตรฐาน
+Menu centred,เมนูตรงกลาง
+Menu at end,เมนูท้าย
+Tall,สูง
+Extra tall,สูงพิเศษ
+Header bar active link,ลิงก์ที่ใช้งานบนส่วนหัว
+"Logo and the collection menu at the start, utilities at the end. The default arrangement.",โลโก้และเมนูคอลเลกชันด้านต้น ยูทิลิตี้ด้านท้าย การจัดเรียงเริ่มต้น
+"Logo at the start, the collection's menu centred in the bar, utilities at the end.",โลโก้ด้านต้น เมนูคอลเลกชันตรงกลางแถบ ยูทิลิตี้ด้านท้าย
+"Logo at the start; the collection's menu, then the utilities, at the end.",โลโก้ด้านต้น; เมนูคอลเลกชันแล้วตามด้วยยูทิลิตี้ด้านท้าย
+"A shorter bar: the collection's menu after the logo at a smaller size, utilities at the end.",แถบสั้นลง: เมนูคอลเลกชันหลังโลโก้ขนาดเล็กลง ยูทิลิตี้ด้านท้าย
