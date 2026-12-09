@@ -1,21 +1,6 @@
 import React from 'react';
-import { mount } from 'cypress/react';
-import { Provider } from 'jotai';
 import { DatePicker } from '#V2/Components/Forms/index.js';
-import { ThemeProvider } from '#V2/theme/ThemeProvider.js';
-import { getStore } from '#shared/atomStore/index.js';
-
-const visiblePicker = () => cy.get('body > .datepicker.active:not(.hidden)');
-
-const mountThemed = (ui: React.ReactNode) => {
-  mount(
-    <Provider store={getStore()}>
-      <ThemeProvider>
-        <div style={{ padding: 24 }}>{ui}</div>
-      </ThemeProvider>
-    </Provider>
-  );
-};
+import { mountThemed, visiblePicker } from './datepickerCyHelpers.js';
 
 describe('DatePicker compact scale (V2 Forms)', () => {
   it('uses compact text-xs / normal-weight day cells and weekday headers', () => {
@@ -54,7 +39,9 @@ describe('DatePicker compact scale (V2 Forms)', () => {
     visiblePicker()
       .find('.datepicker-grid')
       .should($grid => {
-        expect(parseFloat(window.getComputedStyle($grid[0]).width), 'grid width').to.be.at.most(240);
+        expect(parseFloat(window.getComputedStyle($grid[0]).width), 'grid width').to.be.at.most(
+          240
+        );
       });
 
     cy.screenshot('datepicker-compact-scale', { overwrite: true });

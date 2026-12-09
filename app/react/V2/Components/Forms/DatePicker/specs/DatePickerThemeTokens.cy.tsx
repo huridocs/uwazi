@@ -1,9 +1,6 @@
 import React, { type CSSProperties } from 'react';
-import { mount } from 'cypress/react';
-import { Provider } from 'jotai';
 import { DatePicker, DateRangePicker } from '#V2/Components/Forms/index.js';
-import { ThemeProvider } from '#V2/theme/ThemeProvider.js';
-import { getStore } from '#shared/atomStore/index.js';
+import { mountThemed, visiblePicker } from './datepickerCyHelpers.js';
 
 const SELECTED_BG = 'rgb(16, 185, 129)';
 const WEEKEND_FG = 'rgb(37, 99, 235)';
@@ -13,18 +10,6 @@ const themeOverrides = {
   '--color-theme-action-primary-fg': 'rgb(255, 255, 255)',
   '--color-theme-accent-emphasis': WEEKEND_FG,
 } as CSSProperties;
-
-const mountThemed = (ui: React.ReactNode) => {
-  mount(
-    <Provider store={getStore()}>
-      <ThemeProvider style={themeOverrides}>
-        <div style={{ padding: 24 }}>{ui}</div>
-      </ThemeProvider>
-    </Provider>
-  );
-};
-
-const visiblePicker = () => cy.get('body > .datepicker.active:not(.hidden)');
 
 describe('DatePicker theme tokens (V2 Forms)', () => {
   it('follows overridden theme variables for selected cell and weekend color', () => {
@@ -38,7 +23,8 @@ describe('DatePicker theme tokens (V2 Forms)', () => {
         labelClear="Clear"
         from={from}
         to={to}
-      />
+      />,
+      themeOverrides
     );
 
     cy.get('#theme-range-to').click();
@@ -69,7 +55,8 @@ describe('DatePicker theme tokens (V2 Forms)', () => {
         labelToday="Today"
         labelClear="Clear"
         value={Date.UTC(2026, 11, 2)}
-      />
+      />,
+      themeOverrides
     );
 
     cy.get('#theme-date').click();

@@ -86,11 +86,16 @@
   border-top: 4px solid currentColor;
 }
 
-.tw-datepicker .days-of-week .dow {
+.tw-datepicker .days-of-week .dow,
+.tw-datepicker .datepicker-cell {
   height: 1.5rem !important;
   line-height: 1.5rem !important;
+  padding: 0 !important;
   font-size: var(--text-xs) !important;
   font-weight: 400 !important;
+}
+
+.tw-datepicker .days-of-week .dow {
   color: var(--color-theme-control-text-muted, var(--color-theme-text-muted)) !important;
 }
 
@@ -99,11 +104,6 @@
 }
 
 .tw-datepicker .datepicker-cell {
-  height: 1.5rem !important;
-  line-height: 1.5rem !important;
-  padding: 0 !important;
-  font-size: var(--text-xs) !important;
-  font-weight: 400 !important;
   color: var(--color-theme-control-text, var(--color-theme-text-primary)) !important;
   background-color: transparent !important;
   background-image: none !important;
@@ -158,9 +158,9 @@
 }
 
 .tw-datepicker
-  .datepicker-cell:is(.focused, .day:hover):not(.selected):not(.range-start):not(.range-end):not(
+  .datepicker-cell:is(.focused, :hover):not(.selected):not(.range-start):not(.range-end):not(
     .range
-  ):not(.today):not(.disabled) {
+  ):not(.disabled) {
   background-color: color-mix(
     in srgb,
     var(--color-theme-action-primary, var(--color-theme-text-primary)) 5%,

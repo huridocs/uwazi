@@ -43,17 +43,18 @@ const pickerElement = (host: DatepickerHost) => {
   return element instanceof HTMLElement ? element : null;
 };
 
-const bindPickerChromeEvents = (
+const VIEW_EVENTS = ['changeView', 'changeMonth', 'changeYear'] as const;
+
+const bindShowAndViewEvents = (
   element: HTMLElement,
   onShow: () => void,
   onViewChange: () => void
 ) => {
-  const viewEvents = ['changeView', 'changeMonth', 'changeYear'] as const;
   element.addEventListener('show', onShow);
-  viewEvents.forEach(name => element.addEventListener(name, onViewChange));
+  VIEW_EVENTS.forEach(name => element.addEventListener(name, onViewChange));
   return () => {
     element.removeEventListener('show', onShow);
-    viewEvents.forEach(name => element.removeEventListener(name, onViewChange));
+    VIEW_EVENTS.forEach(name => element.removeEventListener(name, onViewChange));
   };
 };
 
@@ -70,12 +71,15 @@ const bindWeekendDowChrome = (
     if (picker) applyThemeScopeToPicker(picker, element);
   };
   const refreshWeekend = () => markWeekendDows(pickerElement(host), weekStart);
-  const onShow = () => {
-    refreshTheme();
-    refreshWeekend();
-  };
-  const stop = bindPickerChromeEvents(element, onShow, refreshWeekend);
-  onShow();
+  const stop = bindShowAndViewEvents(
+    element,
+    () => {
+      refreshTheme();
+      refreshWeekend();
+    },
+    refreshWeekend
+  );
+  refreshWeekend();
   return stop;
 };
 

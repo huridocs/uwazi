@@ -1,30 +1,16 @@
 import React from 'react';
-import { mount } from 'cypress/react';
-import { Provider } from 'jotai';
 import { DatePicker, DateRangePicker } from '#V2/Components/Forms/index.js';
-import { ThemeProvider } from '#V2/theme/ThemeProvider.js';
 import { getLuminance } from '#V2/utils/contrastColor.js';
-import { getStore } from '#shared/atomStore/index.js';
+import { mountThemed, visiblePicker } from './datepickerCyHelpers.js';
 
 const MAX_SELECTED_BG_LUMINANCE = 0.55;
 const MIN_SELECTED_CONTRAST = 3;
 const MIN_MID_RANGE_BG_LUMINANCE = 0.88;
 const weekendColor = 'var(--color-theme-accent-emphasis)';
 
-const visiblePicker = () => cy.get('body > .datepicker.active:not(.hidden)');
 const visibleSelectedCells = () => visiblePicker().find('.datepicker-cell.selected');
 const midRangeCells = () =>
   visiblePicker().find('.datepicker-cell.range:not(.selected):not(.range-start):not(.range-end)');
-
-const mountThemed = (ui: React.ReactNode) => {
-  mount(
-    <Provider store={getStore()}>
-      <ThemeProvider>
-        <div style={{ padding: 24 }}>{ui}</div>
-      </ThemeProvider>
-    </Provider>
-  );
-};
 
 const assertSelectedCellVisible = ($cell: JQuery<HTMLElement>) => {
   const el = $cell[0];
