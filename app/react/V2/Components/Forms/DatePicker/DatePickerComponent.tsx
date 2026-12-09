@@ -127,7 +127,10 @@ const DatePickerComponent = React.forwardRef(
       value,
       onChange,
     });
-    useImperativeHandle(forwardedRef, () => picker.inputRef.current);
+    useImperativeHandle<HTMLInputElement | null, HTMLInputElement | null>(
+      forwardedRef,
+      () => picker.inputRef.current
+    );
     const showError = Boolean(hasErrors || errorMessage);
     const showClear = Boolean(clearFieldAction) && hasBound(value);
     const fieldStyles = `${inputClassName || ''} ${showError ? 'border-2' : ''} rounded-lg`;

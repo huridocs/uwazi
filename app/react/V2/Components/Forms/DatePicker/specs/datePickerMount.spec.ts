@@ -1,6 +1,7 @@
 /**
  * @jest-environment jsdom
  */
+// @ts-expect-error flowbite-datepicker has no types
 import Datepicker from 'flowbite-datepicker/Datepicker';
 import { mountDatePicker } from '../datePickerMount.js';
 
