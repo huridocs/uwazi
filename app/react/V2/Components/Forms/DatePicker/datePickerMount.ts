@@ -1,13 +1,13 @@
 //@ts-ignore
 import Datepicker from 'flowbite-datepicker/Datepicker';
 import { datePickerOptionsByLocale } from './datePickerLocale.js';
-import { bindWeekendDowChrome, sharedDatepickerChrome } from './datepickerChrome.js';
+import {
+  bindWeekendDowChrome,
+  sharedDatepickerChrome,
+  tagDatepickerChrome,
+} from './datepickerChrome.js';
 import { timestampFromChange } from './timestampFromChange.js';
 import { toFlowbiteDateFormat } from './toFlowbiteDateFormat.js';
-
-const tagPickerChrome = (picker: { picker?: { element?: Element | null } }) => {
-  picker.picker?.element?.classList.add('tw-datepicker');
-};
 
 const mountDatePicker = ({
   input,
@@ -36,7 +36,7 @@ const mountDatePicker = ({
     ...sharedDatepickerChrome,
     ...(format && { format }),
   });
-  tagPickerChrome(picker);
+  tagDatepickerChrome(picker);
   const onDateChange = (event: Event) => {
     onChange?.(timestampFromChange(event));
   };

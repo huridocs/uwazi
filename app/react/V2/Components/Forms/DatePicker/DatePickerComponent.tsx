@@ -95,7 +95,7 @@ const DatePickerComponent = React.forwardRef(
 
     return (
       <div className="tw-content tw-content--chrome">
-        <div className={`tw-datepicker flex flex-col gap-1.5 ${className}`}>
+        <div className={`flex flex-col gap-1.5 ${className}`}>
           <Label htmlFor={picker.instanceId} hideLabel={hideLabel} hasErrors={showError}>
             {label}
             {labelAccessory}

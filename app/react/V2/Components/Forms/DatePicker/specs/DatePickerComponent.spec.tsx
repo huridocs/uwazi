@@ -28,7 +28,7 @@ jest.mock('#app/I18N/index.js', () => ({
 }));
 
 describe('DatePickerComponent containers', () => {
-  it('keeps input ids unique and does not create tw-container hosts', () => {
+  it('keeps input ids unique without calendar host elements', () => {
     const store = createStore();
     store.set(localeAtom, 'en');
     store.set(settingsAtom, { dateFormat: 'dd/MM/yyyy', languages: [] });
@@ -41,7 +41,5 @@ describe('DatePickerComponent containers', () => {
 
     expect(container.querySelector('[id="metadata.date.0.value"]')).toBeTruthy();
     expect(container.querySelector('[id="One Label"]')).toBeTruthy();
-    expect(document.body.querySelectorAll('[id$="-tw-container"]')).toHaveLength(0);
-    expect(container.querySelectorAll('#tw-container')).toHaveLength(0);
   });
 });

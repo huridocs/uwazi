@@ -5,8 +5,8 @@
 import DateRangePicker from 'flowbite-datepicker/DateRangePicker';
 import { mountDateRange } from '../dateRangeMount.js';
 
-const mockFromElement = { classList: { add: jest.fn(), contains: jest.fn(() => true) } };
-const mockToElement = { classList: { add: jest.fn(), contains: jest.fn(() => true) } };
+const mockFromElement = { classList: { add: jest.fn() } };
+const mockToElement = { classList: { add: jest.fn() } };
 
 jest.mock('flowbite-datepicker/Datepicker', () => {
   const Mock = jest.fn().mockImplementation(() => ({
@@ -36,7 +36,7 @@ const mountTestRange = () => {
   const onFromDateSelected = jest.fn();
   const onToDateSelected = jest.fn();
   document.body.append(container, fromEl, toEl);
-  const mounted = mountDateRange({
+  mountDateRange({
     container: container as unknown as HTMLInputElement,
     fromEl,
     toEl,
@@ -46,7 +46,7 @@ const mountTestRange = () => {
     onFromDateSelected,
     onToDateSelected,
   });
-  return { fromEl, toEl, container, onFromDateSelected, onToDateSelected, mounted };
+  return { fromEl, toEl, container, onFromDateSelected, onToDateSelected };
 };
 
 const expectCoalescedBounds = (onFromDateSelected: jest.Mock, onToDateSelected: jest.Mock) => {

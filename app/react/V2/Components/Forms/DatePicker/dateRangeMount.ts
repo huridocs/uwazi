@@ -3,7 +3,11 @@ import DateRangePicker from 'flowbite-datepicker/DateRangePicker';
 //@ts-ignore
 import Datepicker from 'flowbite-datepicker/Datepicker';
 import { datePickerOptionsByLocale } from './datePickerLocale.js';
-import { bindWeekendDowChrome, sharedDatepickerChrome } from './datepickerChrome.js';
+import {
+  bindWeekendDowChrome,
+  sharedDatepickerChrome,
+  tagDatepickerChrome,
+} from './datepickerChrome.js';
 import { toFlowbiteDateFormat } from './toFlowbiteDateFormat.js';
 
 const applyFlowbiteLocale = (
@@ -42,14 +46,6 @@ const rangePickerConfig = ({
 const boundTimestamp = (datepicker: { dates?: number[] } | undefined): number | null => {
   const value = datepicker?.dates?.[0];
   return typeof value === 'number' ? value : null;
-};
-
-const tagRangeChrome = (picker: {
-  datepickers?: Array<{ picker?: { element?: Element | null } }>;
-}) => {
-  picker.datepickers?.forEach(bound => {
-    bound.picker?.element?.classList.add('tw-datepicker');
-  });
 };
 
 const bindCoalescedBoundEmits = ({
@@ -122,7 +118,7 @@ const mountDateRange = ({
     container,
     rangePickerConfig({ locale, format, inputs: [fromEl, toEl] })
   );
-  tagRangeChrome(picker);
+  picker.datepickers?.forEach(tagDatepickerChrome);
   const stopEmits = bindCoalescedBoundEmits({
     picker,
     fromEl,

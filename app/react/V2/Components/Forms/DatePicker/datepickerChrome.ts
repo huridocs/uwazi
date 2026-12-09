@@ -57,4 +57,8 @@ const sharedDatepickerChrome = {
   beforeShowDay: weekendDayClasses,
 };
 
-export { bindWeekendDowChrome, sharedDatepickerChrome, weekendDayClasses };
+const tagDatepickerChrome = (bound: { picker?: { element?: Element | null } }) => {
+  bound.picker?.element?.classList.add('tw-datepicker');
+};
+
+export { bindWeekendDowChrome, sharedDatepickerChrome, tagDatepickerChrome, weekendDayClasses };
