@@ -1,56 +1,22 @@
 import React, { useState } from 'react';
-import { t, Translate } from '#app/I18N/index.js';
-import { I18NLink } from '#app/I18N/I18NLinkV2.js';
-import { type DropdownItem } from './Dropdown.js';
+import { Translate } from '#app/I18N/index.js';
+import { type MenuSize } from './Dropdown.js';
 import { BaseDropdown } from './BaseDropdown.js';
-import { HeaderIcon, headerChipClass } from './headerIcons.js';
-import type { HeaderLink } from './MenuLinks.js';
+import { HeaderIcon, headerChipFor, joinActive } from './headerIcons.js';
+import {
+  linkKey,
+  menuLabel,
+  renderHeaderMenuLink,
+  toDropdownItem,
+  type HeaderLink,
+} from './menuLinkHelpers.js';
 
-const navButtonClasses = `${headerChipClass} shrink-0`;
-const activeClasses = 'header-bar-button-active';
-
-const linkKey = (link: HeaderLink) => String(link.id ?? link._id ?? link.localId ?? link.title);
-const menuLabel = (title: string): string => t('Menu', title, null, false);
-
-const toDropdownItem = (sublink: HeaderLink): DropdownItem => {
-  const url = sublink.url || '/';
-  return { title: menuLabel(sublink.title), url, isExternal: url.startsWith('http') };
-};
-
-const renderLinkItem = (item: DropdownItem, onNavigate: () => void, indented = false) => {
-  const className = `header-bar-panel-item block ${
-    indented ? 'ps-6 pe-3' : 'px-3'
-  } py-2 text-xs font-medium transition-colors`;
-  return item.isExternal ? (
-    <a
-      href={item.url}
-      className={className}
-      target="_blank"
-      rel="noreferrer"
-      role="menuitem"
-      onClick={onNavigate}
-    >
-      {item.title}
-    </a>
-  ) : (
-    <I18NLink
-      to={item.url}
-      className={className}
-      activeClassname="header-bar-panel-item-active"
-      role="menuitem"
-      onClick={onNavigate}
-    >
-      {item.title}
-    </I18NLink>
-  );
-};
-
-const MoreMenu = ({ links }: { links: HeaderLink[] }) => {
+const MoreMenu = ({ links, size = 'regular' }: { links: HeaderLink[]; size?: MenuSize }) => {
   const [isOpen, setIsOpen] = useState(false);
   const trigger = (
     <button
       type="button"
-      className={`${navButtonClasses} ${isOpen ? activeClasses : ''}`}
+      className={joinActive(headerChipFor(size, true), isOpen)}
       aria-expanded={isOpen}
       aria-haspopup="menu"
     >
@@ -75,20 +41,28 @@ const MoreMenu = ({ links }: { links: HeaderLink[] }) => {
               <ul role="none">
                 {(link.sublinks ?? []).map(toDropdownItem).map(item => (
                   <li key={`${item.url}-${item.title}`} role="none">
-                    {renderLinkItem(item, () => setIsOpen(false), true)}
+                    {renderHeaderMenuLink({
+                      item,
+                      className:
+                        'header-bar-panel-item block ps-6 pe-3 py-2 text-xs font-medium transition-colors',
+                      isOpen,
+                      onNavigate: () => setIsOpen(false),
+                    })}
                   </li>
                 ))}
               </ul>
             </li>
           );
         }
-        const url = link.url || '/';
         return (
           <li key={linkKey(link)} role="none">
-            {renderLinkItem(
-              { title: menuLabel(link.title), url, isExternal: url.startsWith('http') },
-              () => setIsOpen(false)
-            )}
+            {renderHeaderMenuLink({
+              item: toDropdownItem(link),
+              className:
+                'header-bar-panel-item block px-3 py-2 text-xs font-medium transition-colors',
+              isOpen,
+              onNavigate: () => setIsOpen(false),
+            })}
           </li>
         );
       })}

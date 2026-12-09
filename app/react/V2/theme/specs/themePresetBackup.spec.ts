@@ -47,4 +47,18 @@ describe('selectThemePreset', () => {
     expect(restored['light:--color-theme-accent-primary']).toBe('#112233');
     expect(restored['backup:light:--color-theme-accent-primary']).toBeUndefined();
   });
+
+  it('keeps header layout and height across preset changes', () => {
+    const withLayout = {
+      ...custom,
+      __headerLayout: 'menu-centred',
+      __headerHeight: 'tall',
+    };
+    const parked = selectThemePreset(withLayout, 'default');
+    expect(parked.__headerLayout).toBe('menu-centred');
+    expect(parked.__headerHeight).toBe('tall');
+    const legacy = selectThemePreset(parked, 'legacy');
+    expect(legacy.__headerLayout).toBe('menu-centred');
+    expect(legacy.__headerHeight).toBe('tall');
+  });
 });

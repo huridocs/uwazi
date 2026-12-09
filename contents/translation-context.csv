@@ -1840,3 +1840,18 @@ The request body is not valid JSON,Toast notification,Unresolved,The server coul
 same property name,Section heading,Settings > Templates,"Heading on the property panel table that lists properties in other templates whose labels become the same internal name, including labels that differ only by punctuation such as Yes/No and Yes&No.",false
 A label like this already exists in this template,Error message,Settings > Templates,"Shown under the property Label input when this template already has that label or another label that becomes the same internal name, such as Yes/No and Yes&No.",false
 Resize column,Accessible label,Library,Screen-reader name of the drag handle on a table column header edge; dragging it changes the column width and double-clicking restores the default width.,false
+Header layout,Field label,Settings > Theme,Section title for choosing how the app header arranges logo menu and utilities.,false
+How the header arranges its items on desktops and tablets. Every layout keeps the collection menu (Settings › Menu) in the bar. Phones keep their own bar and list the menu in their menu sheet.,UI text,Settings > Theme,Explains that every layout keeps collection menu links and phones use their own bar.,false
+Header height,Field label,Settings > Theme,Label for the Default Tall Extra tall header height control.,false
+"Compact has its own height, 40 px.",UI text,Settings > Theme,Note under Header height when Compact layout disables the height control.,false
+px bar. The logo and the controls keep their size.,UI text,Settings > Theme,Suffix after the pixel height number explaining logo and controls stay the same size.,false
+Standard,Option label,Settings > Theme,Header layout card for the default arrangement.,false
+Menu centred,Option label,Settings > Theme,Header layout card that centres the collection menu.,false
+Menu at end,Option label,Settings > Theme,Header layout card that places the menu next to utilities.,false
+Tall,Option label,Settings > Theme,Header height option taller than Default.,false
+Extra tall,Option label,Settings > Theme,Tallest header height option.,false
+Header bar active link,Field label,Settings > Theme,Colour of the current page link and its underline in the header menu.,false
+"Logo and the collection menu at the start, utilities at the end. The default arrangement.",Tooltip,Settings > Theme,Description for the Standard header layout card.,false
+"Logo at the start, the collection's menu centred in the bar, utilities at the end.",Tooltip,Settings > Theme,Description for the Menu centred header layout card.,false
+"Logo at the start; the collection's menu, then the utilities, at the end.",Tooltip,Settings > Theme,Description for the Menu at end header layout card.,false
+"A shorter bar: the collection's menu after the logo at a smaller size, utilities at the end.",Tooltip,Settings > Theme,Description for the Compact header layout card.,false

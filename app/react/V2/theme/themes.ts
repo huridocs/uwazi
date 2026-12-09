@@ -1,4 +1,5 @@
 /* eslint-disable max-lines */
+import { mixHex } from '#shared/utils/contrast.js';
 import {
   ACCENT_PRIMARY_KEY,
   NAMED_THEMES,
@@ -18,12 +19,15 @@ import type {
 } from './tokens.js';
 import {
   CHROME_OVERRIDE_VAR_KEYS,
+  HEADER_ACCENT_KEY,
+  HEADER_BAR_KEY,
   HEADER_CHROME_VAR_KEYS,
   headerCompanionsFromBar,
 } from './themeChromeOverrides.js';
 import { THEME_EDITOR_MODE_KEY } from './themeSimpleDerivation.js';
 import { THEME_PALETTE } from './themePaletteList.js';
-import { isValidHex, normalizeHex, sortPaletteHexColors } from './themePaletteSort.js';
+import { isValidHex, normalizeHex, sameHex, sortPaletteHexColors } from './themePaletteSort.js';
+import { themeStorageKey } from './themeStorageKey.js';
 
 const THEME_PRESET_KEY = '__preset' as const;
 
@@ -114,8 +118,6 @@ const THEME_ASSET_PRESETS: Record<
     },
   },
 };
-
-const themeStorageKey = (mode: ThemeMode, key: string) => `${mode}:${key}`;
 
 const LEGACY_THEME_KEY_MAP = {
   '--color-theme-accent-blue': '--color-theme-accent-supporting',
@@ -373,33 +375,90 @@ const stripChromeStorageKeysAbsentFromImport = (
   return next;
 };
 
-const mergeScopedThemeAndChrome = (
-  scoped: Record<string, string>,
+const withHeaderAccent = (vars: Record<string, string>) => {
+  const next = { ...vars };
+  if (!next[HEADER_ACCENT_KEY] && next['--color-theme-chrome-app-bar-fg']) {
+    next[HEADER_ACCENT_KEY] = next['--color-theme-chrome-app-bar-fg'];
+  }
+  if (next[HEADER_ACCENT_KEY]) {
+    next['--header-accent'] = next[HEADER_ACCENT_KEY];
+  }
+  return next;
+};
+
+const HEADER_CHIP_CHROME_KEYS = [
+  HEADER_BAR_KEY,
+  '--color-theme-chrome-app-bar-hover',
+  '--color-theme-chrome-app-bar-active',
+] as const;
+
+const hasStoredHeaderChipChrome = (tenantChrome: Record<string, string>) =>
+  HEADER_CHIP_CHROME_KEYS.some(key => tenantChrome[key] !== undefined);
+
+const midChipFromStoredFills = (vars: Record<string, string>) => {
+  const rest = vars['--color-theme-chrome-app-bar-hover'];
+  const open = vars['--color-theme-chrome-app-bar-active'];
+  if (rest && open && isValidHex(rest) && isValidHex(open)) return mixHex(rest, open, 0.5);
+  return undefined;
+};
+
+const withStoredHeaderChipVars = (vars: Record<string, string>) => ({
+  ...vars,
+  '--header-chip-hover':
+    (vars['--header-chip-hover'] && isValidHex(vars['--header-chip-hover'])
+      ? vars['--header-chip-hover']
+      : undefined) ??
+    midChipFromStoredFills(vars) ??
+    'var(--color-theme-chrome-app-bar-active)',
+  '--beacon-pill-rest': 'var(--color-theme-chrome-app-bar-hover)',
+  '--beacon-pill-open': 'var(--color-theme-chrome-app-bar-active)',
+});
+
+const finishHeaderChrome = (vars: Record<string, string>, storedChipChrome: boolean) => {
+  const accented = withHeaderAccent(vars);
+  return storedChipChrome ? withStoredHeaderChipVars(accented) : accented;
+};
+
+const fillHeaderChromeCompanions = (
+  merged: Record<string, string>,
   tenantChrome: Record<string, string>,
-  _resolved: ResolvedThemeVars
-): Record<string, string> => {
-  const merged = { ...scoped, ...tenantChrome };
-  const tenantBar = tenantChrome['--color-theme-chrome-app-bar'];
-  if (!tenantBar) return merged;
-  const derived = headerCompanionsFromBar(tenantBar);
+  bar: string
+) => {
+  const derived = headerCompanionsFromBar(bar);
   const storedFg = tenantChrome['--color-theme-chrome-app-bar-fg'];
   const legacySingleInk =
     storedFg !== undefined &&
     tenantChrome['--color-theme-chrome-app-bar-fg-hover'] === undefined &&
-    normalizeHex(storedFg).toUpperCase() ===
-      normalizeHex(derived['--color-theme-chrome-app-bar-fg-hover']).toUpperCase();
+    sameHex(storedFg, derived['--color-theme-chrome-app-bar-fg-hover']);
   const filled = { ...merged };
   HEADER_CHROME_VAR_KEYS.forEach(key => {
     const replaceStoredFg = legacySingleInk && key === '--color-theme-chrome-app-bar-fg';
     if (
-      key === '--color-theme-chrome-app-bar' ||
+      key === HEADER_BAR_KEY ||
+      key === HEADER_ACCENT_KEY ||
       (tenantChrome[key] !== undefined && !replaceStoredFg)
     ) {
       return;
     }
     filled[key] = derived[key];
   });
+  filled['--header-chip-hover'] = derived['--header-chip-hover'];
   return filled;
+};
+
+const mergeScopedThemeAndChrome = (
+  scoped: Record<string, string>,
+  tenantChrome: Record<string, string>,
+  _resolved: ResolvedThemeVars
+): Record<string, string> => {
+  const merged = { ...scoped, ...tenantChrome };
+  const storedChipChrome = hasStoredHeaderChipChrome(tenantChrome);
+  const tenantBar = tenantChrome[HEADER_BAR_KEY];
+  if (!tenantBar) return finishHeaderChrome(merged, storedChipChrome);
+  return finishHeaderChrome(
+    fillHeaderChromeCompanions(merged, tenantChrome, tenantBar),
+    storedChipChrome
+  );
 };
 
 const COMPATIBILITY_VAR_ENTRIES: Array<
@@ -503,6 +562,9 @@ export type {
 export {
   CHROME_OVERRIDE_VAR_KEYS,
   HEADER_CHROME_VAR_KEYS,
+  HEADER_EXPORT_CHROME_VAR_KEYS,
+  HEADER_BAR_KEY,
+  HEADER_ACCENT_KEY,
   SETTINGS_CHROME_VAR_KEYS,
   CHROME_VAR_LABELS,
   CHROME_VAR_HINTS,
