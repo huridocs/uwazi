@@ -41,6 +41,7 @@ const DateRangePickerComponent = React.forwardRef(
       onToDateSelected,
       from,
       to,
+      onBlur,
       onClear = () => {},
     }: DateRangePickerProps,
     forwardedRef: Ref<HTMLInputElement | null>
@@ -64,7 +65,7 @@ const DateRangePickerComponent = React.forwardRef(
     });
     useImperativeHandle<HTMLInputElement | null, HTMLInputElement | null>(
       forwardedRef,
-      () => picker.divRef.current
+      () => picker.fromRef.current
     );
 
     return (
@@ -95,6 +96,7 @@ const DateRangePickerComponent = React.forwardRef(
               fieldStyles={inputClassName}
               inputRef={picker.fromRef}
               onClearBound={picker.clearFrom}
+              onBlur={onBlur}
               ariaLabel={t('System', 'From', null, false)}
             />
             <span aria-hidden="true" className="shrink-0 text-sm text-ink">
@@ -109,6 +111,7 @@ const DateRangePickerComponent = React.forwardRef(
               fieldStyles={inputClassName}
               inputRef={picker.toRef}
               onClearBound={picker.clearTo}
+              onBlur={onBlur}
               ariaLabel={t('System', 'To', null, false)}
             />
           </div>

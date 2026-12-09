@@ -93,7 +93,7 @@ const MultiDateRangeField = <TFormValues extends FieldValues = FieldValues>({
             );
           },
         }}
-        render={({ field: { onChange, value }, fieldState }) => {
+        render={({ field: { onChange, onBlur, value, ref }, fieldState }) => {
           const entries = toDateRangeEntries(value);
           entriesRef.current = entries;
           const rowKeys = syncRowKeys(rowKeysRef.current, entries.length);
@@ -139,6 +139,8 @@ const MultiDateRangeField = <TFormValues extends FieldValues = FieldValues>({
                           hasErrors={showError}
                           from={toPickerMs(from)}
                           to={toPickerMs(to)}
+                          onBlur={onBlur}
+                          ref={index === 0 ? ref : undefined}
                           onFromDateSelected={timestamp => {
                             const latest = entriesRef.current;
                             onChange(

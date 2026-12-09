@@ -41,7 +41,7 @@ const DateField = <TFormValues extends FieldValues = FieldValues>({
           control={control}
           name={field}
           rules={registerOptions}
-          render={({ field: { onChange, onBlur, value }, fieldState }) => {
+          render={({ field: { onChange, onBlur, value, ref }, fieldState }) => {
             const { showError, message } = getFieldErrorState(fieldState);
             const canClear = !disabled && typeof value === 'number';
 
@@ -71,6 +71,7 @@ const DateField = <TFormValues extends FieldValues = FieldValues>({
                 onFocus={() => slot?.onFocus()}
                 onClick={slot?.onClick}
                 onChange={timestamp => onChange(fromPickerMs(timestamp, false))}
+                ref={ref}
               />
             );
           }}

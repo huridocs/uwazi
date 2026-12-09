@@ -47,7 +47,7 @@ const DateRangeField = <TFormValues extends FieldValues = FieldValues>({
           ...registerOptions,
           required: required ? 'Required' : false,
         }}
-        render={({ field: { onChange, value }, fieldState }) => {
+        render={({ field: { onChange, onBlur, value, ref }, fieldState }) => {
           const range = toRangeValue(value);
           rangeRef.current = range;
           const hasRange = typeof range.from === 'number' || typeof range.to === 'number';
@@ -78,6 +78,8 @@ const DateRangeField = <TFormValues extends FieldValues = FieldValues>({
                 hasErrors={showError}
                 from={toPickerMs(range.from)}
                 to={toPickerMs(range.to)}
+                onBlur={onBlur}
+                ref={ref}
                 onFromDateSelected={timestamp =>
                   onChange({
                     from: fromPickerMs(timestamp, false),

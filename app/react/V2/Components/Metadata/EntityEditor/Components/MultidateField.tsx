@@ -67,7 +67,7 @@ const MultidateField = <TFormValues extends FieldValues = FieldValues>({
             return entries.some(entry => entry.value !== null) || 'Required';
           },
         }}
-        render={({ field: { onChange, value }, fieldState }) => {
+        render={({ field: { onChange, onBlur, value, ref }, fieldState }) => {
           const entries = toDateEntries(value);
           entriesRef.current = entries;
           const rowKeys = syncRowKeys(rowKeysRef.current, entries.length);
@@ -107,6 +107,8 @@ const MultidateField = <TFormValues extends FieldValues = FieldValues>({
                         disabled={disabled}
                         hasErrors={showError}
                         value={toPickerMs(entry.value)}
+                        onBlur={onBlur}
+                        ref={currentIndex === 0 ? ref : undefined}
                         clearFieldAction={
                           !disabled && entry.value !== null
                             ? () => {

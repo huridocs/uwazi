@@ -12,6 +12,7 @@ type DateRangeBoundFieldProps = {
   fieldStyles: string;
   inputRef: Ref<HTMLInputElement>;
   onClearBound?: () => void;
+  onBlur?: () => void;
   ariaLabel?: string;
 };
 
@@ -34,6 +35,7 @@ const DateRangeBoundField = ({
   fieldStyles,
   inputRef,
   onClearBound,
+  onBlur,
   ariaLabel,
 }: DateRangeBoundFieldProps) => {
   const showClear = Boolean(onClearBound) && hasBound(value);
@@ -50,6 +52,7 @@ const DateRangeBoundField = ({
         disabled={disabled}
         ref={inputRef}
         aria-label={ariaLabel}
+        onBlur={onBlur}
         placeholder={placeholder}
         className={`block w-full rounded-lg border p-2.5 text-sm placeholder:text-(--color-theme-control-placeholder) focus:outline-hidden disabled:text-(--color-theme-control-text-disabled) ${
           hasErrors
