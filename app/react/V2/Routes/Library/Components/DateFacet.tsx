@@ -11,6 +11,9 @@ type DateFacetProps = {
   open?: boolean;
 };
 
+const DATE_INPUT_CLASS =
+  'h-8 min-w-0 flex-1 cursor-pointer rounded-md border border-border bg-warm px-2 text-xs font-medium text-ink-secondary placeholder:text-ink-muted transition-all focus:border-carbon/40 focus:outline-none focus:ring-2 focus:ring-carbon/20 [&::-webkit-calendar-picker-indicator]:cursor-pointer';
+
 const toInputValue = (timestamp?: number) => {
   if (timestamp === undefined) {
     return '';
@@ -33,45 +36,29 @@ const fromInputValue = (value: string): number | undefined => {
   return Math.floor(Date.UTC(year, month - 1, day) / 1000);
 };
 
-const DateBox = ({
-  id,
-  value,
-  onChange,
-  ariaLabel,
-}: {
-  id: string;
-  value?: number;
-  onChange: (timestamp?: number) => void;
-  ariaLabel: string;
-}) => (
-  <input
-    id={id}
-    type="date"
-    value={toInputValue(value)}
-    onChange={event => onChange(fromInputValue(event.target.value))}
-    aria-label={ariaLabel}
-    placeholder="dd/mm/yyyy"
-    className="h-8 min-w-0 flex-1 cursor-pointer rounded-md border border-border bg-warm px-2 text-xs font-medium text-ink-secondary placeholder:text-ink-muted transition-all focus:border-carbon/40 focus:outline-none focus:ring-2 focus:ring-carbon/20 [&::-webkit-calendar-picker-indicator]:cursor-pointer"
-  />
-);
-
 const DateFacet = ({ title, name, from, to, onChange, open = true }: DateFacetProps) => (
   <FacetCard title={title} open={open} stacked>
     <div className="flex items-center gap-1.5 px-1">
-      <DateBox
+      <input
         id={`facet-${name}-from`}
-        value={from}
-        onChange={timestamp => onChange({ from: timestamp, to })}
-        ariaLabel={t('System', 'From date', null, false)}
+        type="date"
+        value={toInputValue(from)}
+        onChange={event => onChange({ from: fromInputValue(event.target.value), to })}
+        aria-label={t('System', 'From date', null, false)}
+        placeholder="dd/mm/yyyy"
+        className={DATE_INPUT_CLASS}
       />
       <span className="shrink-0 text-xs text-ink-tertiary" aria-hidden>
         →
       </span>
-      <DateBox
+      <input
         id={`facet-${name}-to`}
-        value={to}
-        onChange={timestamp => onChange({ from, to: timestamp })}
-        ariaLabel={t('System', 'To date', null, false)}
+        type="date"
+        value={toInputValue(to)}
+        onChange={event => onChange({ from, to: fromInputValue(event.target.value) })}
+        aria-label={t('System', 'To date', null, false)}
+        placeholder="dd/mm/yyyy"
+        className={DATE_INPUT_CLASS}
       />
     </div>
   </FacetCard>
