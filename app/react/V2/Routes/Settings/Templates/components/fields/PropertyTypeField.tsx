@@ -8,9 +8,10 @@ import { settingsAtom } from '#V2/atoms/index.js';
 interface PropertyTypeFieldProps {
   control: any;
   disabled?: boolean;
+  hasErrors?: boolean;
 }
 
-export const PropertyTypeField = ({ control, disabled }: PropertyTypeFieldProps) => {
+export const PropertyTypeField = ({ control, disabled, hasErrors }: PropertyTypeFieldProps) => {
   const settings = useAtomValue(settingsAtom);
 
   const propertyTypeOptions = [
@@ -56,7 +57,12 @@ export const PropertyTypeField = ({ control, disabled }: PropertyTypeFieldProps)
           }
           options={propertyTypeOptions}
           disabled={disabled}
-          {...field}
+          name={field.name}
+          value={field.value}
+          onChange={field.onChange}
+          onBlur={field.onBlur}
+          ref={field.ref}
+          hasErrors={hasErrors}
         />
       )}
     />

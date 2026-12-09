@@ -80,6 +80,7 @@ module.exports = production => {
         // Client bundles get the throwing stub: server-only code must never ship to the browser.
         '#api-client/server$': path.join(rootPath, 'packages/api-client/server.browser'),
         '#api-client$': path.join(rootPath, 'packages/api-client/index'),
+        '#errors$': path.join(rootPath, 'packages/errors/index'),
         '#templates$': path.join(rootPath, 'packages/templates/index'),
       },
     },
@@ -106,10 +107,11 @@ module.exports = production => {
       rules: [
         {
           test: /\.(js|jsx|ts|tsx)$/,
-          // packages/api-client and packages/templates: their public entries are isomorphic.
+          // These packages' public entries are isomorphic.
           include: [
             path.join(rootPath, 'app'),
             path.join(rootPath, 'packages/api-client'),
+            path.join(rootPath, 'packages/errors'),
             path.join(rootPath, 'packages/templates'),
           ],
           exclude: /node_modules/,

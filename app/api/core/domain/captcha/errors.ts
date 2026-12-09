@@ -1,15 +1,15 @@
 /* eslint-disable max-classes-per-file */
-import { DomainError } from '../error/DomainError.js';
+import { ApplicationError } from '#errors';
 
-class CaptchaInvalid extends DomainError {
+class CaptchaInvalid extends ApplicationError {
   constructor() {
-    super('Invalid captcha', 'captcha.invalid');
+    super({ code: 'captcha.invalid', template: 'Invalid captcha' });
   }
 }
 
-class CaptchaNotFound extends DomainError {
+class CaptchaNotFound extends ApplicationError<{ id: string }> {
   constructor(id: string) {
-    super(`Captcha "${id}" not found`, 'captcha.not_found');
+    super({ code: 'captcha.not_found', template: 'Captcha "{id}" not found', params: { id } });
   }
 }
 

@@ -1,8 +1,8 @@
 /* eslint-disable no-await-in-loop */
-import { LanguageSchema } from '#shared/types/commonTypes.js';
+import { LanguageISO6391, LanguageSchema } from '#shared/types/commonTypes.js';
 import { TranslationsDataSource } from '#api/core/application/contracts/TranslationsDataSource.js';
 import { SettingsDataSource } from '#api/core/application/contracts/SettingsDataSource.js';
-import { ImportPredefinedTranslations } from '#api/core/application/translation/ImportPredefinedTranslationsService.js';
+import { SystemUITranslationsService } from '#api/core/application/translation/SystemUITranslationsService.js';
 import { LanguageAddedEvent } from '#api/core/domain/language/events/LanguageAddedEvent.js';
 import { SettingsChangedEvent } from '#api/core/domain/settings/events/SettingsChangedEvent.js';
 import { SettingsDiff } from '#api/core/domain/settings/SettingsDiff.js';
@@ -17,7 +17,7 @@ type Output = LanguageSchema[];
 type Deps = {
   settingsDS: SettingsDataSource;
   translationsDS: TranslationsDataSource;
-  importPredefinedTranslations: ImportPredefinedTranslations;
+  systemUITranslations: SystemUITranslationsService;
 };
 
 class AddLanguageUseCase extends AbstractUseCase<Input, Output, Deps> {
@@ -55,10 +55,19 @@ class AddLanguageUseCase extends AbstractUseCase<Input, Output, Deps> {
     });
 
     for (const language of newLanguages) {
-      await this.deps.importPredefinedTranslations.execute(language.key);
+      await this.applyPredefinedTranslations(language.key);
     }
 
     return newLanguages;
+  }
+
+  private async applyPredefinedTranslations(locale: LanguageISO6391): Promise<void> {
+    if (!(await this.deps.systemUITranslations.hasDefaults(locale))) return;
+
+    const defaults = await this.deps.systemUITranslations.getDefaults(locale);
+    await this.transactionManager.run(async () =>
+      this.deps.systemUITranslations.applyDefaults(locale, defaults)
+    );
   }
 }
 

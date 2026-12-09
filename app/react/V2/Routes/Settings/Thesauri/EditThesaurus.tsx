@@ -4,6 +4,7 @@ import { Location, useBlocker, useLoaderData, useNavigate } from 'react-router';
 import { useForm } from 'react-hook-form';
 import { useAtomValue } from 'jotai';
 import { Row } from '@tanstack/react-table';
+import type { TableFeatures } from '#V2/Components/UI/Table/tableFeatures.js';
 import isEmpty from 'lodash/isEmpty.js';
 import { t, Translate } from '#app/I18N/index.js';
 import { ClientThesaurus } from '#app/apiResponseTypes.js';
@@ -91,16 +92,17 @@ const EditThesaurus = () => {
     setGroupFormValues(emptyThesaurus());
     setShowThesauriGroupFormSidepanel(true);
   };
-  const editGroup = (row: Row<ThesaurusRow>) => {
+  const editGroup = (row: Row<TableFeatures, ThesaurusRow>) => {
     setGroupFormValues(row.original);
     setShowThesauriGroupFormSidepanel(true);
   };
-  const editValue = (row: Row<ThesaurusRow>) => {
+  const editValue = (row: Row<TableFeatures, ThesaurusRow>) => {
     setItemFormValues([{ ...row.original, groupId: row.getParentRow()?.original.rowId }]);
     setShowThesauriValueFormSidepanel(true);
   };
 
-  const edit = (row: Row<ThesaurusRow>) => (row.original.subRows ? editGroup(row) : editValue(row));
+  const edit = (row: Row<TableFeatures, ThesaurusRow>) =>
+    row.original.subRows ? editGroup(row) : editValue(row);
 
   const proceedDeletion = () => {
     setThesaurusValues(prev => {

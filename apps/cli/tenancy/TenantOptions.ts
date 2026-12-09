@@ -1,5 +1,6 @@
 import type { Argv } from 'yargs';
 import { z } from 'zod';
+import type { ErrorCategoryMappings } from '../errors/ErrorMapper.js';
 
 /** How a command relates to tenants: not at all, exactly one, or one or every tenant. */
 type Tenancy = 'none' | 'single' | 'single-or-all';
@@ -23,6 +24,11 @@ const SINGLE_OR_ALL = z
 /** The tenant flags, added to every command according to its tenancy. */
 class TenantOptions {
   static readonly fieldMap = { tenant: '--tenant', allTenants: '--all-tenants' };
+
+  /** Categories of the errors any command can fail with, on top of its own. */
+  static async errors(): Promise<ErrorCategoryMappings> {
+    return (await import('./TenantErrors.js')).TenantErrors.categories;
+  }
 
   static options(tenancy: Tenancy, yargs: Argv): Argv {
     if (tenancy === 'none') {

@@ -109,9 +109,7 @@ const validatePartialAcceptanceTypeConstraint = (
   const removedValuesExist = acceptedSuggestions.some(s => s.removedValues);
   const partialAcceptanceTriggered = addedValuesExist || removedValuesExist;
   if (!typeIsValidForPartialAcceptance(property.type) && partialAcceptanceTriggered) {
-    throw new SuggestionAcceptanceError(
-      'Partial acceptance is only allowed for multiselects or relationships.'
-    );
+    throw SuggestionAcceptanceError.partialAcceptanceNotAllowed();
   }
 };
 
@@ -183,14 +181,14 @@ const Suggestions = {
     const suggestions = await dao().getByIds(acceptedIds);
     const extractors = new Set(suggestions.map(s => s.extractorId.toString()));
     if (extractors.size > 1) {
-      throw new SuggestionAcceptanceError('All suggestions must come from the same extractor');
+      throw SuggestionAcceptanceError.mixedExtractors();
     }
     const foundIds = new Set(suggestions.map(s => s._id.toString()));
     if (!acceptedIds.every(id => foundIds.has(id))) {
-      throw new SuggestionAcceptanceError('Suggestion(s) not found.');
+      throw SuggestionAcceptanceError.suggestionsNotFound();
     }
     if (suggestions.some(s => s.error !== '')) {
-      throw new SuggestionAcceptanceError('Some Suggestions have an error.');
+      throw SuggestionAcceptanceError.suggestionsWithError();
     }
 
     const { propertyName } = suggestions[0];

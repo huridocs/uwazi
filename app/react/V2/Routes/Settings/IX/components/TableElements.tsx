@@ -2,6 +2,7 @@
 /* eslint-disable react/no-multi-comp */
 import React, { useCallback, useState } from 'react';
 import { Cell, CellContext, Row, createColumnHelper } from '@tanstack/react-table';
+import type { TableFeatures } from '#V2/Components/UI/Table/tableFeatures.js';
 import { useAtom } from 'jotai';
 import get from 'lodash/get.js';
 import { Link, useRevalidator } from 'react-router';
@@ -25,8 +26,8 @@ import { acceptedSuggestions } from './atoms/index.js';
 import { ContextCell } from './ContextCell.js';
 import { calculateOptimalProportions } from '../helpers/contextHelpers.js';
 
-const extractorColumnHelper = createColumnHelper<TableExtractor>();
-const suggestionColumnHelper = createColumnHelper<TableSuggestion>();
+const extractorColumnHelper = createColumnHelper<TableFeatures, TableExtractor>();
+const suggestionColumnHelper = createColumnHelper<TableFeatures, TableSuggestion>();
 
 const statusColor = (suggestion: TableSuggestion): Color => {
   if (!suggestion.isChild && (!suggestion.suggestedValue || suggestion.suggestedValue === '')) {
@@ -85,7 +86,9 @@ const AcceptHeader = () => <Translate className="sr-only">Accept</Translate>;
 const SegmentHeader = () => <Translate>Context</Translate>;
 const ActionHeader = () => <Translate className="sr-only">Action</Translate>;
 
-const PropertyCell = ({ cell }: CellContext<TableExtractor, TableExtractor['propertyType']>) => {
+const PropertyCell = ({
+  cell,
+}: CellContext<TableFeatures, TableExtractor, TableExtractor['propertyType']>) => {
   const property = cell.getValue();
   return (
     <div className="flex items-center gap-2">
@@ -144,7 +147,7 @@ const CurrentValueCell = ({
   cell,
   allProperties,
 }: {
-  cell: CellContext<TableSuggestion, TableSuggestion['currentValue']>;
+  cell: CellContext<TableFeatures, TableSuggestion, TableSuggestion['currentValue']>;
   allProperties: ClientPropertySchema[];
 }) => {
   if (cell.row.original.state.error) {
@@ -174,7 +177,7 @@ const AcceptButton = ({
   cell,
   action,
 }: {
-  cell: Cell<TableSuggestion, string>;
+  cell: Cell<TableFeatures, TableSuggestion, string>;
   action: Function;
 }) => {
   const [accepted, setAccepted] = useAtom(acceptedSuggestions);
@@ -216,7 +219,9 @@ const AcceptButton = ({
   );
 };
 
-const TemplatesCell = ({ cell }: CellContext<TableExtractor, TableExtractor['namedTemplates']>) => (
+const TemplatesCell = ({
+  cell,
+}: CellContext<TableFeatures, TableExtractor, TableExtractor['namedTemplates']>) => (
   <div className="flex flex-wrap gap-2">
     {cell.getValue().map(templateName => (
       <div key={templateName} className="whitespace-nowrap">
@@ -226,7 +231,9 @@ const TemplatesCell = ({ cell }: CellContext<TableExtractor, TableExtractor['nam
   </div>
 );
 
-const LinkButton = ({ cell }: CellContext<TableExtractor, TableExtractor['_id']>) => (
+const LinkButton = ({
+  cell,
+}: CellContext<TableFeatures, TableExtractor, TableExtractor['_id']>) => (
   <Link to={`suggestions/${cell.getValue()}`}>
     <Button className="leading-4" variant="secondary">
       <Translate>Review</Translate>
@@ -238,7 +245,7 @@ const OpenSidepanelButton = ({
   cell,
   action,
 }: {
-  cell: Cell<TableSuggestion, string>;
+  cell: Cell<TableFeatures, TableSuggestion, string>;
   action: Function;
 }) => {
   const suggestionHasEntity = Boolean(cell.row.original.entityId);
@@ -254,7 +261,10 @@ const OpenSidepanelButton = ({
   );
 };
 
-const TitleCell = ({ cell, row }: CellContext<TableSuggestion, TableSuggestion['fileId']>) => (
+const TitleCell = ({
+  cell,
+  row,
+}: CellContext<TableFeatures, TableSuggestion, TableSuggestion['fileId']>) => (
   <div className="text-sm font-normal text-ink">
     <a href={`/entity/${row.original.sharedId}`} target="_blank" rel="noreferrer">
       {cell.getValue()} ({row.original.language})
@@ -262,7 +272,10 @@ const TitleCell = ({ cell, row }: CellContext<TableSuggestion, TableSuggestion['
   </div>
 );
 
-const SegmentCell = ({ cell, row }: CellContext<TableSuggestion, TableSuggestion['segment']>) => {
+const SegmentCell = ({
+  cell,
+  row,
+}: CellContext<TableFeatures, TableSuggestion, TableSuggestion['segment']>) => {
   const suggestion = row.original;
   const segmentText = get(suggestion.suggestedValue, 'segment');
   const segment = segmentText || cell.getValue();
@@ -284,8 +297,8 @@ const UsedForTrainingCell = ({
   row,
   action,
 }: {
-  cell: Cell<TableSuggestion, boolean | undefined>;
-  row: Row<TableSuggestion>;
+  cell: Cell<TableFeatures, TableSuggestion, TableSuggestion['useForTraining']>;
+  row: Row<TableFeatures, TableSuggestion>;
   action: (suggestions: string[], use: boolean) => Promise<void>;
 }) => {
   const { state } = useRevalidator();
@@ -403,7 +416,13 @@ const suggestionsTableColumnsBuilder = ({
     suggestionColumnHelper.display({
       id: 'accept-actions',
       header: AcceptHeader,
-      cell: ({ cell, row }: { row: Row<TableSuggestion>; cell: Cell<TableSuggestion, any> }) => {
+      cell: ({
+        cell,
+        row,
+      }: {
+        row: Row<TableFeatures, TableSuggestion>;
+        cell: Cell<TableFeatures, TableSuggestion, any>;
+      }) => {
         if (row.depth === 0) {
           return <AcceptButton action={acceptSuggestions} cell={cell} />;
         }
@@ -417,7 +436,13 @@ const suggestionsTableColumnsBuilder = ({
     suggestionColumnHelper.display({
       id: 'open-pdf-actions',
       header: ActionHeader,
-      cell: ({ cell, row }: { row: Row<TableSuggestion>; cell: Cell<TableSuggestion, any> }) =>
+      cell: ({
+        cell,
+        row,
+      }: {
+        row: Row<TableFeatures, TableSuggestion>;
+        cell: Cell<TableFeatures, TableSuggestion, any>;
+      }) =>
         row.depth === 0 ? (
           <OpenSidepanelButton action={openPdfSidepanel} cell={cell} />
         ) : (

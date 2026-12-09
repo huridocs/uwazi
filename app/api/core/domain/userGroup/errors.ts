@@ -1,21 +1,29 @@
 /* eslint-disable max-classes-per-file */
-import { DomainError } from '../error/DomainError.js';
+import { ApplicationError } from '#errors';
 
-class UserGroupNameExists extends DomainError {
+class UserGroupNameExists extends ApplicationError<{ name: string }> {
   constructor(name: string) {
-    super(`The group name "${name}" already exists`, 'usergroup.duplicated_name');
+    super({
+      code: 'usergroup.duplicated_name',
+      template: 'The group name "{name}" already exists',
+      params: { name },
+    });
   }
 }
 
-class DuplicateMemberIds extends DomainError {
+class DuplicateMemberIds extends ApplicationError<{ memberIds: string }> {
   constructor(memberIds: string[]) {
-    super(`Duplicate member ids: ${memberIds.join(', ')}`, 'usergroup.duplicate_member_ids');
+    super({
+      code: 'usergroup.duplicate_member_ids',
+      template: 'Duplicate member ids: {memberIds}',
+      params: { memberIds: memberIds.join(', ') },
+    });
   }
 }
 
-class UserGroupNotFound extends DomainError {
+class UserGroupNotFound extends ApplicationError<{ id: string }> {
   constructor(id: string) {
-    super(`User group "${id}" not found`, 'usergroup.not_found');
+    super({ code: 'usergroup.not_found', template: 'User group "{id}" not found', params: { id } });
   }
 }
 

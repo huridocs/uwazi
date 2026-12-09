@@ -1,4 +1,4 @@
-import { tableMinWidthRem } from '../tableMinWidthRem.js';
+import { resizedTableMinWidth, tableMinWidthRem } from '../tableMinWidthRem.js';
 
 describe('tableMinWidthRem', () => {
   it('sums fixed rem tracks plus gaps and padding', () => {
@@ -17,5 +17,20 @@ describe('tableMinWidthRem', () => {
         { id: 'country', header: 'Country', cell: () => null, width: 'minmax(8rem, 1fr)' },
       ])
     ).toBe(16 + 8 + 0.75 + 2);
+  });
+});
+
+describe('resizedTableMinWidth', () => {
+  const columns = [
+    { id: 'title', header: 'Title', cell: () => null, width: 'minmax(16rem, 3fr)' },
+    { id: 'country', header: 'Country', cell: () => null, width: 'minmax(8rem, 1fr)' },
+  ];
+
+  it('matches the rem minimum while nothing is resized', () => {
+    expect(resizedTableMinWidth(columns, {})).toBe(`calc(${16 + 8 + 0.75 + 2}rem + 0px)`);
+  });
+
+  it('swaps a resized column minimum for its px width', () => {
+    expect(resizedTableMinWidth(columns, { title: 120 })).toBe(`calc(${8 + 0.75 + 2}rem + 120px)`);
   });
 });

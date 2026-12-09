@@ -165,11 +165,13 @@ const createJobFactory = (deps: {
   pgMigrator?: FakePgMigrator | PgMigrator;
   logger?: ReturnType<typeof createMockLogger>;
   reindexTenant?: jest.Mock;
+  syncSystemUITranslationsTenant?: jest.Mock;
   heartbeat?: jest.Mock;
   tenantsManager?: any;
 }) => {
   const dispatcherRegistry: MigrationRegistry = {};
   const heartbeat = deps.heartbeat || jest.fn();
+  const syncSystemUITranslationsTenant = deps.syncSystemUITranslationsTenant || jest.fn();
   const dispatcher = createTestDispatcher(dispatcherRegistry, heartbeat);
 
   const tenantsManager = deps.tenantsManager || {
@@ -190,10 +192,11 @@ const createJobFactory = (deps: {
       logger: deps.logger || createMockLogger(),
       dispatcher,
       reindexTenant: deps.reindexTenant || jest.fn(),
+      syncSystemUITranslationsTenant,
       tenantsManager,
     });
 
-  return { dispatcher, registry: dispatcherRegistry, heartbeat };
+  return { dispatcher, registry: dispatcherRegistry, heartbeat, syncSystemUITranslationsTenant };
 };
 
 const defaultCatalogue: MigrationCatalogueEntry[] = [
@@ -481,7 +484,7 @@ describe('MigrationJob', () => {
       results: emptyResults(),
     });
 
-    expect(heartbeat).toHaveBeenCalledTimes(4);
+    expect(heartbeat).toHaveBeenCalledTimes(5);
   });
 
   it('should heartbeat after each tenant reindex', async () => {
@@ -501,6 +504,45 @@ describe('MigrationJob', () => {
     });
 
     expect(reindexTenant).toHaveBeenCalledTimes(1);
-    expect(heartbeat).toHaveBeenCalledTimes(5);
+    expect(heartbeat).toHaveBeenCalledTimes(6);
+  });
+
+  it('should sync system UI translations for every tenant after migrations complete', async () => {
+    const syncSystemUITranslationsTenant = jest.fn();
+    const heartbeat = jest.fn();
+    const tenantsManager = {
+      tenants: {
+        default: { name: 'default', dbName: testingDB.dbName },
+        cluster: { name: 'cluster', dbName: testingDB.dbName },
+      },
+      currentName: 'default',
+      current() {
+        return this.tenants[this.currentName as 'default' | 'cluster'];
+      },
+      async run(fn: () => Promise<void>, tenantName = 'default') {
+        this.currentName = tenantName;
+        return fn();
+      },
+      async setMaintenance() {},
+    };
+    const { dispatcher } = createJobFactory({
+      syncSystemUITranslationsTenant,
+      heartbeat,
+      tenantsManager,
+      pgMigrator: new FakePgMigrator({ currentVersion: 100 }),
+      runner: createFakeRunner({ migrations: [] }),
+    });
+
+    await dispatcher.dispatch(MigrationJob, {
+      reindexTenants: [],
+      results: emptyResults(),
+    });
+
+    expect(syncSystemUITranslationsTenant).toHaveBeenCalledTimes(2);
+    expect(syncSystemUITranslationsTenant.mock.calls.map(([name]) => name)).toEqual([
+      'default',
+      'cluster',
+    ]);
+    expect(heartbeat).toHaveBeenCalledTimes(2);
   });
 });

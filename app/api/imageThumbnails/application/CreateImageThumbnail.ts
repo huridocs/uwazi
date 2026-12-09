@@ -1,3 +1,4 @@
+import { ExternalServiceError } from '#errors';
 import { FilesDataSource } from '#api/core/application/contracts/FilesDataSource.js';
 import { FileStorage } from '#api/core/application/contracts/FileStorage.js';
 import { FileContents } from '#api/core/domain/files/FileContents.js';
@@ -8,10 +9,7 @@ import {
   imageThumbnailLocation,
   imageThumbnailSkipLocation,
 } from '../domain/imageThumbnail.js';
-import {
-  ImageThumbnailRejected,
-  ImageThumbnailUnavailable,
-} from '../domain/imageThumbnailErrors.js';
+import { ImageThumbnailRejected } from '../domain/imageThumbnailErrors.js';
 
 type Input = {
   filename: string;
@@ -29,7 +27,7 @@ const skipMarker = () =>
   });
 
 const rejectionFor = (failure: Error): ImageThumbnailRejected | undefined => {
-  if (failure instanceof ImageThumbnailUnavailable) {
+  if (failure instanceof ExternalServiceError) {
     return undefined;
   }
   if (failure instanceof ImageThumbnailRejected) {
@@ -51,12 +49,21 @@ class CreateImageThumbnail extends AbstractUseCase<Input, void, Deps, [boolean]>
 
     const file = parent.getData();
     try {
-      const jpeg = await this.deps.renderer.render(
+      await this.storeThumbnail(
+        filename,
         this.deps.fileStorage.getFile({ type: file.type, filename: file.filename })
       );
-      await this.deps.fileStorage.storeContent(jpeg, imageThumbnailLocation(filename));
     } catch (error) {
       await this.giveUpOrRethrow(filename, error, giveUp);
+    }
+  }
+
+  private async storeThumbnail(filename: string, content: FileContents) {
+    const rendered = await this.deps.renderer.render(content);
+    try {
+      await this.deps.fileStorage.storeContent(rendered.contents, imageThumbnailLocation(filename));
+    } finally {
+      await rendered.discard();
     }
   }
 

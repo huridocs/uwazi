@@ -72,21 +72,64 @@ describe('librarySortOptions', () => {
 });
 
 describe('nextLibrarySort', () => {
-  it('uses ascending the first time a sort is chosen', () => {
-    expect(nextLibrarySort('creationDate', 'desc', 'title')).toEqual({
+  it('uses V1 type-based order the first time a sort is chosen', () => {
+    expect(nextLibrarySort('creationDate', 'desc', { sort: 'title' })).toEqual({
+      sort: 'title',
+      order: 'asc',
+    });
+    expect(nextLibrarySort('title', 'asc', { sort: 'creationDate' })).toEqual({
+      sort: 'creationDate',
+      order: 'desc',
+    });
+    expect(nextLibrarySort('title', 'asc', { sort: 'editDate' })).toEqual({
+      sort: 'editDate',
+      order: 'desc',
+    });
+    expect(nextLibrarySort('title', 'asc', { sort: '_score' })).toEqual({
+      sort: '_score',
+      order: 'desc',
+    });
+    expect(
+      nextLibrarySort('title', 'asc', { sort: 'metadata.country', propertyType: 'select' })
+    ).toEqual({
+      sort: 'metadata.country',
+      order: 'asc',
+    });
+    expect(
+      nextLibrarySort('title', 'asc', { sort: 'metadata.role', propertyType: 'text' })
+    ).toEqual({
+      sort: 'metadata.role',
+      order: 'asc',
+    });
+    expect(
+      nextLibrarySort('title', 'asc', { sort: 'metadata.born', propertyType: 'date' })
+    ).toEqual({
+      sort: 'metadata.born',
+      order: 'desc',
+    });
+    expect(
+      nextLibrarySort('title', 'asc', { sort: 'metadata.amount', propertyType: 'numeric' })
+    ).toEqual({
+      sort: 'metadata.amount',
+      order: 'desc',
+    });
+  });
+
+  it('toggles order when the same sort is chosen again', () => {
+    expect(nextLibrarySort('title', 'asc', { sort: 'title' })).toEqual({
+      sort: 'title',
+      order: 'desc',
+    });
+    expect(nextLibrarySort('title', 'desc', { sort: 'title' })).toEqual({
       sort: 'title',
       order: 'asc',
     });
   });
 
-  it('toggles descending when the same sort is chosen again', () => {
-    expect(nextLibrarySort('title', 'asc', 'title')).toEqual({ sort: 'title', order: 'desc' });
-    expect(nextLibrarySort('title', 'desc', 'title')).toEqual({ sort: 'title', order: 'asc' });
-  });
-
-  it('treats an empty sort as creation date', () => {
+  it('treats an empty or missing sort as creation date', () => {
     expect(effectiveLibrarySort('')).toBe('creationDate');
-    expect(nextLibrarySort('', 'desc', 'creationDate')).toEqual({
+    expect(effectiveLibrarySort(undefined)).toBe('creationDate');
+    expect(nextLibrarySort('', 'desc', { sort: 'creationDate' })).toEqual({
       sort: 'creationDate',
       order: 'asc',
     });

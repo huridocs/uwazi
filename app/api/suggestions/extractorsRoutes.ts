@@ -1,5 +1,7 @@
 import { needsAuthorization } from '#api/auth/index.js';
 import { Extractors } from '#api/services/informationextraction/ixextractors.js';
+import { mapErrors } from '#api/core/infrastructure/express/errors/mapErrors.js';
+import { IXValidationError } from '#api/services/informationextraction/IXValidationError.js';
 import { parseQuery } from '#api/utils/index.js';
 import { validateAndCoerceRequest } from '#api/utils/validateRequest.js';
 import type { Application, Request, Response, NextFunction } from 'express';
@@ -35,7 +37,7 @@ export const extractorsRoutes = (app: Application) => {
         },
       },
     }),
-    async (req, res, _next) => {
+    mapErrors([[IXValidationError, 422]], async (req, res) => {
       const created = await Extractors.create({
         name: req.body.name,
         source: req.body.source,
@@ -43,7 +45,7 @@ export const extractorsRoutes = (app: Application) => {
         templates: req.body.templates,
       });
       res.json(created);
-    }
+    })
   );
 
   app.put(
@@ -74,7 +76,7 @@ export const extractorsRoutes = (app: Application) => {
         },
       },
     }),
-    async (req, res, _next) => {
+    mapErrors([[IXValidationError, 422]], async (req, res) => {
       const updated = await Extractors.update({
         _id: req.body._id,
         name: req.body.name,
@@ -83,7 +85,7 @@ export const extractorsRoutes = (app: Application) => {
         templates: req.body.templates,
       });
       res.json(updated);
-    }
+    })
   );
 
   app.delete(

@@ -119,10 +119,10 @@ export class Page {
   }): PageReleaseSnapshot {
     const message = params.releaseMessage.trim();
     if (!message) {
-      throw new InvalidPageReleaseError('Release message is required');
+      throw InvalidPageReleaseError.withoutMessage();
     }
     if (!this.sharedId) {
-      throw new InvalidPageReleaseError('Page must have a sharedId to publish');
+      throw InvalidPageReleaseError.withoutSharedId();
     }
 
     const snapshotLocales: Record<string, PageLocaleData> = {};

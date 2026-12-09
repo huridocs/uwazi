@@ -1,13 +1,17 @@
-import { DomainError } from '#api/core/domain/error/DomainError.js';
+import { ApplicationError } from '#errors';
 
-/** The current tenant's data is not in Postgres, so it cannot be exported, imported or cleaned. */
-export class NotPostgresTenantError extends DomainError {
-  static readonly category = 'conflict' as const;
-
+/**
+ * The current tenant's data is not in Postgres, so it cannot be exported, imported or cleaned.
+ *
+ * CLI only. @untranslated
+ */
+export class NotPostgresTenantError extends ApplicationError<{ tenant: string }> {
   constructor(tenant: string) {
-    super(
-      `Tenant '${tenant}' is not running on Postgres, so its PostgreSQL data cannot be exported, imported or cleaned.`,
-      'tenant_backup.not_postgres'
-    );
+    super({
+      code: 'tenant_backup.not_postgres',
+      template:
+        "Tenant '{tenant}' is not running on Postgres, so its PostgreSQL data cannot be exported, imported or cleaned.",
+      params: { tenant },
+    });
   }
 }

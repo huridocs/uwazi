@@ -1,6 +1,7 @@
 /* eslint-disable react/no-multi-comp */
 import React from 'react';
 import { CellContext, createColumnHelper } from '@tanstack/react-table';
+import type { TableFeatures } from '#V2/Components/UI/Table/tableFeatures.js';
 import { CheckIcon, XMarkIcon } from '@heroicons/react/20/solid';
 import { UserPlusIcon } from '@heroicons/react/24/outline';
 import { Translate, t } from '#app/I18N/index.js';
@@ -134,7 +135,7 @@ const CollaboratorHeader = () => <Translate>Collaborator</Translate>;
 const EditorHeader = () => <Translate>Editor</Translate>;
 const AdminHeader = () => <Translate>Admin</Translate>;
 
-const LevelCell = ({ cell }: CellContext<PermissionByRole, Level>) => {
+const LevelCell = ({ cell }: CellContext<TableFeatures, PermissionByRole, Level>) => {
   switch (cell.getValue()) {
     case 'full':
       return <CheckIcon className="w-6 text-green-400" />;
@@ -158,11 +159,11 @@ const LevelCell = ({ cell }: CellContext<PermissionByRole, Level>) => {
   }
 };
 
-const ActionCell = ({ cell }: CellContext<PermissionByRole, string>) => (
+const ActionCell = ({ cell }: CellContext<TableFeatures, PermissionByRole, string>) => (
   <Translate>{cell.getValue()}</Translate>
 );
 
-const columnHelper = createColumnHelper<PermissionByRole>();
+const columnHelper = createColumnHelper<TableFeatures, PermissionByRole>();
 const tableColumns = [
   columnHelper.accessor('action', {
     header: ActionHeader,

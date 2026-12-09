@@ -23,7 +23,10 @@ class TenantMiddleware implements Middleware {
     }
 
     if (tenants.allTenants) {
-      context.result = await AllTenants.collect(async () => this.runDownstream(context));
+      context.result = await AllTenants.collect(
+        async () => this.runDownstream(context),
+        context.errors
+      );
       return;
     }
 

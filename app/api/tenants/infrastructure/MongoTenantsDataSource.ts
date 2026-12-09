@@ -3,7 +3,9 @@ import type {
   TenantPatch,
   TenantRecord,
   TenantsDataSource,
+  UpsertOptions,
 } from '../application/contracts/TenantsDataSource.js';
+import { TenantVersionConflict } from '../application/TenantVersionConflict.js';
 import { isGroup, mergeFlags, mergeGroup } from './applyTenantPatch.js';
 
 type Update = { $set: Record<string, unknown>; $unset: Record<string, ''> };
@@ -41,6 +43,9 @@ const toUpdate = (patch: TenantPatch, stored: TenantRecord | undefined): Update 
   const update: Update = { $set: {}, $unset: {} };
 
   Object.entries(patch).forEach(([field, value]) => {
+    if (field === 'version') {
+      return;
+    }
     if (field === 'featureFlags' && isGroup(value)) {
       mergeAt({ path: field, stored: stored?.featureFlags, patch: value, nested: true }, update);
     } else if (field === 'metadata' && isGroup(value)) {
@@ -72,18 +77,32 @@ class MongoTenantsDataSource implements TenantsDataSource {
     return (await this.collection().findOne({ name }, { projection: { _id: 0 } })) ?? undefined;
   }
 
-  async upsert(name: string, patch: TenantPatch): Promise<TenantRecord> {
+  async upsert(
+    name: string,
+    patch: TenantPatch,
+    { expectedVersion }: UpsertOptions = {}
+  ): Promise<TenantRecord> {
     const { $set, $unset } = toUpdate(patch, await this.getByName(name));
     const update = {
       ...(Object.keys($set).length ? { $set } : {}),
       ...(Object.keys($unset).length ? { $unset } : {}),
+      $inc: { version: 1 },
     };
 
-    await this.collection().updateOne(
-      { name },
-      Object.keys(update).length ? update : { $setOnInsert: { name } },
-      { upsert: true }
-    );
+    if (expectedVersion === undefined) {
+      await this.collection().updateOne({ name }, update, { upsert: true });
+    } else {
+      // The version is part of the filter, so a row changed since it was read matches nothing.
+      const { matchedCount } = await this.collection().updateOne(
+        expectedVersion === 0
+          ? { name, $or: [{ version: 0 }, { version: { $exists: false } }] }
+          : { name, version: expectedVersion },
+        update
+      );
+      if (!matchedCount) {
+        throw new TenantVersionConflict(name, expectedVersion);
+      }
+    }
 
     return (await this.getByName(name)) as TenantRecord;
   }

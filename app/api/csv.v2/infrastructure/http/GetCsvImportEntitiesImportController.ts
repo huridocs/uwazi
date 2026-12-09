@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { AbstractController } from '#api/common.v2/infrastructure/AbstractController.js';
+import { MapErrors } from '#api/core/infrastructure/express/decorators/MapErrors.js';
 import { CsvImportDoesNotExistError } from '../../domain/csvImporErrors.js';
 import { CSVImportEntitiesFactories } from '../factories/CSVImportEntitiesFactories.js';
 
@@ -8,18 +9,11 @@ const ParamsSchema = z.object({
 });
 
 export class GetCsvImportEntitiesImportController extends AbstractController {
+  @MapErrors([[CsvImportDoesNotExistError, 404]])
   protected async handle(): Promise<void> {
     const { id } = ParamsSchema.parse(this.request.params || {});
     const useCase = CSVImportEntitiesFactories.getCsvImportEntitiesImportUseCaseDefault();
-    try {
-      const response = await useCase.execute({ id });
-      this.jsonResponse(response);
-    } catch (error) {
-      if (error instanceof CsvImportDoesNotExistError) {
-        this.response.status(404).json({ message: error.message });
-        return;
-      }
-      throw error;
-    }
+    const response = await useCase.execute({ id });
+    this.jsonResponse(response);
   }
 }

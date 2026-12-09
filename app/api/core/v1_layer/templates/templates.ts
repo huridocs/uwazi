@@ -1,15 +1,13 @@
 import { ObjectId } from 'mongodb';
 
-import createError from '#api/utils/Error.js';
 import { LanguageISO6391, PropertySchema } from '#shared/types/commonTypes.js';
 import { TemplateSchema } from '#shared/types/templateType.js';
 import { TemplateFacade } from '#api/core/infrastructure/facades/TemplateFacade.js';
 import { ThesauriDAOFactory } from '#api/core/infrastructure/factories/ThesauriDAOFactory.js';
 import { TemplatesDAOFactory } from '#api/core/infrastructure/factories/TemplatesDAOFactory.js';
-import { PostgresTemplateMapper } from '#api/core/infrastructure/postgresql/template/PostgresTemplateMapper.js';
+import { PostgresTemplateMapper,TemplateRow } from '#api/core/infrastructure/postgresql/template/PostgresTemplateMapper.js';
 import { MongoTemplateMapper } from '#api/core/infrastructure/mongodb/template/MongoTemplateMapper.js';
 import { TemplateDBO } from '#api/core/infrastructure/mongodb/template/DBOs/TemplateDBO.js';
-import { TemplateRow } from '#api/core/infrastructure/postgresql/template/PostgresTemplateMapper.js';
 
 type TemplateDaoShape = (TemplateRow | TemplateDBO) & { name?: string };
 
@@ -104,7 +102,7 @@ export default {
   async getPropertyByName(propertyName: string): Promise<PropertySchema> {
     const property = await TemplatesDAOFactory.default().getPropertyByName(propertyName);
     if (!property) {
-      throw createError(`Properties not found: ${propertyName}`);
+      throw new Error(`Properties not found: ${propertyName}`);
     }
     return property;
   },

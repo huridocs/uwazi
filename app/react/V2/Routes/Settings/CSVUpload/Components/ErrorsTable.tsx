@@ -1,18 +1,19 @@
 /* eslint-disable react/no-multi-comp */
 import React from 'react';
 import { CellContext, createColumnHelper } from '@tanstack/react-table';
+import type { TableFeatures } from '#V2/Components/UI/Table/tableFeatures.js';
 import { Translate } from '#app/I18N/index.js';
 import { Table } from '#V2/Components/UI/index.js';
 import type { CsvImportListRow, RowError } from '#V2/api/csv/index.js';
 
 type TableData = RowError & { rowId: string };
 
-const columnHelper = createColumnHelper<TableData>();
+const columnHelper = createColumnHelper<TableFeatures, TableData>();
 
 const RowIndexHeader = () => <Translate>Row</Translate>;
 const PropertyHeader = () => <Translate>Property</Translate>;
 const MessageHeader = () => <Translate>Message</Translate>;
-const PropertyCell = ({ cell }: CellContext<TableData, TableData['property']>) =>
+const PropertyCell = ({ cell }: CellContext<TableFeatures, TableData, TableData['property']>) =>
   cell.getValue() || '-';
 
 const columns = [

@@ -144,6 +144,17 @@ describe('Settings routes', () => {
         );
       });
 
+      it('should ignore a version sent: the settings screens keep the last save', async () => {
+        await request(app).post('/api/settings').send({ site_name: 'first' }).expect(200);
+
+        const response = await request(app)
+          .post('/api/settings')
+          .send({ site_name: 'second', version: 0 })
+          .expect(200);
+
+        expect(response.body).toEqual(expect.objectContaining({ site_name: 'second' }));
+      });
+
       it('should enqueue BroadcastSettingsChanged after save', async () => {
         await clearJobs(getSharedConnection());
 

@@ -535,6 +535,20 @@ const testingEnvironment = {
           const rows = await testingPG.getAllFrom<Record<string, unknown>>('px_entities_status');
           return rows.map(({ tenant_id: _tenantId, ...rest }) => rest);
         }
+        if (collectionName === 'translationsV2') {
+          const rows = await testingPG.getAllFrom<Record<string, unknown>>('translations');
+          return rows.map(row => ({
+            _id: row._id ? new ObjectId(String(row._id)) : undefined,
+            key: row.key,
+            value: row.value,
+            language: row.language,
+            context: {
+              id: row.context_id,
+              type: row.context_type,
+              label: row.context_label,
+            },
+          }));
+        }
       }
       if (!testingDB.mongodb) {
         throw new Error('Testing mongodb not connected');

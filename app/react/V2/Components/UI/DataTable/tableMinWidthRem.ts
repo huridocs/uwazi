@@ -16,9 +16,21 @@ const parseColumnWidthRem = (width?: string): number => {
   return Number.isNaN(rem) ? DEFAULT_COLUMN_REM : rem;
 };
 
-const tableMinWidthRem = <T>(columns: DataTableColumn<T>[]): number =>
-  columns.reduce((sum, column) => sum + parseColumnWidthRem(column.width), 0) +
-  Math.max(columns.length - 1, 0) * GAP_REM +
-  PADDING_REM;
+const columnsRem = <T>(columns: DataTableColumn<T>[]) =>
+  columns.reduce((sum, column) => sum + parseColumnWidthRem(column.width), 0);
 
-export { tableMinWidthRem };
+const spacingRem = (columnCount: number) => Math.max(columnCount - 1, 0) * GAP_REM + PADDING_REM;
+
+const tableMinWidthRem = <T>(columns: DataTableColumn<T>[]): number =>
+  columnsRem(columns) + spacingRem(columns.length);
+
+const resizedTableMinWidth = <T>(
+  columns: DataTableColumn<T>[],
+  widths: Record<string, number>
+): string => {
+  const unsized = columns.filter(column => widths[column.id] === undefined);
+  const resizedPx = columns.reduce((sum, column) => sum + (widths[column.id] ?? 0), 0);
+  return `calc(${columnsRem(unsized) + spacingRem(columns.length)}rem + ${resizedPx}px)`;
+};
+
+export { tableMinWidthRem, resizedTableMinWidth };

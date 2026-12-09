@@ -1,6 +1,9 @@
 import { FileContents } from '#api/core/domain/files/FileContents.js';
 import { FileContentsIO } from '#api/core/infrastructure/files/FileContentIO.js';
-import { ImageThumbnailRenderer } from '../../application/contracts/ImageThumbnailRenderer.js';
+import {
+  ImageThumbnailRenderer,
+  RenderedImageThumbnail,
+} from '../../application/contracts/ImageThumbnailRenderer.js';
 import {
   IMAGE_THUMBNAIL_JPEG_QUALITY,
   IMAGE_THUMBNAIL_LONG_EDGE,
@@ -23,7 +26,7 @@ const loadSharp = async () => {
 class SharpImageThumbnailRenderer implements ImageThumbnailRenderer {
   constructor(private fileIO: FileContentsIO) {}
 
-  async render(content: FileContents): Promise<FileContents> {
+  async render(content: FileContents): Promise<RenderedImageThumbnail> {
     const sharp = await loadSharp();
     const input = (await this.fileIO.toBuffer(content)).getDataOrThrow();
     try {
@@ -43,9 +46,12 @@ class SharpImageThumbnailRenderer implements ImageThumbnailRenderer {
         .jpeg({ quality: IMAGE_THUMBNAIL_JPEG_QUALITY })
         .toBuffer();
 
-      return new FileContents(async function* jpeg() {
-        yield output;
-      });
+      return {
+        contents: new FileContents(async function* jpeg() {
+          yield output;
+        }),
+        discard: async () => undefined,
+      };
     } catch (error) {
       throw new ImageThumbnailRejected(error instanceof Error ? error : new Error(String(error)));
     }

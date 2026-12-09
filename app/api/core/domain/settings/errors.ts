@@ -1,20 +1,30 @@
 /* eslint-disable max-classes-per-file */
-import { DomainError } from '../error/DomainError.js';
+import { ApplicationError } from '#errors';
 
-export class LanguageNotFoundError extends DomainError {
+export class LanguageNotFoundError extends ApplicationError<{ key: string }> {
   constructor(key: string) {
-    super(`Language not found: ${key}`, 'settings.language_not_found');
+    super({
+      code: 'settings.language_not_found',
+      template: 'Language not found: {key}',
+      params: { key },
+    });
   }
 }
 
-export class CannotDeleteDefaultLanguageError extends DomainError {
+export class CannotDeleteDefaultLanguageError extends ApplicationError {
   constructor() {
-    super('Cannot delete the default language.', 'settings.cannot_delete_default_language');
+    super({
+      code: 'settings.cannot_delete_default_language',
+      template: 'Cannot delete the default language.',
+    });
   }
 }
 
-export class DefaultLanguageMissingError extends DomainError {
+export class DefaultLanguageMissingError extends ApplicationError {
   constructor() {
-    super('Default language needs to be defined.', 'settings.default_language_missing');
+    super({
+      code: 'settings.default_language_missing',
+      template: 'Default language needs to be defined.',
+    });
   }
 }

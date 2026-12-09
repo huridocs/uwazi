@@ -15,6 +15,7 @@ import { testingEnvironment } from '#api/utils/testingEnvironment.js';
 import { testingPG } from '#api/utils/testing_pg.js';
 import { testingTenants } from '#api/utils/testingTenants.js';
 import { SaveSettingsInput } from '../../SaveSettings.js';
+import { SettingsVersionConflict } from '../SettingsVersionConflict.js';
 import fixtures, { factory, linkFixtures, newLinks } from './fixtures.js';
 import {
   clearJobs,
@@ -122,6 +123,28 @@ describe('settings', () => {
         await saveSettings({ site_name: 'My collection', seo });
         const result = await getSettings();
         expect(result.seo).toEqual(seo);
+      });
+
+      it('should save when sent the version it read, one stored without it being 0', async () => {
+        await saveSettings({ site_name: 'First', version: 0 });
+        const result = await saveSettings({ site_name: 'Second', version: 1 });
+
+        expect(result.site_name).toBe('Second');
+      });
+
+      it('should refuse a stale version, saving and announcing nothing', async () => {
+        ensureBroadcastSettingsChangedRegistered();
+        await saveSettings({ site_name: 'First' });
+        await clearJobs();
+
+        await expect(
+          withRealEmitter(async () =>
+            SaveSettingsUseCaseFactory.default().execute({ site_name: 'Stale', version: 0 })
+          )
+        ).rejects.toEqual(new SettingsVersionConflict(0));
+
+        expect((await getSettings()).site_name).toBe('First');
+        expect(await settingsChangedJobPayloads({ postgresCore })).toEqual([]);
       });
 
       it('should throw when the singleton does not exist', async () => {

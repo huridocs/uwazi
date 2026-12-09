@@ -1,7 +1,12 @@
 import { FileContents } from '#api/core/domain/files/FileContents.js';
 
-interface ImageThumbnailRenderer {
-  render(content: FileContents): Promise<FileContents>;
+interface RenderedImageThumbnail {
+  contents: FileContents;
+  discard(): Promise<void>;
 }
 
-export type { ImageThumbnailRenderer };
+interface ImageThumbnailRenderer {
+  render(content: FileContents): Promise<RenderedImageThumbnail>;
+}
+
+export type { ImageThumbnailRenderer, RenderedImageThumbnail };

@@ -1,11 +1,12 @@
-import { DomainError } from '#api/core/domain/error/DomainError.js';
+import { ApplicationError } from '#errors';
 
-class SegmentationServiceNotConfigured extends DomainError {
+/** Job only. @untranslated */
+class SegmentationServiceNotConfigured extends ApplicationError {
   constructor() {
-    super(
-      'The segmentation feature has no service url configured',
-      'segmentation.service_not_configured'
-    );
+    super({
+      code: 'segmentation.service_not_configured',
+      template: 'The segmentation feature has no service url configured',
+    });
   }
 }
 

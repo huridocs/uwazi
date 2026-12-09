@@ -156,6 +156,7 @@ const useLanguageSelectListbox = <T extends string>({
     if (disabled || open) return;
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
       event.preventDefault();
+      event.stopPropagation();
       openListbox(fallbackHighlight);
       return;
     }

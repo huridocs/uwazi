@@ -6,8 +6,9 @@ import {
   DefaultTemplateConflictError,
   PropertyNotFoundError,
   PropertyNotFoundInTemplateError,
+  TemplateBeingProcessed,
+  TemplatePropertiesSwapNames,
 } from '#api/core/domain/template/errors.js';
-import { ValidationError } from '#api/common.v2/validation/ValidationError.js';
 import { Result } from '#api/core/libs/Result.js';
 import { CreatePropertyAssignmentInput, Property, PropertyUpdateInfo } from './Property.js';
 import { V1RelationshipProperty } from './V1RelationshipProperty.js';
@@ -141,7 +142,7 @@ class Template {
     });
 
     if (property) {
-      throw new ValidationError([{ path: property.name, message: 'Properties cannot swap names' }]);
+      throw new TemplatePropertiesSwapNames(property.name);
     }
   }
 
@@ -201,13 +202,11 @@ class Template {
 
   setAsDefault(currentDefault?: Template) {
     if (currentDefault && !currentDefault.isDefault) {
-      throw new DefaultTemplateConflictError(
-        `The provided template (ID: ${currentDefault.id}) is not the current default.`
-      );
+      throw DefaultTemplateConflictError.notTheDefault(currentDefault.id);
     }
 
     if (this.isDefault) {
-      throw new DefaultTemplateConflictError(`Template (ID: ${this.id}) is already the default.`);
+      throw DefaultTemplateConflictError.alreadyTheDefault(this.id);
     }
 
     if (currentDefault) {
@@ -254,9 +253,7 @@ class Template {
 
   update(props: CloneProps): Template {
     if (this.processing?.active) {
-      throw new ValidationError([
-        { path: 'processing', message: 'template is being processed you can not update it yet' },
-      ]);
+      throw new TemplateBeingProcessed();
     }
 
     const updated = this.clone(props);

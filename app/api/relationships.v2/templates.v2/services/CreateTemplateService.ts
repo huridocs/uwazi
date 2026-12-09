@@ -4,13 +4,13 @@ import { propertyTypes } from '#shared/propertyTypes.js';
 import { MatchQueryNode, TemplateRecordElement } from '../../model/MatchQueryNode.js';
 import { RelationshipTypesDataSource } from '#api/core/application/contracts/RelationshipTypesDataSource.js';
 import { RelationshipPropertyData } from '#shared/types/api.v2/templates.createTemplateRequest.js';
-import { createError } from '#api/utils/index.js';
 import { DenormalizationService } from '../../services/DenormalizationService.js';
 import { TransactionManager } from '#api/core/application/contracts/TransactionManager.js';
 import { TemplatesDataSource } from '#api/core/application/contracts/TemplatesDataSource.js';
 import { QueryMapper } from '#api/core/infrastructure/mongodb/template/QueryMapper.js';
 import { TemplateInput, TemplateInputMappers } from './TemplateInputMappers.js';
 import { RelationshipProperty } from '../../model/RelationshipProperty.js';
+import { DenormalizedPropertyUpdateError } from './DenormalizedPropertyUpdateError.js';
 
 interface MatchQuery {
   templates: string[];
@@ -164,11 +164,8 @@ export class CreateTemplateService {
     );
 
     if (updatesDenormalizedProperty.length) {
-      throw createError(
-        `Cannot update denormalized property of a relationship property. The following properties try to do so: ${updatesDenormalizedProperty
-          .map(info => info.newProperty.name)
-          .join(', ')}`,
-        400
+      throw new DenormalizedPropertyUpdateError(
+        updatesDenormalizedProperty.map(info => info.newProperty.name)
       );
     }
   }

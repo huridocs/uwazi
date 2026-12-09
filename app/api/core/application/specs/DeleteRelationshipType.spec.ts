@@ -4,6 +4,10 @@ import { testingTenants } from '#api/utils/testingTenants.js';
 import { TranslationsQueryServiceFactory } from '#api/core/infrastructure/factories/TranslationsQueryServiceFactory.js';
 import { ContextType } from '#shared/translationSchema.js';
 import type { DBFixture } from '#api/utils/testing_db.js';
+import {
+  RelationshipTypeInUse,
+  RelationshipTypeInUseByTemplates,
+} from '#api/core/domain/relationshipType/errors.js';
 import { DeleteRelationshipTypeUseCaseFactory } from '#api/core/infrastructure/factories/DeleteRelationshipTypeUseCaseFactory.js';
 
 const factory = getFixturesFactory();
@@ -108,9 +112,7 @@ describe('DeleteRelationshipTypeUseCase', () => {
             id: factory.id('inConnections').toHexString(),
           })
         )
-      ).rejects.toMatchObject({
-        message: 'Cannot delete type being used in relationships',
-      });
+      ).rejects.toThrow(RelationshipTypeInUse.byRelationships());
     });
 
     it('should throw when relation type is used in template properties', async () => {
@@ -120,9 +122,7 @@ describe('DeleteRelationshipTypeUseCase', () => {
             id: factory.id('inTemplateProp').toHexString(),
           })
         )
-      ).rejects.toMatchObject({
-        message: expect.stringContaining('Cannot delete type being used in templates'),
-      });
+      ).rejects.toThrow(new RelationshipTypeInUseByTemplates(['Template using relation type']));
     });
 
     it('should remove translation context when deleted', async () => {

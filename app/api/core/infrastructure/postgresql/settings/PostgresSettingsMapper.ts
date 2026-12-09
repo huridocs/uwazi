@@ -45,6 +45,8 @@ type GroupName = keyof typeof GROUP_FIELDS;
 
 type SettingsRow = {
   _id: string;
+  /** Never written through `toRow`: the data source increments it on its own. */
+  version?: number | null;
   languages?: SettingsType['languages'] | null;
   links?: SettingsType['links'] | null;
   filters?: SettingsType['filters'] | null;
@@ -101,6 +103,7 @@ export class PostgresSettingsMapper {
       ...(toPersistableSettingsFields(settings) as SettingsType & Record<string, unknown>),
     };
     delete source.__v;
+    delete source.version;
     delete source.tenant_id;
 
     const row: SettingsRow = {
@@ -135,6 +138,9 @@ export class PostgresSettingsMapper {
     if (row._id) {
       settings._id = row._id;
     }
+    if (row.version != null) {
+      settings.version = row.version;
+    }
 
     Object.entries(SETTINGS_KEY_BY_COLUMN).forEach(([column, settingsKey]) => {
       const value = (row as Record<string, unknown>)[column];
@@ -160,6 +166,7 @@ export class PostgresSettingsMapper {
   static presentationColumnNames(): string[] {
     return [
       '_id',
+      'version',
       ...Object.values(COLUMN_FIELDS).filter(column => column !== 'sync'),
       ...Object.keys(GROUP_FIELDS),
       'extras',

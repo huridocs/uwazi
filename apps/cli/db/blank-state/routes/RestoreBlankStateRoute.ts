@@ -32,6 +32,10 @@ class RestoreBlankStateRoute implements Route<RestoreBlankStateInput, BlankState
 
   readonly fieldMap = {};
 
+  readonly errors = new LazyModule(
+    async () => (await import('../../BackupErrors.js')).BackupErrors.categories
+  );
+
   private readonly controller = new LazyModule(
     async () => import('../controllers/RestoreBlankStateController.js')
   );

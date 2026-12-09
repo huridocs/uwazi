@@ -15,6 +15,7 @@ module.exports = {
   },
   moduleNameMapper: {
     '\\.(css|scss)$': 'identity-obj-proxy',
+    '^#errors$': '<rootDir>/../packages/errors/index',
     '^#templates$': '<rootDir>/../packages/templates/index',
     '^#api-client$': '<rootDir>/../packages/api-client/index',
     '^#api-client/server$': '<rootDir>/../packages/api-client/server.browser',
@@ -29,7 +30,7 @@ module.exports = {
     '^app/UI/(.*)': '<rootDir>/react/UI/$1',
   },
   transformIgnorePatterns: [
-    '/node_modules/(?!(somePkg)|react-dnd|dnd-core|@react-dnd|@huridocs/react-text-selection-handler|nuqs|@belzile)',
+    '/node_modules/(?!(somePkg)|react-dnd|dnd-core|@react-dnd|@huridocs/react-text-selection-handler|nuqs|@belzile|@tanstack)',
   ],
   snapshotSerializers: ['enzyme-to-json/serializer'],
 };

@@ -311,6 +311,7 @@ export function registerJobs(register: Register) {
 
     return new DenormalizeEntitiesHandler({
       entitiesDS,
+      templatesDS: TemplatesDataSourceFactory.default({ transactionManager }),
       jobsDispatcher: ExecutionContext.jobsDispatcher,
     });
   });

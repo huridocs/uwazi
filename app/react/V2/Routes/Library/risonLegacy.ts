@@ -170,8 +170,8 @@ const stateFromLegacyQuery = (query: LegacyRisonQuery): LibraryUrlState => {
     search: decodeSearchTerm(query.searchTerm),
     limit,
     page: from > 0 ? Math.floor(from / limit) + 1 : 1,
-    sort: typeof query.sort === 'string' ? query.sort : '',
-    order: query.order === 'asc' ? 'asc' : 'desc',
+    sort: typeof query.sort === 'string' ? query.sort : DEFAULT_LIBRARY_URL_STATE.sort,
+    order: query.order === 'asc' ? 'asc' : DEFAULT_LIBRARY_URL_STATE.order,
     view: isLibraryViewMode(String(query.view ?? '')) ? (query.view as LibraryViewMode) : 'cards',
   };
 };

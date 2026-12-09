@@ -4,6 +4,7 @@ import { testingEnvironment } from '#api/utils/testingEnvironment.js';
 
 import type { EntityQuery } from '../../../application/contracts/Entities.js';
 import { ParityHarness, callers } from './ParityHarness.js';
+import { ValidationError } from '#errors';
 
 const harness = new ParityHarness(entitiesRoutes);
 
@@ -51,6 +52,6 @@ describe('entities client', () => {
       .client(async c => c.entities.get(query));
 
     expect(http.status).toBe(400);
-    await expect(failure).rejects.toMatchObject({ code: 400 });
+    await expect(failure).rejects.toBeInstanceOf(ValidationError);
   });
 });

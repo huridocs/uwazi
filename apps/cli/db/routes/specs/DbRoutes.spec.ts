@@ -50,9 +50,24 @@ describe('DbRoutes', () => {
   });
 
   describe('clear', () => {
-    it('should take an empty request only', () => {
+    it('should take an optional reindex boolean', () => {
       expect(parse('clear', {})).toEqual({});
+      expect(parse('clear', { reindex: false })).toEqual({ reindex: false });
       expect(issuesOf(() => parse('clear', { name: 'acme' }))).toEqual(['']);
+      expect(issuesOf(() => parse('clear', { reindex: 'no' }))).toEqual(['reindex']);
+    });
+
+    it('should expose --no-reindex as a flag merged into the request', () => {
+      const clearRoute = route('clear');
+      const merge = clearRoute.requestFromFlags;
+      if (!merge) throw new Error('clear should merge flags into its request');
+
+      expect(clearRoute.request.parse(merge({ reindex: false }, {}))).toEqual({ reindex: false });
+      expect(clearRoute.request.parse(merge({ reindex: true }, {}))).toEqual({});
+      expect(clearRoute.request.parse(merge({ reindex: false }, { reindex: true }))).toEqual({
+        reindex: false,
+      });
+      expect(clearRoute.options).toBeDefined();
     });
   });
 

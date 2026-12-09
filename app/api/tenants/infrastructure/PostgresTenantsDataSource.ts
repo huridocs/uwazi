@@ -3,7 +3,9 @@ import type {
   TenantPatch,
   TenantRecord,
   TenantsDataSource,
+  UpsertOptions,
 } from '../application/contracts/TenantsDataSource.js';
+import { TenantVersionConflict } from '../application/TenantVersionConflict.js';
 import { applyTenantPatch } from './applyTenantPatch.js';
 import { JSONB_COLUMNS, TENANT_RECORD_COLUMNS } from './tenantsTable.js';
 import type { TenantRow } from './tenantsTable.js';
@@ -28,14 +30,22 @@ class PostgresTenantsDataSource implements TenantsDataSource {
     return row ? PostgresTenantsDataSource.toRecord(row) : undefined;
   }
 
-  async upsert(name: string, patch: TenantPatch): Promise<TenantRecord> {
+  async upsert(
+    name: string,
+    patch: TenantPatch,
+    { expectedVersion }: UpsertOptions = {}
+  ): Promise<TenantRecord> {
     return this.knex().transaction(async trx => {
       const row = await PostgresTenantsDataSource.table(trx).where({ name }).forUpdate().first();
-      const record = applyTenantPatch(
-        row ? PostgresTenantsDataSource.toRecord(row) : undefined,
-        name,
-        patch
-      );
+      // The row is locked, so comparing here is as safe as comparing in the write.
+      if (expectedVersion !== undefined && (!row || (row.version ?? 0) !== expectedVersion)) {
+        throw new TenantVersionConflict(name, expectedVersion);
+      }
+
+      const record = {
+        ...applyTenantPatch(row ? PostgresTenantsDataSource.toRecord(row) : undefined, name, patch),
+        version: (row?.version ?? 0) + 1,
+      };
 
       // `extras` is left out on purpose: it holds what other tools stored, and a merge only
       // touches the columns it is given.

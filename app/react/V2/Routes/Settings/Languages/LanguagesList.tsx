@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { useLoaderData } from 'react-router';
 import { useAtomValue } from 'jotai';
 import { Row, createColumnHelper } from '@tanstack/react-table';
+import type { TableFeatures } from '#V2/Components/UI/Table/tableFeatures.js';
 import { Translate, t } from '#app/I18N/index.js';
 import { settingsAtom } from '#app/V2/atoms/settingsAtom.js';
 import { Button, Table, ConfirmationModal } from '#V2/Components/UI/index.js';
@@ -24,7 +25,7 @@ import {
   LanguageLabel,
 } from './components/TableComponents.js';
 
-const columnHelper = createColumnHelper<TableLanguages>();
+const columnHelper = createColumnHelper<TableFeatures, TableLanguages>();
 
 // eslint-disable-next-line max-statements
 const LanguagesList = () => {
@@ -60,7 +61,7 @@ const LanguagesList = () => {
     setShowModal(true);
   };
 
-  const resetModal = (row: Row<LanguageSchema>) => {
+  const resetModal = (row: Row<TableFeatures, LanguageSchema>) => {
     confirmAction('You are about to reset a language.', 'Reset', async () => {
       setShowModal(false);
       const language = row.original as LanguageSchema;
@@ -78,7 +79,7 @@ const LanguagesList = () => {
     });
   };
 
-  const setDefaultLanguage = async (row: Row<LanguageSchema>) => {
+  const setDefaultLanguage = async (row: Row<TableFeatures, LanguageSchema>) => {
     const language = row.original as LanguageSchema;
     const [, error] = await languagesService.setDefaultLanguage(language.key);
     if (error) {
@@ -93,7 +94,7 @@ const LanguagesList = () => {
     notify('success', t('System', 'Default language change success', null, false));
   };
 
-  const uninstallModal = (row: Row<LanguageSchema>) => {
+  const uninstallModal = (row: Row<TableFeatures, LanguageSchema>) => {
     confirmAction('You are about to uninstall a language.', 'Uninstall', async () => {
       setShowModal(false);
       const language = row.original as LanguageSchema;

@@ -10,15 +10,15 @@ import {
 } from './MongoTemplatesDataSource.js';
 
 export class CachedMongoTemplatesDataSource extends MongoTemplatesDataSource {
-  private cache = new Map<
-    string,
-    ResultType<Template, TemplateDoesNotExistError | DefaultTemplateNotFoundError>
-  >();
+  private cache = new Map<string, ResultType<Template, TemplateDoesNotExistError>>();
+
+  private cachedDefault?: ResultType<Template, DefaultTemplateNotFoundError>;
 
   constructor(deps: MongoTemplatesDataSourceDeps) {
     super(deps);
     deps.transactionManager.onCommitted(async () => {
       this.cache.clear();
+      this.cachedDefault = undefined;
     });
   }
 
@@ -38,17 +38,14 @@ export class CachedMongoTemplatesDataSource extends MongoTemplatesDataSource {
   }
 
   override async getDefaultTemplate() {
-    const cacheKey = '__default__';
-
-    const cached = this.cache.get(cacheKey);
-    if (cached) {
-      return cached;
+    if (this.cachedDefault) {
+      return this.cachedDefault;
     }
 
     const result = await super.getDefaultTemplate();
 
     if (result.isOk()) {
-      this.cache.set(cacheKey, result);
+      this.cachedDefault = result;
     }
 
     return result;

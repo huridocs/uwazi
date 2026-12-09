@@ -2,7 +2,8 @@ import { checkContrast, mixHex } from '#shared/utils/contrast.js';
 import { colorPaletteFromHex } from './colorPaletteFromHex.js';
 import { colorsByContrast, inkFor } from './headerColorSuggestions.js';
 import { deriveBgMuted, deriveTextMutedStep } from './themeSimpleDerivation.js';
-import { isValidHex, normalizeHex } from './themePaletteSort.js';
+import { isValidHex, sameHex } from './themePaletteSort.js';
+import { themeStorageKey } from './themeStorageKey.js';
 import type { SemanticVarKey, ThemeMode } from './tokens.js';
 
 type ThemeVars = Record<string, string | undefined>;
@@ -21,15 +22,10 @@ const TEXT_STEP_WEIGHT: Record<string, number> = {
   '--color-theme-text-muted': 0.62,
 };
 
-const storageKey = (mode: ThemeMode, key: string) => `${mode}:${key}`;
-
-const sameHex = (left: string, right: string) =>
-  normalizeHex(left).toUpperCase() === normalizeHex(right).toUpperCase();
-
 const write = (themeVars: ThemeVars, mode: ThemeMode, values: Record<string, string>) => {
   const next = { ...themeVars };
   Object.entries(values).forEach(([key, value]) => {
-    next[storageKey(mode, key)] = value;
+    next[themeStorageKey(mode, key)] = value;
   });
   return next;
 };

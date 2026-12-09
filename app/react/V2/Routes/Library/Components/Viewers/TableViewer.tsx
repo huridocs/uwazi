@@ -1,11 +1,10 @@
 import React, { useMemo } from 'react';
 import { FolderIcon } from '@heroicons/react/24/outline';
-import { useAtomValue } from 'jotai';
+import { useAtom, useAtomValue } from 'jotai';
 import { Translate } from '#app/I18N/index.js';
 import { localeAtom } from '#V2/atoms/index.js';
 import { BlankState } from '#V2/Components/UI/BlankState.js';
 import { DataTable, EntityTypeChip, type DataTableColumn } from '#V2/Components/UI/index.js';
-import { tableMinWidthRem } from '#V2/Components/UI/DataTable/tableMinWidthRem.js';
 import {
   metadataDisplayPresets,
   type DisplayContext,
@@ -18,8 +17,9 @@ import { LibraryLinks } from '../LibraryLinks.js';
 import { RestrictedMark } from '../RestrictedMark.js';
 import { LibraryTableCell } from '../LibraryTableCell.js';
 import { formatLibraryTableDate, libraryTableCellValue } from '../libraryTableCellValue.js';
-import { nextLibrarySort } from '../librarySort.js';
-import { columnMatchKey, type LibraryTableColumnDef } from '../libraryTableColumns.js';
+import { effectiveLibrarySort, nextLibrarySort } from '../librarySort.js';
+import { columnWidthKey, type LibraryTableColumnDef } from '../libraryTableColumns.js';
+import { libraryColumnWidthsAtom } from '../libraryColumnWidthsAtom.js';
 import type { LibraryViewerProps } from './types.js';
 
 type LibraryTableRow = LibrarySearchHit & { rowId: string };
@@ -103,6 +103,7 @@ const TableViewer = ({
   tableDensity = 'compact',
 }: TableViewerProps) => {
   const locale = useAtomValue(localeAtom) || 'en';
+  const [columnWidths, setColumnWidths] = useAtom(libraryColumnWidthsAtom);
   const displayContext = useMemo(
     () => ({ ...metadataDisplayPresets.compact, locale, omitFileText: true }),
     [locale]
@@ -116,7 +117,7 @@ const TableViewer = ({
   const columns = useMemo<DataTableColumn<LibraryTableRow>[]>(
     () =>
       tableColumns.map(column => ({
-        id: columnMatchKey(column),
+        id: columnWidthKey(column),
         header: columnHeader(column),
         width: column.width,
         align: column.align,
@@ -126,7 +127,7 @@ const TableViewer = ({
     [displayContext, onFocusProperty, tableColumns]
   );
 
-  const sortState = { key: sort || 'creationDate', dir: order };
+  const sortState = { key: effectiveLibrarySort(sort), dir: order };
 
   if (rows.length === 0) {
     return (
@@ -165,12 +166,16 @@ const TableViewer = ({
         onSort={
           onSortChange
             ? key => {
-                const next = nextLibrarySort(sort || '', order, key);
+                const column = tableColumns.find(entry => entry.sortKey === key);
+                const next = nextLibrarySort(sort || '', order, {
+                  sort: key,
+                  propertyType: column?.type,
+                });
                 onSortChange(next.sort, next.order);
               }
             : undefined
         }
-        minWidthRem={tableMinWidthRem(columns)}
+        columnResize={{ widths: columnWidths, onChange: setColumnWidths }}
         virtualize
         stickyHeader
       />

@@ -236,7 +236,11 @@ const LibraryToolbar = ({
           value={sortValue}
           options={sortSelectOptions}
           onChange={value => {
-            const next = nextLibrarySort(sort, order, value);
+            const column = tableColumns.find(entry => entry.sortKey === value);
+            const next = nextLibrarySort(sort, order, {
+              sort: value,
+              propertyType: column?.type,
+            });
             onSortChange(next.sort, next.order);
           }}
         />

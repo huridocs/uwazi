@@ -121,7 +121,8 @@ const queueAdapterFor = (backend: typeof config.queueBackend): QueueAdapter =>
   backend === 'postgres' ? PostgresRoundRobinQueueAdapter() : RoundRobinQueueAdapter();
 
 const captureError: QueueWorkerErrorHandler = (error, context) => {
-  const prettyError: { logLevel: 'debug' | 'error'; message: string } = prettifyError(error);
+  const prettyError: { logLevel: 'debug' | 'warning' | 'error'; message: string } =
+    prettifyError(error);
   logger[prettyError.logLevel](inspect(error), { job: context?.job });
   if (prettyError.logLevel === 'error') {
     const scope = getCurrentScope();

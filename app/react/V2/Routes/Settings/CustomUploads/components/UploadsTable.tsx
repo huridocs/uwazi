@@ -1,21 +1,23 @@
 /* eslint-disable react/no-multi-comp */
 import React from 'react';
 import { CellContext, createColumnHelper } from '@tanstack/react-table';
+import type { TableFeatures } from '#V2/Components/UI/Table/tableFeatures.js';
 
 import { Translate } from '#app/I18N/index.js';
 import { Button, FileIcon } from '#V2/Components/UI/index.js';
 import { CustomUpload } from '../CustomUploads.js';
 
-const columnHelper = createColumnHelper<CustomUpload>();
+const columnHelper = createColumnHelper<TableFeatures, CustomUpload>();
 
 const TitleHeader = () => <Translate>Name</Translate>;
 const PreviewHeader = () => <Translate>Preview</Translate>;
 const URLHeader = () => <Translate>URL</Translate>;
 const ActionHeader = () => <Translate className="sr-only">Action</Translate>;
 
-const TitleCell = ({ getValue }: CellContext<CustomUpload, string>) => getValue();
-const URLCell = ({ getValue }: CellContext<CustomUpload, string>) => `/assets/${getValue()}`;
-const PreviewCell = ({ cell }: CellContext<CustomUpload, any>) => {
+const TitleCell = ({ getValue }: CellContext<TableFeatures, CustomUpload, string>) => getValue();
+const URLCell = ({ getValue }: CellContext<TableFeatures, CustomUpload, string>) =>
+  `/assets/${getValue()}`;
+const PreviewCell = ({ cell }: CellContext<TableFeatures, CustomUpload, any>) => {
   const { mimetype = '', originalname, filename } = cell.row.original;
   return (
     <div className="flex justify-center items-center">
@@ -29,7 +31,7 @@ const PreviewCell = ({ cell }: CellContext<CustomUpload, any>) => {
   );
 };
 
-const ActionCell = ({ cell }: CellContext<CustomUpload, any>) => {
+const ActionCell = ({ cell }: CellContext<TableFeatures, CustomUpload, any>) => {
   const actions = cell.column.columnDef.meta?.action
     ? cell.column.columnDef.meta?.action()
     : undefined;

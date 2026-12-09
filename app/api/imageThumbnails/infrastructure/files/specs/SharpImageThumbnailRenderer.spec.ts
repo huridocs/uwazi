@@ -24,7 +24,7 @@ describe('SharpImageThumbnailRenderer', () => {
 
   it('writes a jpeg for a png', async () => {
     const rendered = await renderer.render(contents(PNG));
-    const jpeg = (await fileIO.toBuffer(rendered)).getDataOrThrow();
+    const jpeg = (await fileIO.toBuffer(rendered.contents)).getDataOrThrow();
 
     expect(jpeg.subarray(0, 2).toString('hex')).toBe('ffd8');
   });

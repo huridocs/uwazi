@@ -31,3 +31,4 @@ jobs:
       - name: install dependencies
         run: yarn install
       - run: yarn check-translations
+      - run: yarn check-translations-integrity

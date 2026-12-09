@@ -229,12 +229,10 @@ const checkValuesInThesaurus = (
   const missingValues = values.filter(v => !(v in indexedlabels));
 
   if (missingValues.length === 1) {
-    throw new SuggestionAcceptanceError(`Id is invalid: ${missingValues[0]} (${thesaurusName}).`);
+    throw SuggestionAcceptanceError.invalidThesaurusId(missingValues[0], thesaurusName);
   }
   if (missingValues.length > 1) {
-    throw new SuggestionAcceptanceError(
-      `Ids are invalid: ${missingValues.join(', ')} (${thesaurusName}).`
-    );
+    throw SuggestionAcceptanceError.invalidThesaurusIds(missingValues, thesaurusName);
   }
 };
 
@@ -247,9 +245,7 @@ function readAddedValues(acceptedSuggestion: AcceptedSuggestion, suggestionValue
     v => v
   ).added;
   if (addedButNotSuggested.length > 0) {
-    throw new SuggestionAcceptanceError(
-      `Some of the accepted values do not exist in the suggestion: ${addedButNotSuggested.join(', ')}. Cannot accept values that are not suggested.`
-    );
+    throw SuggestionAcceptanceError.addedValuesNotSuggested(addedButNotSuggested);
   }
   return addedValues;
 }
@@ -258,9 +254,7 @@ function readRemovedValues(acceptedSuggestion: AcceptedSuggestion, suggestionVal
   const removedValues = acceptedSuggestion.removedValues || [];
   const removedButSuggested = setIntersection(removedValues, suggestionValues);
   if (removedButSuggested.size > 0) {
-    throw new SuggestionAcceptanceError(
-      `Some of the removed values exist in the suggestion: ${Array.from(removedButSuggested).join(', ')}. Cannot remove values that are suggested.`
-    );
+    throw SuggestionAcceptanceError.removedValuesSuggested(Array.from(removedButSuggested));
   }
   return removedValues;
 }
@@ -305,9 +299,7 @@ function arrangeAddedOrRemovedValues(
 function checkSharedIds(values: string[], entityInfo: EntityInfo) {
   const missingSharedIds = values.filter(v => !(v in entityInfo));
   if (missingSharedIds.length > 0) {
-    throw new SuggestionAcceptanceError(
-      `The following sharedIds do not exist in the database: ${missingSharedIds.join(', ')}.`
-    );
+    throw SuggestionAcceptanceError.sharedIdsNotFound(missingSharedIds);
   }
 }
 
@@ -319,9 +311,7 @@ function checkTemplates(property: PropertySchema, values: string[], entityInfo: 
     v => entityInfo[v].template.toString() !== templateId.toString()
   );
   if (wrongTemplatedSharedIds.length > 0) {
-    throw new SuggestionAcceptanceError(
-      `The following sharedIds do not match the content template in the relationship property: ${wrongTemplatedSharedIds.join(', ')}.`
-    );
+    throw SuggestionAcceptanceError.sharedIdsOfOtherTemplate(wrongTemplatedSharedIds);
   }
 }
 
@@ -419,7 +409,7 @@ const getValue = (
 ) => {
   const type = checkTypeIsAllowed(property.type);
   if (type === 'title') {
-    throw new SuggestionAcceptanceError('Title should not be handled here.');
+    throw new SuggestionAcceptanceError({ template: 'Title should not be handled here.' });
   }
   const getter = valueGetters[type];
   return getter(property, entity, suggestionsById, acceptedSuggestionsByEntityId, resources);

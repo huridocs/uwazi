@@ -1,6 +1,7 @@
 /* eslint-disable max-statements */
 /* eslint-disable no-void */
 /* eslint-disable max-classes-per-file */
+import { ApplicationError, ExternalServiceError, ValidationError } from '#errors';
 import { createMockLogger } from '#api/core/libs/logger/infrastructure/MockLogger.js';
 import {
   Dispatchable,
@@ -14,10 +15,16 @@ import { QueueWorker } from '../QueueWorker.js';
 import { createSignals } from './Signals.js';
 import { NonRetryableJobError } from '../errors.js';
 
+class ThingMissing extends ApplicationError {
+  constructor() {
+    super({ code: 'thing.missing', template: 'Thing not found' });
+  }
+}
+
 class TestJob implements Dispatchable {
   static shouldFail = false;
 
-  static shouldFailNonRetryable = false;
+  static failure?: Error;
 
   private signal: (index: string) => void;
 
@@ -49,8 +56,8 @@ class TestJob implements Dispatchable {
     if (TestJob.shouldFail) {
       throw new Error('Job failed');
     }
-    if (TestJob.shouldFailNonRetryable) {
-      throw new NonRetryableJobError(new Error('Non retryable error'));
+    if (TestJob.failure) {
+      throw TestJob.failure;
     }
     this.JobSpy({ params, jobInfo });
     this.signal(`ending-${params.aNumber}`);
@@ -219,7 +226,11 @@ it('should have a maximum number of retries', async () => {
   expect(await adapter.pickJob('name')).toBeNull();
 });
 
-it('should not retry jobs that throw a NonRetryableJobError', async () => {
+it.each([
+  ['NonRetryableJobError', new NonRetryableJobError(new Error('Non retryable error'))],
+  ['ApplicationError', new ThingMissing()],
+  ['ValidationError', new ValidationError([{ pointer: '', code: 'a', template: 'b' }])],
+])('should not retry jobs that throw a %s', async (_name, failure) => {
   const adapter = DefaultTestingQueueAdapter();
   const dispatcher = new NamespacedDispatcher('namespace', 'name', adapter);
   const dispatchOptions = { lockWindow: 0 };
@@ -233,17 +244,31 @@ it('should not retry jobs that throw a NonRetryableJobError', async () => {
   await dispatcher.dispatch(TestJob, { aNumber: 2 }, dispatchOptions);
 
   await signals.signaled('ending-1');
-  TestJob.shouldFailNonRetryable = true;
+  TestJob.failure = failure;
   await signals.signaled('starting-2');
   await worker.stop();
-  TestJob.shouldFailNonRetryable = false;
+  TestJob.failure = undefined;
 
   expect(onError).toHaveBeenCalledWith(
-    new NonRetryableJobError(new Error('Non retryable error')),
+    failure,
     expect.objectContaining({ job: expect.objectContaining({ name: TestJob.name, failed: true }) })
   );
 
   expect(await adapter.pickJob('name')).toBeNull();
+});
+
+it('should retry jobs that throw an ExternalServiceError', async () => {
+  const adapter = DefaultTestingQueueAdapter();
+  const dispatcher = new NamespacedDispatcher('namespace', 'name', adapter);
+  const { worker, signals } = await setUpWorker(jest.fn());
+
+  TestJob.failure = new ExternalServiceError('s3', { cause: new Error('SlowDown') });
+  await dispatcher.dispatch(TestJob, { aNumber: 1 }, { lockWindow: 0, maxRetries: 2 });
+  // eslint-disable-next-line @typescript-eslint/no-floating-promises
+  worker.start();
+  await signals.signaled('starting-1', 2);
+  TestJob.failure = undefined;
+  await worker.stop();
 });
 
 it('should report error and continue if a job fails', async () => {

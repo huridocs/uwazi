@@ -1,9 +1,18 @@
-import { DomainError } from '#api/core/domain/error/DomainError.js';
+import { ExternalServiceError } from '#errors';
 
-/** The segmentation service could not be reached, or failed on its side. Worth retrying. */
-class SegmentationServiceUnavailable extends DomainError {
-  constructor(cause?: Error) {
-    super('The segmentation service is unavailable', 'segmentation.service_unavailable', cause);
+/**
+ * The segmentation service could not be reached, or failed on its side. Worth retrying.
+ *
+ * Job only. @untranslated
+ */
+class SegmentationServiceUnavailable extends ExternalServiceError {
+  constructor(cause?: Error, retryAfterMs?: number) {
+    super('segmentation', {
+      code: 'segmentation.service_unavailable',
+      template: 'The segmentation service is unavailable',
+      cause,
+      retryAfterMs,
+    });
   }
 }
 
