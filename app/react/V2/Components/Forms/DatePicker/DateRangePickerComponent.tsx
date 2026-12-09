@@ -1,12 +1,10 @@
-import React, { useEffect, Ref, useRef, useImperativeHandle } from 'react';
+import React, { Ref, useImperativeHandle } from 'react';
 import 'flowbite/dist/flowbite.min.css';
-import uniqueID from '#shared/uniqueID.js';
 import { Label } from '../Label.js';
 import { InputError } from '../InputError.js';
-import { InputField } from '../InputField.js';
-import { DatePickerProps, validateLocale } from './DatePickerComponent.js';
-import { mountDateRange } from './dateRangeMount.js';
-import { dateFromTimestamp, hasBound } from './rangeTimestamp.js';
+import { DatePickerProps } from './DatePickerComponent.js';
+import { DateRangeBoundField } from './DateRangeBoundField.js';
+import { useDateRangePicker } from './useDateRangePicker.js';
 
 interface DateRangePickerProps extends Omit<DatePickerProps, 'dateFormat'> {
   dateFormat?: string;
@@ -30,7 +28,7 @@ const DateRangePickerComponent = React.forwardRef(
       placeholderEnd = 'Select end',
       hasErrors,
       errorMessage,
-      id = uniqueID(),
+      id,
       language = 'en',
       dateFormat,
       hideLabel = false,
@@ -44,148 +42,61 @@ const DateRangePickerComponent = React.forwardRef(
     }: DateRangePickerProps,
     forwardedRef: Ref<HTMLInputElement | null>
   ) => {
-    const divRef = useRef<HTMLInputElement | null>(null);
-    const fromRef = useRef<HTMLInputElement>(null);
-    const toRef = useRef<HTMLInputElement>(null);
-    useImperativeHandle<HTMLInputElement | null, HTMLInputElement | null>(
-      forwardedRef,
-      () => divRef.current
-    );
-
-    const fieldStyles = inputClassName || '';
-    const instance = useRef<ReturnType<typeof mountDateRange>['picker'] | null>(null);
-    const locale = validateLocale(language);
-
-    useEffect(() => {
-      const mounted = mountDateRange({
-        container: divRef.current,
-        fromEl: fromRef.current,
-        toEl: toRef.current,
-        locale,
-        labelToday,
-        labelClear,
-        dateFormat,
-        from,
-        to,
-        onFromDateSelected,
-        onToDateSelected,
-      });
-      instance.current = mounted.picker;
-      return () => {
-        mounted.stop();
-      };
-    }, [
-      locale,
+    const picker = useDateRangePicker({
+      id,
+      language,
       labelToday,
       labelClear,
       dateFormat,
       from,
       to,
+      hasErrors,
+      errorMessage,
       onFromDateSelected,
       onToDateSelected,
-    ]);
-
-    useEffect(() => {
-      if (!instance.current) {
-        return;
-      }
-      instance.current.setDates(
-        hasBound(from) ? dateFromTimestamp(from) : { clear: true },
-        hasBound(to) ? dateFromTimestamp(to) : { clear: true }
-      );
-    }, [instance, from, to]);
+      onClear,
+    });
+    useImperativeHandle(forwardedRef, () => picker.divRef.current);
 
     return (
       <div className="tw-content">
         <div
-          id="tw-container"
+          id={picker.containerId}
           className={`${className} absolute tw-datepicker z-50`}
-          data-test-id={id}
+          data-test-id={picker.instanceId}
         />
         <div className="flex flex-col gap-1.5">
-          <Label htmlFor={id} hideLabel={hideLabel} hasErrors={Boolean(hasErrors || errorMessage)}>
+          <Label htmlFor={picker.instanceId} hideLabel={hideLabel} hasErrors={picker.fieldError}>
             {label}
           </Label>
           <div
-            ref={divRef}
-            id={id}
+            ref={picker.divRef}
+            id={picker.instanceId}
             date-rangepicker="true"
             datepicker-buttons="true"
             datepicker-autoselect-today="true"
             className="flex items-center gap-4"
           >
-            <div className="relative ">
-              <div className="absolute inset-y-0 flex items-center pointer-events-none inset-s-0 ps-3">
-                <svg
-                  className="z-3 h-4 w-4 text-(--color-theme-control-text-muted)"
-                  aria-hidden="true"
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="currentColor"
-                  viewBox="0 0 20 20"
-                >
-                  <path d="M20 4a2 2 0 0 0-2-2h-2V1a1 1 0 0 0-2 0v1h-3V1a1 1 0 0 0-2 0v1H6V1a1 1 0 0 0-2 0v1H2a2 2 0 0 0-2 2v2h20V4ZM0 18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8H0v10Zm5-8h10a1 1 0 0 1 0 2H5a1 1 0 0 1 0-2Z" />
-                </svg>
-              </div>
-              <InputField
-                id="from"
-                // @ts-ignore
-                datepicker
-                datepicker-autohide
-                datepicker-buttons
-                datepicker-autoselect-today
-                type="text"
-                disabled={disabled}
-                hasErrors={Boolean(hasErrors || errorMessage)}
-                className={`[&>div>*:nth-child(odd)]:bg-transparent [&>div>*:nth-child(odd)]:border-0 [&>div>*:nth-child(odd)]:pl-8 ${fieldStyles}`}
-                placeholder={placeholderStart}
-                ref={fromRef}
-                showClear={hasBound(from)}
-                clearFieldAction={
-                  hasBound(from)
-                    ? () => {
-                        instance.current?.setDates({ clear: true }, dateFromTimestamp(to));
-                        onClear('from');
-                      }
-                    : undefined
-                }
-              />
-            </div>
-            <div className="relative">
-              <div className="absolute inset-y-0 flex items-center pointer-events-none inset-s-0 ps-3">
-                <svg
-                  className="z-3 h-4 w-4 text-(--color-theme-control-text-muted)"
-                  aria-hidden="true"
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="currentColor"
-                  viewBox="0 0 20 20"
-                >
-                  <path d="M20 4a2 2 0 0 0-2-2h-2V1a1 1 0 0 0-2 0v1h-3V1a1 1 0 0 0-2 0v1H6V1a1 1 0 0 0-2 0v1H2a2 2 0 0 0-2 2v2h20V4ZM0 18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8H0v10Zm5-8h10a1 1 0 0 1 0 2H5a1 1 0 0 1 0-2Z" />
-                </svg>
-              </div>
-              <InputField
-                id="to"
-                // @ts-ignore
-                datepicker
-                datepicker-autohide
-                datepicker-buttons
-                datepicker-autoselect-today
-                type="text"
-                disabled={disabled}
-                hasErrors={Boolean(hasErrors || errorMessage)}
-                className={`[&>div>*:nth-child(odd)]:bg-transparent [&>div>*:nth-child(odd)]:border-0 [&>div>*:nth-child(odd)]:pl-8 ${fieldStyles}`}
-                placeholder={placeholderEnd}
-                showClear={hasBound(to)}
-                clearFieldAction={
-                  hasBound(to)
-                    ? () => {
-                        instance.current?.setDates(dateFromTimestamp(from), { clear: true });
-                        onClear('to');
-                      }
-                    : undefined
-                }
-                ref={toRef}
-              />
-            </div>
+            <DateRangeBoundField
+              id={`${picker.instanceId}-from`}
+              value={from}
+              placeholder={placeholderStart}
+              disabled={disabled}
+              hasErrors={picker.fieldError}
+              fieldStyles={inputClassName}
+              inputRef={picker.fromRef}
+              onClearBound={picker.clearFrom}
+            />
+            <DateRangeBoundField
+              id={`${picker.instanceId}-to`}
+              value={to}
+              placeholder={placeholderEnd}
+              disabled={disabled}
+              hasErrors={picker.fieldError}
+              fieldStyles={inputClassName}
+              inputRef={picker.toRef}
+              onClearBound={picker.clearTo}
+            />
           </div>
           {errorMessage && <InputError>{errorMessage}</InputError>}
         </div>

@@ -3,7 +3,6 @@ import DateRangePicker from 'flowbite-datepicker/DateRangePicker';
 //@ts-ignore
 import Datepicker from 'flowbite-datepicker/Datepicker';
 import { datePickerOptionsByLocale } from './DatePickerComponent.js';
-import { dateFromTimestamp, hasBound } from './rangeTimestamp.js';
 
 const applyFlowbiteLocale = (
   locale: string,
@@ -20,13 +19,19 @@ const applyFlowbiteLocale = (
   return format;
 };
 
-const rangePickerConfig = (
-  locale: string,
-  format: string | undefined,
-  inputs: Array<HTMLInputElement | null>
-) => ({
+const rangePickerConfig = ({
+  locale,
+  format,
   inputs,
-  container: '#tw-container',
+  calendarContainer,
+}: {
+  locale: string;
+  format: string | undefined;
+  inputs: Array<HTMLInputElement | null>;
+  calendarContainer: string;
+}) => ({
+  inputs,
+  container: calendarContainer,
   language: locale,
   locales: { [locale]: Datepicker.locales[locale] },
   Mode: 1,
@@ -61,37 +66,32 @@ const listenForDate = (
 
 const mountDateRange = ({
   container,
+  calendarContainer = '#tw-container',
   fromEl,
   toEl,
   locale,
   labelToday,
   labelClear,
   dateFormat,
-  from,
-  to,
   onFromDateSelected,
   onToDateSelected,
 }: {
   container: HTMLInputElement | null;
+  calendarContainer?: string;
   fromEl: HTMLInputElement | null;
   toEl: HTMLInputElement | null;
   locale: string;
   labelToday: string;
   labelClear: string;
   dateFormat?: string;
-  from?: number;
-  to?: number;
   onFromDateSelected?: (timestamp: number | null) => void;
   onToDateSelected?: (timestamp: number | null) => void;
 }) => {
   const format = applyFlowbiteLocale(locale, { today: labelToday, clear: labelClear }, dateFormat);
-  const picker = new DateRangePicker(container, rangePickerConfig(locale, format, [fromEl, toEl]));
-  if (hasBound(from) || hasBound(to)) {
-    picker.setDates(
-      hasBound(from) ? dateFromTimestamp(from) : { clear: true },
-      hasBound(to) ? dateFromTimestamp(to) : { clear: true }
-    );
-  }
+  const picker = new DateRangePicker(
+    container,
+    rangePickerConfig({ locale, format, inputs: [fromEl, toEl], calendarContainer })
+  );
   const stopFrom = listenForDate(fromEl, onFromDateSelected);
   const stopTo = listenForDate(toEl, onToDateSelected);
   return {
