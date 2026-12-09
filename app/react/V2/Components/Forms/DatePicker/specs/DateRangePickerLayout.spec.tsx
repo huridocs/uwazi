@@ -35,7 +35,7 @@ describe('DateRangePickerComponent V2 layout', () => {
     expect(inputs).toHaveLength(2);
     inputs.forEach(input => {
       expect(input.className).toMatch(/border/);
-      expect(input.className).toMatch(/focus:\[box-shadow/);
+      expect(input.className).toMatch(/accent-supporting/);
     });
   });
 });

@@ -54,7 +54,7 @@ const DateRangeBoundField = ({
         className={`block w-full rounded-lg border p-2.5 text-sm placeholder:text-(--color-theme-control-placeholder) focus:outline-hidden disabled:text-(--color-theme-control-text-disabled) ${
           hasErrors
             ? 'focus:border-(--color-theme-control-border-error) focus:[box-shadow:0_0_0_4px_var(--color-theme-control-error-ring)]'
-            : 'focus:border-(--color-theme-control-border-focus) focus:[box-shadow:0_0_0_4px_var(--color-theme-control-ring)]'
+            : 'focus:border-(--color-theme-accent-supporting) focus:[box-shadow:0_0_0_4px_color-mix(in_srgb,var(--color-theme-accent-supporting)_25%,transparent)]'
         } ${showClear ? 'pr-16' : 'pr-10'} ${fieldStyles}`}
         style={boundFieldStyle(hasErrors)}
       />

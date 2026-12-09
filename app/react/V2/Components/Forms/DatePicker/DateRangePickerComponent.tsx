@@ -1,5 +1,6 @@
 import React, { Ref, useImperativeHandle } from 'react';
 import 'flowbite/dist/flowbite.min.css';
+import './datepickerV2.css';
 import { t } from '#app/I18N/index.js';
 import { Label } from '../Label.js';
 import { InputError } from '../InputError.js';

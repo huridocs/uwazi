@@ -4,7 +4,7 @@ import { ClientThesaurus, Template } from '#app/apiResponseTypes.js';
 import { Translate } from '#app/I18N/index.js';
 import type { LibraryAggregations } from '#shared/types/librarySearch.js';
 import { UserRole } from '#shared/types/userSchema.js';
-import { userAtom } from '#V2/atoms/index.js';
+import { settingsAtom, userAtom } from '#V2/atoms/index.js';
 import type { Chip } from './Components/ActiveFiltersSheet.js';
 import { resolveFilterChipParts } from './filterChipLabel.js';
 import { clearNumericRangeBound, isNumericRangeSlots } from './libraryRangeFilters.js';
@@ -38,12 +38,14 @@ const chipLabel = (chip: {
   aggregations: LibraryAggregations;
   thesauri: ClientThesaurus[];
   typeIds?: string[];
+  dateFormat?: string;
 }): ReactNode => {
   const parts = resolveFilterChipParts(chip.key, chip.value, {
     templates: chip.templates,
     aggregations: chip.aggregations,
     thesauri: chip.thesauri,
     typeIds: chip.typeIds,
+    dateFormat: chip.dateFormat,
   });
   return (
     <>
@@ -70,6 +72,7 @@ const useLibraryChips = ({
   updateUrl: ReturnType<typeof useLibraryUrlState>['updateUrl'];
 }): Chip[] => {
   const applyPermissions = useAtomValue(userAtom)?.role === UserRole.ADMIN;
+  const dateFormat = useAtomValue(settingsAtom).dateFormat || 'dd/MM/yyyy';
   return useMemo(() => {
     const items: Chip[] = [];
     Object.entries(urlState.filters).forEach(([key, values]) => {
@@ -86,6 +89,7 @@ const useLibraryChips = ({
             aggregations,
             thesauri,
             typeIds: urlState.filters.type,
+            dateFormat,
           }),
           color:
             key === 'type' ? templates.find(template => template._id === value)?.color : undefined,
@@ -115,6 +119,7 @@ const useLibraryChips = ({
           aggregations,
           thesauri,
           typeIds: urlState.filters.type,
+          dateFormat,
         }),
         onRemove: () => {
           const next = urlState.permissionFilters.filter(
@@ -125,7 +130,7 @@ const useLibraryChips = ({
       });
     });
     return items;
-  }, [aggregations, applyPermissions, templates, thesauri, updateUrl, urlState]);
+  }, [aggregations, applyPermissions, dateFormat, templates, thesauri, updateUrl, urlState]);
 };
 
 export { useLibraryChips };

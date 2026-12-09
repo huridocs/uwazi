@@ -1,0 +1,40 @@
+.tw-datepicker .datepicker-cell.selected,
+.tw-datepicker .datepicker-cell.selected:hover {
+  background-color: var(--color-theme-accent-supporting) !important;
+  color: #fff !important;
+}
+
+.tw-datepicker .datepicker-cell.range-start,
+.tw-datepicker .datepicker-cell.range-end {
+  background-color: var(--color-theme-accent-supporting-tint) !important;
+  color: var(--color-theme-text-primary) !important;
+}
+
+.tw-datepicker .datepicker-cell.range {
+  background-color: color-mix(
+    in srgb,
+    var(--color-theme-accent-supporting) 18%,
+    transparent
+  ) !important;
+}
+
+.tw-datepicker .today-btn {
+  background-color: var(--color-theme-accent-supporting) !important;
+  border-color: var(--color-theme-accent-supporting) !important;
+}
+
+.tw-datepicker .today-btn:hover {
+  background-color: color-mix(in srgb, var(--color-theme-accent-supporting) 85%, #000) !important;
+}
+
+.tw-datepicker .clear-btn {
+  border-color: var(--color-theme-control-border) !important;
+  color: var(--color-theme-control-text) !important;
+  background-color: var(--color-theme-control-bg) !important;
+}
+
+.tw-datepicker .prev-btn,
+.tw-datepicker .next-btn,
+.tw-datepicker .view-switch {
+  color: var(--color-theme-control-text) !important;
+}

@@ -21,7 +21,10 @@ type ChipProperty = {
   type?: string;
 };
 
-const formatDateChipValue = (value: string): string | undefined => {
+const toLuxonDateFormat = (dateFormat = 'dd/MM/yyyy') =>
+  dateFormat.replace(/YYYY/g, 'yyyy').replace(/DD/g, 'dd');
+
+const formatDateChipValue = (value: string, dateFormat?: string): string | undefined => {
   const trimmed = value.trim();
   if (!isNumericFilterValue(trimmed)) {
     return undefined;
@@ -31,7 +34,7 @@ const formatDateChipValue = (value: string): string | undefined => {
     return undefined;
   }
   const formatted = DateTime.fromSeconds(seconds, { zone: 'utc' });
-  return formatted.isValid ? formatted.toFormat('dd/MM/yyyy') : undefined;
+  return formatted.isValid ? formatted.toFormat(toLuxonDateFormat(dateFormat)) : undefined;
 };
 
 const propertiesOf = (template: Template) => [
@@ -127,6 +130,7 @@ type ChipSources = {
   aggregations?: LibraryAggregations;
   thesauri?: ClientThesaurus[];
   typeIds?: string[];
+  dateFormat?: string;
 };
 
 const templatesInScope = (templates: Template[], typeIds: string[] | undefined) => {
@@ -199,15 +203,21 @@ const thesaurusFallbackChip = (
   };
 };
 
-const datePropertyChip = (
-  property: ChipProperty | undefined,
-  key: string,
-  value: string
-): ChipParts | undefined => {
+const datePropertyChip = ({
+  property,
+  key,
+  value,
+  dateFormat,
+}: {
+  property: ChipProperty | undefined;
+  key: string;
+  value: string;
+  dateFormat?: string;
+}): ChipParts | undefined => {
   if (!property?.type || !isDateFilterType(property.type)) {
     return undefined;
   }
-  const dateLabel = formatDateChipValue(value);
+  const dateLabel = formatDateChipValue(value, dateFormat);
   return dateLabel ? plainChip(property, key, dateLabel) : undefined;
 };
 
@@ -226,7 +236,7 @@ const propertyChip = (key: string, value: string, sources: ChipSources): ChipPar
     return plainChip(property, key, group);
   }
   return (
-    datePropertyChip(property, key, value) ??
+    datePropertyChip({ property, key, value, dateFormat: sources.dateFormat }) ??
     thesaurusFallbackChip(property, key, { value, thesauri: sources.thesauri ?? [] })
   );
 };
