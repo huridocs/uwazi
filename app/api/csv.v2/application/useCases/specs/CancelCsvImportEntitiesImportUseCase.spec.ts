@@ -5,6 +5,8 @@ import {
 } from '../../../domain/CsvImport.js';
 import { CancelCsvImportEntitiesImportUseCase } from '../CancelCsvImportEntitiesImportUseCase.js';
 
+const admin = { id: 'admin-user', role: 'admin' as const };
+
 jest.mock('#api/tenants/tenantContext.js', () => ({
   tenants: {
     current: () => ({ name: 'test-tenant' }),
@@ -38,8 +40,8 @@ describe('CancelCsvImportEntitiesImportUseCase', () => {
       sockets: sockets as any,
     });
 
-    const first = await useCase.execute({ id: csvImport.id });
-    const second = await useCase.execute({ id: csvImport.id });
+    const first = await useCase.execute({ id: csvImport.id, requester: admin });
+    const second = await useCase.execute({ id: csvImport.id, requester: admin });
 
     expect(first).toEqual({ id: csvImport.id, status: CsvImportStatus.Cancelled, cancelled: true });
     expect(second).toEqual({
@@ -77,7 +79,7 @@ describe('CancelCsvImportEntitiesImportUseCase', () => {
       sockets: sockets as any,
     });
 
-    const response = await useCase.execute({ id: csvImport.id });
+    const response = await useCase.execute({ id: csvImport.id, requester: admin });
 
     expect(response).toEqual({
       id: csvImport.id,

@@ -8,7 +8,8 @@ import { csvImportRoutes } from '#api/csv.v2/infrastructure/http/routes.js';
 import { testingEnvironment } from '#api/utils/testingEnvironment.js';
 import { setUpApp } from '#api/utils/testingRoutes.js';
 import { UserSchema } from '#shared/types/userType.js';
-import { adminUser, collabUser, fixtures, importTemplate } from '#api/files/specs/fixtures.js';
+import { UserRole } from '#shared/types/userSchema.js';
+import { adminUser, fixtures, importTemplate } from '#api/files/specs/fixtures.js';
 import {
   CsvImportDomain,
   CsvImportStatus,
@@ -29,7 +30,13 @@ jest.mock(
 );
 
 describe('csv v2 routes', () => {
-  const requestMockedUser: UserSchema = collabUser;
+  let requestMockedUser: UserSchema = adminUser;
+  const editorUser: UserSchema = {
+    _id: '000000000000000000000999',
+    username: 'editor',
+    role: UserRole.EDITOR,
+    email: 'editor@tenant.xy',
+  };
 
   const app: Application = setUpApp(
     csvImportRoutes,
@@ -96,6 +103,7 @@ describe('csv v2 routes', () => {
 
   describe.each(csvJobBackendConfigs)('$name', ({ postgresCore }) => {
     beforeEach(async () => {
+      requestMockedUser = adminUser;
       applyCsvJobBackendFlags(postgresCore);
       await testingEnvironment.cleanupUploadPaths();
       await clearCsvStores();
@@ -116,6 +124,23 @@ describe('csv v2 routes', () => {
         })
       );
     });
+
+    it.each([
+      ['GET', '/failed-rows-csv'],
+      ['POST', '/cancel'],
+    ])(
+      '%s /api/csvImportEntities/imports/:id%s should answer 403 to an editor who did not start the import',
+      async (method, suffix) => {
+        const importId = '000000000000000000000301';
+        await insertCsvImportWithReport(importId);
+        requestMockedUser = editorUser;
+
+        const url = `/api/csvImportEntities/imports/${importId}${suffix}`;
+        const response = await (method === 'GET' ? request(app).get(url) : request(app).post(url));
+
+        expect(response).toHaveStatus(403);
+      }
+    );
 
     it('GET /api/csvImportEntities/imports/:id/failed-rows-csv should download failed rows csv report', async () => {
       const importId = '000000000000000000000201';
