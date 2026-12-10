@@ -27,10 +27,10 @@ describe('AbstractController', () => {
     await expect(promise).rejects.toMatchObject({
       message: 'validation failed',
       errors: [
-        { pointer: '/name', code: 'invalid_type', message: 'Required' },
+        { pointer: 'name', type: 'invalid_type', message: 'Required' },
         {
-          pointer: '/values/0/label',
-          code: 'invalid_type',
+          pointer: 'values.0.label',
+          type: 'invalid_type',
           message: 'Expected string, received number',
         },
       ],

@@ -138,7 +138,7 @@ describe('CreateEntityFromPDFController', () => {
       const { sut } = createSut({ body: { file: file as any } });
 
       await expect(sut.handleAsync()).rejects.toMatchObject({
-        errors: [{ pointer: '/file', message }],
+        errors: [{ pointer: 'file', message }],
       });
     });
   });

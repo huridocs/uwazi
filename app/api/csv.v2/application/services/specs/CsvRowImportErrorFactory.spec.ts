@@ -186,8 +186,8 @@ describe('CsvRowImportErrorFactory', () => {
       rowIndex: 3,
       error: new ValidationError(
         [
-          { pointer: '/a', code: 'required', template: 'a is required' },
-          { pointer: '/b', code: 'required', template: 'b is required' },
+          { pointer: 'a', type: 'required', template: 'a is required' },
+          { pointer: 'b', type: 'required', template: 'b is required' },
         ],
         { code: 'thing.invalid' }
       ),

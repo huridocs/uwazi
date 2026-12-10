@@ -120,7 +120,7 @@ export class PropertyNotTranslatableError extends ValidationError {
       [
         {
           pointer: '',
-          code: 'propertyNotTranslatable',
+          type: 'propertyNotTranslatable',
           template:
             'Property "{property}" is not translatable; send it with the target language values, not under "{language}".',
           params: { language, property },
@@ -140,7 +140,7 @@ export class MissingTranslatedPropertyError extends ValidationError {
       [
         {
           pointer: '',
-          code: 'missingTranslatedProperty',
+          type: 'missingTranslatedProperty',
           template: 'Translation "{language}" is missing the translatable property "{property}".',
           params: { language, property },
         },
@@ -159,7 +159,7 @@ export class RequiredTranslatedPropertyError extends ValidationError {
       [
         {
           pointer: '',
-          code: 'requiredTranslatedProperty',
+          type: 'requiredTranslatedProperty',
           template:
             'Property "{property}" is required and cannot be empty in translation "{language}".',
           params: { language, property },

@@ -264,14 +264,14 @@ describe('handleError', () => {
 
     it('should report a ValidationError with its fields, at debug level', () => {
       const result = handleError(
-        new ValidationError([{ pointer: '/a', code: 'required', template: 'is required' }])
+        new ValidationError([{ pointer: 'a', type: 'required', template: 'is required' }])
       );
 
       expect(result).toMatchObject({
         code: 422,
         logLevel: 'debug',
         message: 'validation failed',
-        prettyMessage: 'validation failed\n/a: is required',
+        prettyMessage: 'validation failed\na: is required',
         validations: [{ instancePath: '/a', message: 'is required', keyword: 'required' }],
       });
       expect(captureException).not.toHaveBeenCalled();
@@ -279,7 +279,7 @@ describe('handleError', () => {
 
     it('should report the text of a ValidationError of a named rule', () => {
       const result = handleError(
-        new ValidationError([{ pointer: '', code: 'taken', template: 'The name is taken' }], {
+        new ValidationError([{ pointer: '', type: 'taken', template: 'The name is taken' }], {
           code: 'thing.name_taken',
         })
       );
