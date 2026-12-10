@@ -2,6 +2,7 @@ import Ajv from 'ajv';
 import type { ErrorObject } from 'ajv';
 import { ValidationError } from '#errors';
 import type { FieldErrorInit } from '#errors';
+import { FieldPointer } from './FieldPointer.js';
 
 type AjvFieldError = Partial<ErrorObject>;
 
@@ -17,7 +18,11 @@ class AjvValidationError {
     message,
     params,
   }: AjvFieldError): FieldErrorInit {
-    const field = { pointer: instancePath, code: keyword, template: message ?? keyword };
+    const field = {
+      pointer: FieldPointer.fromJsonPointer(instancePath),
+      type: keyword,
+      template: message ?? keyword,
+    };
 
     // AJV points at the object, and its text does not say which property is the extra one.
     return keyword === 'additionalProperties' && params?.additionalProperty

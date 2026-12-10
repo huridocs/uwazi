@@ -97,7 +97,7 @@ describe('public routes', () => {
       expect(response.body).toMatchObject({
         type: 'validation_error',
         error: 'validation failed',
-        errors: [expect.objectContaining({ pointer: '/title' })],
+        errors: [expect.objectContaining({ pointer: 'title' })],
       });
       expect(JSON.stringify(response.body)).not.toContain('node_modules');
     });

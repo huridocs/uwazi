@@ -4,23 +4,23 @@ describe('ValidationError', () => {
   it('should build each field error message from its template and params', () => {
     const error = new ValidationError([
       {
-        pointer: '/metadata/date',
-        code: 'invalid_date',
+        pointer: 'metadata.date',
+        type: 'invalid_date',
         template: 'must be a date ({format})',
         params: { format: 'YYYY-MM-DD' },
       },
-      { pointer: '/title', code: 'required', template: 'is required' },
+      { pointer: 'title', type: 'required', template: 'is required' },
     ]);
 
     expect(error.errors).toEqual([
       {
-        pointer: '/metadata/date',
-        code: 'invalid_date',
+        pointer: 'metadata.date',
+        type: 'invalid_date',
         template: 'must be a date ({format})',
         params: { format: 'YYYY-MM-DD' },
         message: 'must be a date (YYYY-MM-DD)',
       },
-      { pointer: '/title', code: 'required', template: 'is required', message: 'is required' },
+      { pointer: 'title', type: 'required', template: 'is required', message: 'is required' },
     ]);
   });
 
@@ -46,8 +46,8 @@ describe('ValidationError', () => {
   it('should read as the rule that failed when it has a code', () => {
     const error = new ValidationError(
       [
-        { pointer: '', code: 'taken', template: 'The name {name} is taken', params: { name: 'a' } },
-        { pointer: '/b', code: 'required', template: 'b is required' },
+        { pointer: '', type: 'taken', template: 'The name {name} is taken', params: { name: 'a' } },
+        { pointer: 'b', type: 'required', template: 'b is required' },
       ],
       { code: 'thing.invalid' }
     );

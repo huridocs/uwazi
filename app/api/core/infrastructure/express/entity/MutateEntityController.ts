@@ -174,17 +174,17 @@ class MutateEntityController extends AbstractController<Request> {
       error instanceof MissingTranslatedPropertyError ||
       error instanceof RequiredTranslatedPropertyError
     ) {
-      return `/translations/${error.language}/${error.property}`;
+      return `translations.${error.language}.${error.property}`;
     }
     if (
       error instanceof UnknownTranslationLanguageError ||
       error instanceof TargetLanguageInTranslationsError ||
       error instanceof MissingTranslationLanguageError
     ) {
-      return `/translations/${error.language}`;
+      return `translations.${error.language}`;
     }
     if (error instanceof UnknownTargetLanguageError) {
-      return '/language';
+      return 'language';
     }
     return undefined;
   }

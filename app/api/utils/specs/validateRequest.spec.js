@@ -77,14 +77,14 @@ describe('validateRequest', () => {
     expect(error).toBeInstanceOf(ValidationError);
     expect(error.errors).toEqual([
       {
-        pointer: '/body/prop1',
-        code: 'type',
+        pointer: 'body.prop1',
+        type: 'type',
         template: 'must be string',
         message: 'must be string',
       },
       {
-        pointer: '/body/prop2',
-        code: 'type',
+        pointer: 'body.prop2',
+        type: 'type',
         template: 'must be number',
         message: 'must be number',
       },
@@ -102,8 +102,8 @@ describe('validateRequest', () => {
 
     expect(error.errors).toEqual([
       {
-        pointer: '/query',
-        code: 'additionalProperties',
+        pointer: 'query',
+        type: 'additionalProperties',
         template: 'must NOT have additional properties: {property}',
         params: { property: 'foo' },
         message: 'must NOT have additional properties: foo',

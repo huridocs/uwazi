@@ -125,16 +125,16 @@ describe('UpdateFileController', () => {
     });
 
     await expect(sutEmptyId.sut.handleAsync()).rejects.toMatchObject({
-      errors: [{ pointer: '/_id', code: 'too_small' }],
+      errors: [{ pointer: '_id', type: 'too_small' }],
     });
     await expect(sutBadOptionals.sut.handleAsync()).rejects.toMatchObject({
       errors: [
-        { pointer: '/originalname', code: 'too_small' },
-        { pointer: '/language', code: 'too_small' },
+        { pointer: 'originalname', type: 'too_small' },
+        { pointer: 'language', type: 'too_small' },
       ],
     });
     await expect(sutBadUrl.sut.handleAsync()).rejects.toMatchObject({
-      errors: [{ pointer: '/url', code: 'invalid_string', message: 'Invalid url' }],
+      errors: [{ pointer: 'url', type: 'invalid_string', message: 'Invalid url' }],
     });
   });
 });
