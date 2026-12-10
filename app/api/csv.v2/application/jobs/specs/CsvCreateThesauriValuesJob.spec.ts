@@ -35,7 +35,18 @@ const fixtures = {
     },
   ],
   templates: [fixturesFactory.template('csvCreateThesauriTemplate', [])],
-  dictionaries: [fixturesFactory.thesauri('csvCreateThesaurus', [])],
+  dictionaries: [
+    fixturesFactory.thesauri('csvCreateThesaurus', []),
+    fixturesFactory.thesauri('csvCountriesThesaurus', [['brazil-id', 'Brazil']]),
+  ],
+};
+
+const loadThesaurusLabels = async (postgresCore: boolean, thesaurusId: string) => {
+  const thesauri = postgresCore
+    ? await testingEnvironment.pg.getAllFrom<any>('thesauri')
+    : await testingEnvironment.db.getAllFrom('dictionaries');
+  const thesaurus = thesauri.find((t: any) => t._id.toString() === thesaurusId);
+  return (thesaurus?.values || []).map((value: { label: string }) => value.label);
 };
 
 const createCallbacks = () => ({
@@ -306,6 +317,77 @@ describe('CsvCreateThesauriValuesJob (integration)', () => {
           ])
         );
         expect(translations).toHaveLength(2);
+      }
+    );
+
+    itWithContext(
+      'should not create missing values when the import does not allow it, but still resolve existing ones',
+      async () => {
+        const jobsDispatcher: jest.Mocked<JobsDispatcher> = TestUtils.mockClass<JobsDispatcher>({
+          dispatch: jest.fn().mockResolvedValue(undefined),
+          dispatchMany: jest.fn().mockResolvedValue(undefined),
+          deleteByParams: jest.fn().mockResolvedValue(undefined),
+        }) as jest.Mocked<JobsDispatcher>;
+        const { useCase, csvImportsDS, thesauriValuesDS } = CsvCreateThesauriValuesJobFactory.build(
+          { jobsDispatcher }
+        );
+        const countriesId = fixtures.dictionaries[1]._id.toString();
+        const importId = fixturesFactory.idString('create-thesauri-rejected-import');
+        createdImportIds.push(importId);
+        const userId = fixturesFactory.idString('create-thesauri-rejected-user');
+
+        await csvImportsDS.insert(
+          CsvImportDomain.withStorage(
+            CsvImportDomain.create({
+              id: importId,
+              templateId,
+              file: { originalName: 'file.csv', mimeType: 'text/csv', size: 10 },
+              createdBy: userId,
+              thesauriValuesCreation: ThesauriValuesCreation.Rejected,
+            }),
+            `csv-imports/${importId}/original.csv`
+          )
+        );
+
+        const entry = new CsvThesauriPendingEntry({
+          propertyId: 'country',
+          propertyName: 'Country',
+          thesaurusId: countriesId,
+          type: 'select',
+        });
+        entry.ensureRoot({ label: 'Brazil', normalized: 'brazil', languages: { en: 'Brazil' } });
+        entry.ensureRoot({
+          label: 'Portugal',
+          normalized: 'portugal',
+          languages: { en: 'Portugal' },
+        });
+        await thesauriValuesDS.replacePendingValues(importId, [
+          CsvImportThesauriValues.create({
+            id: fixturesFactory.idString('thesauri-rejected-1'),
+            importId,
+            thesaurusId: countriesId,
+            createdAt: Date.now(),
+            entries: [entry],
+          }),
+        ]);
+
+        const callbacks = createCallbacks();
+        await useCase.execute({ importId, userId, callbacks });
+
+        expect(await loadThesaurusLabels(postgresCore, countriesId)).toEqual(['Brazil']);
+        const translations = await loadTranslations({
+          postgresCore,
+          contextId: countriesId,
+          keys: ['Portugal'],
+        });
+        expect(translations).toHaveLength(0);
+
+        const [pendingDoc] = await thesauriValuesDS.getByImport(importId);
+        expect(pendingDoc.appliedValues).toEqual([{ label: 'Brazil', valueId: 'brazil-id' }]);
+        expect(pendingDoc.stats).toEqual(
+          expect.objectContaining({ valuesCreated: 0, valuesObserved: 2 })
+        );
+        expect(callbacks.onSuccess).toHaveBeenCalledWith({ importId });
       }
     );
   });
