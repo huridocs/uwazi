@@ -1,4 +1,8 @@
-import { CsvImportDomain, CsvImportStatus } from '../../../domain/CsvImport.js';
+import {
+  CsvImportDomain,
+  CsvImportStatus,
+  ThesauriValuesCreation,
+} from '../../../domain/CsvImport.js';
 import { CancelCsvImportEntitiesImportUseCase } from '../CancelCsvImportEntitiesImportUseCase.js';
 
 jest.mock('#api/tenants/tenantContext.js', () => ({
@@ -15,6 +19,7 @@ describe('CancelCsvImportEntitiesImportUseCase', () => {
         templateId: 'template-cancel',
         file: { originalName: 'cancel.csv', mimeType: 'text/csv', size: 10 },
         createdBy: 'user-cancel',
+        thesauriValuesCreation: ThesauriValuesCreation.Allowed,
       }),
       CsvImportStatus.PreflightScan
     );
@@ -58,6 +63,7 @@ describe('CancelCsvImportEntitiesImportUseCase', () => {
         templateId: 'template-terminal',
         file: { originalName: 'terminal.csv', mimeType: 'text/csv', size: 10 },
         createdBy: 'user-terminal',
+        thesauriValuesCreation: ThesauriValuesCreation.Allowed,
       }),
       CsvImportStatus.ImportEntitiesDone
     );

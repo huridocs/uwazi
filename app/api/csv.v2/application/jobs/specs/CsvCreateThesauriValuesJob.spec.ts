@@ -6,7 +6,11 @@ import { testingPG } from '#api/utils/testing_pg.js';
 import { LanguageISO6391 } from '#shared/types/commonTypes.js';
 import { JobsDispatcher } from '#api/core/libs/queue/application/contracts/JobsDispatcher.js';
 import { TestUtils } from '#api/common.v2/utils/Test.js';
-import { CsvImportDomain, CsvImportStatus } from '../../../domain/CsvImport.js';
+import {
+  CsvImportDomain,
+  CsvImportStatus,
+  ThesauriValuesCreation,
+} from '../../../domain/CsvImport.js';
 import { CsvThesauriPendingEntry } from '../../../domain/CsvThesauriPendingValues.js';
 import { CsvImportThesauriValues } from '../../../domain/CsvImportThesauriValues.js';
 import { CsvCreateThesauriValuesJobFactory } from '../../../infrastructure/factories/CsvCreateThesauriValuesJobFactory.js';
@@ -145,6 +149,7 @@ describe('CsvCreateThesauriValuesJob (integration)', () => {
             templateId,
             file: { originalName: 'file.csv', mimeType: 'text/csv', size: 10 },
             createdBy: userId,
+            thesauriValuesCreation: ThesauriValuesCreation.Allowed,
           }),
           `csv-imports/${importId}/original.csv`
         );
@@ -254,6 +259,7 @@ describe('CsvCreateThesauriValuesJob (integration)', () => {
             templateId,
             file: { originalName: 'file.csv', mimeType: 'text/csv', size: 10 },
             createdBy: userId,
+            thesauriValuesCreation: ThesauriValuesCreation.Allowed,
           }),
           `csv-imports/${importId}/original.csv`
         );

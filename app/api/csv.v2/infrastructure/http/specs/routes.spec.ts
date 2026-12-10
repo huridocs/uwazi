@@ -9,7 +9,11 @@ import { testingEnvironment } from '#api/utils/testingEnvironment.js';
 import { setUpApp } from '#api/utils/testingRoutes.js';
 import { UserSchema } from '#shared/types/userType.js';
 import { adminUser, collabUser, fixtures, importTemplate } from '#api/files/specs/fixtures.js';
-import { CsvImportDomain, CsvImportStatus } from '#api/csv.v2/domain/CsvImport.js';
+import {
+  CsvImportDomain,
+  CsvImportStatus,
+  ThesauriValuesCreation,
+} from '#api/csv.v2/domain/CsvImport.js';
 import { CSVImportEntitiesFactories } from '#api/csv.v2/infrastructure/factories/CSVImportEntitiesFactories.js';
 import {
   applyCsvJobBackendFlags,
@@ -65,6 +69,7 @@ describe('csv v2 routes', () => {
           size: 12,
         },
         createdBy: adminUser._id.toString(),
+        thesauriValuesCreation: ThesauriValuesCreation.Allowed,
       });
       const withStatus = CsvImportDomain.withStatus(created, CsvImportStatus.Completed);
       const csvImport = reportPath

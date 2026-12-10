@@ -16,7 +16,11 @@ import { Entity } from '#api/core/domain/entity/Entity.js';
 import { JobsDispatcher } from '#api/core/libs/queue/application/contracts/JobsDispatcher.js';
 import { RelationshipSyncJob } from '#api/core/infrastructure/jobs/RelationshipSyncJob.js';
 import { TestUtils } from '#api/common.v2/utils/Test.js';
-import { CsvImportDomain, CsvImportStatus } from '../../../domain/CsvImport.js';
+import {
+  CsvImportDomain,
+  CsvImportStatus,
+  ThesauriValuesCreation,
+} from '../../../domain/CsvImport.js';
 import { CsvImportRow } from '../../../domain/CsvImportRow.js';
 import { RowErrorCode } from '../../../domain/CsvImportRowError.js';
 import { CsvImportRelationshipValues } from '../../../domain/CsvImportRelationshipValues.js';
@@ -114,6 +118,7 @@ const insertImport = async (
       templateId: params.templateId,
       createdBy: params.userId,
       file: { originalName: 'import.csv', mimeType: 'text/csv', size: 10 },
+      thesauriValuesCreation: ThesauriValuesCreation.Allowed,
     }),
     `csv-imports/${params.importId}/original.csv`
   );

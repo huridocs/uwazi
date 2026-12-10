@@ -1,7 +1,11 @@
 /* eslint-disable max-statements */
 import { getFixturesFactory } from '#api/utils/fixturesFactory.js';
 import { testingEnvironment } from '#api/utils/testingEnvironment.js';
-import { CsvImportDomain, CsvImportStatus } from '../../../domain/CsvImport.js';
+import {
+  CsvImportDomain,
+  CsvImportStatus,
+  ThesauriValuesCreation,
+} from '../../../domain/CsvImport.js';
 import { CsvImportRowError, RowErrorCode } from '../../../domain/CsvImportRowError.js';
 import { CSVImportEntitiesFactories } from '../../../infrastructure/factories/CSVImportEntitiesFactories.js';
 import {
@@ -38,6 +42,7 @@ describe('CsvImportEntities imports read use cases (integration)', () => {
           templateId: 'template-a',
           file: { originalName: 'first.csv', mimeType: 'text/csv', size: 11 },
           createdBy: f.idString('user-one'),
+          thesauriValuesCreation: ThesauriValuesCreation.Allowed,
         }),
         CsvImportStatus.Queued
       );
@@ -48,6 +53,7 @@ describe('CsvImportEntities imports read use cases (integration)', () => {
           templateId: 'template-b',
           file: { originalName: 'second.zip', mimeType: 'application/zip', size: 22 },
           createdBy: f.idString('user-two'),
+          thesauriValuesCreation: ThesauriValuesCreation.Allowed,
         }),
         CsvImportStatus.ExtractingFiles
       );
@@ -86,6 +92,7 @@ describe('CsvImportEntities imports read use cases (integration)', () => {
             templateId: 'template-a',
             file: { originalName: 'broken.csv', mimeType: 'text/csv', size: 11 },
             createdBy: f.idString('user-failed'),
+            thesauriValuesCreation: ThesauriValuesCreation.Allowed,
           }),
           CsvImportStatus.Failed
         ),
@@ -139,6 +146,7 @@ describe('CsvImportEntities imports read use cases (integration)', () => {
             templateId: 'template-detail',
             file: { originalName: 'detail.csv', mimeType: 'text/csv', size: 33 },
             createdBy: f.idString('user-detail'),
+            thesauriValuesCreation: ThesauriValuesCreation.Allowed,
           }),
           {
             sourceType: 'csv',
@@ -183,6 +191,7 @@ describe('CsvImportEntities imports read use cases (integration)', () => {
               templateId: 'template-detail-errors',
               file: { originalName: 'detail-errors.csv', mimeType: 'text/csv', size: 44 },
               createdBy: f.idString('user-detail-errors'),
+              thesauriValuesCreation: ThesauriValuesCreation.Allowed,
             }),
             {
               failedRows: 1,

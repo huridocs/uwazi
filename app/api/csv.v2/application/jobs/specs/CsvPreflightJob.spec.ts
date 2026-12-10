@@ -5,7 +5,11 @@ import { getFixturesFactory } from '#api/utils/fixturesFactory.js';
 import { LanguageISO6391 } from '#shared/types/commonTypes.js';
 import { TestUtils } from '#api/common.v2/utils/Test.js';
 import { CsvCreateThesauriValuesJobHandler } from '../../../infrastructure/jobHandlers/CsvCreateThesauriValuesJobHandler.js';
-import { CsvImportDomain, CsvImportStatus } from '../../../domain/CsvImport.js';
+import {
+  CsvImportDomain,
+  CsvImportStatus,
+  ThesauriValuesCreation,
+} from '../../../domain/CsvImport.js';
 import { CsvImportRow } from '../../../domain/CsvImportRow.js';
 import { CsvPreflightJobFactory } from '../../../infrastructure/factories/CsvPreflightJobFactory.js';
 import { cleanupCsvV2QueueJobsByImportIds } from '../../../specs/helpers/queueTestCleanup.js';
@@ -58,6 +62,7 @@ const insertImport = async (
       templateId: params.templateId,
       createdBy: params.userId,
       file: { originalName: 'import.csv', mimeType: 'text/csv', size: 10 },
+      thesauriValuesCreation: ThesauriValuesCreation.Allowed,
     }),
     `csv-imports/${params.importId}/original.csv`
   );
