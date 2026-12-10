@@ -8,9 +8,9 @@ import { DatePickerProps } from './DatePickerComponent.js';
 import { DateRangeBoundField } from './DateRangeBoundField.js';
 import { dateFormatPlaceholder } from './dateFormatPlaceholder.js';
 import { useDateRangePicker } from './useDateRangePicker.js';
+import { useResolvedDatePickerChrome } from './useResolvedDatePickerChrome.js';
 
-interface DateRangePickerProps extends Omit<DatePickerProps, 'dateFormat'> {
-  dateFormat?: string;
+interface DateRangePickerProps extends DatePickerProps {
   placeholderStart?: string;
   placeholderEnd?: string;
   onFromDateSelected?: (timestamp: number | null) => void;
@@ -32,8 +32,8 @@ const DateRangePickerComponent = React.forwardRef(
       hasErrors,
       errorMessage,
       id,
-      language = 'en',
-      dateFormat = 'dd/MM/yyyy',
+      language,
+      dateFormat,
       hideLabel = false,
       inputClassName = '',
       className = '',
@@ -41,19 +41,22 @@ const DateRangePickerComponent = React.forwardRef(
       onToDateSelected,
       from,
       to,
+      onBlur,
       onClear = () => {},
     }: DateRangePickerProps,
     forwardedRef: Ref<HTMLInputElement | null>
   ) => {
-    const formatPlaceholder = dateFormatPlaceholder(dateFormat);
+    const chrome = useResolvedDatePickerChrome({ language, dateFormat, labelToday, labelClear });
+    const formatPlaceholder = dateFormatPlaceholder(chrome.dateFormat);
     const startPlaceholder = placeholderStart ?? formatPlaceholder;
     const endPlaceholder = placeholderEnd ?? formatPlaceholder;
     const picker = useDateRangePicker({
       id,
-      language,
-      labelToday,
-      labelClear,
-      dateFormat,
+      language: chrome.language,
+      labelToday: chrome.labelToday,
+      labelClear: chrome.labelClear,
+      monthsTitle: chrome.monthsTitle,
+      dateFormat: chrome.dateFormat,
       from,
       to,
       hasErrors,
@@ -64,18 +67,17 @@ const DateRangePickerComponent = React.forwardRef(
     });
     useImperativeHandle<HTMLInputElement | null, HTMLInputElement | null>(
       forwardedRef,
-      () => picker.divRef.current
+      () => picker.fromRef.current
     );
 
     return (
       <div className="tw-content tw-content--chrome">
-        <div
-          id={picker.containerId}
-          className={`${className} absolute tw-datepicker z-50`}
-          data-test-id={picker.instanceId}
-        />
-        <div className="flex flex-col gap-1.5">
-          <Label htmlFor={picker.instanceId} hideLabel={hideLabel} hasErrors={picker.fieldError}>
+        <div className={`flex flex-col gap-1.5 ${className}`} data-test-id={picker.instanceId}>
+          <Label
+            htmlFor={`${picker.instanceId}-from`}
+            hideLabel={hideLabel}
+            hasErrors={picker.fieldError}
+          >
             {label}
           </Label>
           <div
@@ -95,9 +97,13 @@ const DateRangePickerComponent = React.forwardRef(
               fieldStyles={inputClassName}
               inputRef={picker.fromRef}
               onClearBound={picker.clearFrom}
+              onBlur={onBlur}
               ariaLabel={t('System', 'From', null, false)}
             />
-            <span aria-hidden="true" className="shrink-0 text-sm text-ink">
+            <span
+              aria-hidden="true"
+              className="shrink-0 text-sm text-(--color-theme-control-text,var(--color-theme-text-primary))"
+            >
               →
             </span>
             <DateRangeBoundField
@@ -109,6 +115,7 @@ const DateRangePickerComponent = React.forwardRef(
               fieldStyles={inputClassName}
               inputRef={picker.toRef}
               onClearBound={picker.clearTo}
+              onBlur={onBlur}
               ariaLabel={t('System', 'To', null, false)}
             />
           </div>

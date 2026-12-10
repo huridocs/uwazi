@@ -14,20 +14,17 @@ import {
   MultiselectListOption,
   Textarea,
 } from '#V2/Components/Forms/index.js';
+import { DatePicker } from '#V2/Components/Forms/DatePicker/DatePicker.js';
+import { fromPickerMs, toPickerMs } from '#V2/Components/Forms/DatePicker/datePickerBounds.js';
 import { Button } from '#V2/Components/UI/index.js';
 import { thesauriAtom } from '#V2/atoms/index.js';
 import { ClientIXExtractorType } from '#V2/shared/types.js';
 import { handleUnexpectedError } from '#app/V2/shared/errorUtils.js';
-import { secondsToISODate } from '#V2/shared/dateHelpers.js';
-import { DateTime } from 'luxon';
 import { selectionErrorAtom, textSelectionAtom } from '../atoms/index.js';
 import { SuggestionValue, TableSuggestion } from '../../types.js';
 import { MultiselectItemLabel } from '../MultiselectItemLabel.js';
 import { selectAndSearchAtom } from '../atoms/selectAndSearchAtom.js';
 import { escapeLucene, searchRelatedEntities } from '../../helpers/index.js';
-
-const dateStringToSeconds = (dateString: string) =>
-  DateTime.fromISO(dateString).setZone('UTC').toSeconds();
 
 type SelectableLabelProps = { isSelected?: boolean };
 
@@ -372,16 +369,77 @@ const Relationships = ({
   );
 };
 
-const fieldDisplay = (type: string | undefined, fieldValue: unknown) => {
-  const formatted =
-    type === 'date' && typeof fieldValue === 'number'
-      ? secondsToISODate(fieldValue) || ''
-      : fieldValue;
-  const displayText = formatted === undefined || formatted === null ? '' : String(formatted);
-  return {
-    displayText,
-    unformattedDate: type === 'date' && typeof fieldValue === 'number' && displayText === '',
-  };
+const DatePropertyInput = ({
+  property,
+  templateId,
+  fieldValue,
+  hasFieldError,
+  requiredMessage,
+  onClear,
+  onSet,
+}: {
+  property: ClientPropertySchema;
+  templateId?: string;
+  fieldValue: unknown;
+  hasFieldError: boolean;
+  requiredMessage?: React.ReactNode;
+  onClear: () => void;
+  onSet: (value: number | '') => void;
+}) => {
+  const seconds = typeof fieldValue === 'number' ? fieldValue : null;
+  return (
+    <DatePicker
+      id={property.label}
+      name="field"
+      hideLabel
+      label={<Translate context={templateId}>{property.label}</Translate>}
+      value={toPickerMs(seconds)}
+      hasErrors={hasFieldError}
+      errorMessage={requiredMessage}
+      clearFieldAction={seconds !== null ? onClear : undefined}
+      onChange={timestamp => {
+        const next = fromPickerMs(timestamp, false);
+        onSet(next === null ? '' : next);
+      }}
+    />
+  );
+};
+
+const PlainPropertyInput = ({
+  property,
+  templateId,
+  fieldValue,
+  hasFieldError,
+  requiredMessage,
+  onClear,
+}: {
+  property: ClientPropertySchema;
+  templateId?: string;
+  fieldValue: unknown;
+  hasFieldError: boolean;
+  requiredMessage?: React.ReactNode;
+  onClear: () => void;
+}) => {
+  const { register } = useFormContext();
+  const fieldRegistration = register('field', {
+    required: property.required || property.name === 'title',
+  });
+  return (
+    <InputField
+      clearFieldAction={onClear}
+      id={property.label}
+      label={<Translate context={templateId}>{property.label}</Translate>}
+      hideLabel
+      type={property.type === 'numeric' ? 'number' : 'text'}
+      value={fieldValue === undefined || fieldValue === null ? '' : String(fieldValue)}
+      onChange={fieldRegistration.onChange}
+      onBlur={fieldRegistration.onBlur}
+      name={fieldRegistration.name}
+      ref={fieldRegistration.ref}
+      hasErrors={hasFieldError}
+      errorMessage={requiredMessage}
+    />
+  );
 };
 
 const TextInput = ({
@@ -396,78 +454,43 @@ const TextInput = ({
   clearSelectionButton: SidepanelFormsProps['clearSelectionButton'];
 }) => {
   const {
-    register,
     setValue,
     watch,
     formState: { errors, isSubmitting },
   } = useFormContext();
-
-  // Register the field for non-date fields
-  const fieldRegistration =
-    property.type !== 'date'
-      ? register('field', {
-          required: property.required || property.name === 'title',
-        })
-      : {
-          onChange: undefined,
-          onBlur: undefined,
-          name: 'field',
-          ref: undefined,
-        };
-
   const selectionError = useAtomValue(selectionErrorAtom);
   const templateId = suggestion?.entityTemplateId;
-
-  let inputType: 'number' | 'date' | 'text' = 'text';
-
-  switch (property.type) {
-    case 'numeric':
-      inputType = 'number';
-      break;
-    case 'date':
-      inputType = 'date';
-      break;
-    default:
-      break;
-  }
-
   const fieldValue = watch('field');
-  const { displayText, unformattedDate } = fieldDisplay(property.type, fieldValue);
-
-  const handleDateChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const dateString = event.target.value;
-    if (dateString) {
-      const timestamp = dateStringToSeconds(dateString);
-      setValue('field', timestamp, { shouldDirty: true });
-    } else {
-      setValue('field', '', { shouldDirty: true });
-    }
-  };
+  const hasFieldError = errors.field?.type === 'required' || !!selectionError;
+  const requiredMessage =
+    errors.field?.type === 'required' ? (
+      <Translate className="sr-only">This field is required</Translate>
+    ) : undefined;
+  const clearField = () => setValue('field', '', { shouldDirty: true });
 
   return (
     <div className="flex gap-2 grow items-center">
       <div className="grow">
-        <InputField
-          clearFieldAction={() => {
-            setValue('field', '', { shouldDirty: true });
-          }}
-          showClear={unformattedDate}
-          id={property.label}
-          label={<Translate context={templateId}>{property.label}</Translate>}
-          hideLabel
-          type={inputType}
-          value={displayText}
-          onChange={property.type === 'date' ? handleDateChange : fieldRegistration.onChange}
-          onBlur={fieldRegistration.onBlur}
-          name={fieldRegistration.name || 'field'}
-          ref={fieldRegistration.ref}
-          hasErrors={errors.field?.type === 'required' || !!selectionError}
-          errorMessage={
-            errors.field?.type === 'required' && (
-              <Translate className="sr-only">This field is required</Translate>
-            )
-          }
-        />
+        {property.type === 'date' ? (
+          <DatePropertyInput
+            property={property}
+            templateId={templateId}
+            fieldValue={fieldValue}
+            hasFieldError={hasFieldError}
+            requiredMessage={requiredMessage}
+            onClear={clearField}
+            onSet={value => setValue('field', value, { shouldDirty: true })}
+          />
+        ) : (
+          <PlainPropertyInput
+            property={property}
+            templateId={templateId}
+            fieldValue={fieldValue}
+            hasFieldError={hasFieldError}
+            requiredMessage={requiredMessage}
+            onClear={clearField}
+          />
+        )}
       </div>
       <div>
         <Button

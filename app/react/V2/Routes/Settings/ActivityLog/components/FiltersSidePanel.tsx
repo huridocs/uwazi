@@ -4,8 +4,6 @@ import { Controller, useForm } from 'react-hook-form';
 import { Sidepanel, Button } from '#V2/Components/UI/index.js';
 import { Translate, t } from '#app/I18N/index.js';
 import { InputField, DateRangePicker, MultiSelect } from '#V2/Components/Forms/index.js';
-import { useAtomValue } from 'jotai';
-import { localeAtom } from '#V2/atoms/index.js';
 import type { ActivityLogSearch } from '../ActivityLogLoader.js';
 
 interface FiltersSidePanelProps {
@@ -29,7 +27,6 @@ const methodOptions = ['CREATE', 'UPDATE', 'DELETE', 'MIGRATE', 'WARNING'].map(m
 }));
 
 const FiltersSidePanel = ({ isOpen, onClose, onSubmit, appliedFilters }: FiltersSidePanelProps) => {
-  const locale = useAtomValue(localeAtom);
   const [currentFilters, setCurrentFilters] = useState(appliedFilters);
 
   const {
@@ -116,26 +113,16 @@ const FiltersSidePanel = ({ isOpen, onClose, onSubmit, appliedFilters }: Filters
                   <DateRangePicker
                     key="activity-log-range"
                     label={<Translate translationKey="property daterange" />}
-                    language={locale}
-                    className="pt-4 -top-4"
                     placeholderStart={t('System', 'From', null, false)}
                     placeholderEnd={t('System', 'To', null, false)}
-                    labelToday={t('System', 'Today', null, false)}
                     hasErrors={fieldState.error !== undefined}
-                    labelClear={t('System', 'Clear', null, false)}
                     from={value?.from ?? undefined}
                     to={value?.to ?? undefined}
                     onFromDateSelected={timestamp => {
                       setValue('dateRange.from', timestamp);
-                      if (getValues('dateRange.to') == null) {
-                        setValue('dateRange.to', timestamp);
-                      }
                     }}
                     onToDateSelected={timestamp => {
                       setValue('dateRange.to', timestamp);
-                      if (getValues('dateRange.from') == null) {
-                        setValue('dateRange.from', timestamp);
-                      }
                     }}
                     onClear={(field: 'from' | 'to') => {
                       const dateRange = clearedDateRange(getValues('dateRange'), field);

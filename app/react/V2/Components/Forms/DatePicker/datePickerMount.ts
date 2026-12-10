@@ -1,53 +1,47 @@
 //@ts-ignore
 import Datepicker from 'flowbite-datepicker/Datepicker';
-import { datePickerOptionsByLocale } from './DatePickerComponent.js';
-import { bindWeekendDowChrome, sharedDatepickerChrome } from './datepickerChrome.js';
-
-const timestampFromChange = (event: Event): number | null => {
-  if (!(event instanceof CustomEvent)) return null;
-  const { detail } = event;
-  if (typeof detail !== 'object' || detail === null || !('date' in detail)) return null;
-  const { date } = detail;
-  return date instanceof Date ? date.getTime() : null;
-};
+import { applyFlowbiteLocale } from './applyFlowbiteLocale.js';
+import {
+  bindWeekendDowChrome,
+  sharedDatepickerChrome,
+  tagDatepickerChrome,
+} from './datepickerChrome.js';
+import { timestampFromChange } from './timestampFromChange.js';
 
 const mountDatePicker = ({
   input,
   locale,
   labelToday,
   labelClear,
+  monthsTitle,
   dateFormat,
-  value,
   onChange,
 }: {
   input: HTMLInputElement | null;
   locale: string;
   labelToday: string;
   labelClear: string;
+  monthsTitle: string;
   dateFormat?: string;
-  value?: number;
   onChange?: (timestamp: number | null) => void;
 }) => {
-  const localeConfig = {
-    ...datePickerOptionsByLocale(locale, labelToday, labelClear),
-    ...(dateFormat && { format: dateFormat }),
-  };
-  Object.assign(Datepicker.locales, { [locale]: localeConfig });
+  const { format, weekStart } = applyFlowbiteLocale(
+    locale,
+    { today: labelToday, clear: labelClear, monthsTitle },
+    dateFormat
+  );
   const picker = new Datepicker(input, {
-    container: '#tw-container',
     language: locale,
     locales: { [locale]: Datepicker.locales[locale] },
     ...sharedDatepickerChrome,
-    ...(dateFormat && { format: dateFormat }),
+    ...(format && { format }),
   });
-  if (value) {
-    picker.setDate(new Date(value));
-  }
+  tagDatepickerChrome(picker, input);
   const onDateChange = (event: Event) => {
     onChange?.(timestampFromChange(event));
   };
   input?.addEventListener('changeDate', onDateChange);
-  const stopChrome = bindWeekendDowChrome(input, localeConfig.weekStart);
+  const stopChrome = bindWeekendDowChrome(input, weekStart);
   return {
     picker,
     stop() {

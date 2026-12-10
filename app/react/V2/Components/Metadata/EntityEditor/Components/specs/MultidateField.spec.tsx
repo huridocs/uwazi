@@ -4,11 +4,26 @@
 import React from 'react';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { FormProvider, useForm } from 'react-hook-form';
+import { createStore, Provider } from 'jotai';
+import { localeAtom, settingsAtom } from '#V2/atoms/index.js';
 import { MultidateField } from '../MultidateField.js';
 
 jest.mock('#app/I18N/index.js', () => ({
   Translate: ({ children }: { children: React.ReactNode }) => <>{children}</>,
   t: (_context: string, key: string) => key,
+}));
+
+jest.mock('#V2/Components/Forms/DatePicker/DatePicker.js', () => ({
+  DatePicker: ({ value, clearFieldAction }: { value?: number; clearFieldAction?: () => void }) => (
+    <div>
+      <input aria-label="date-row" readOnly value={value === undefined ? '' : String(value)} />
+      {clearFieldAction ? (
+        <button type="button" onClick={clearFieldAction}>
+          clear-row
+        </button>
+      ) : null}
+    </div>
+  ),
 }));
 
 type FormValues = { dates: { value: number | null }[] };
@@ -21,37 +36,23 @@ const Harness = ({
   disabled?: boolean;
 }) => {
   const form = useForm<FormValues>({ defaultValues: { dates: value } });
+  const store = createStore();
+  store.set(localeAtom, 'en');
+  store.set(settingsAtom, { dateFormat: 'dd/MM/yyyy', languages: [] });
 
   return (
-    <FormProvider
-      watch={form.watch}
-      getValues={form.getValues}
-      getErrors={form.getErrors}
-      getFieldState={form.getFieldState}
-      setError={form.setError}
-      clearErrors={form.clearErrors}
-      setValue={form.setValue}
-      setValues={form.setValues}
-      trigger={form.trigger}
-      formState={form.formState}
-      resetField={form.resetField}
-      reset={form.reset}
-      resetDefaultValues={form.resetDefaultValues}
-      handleSubmit={form.handleSubmit}
-      unregister={form.unregister}
-      control={form.control}
-      register={form.register}
-      setFocus={form.setFocus}
-      subscribe={form.subscribe}
-    >
-      <MultidateField<FormValues>
-        context="System"
-        label="Dates"
-        field="dates"
-        disabled={disabled}
-      />
-      <output data-testid="form-value">{JSON.stringify(form.watch('dates'))}</output>
-    </FormProvider>
+    <Provider store={store}>
+      {/* eslint-disable-next-line react/jsx-props-no-spreading */}
+      <FormProvider {...form}>
+        <MultidateField<FormValues>
+          context="System"
+          label="Dates"
+          field="dates"
+          disabled={disabled}
+        />
+        <output data-testid="form-value">{JSON.stringify(form.watch('dates'))}</output>
+      </FormProvider>
+    </Provider>
   );
 };
 

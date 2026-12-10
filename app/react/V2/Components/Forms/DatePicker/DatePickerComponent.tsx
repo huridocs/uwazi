@@ -1,21 +1,20 @@
-import React, { CSSProperties, useEffect, Ref, useRef, useImperativeHandle } from 'react';
-import { Info } from 'luxon';
-//Module has no types
-//@ts-ignore
-import Datepicker from 'flowbite-datepicker/Datepicker';
+import React, { CSSProperties, Ref, useImperativeHandle } from 'react';
+import { XMarkIcon } from '@heroicons/react/20/solid';
 import 'flowbite/dist/flowbite.min.css';
 import './datepickerV2.css';
-import uniqueID from '#shared/uniqueID.js';
-import { t } from '#app/I18N/index.js';
+import { Translate } from '#app/I18N/index.js';
 import { Label } from '../Label.js';
-import { mountDatePicker } from './datePickerMount.js';
 import { InputError } from '../InputError.js';
+import { dateFormatPlaceholder } from './dateFormatPlaceholder.js';
+import { hasBound } from './rangeTimestamp.js';
+import { useDatePicker } from './useDatePicker.js';
+import { useResolvedDatePickerChrome } from './useResolvedDatePickerChrome.js';
 
 interface DatePickerProps {
   dateFormat?: string;
-  language: string;
-  labelToday: string;
-  labelClear: string;
+  language?: string;
+  labelToday?: string;
+  labelClear?: string;
   id?: string;
   label?: string | React.ReactNode;
   disabled?: boolean;
@@ -27,53 +26,25 @@ interface DatePickerProps {
   inputClassName?: string;
   autoComplete?: 'on' | 'off';
   name?: string;
-  clearFieldAction?: () => any;
+  clearFieldAction?: () => void;
   onChange?: (timestamp: number | null) => void;
-  onBlur?: (timestamp: number | null) => void;
+  onBlur?: () => void;
+  onFocus?: () => void;
+  onClick?: () => void;
   className?: string;
+  labelAccessory?: React.ReactNode;
+  latched?: boolean;
 }
 
-const titleFormat = (locale: string) => {
-  switch (locale) {
-    case 'hu':
-      return 'y. MM';
-    case 'ja':
-      return 'y年mm月';
-    case 'ko':
-      return 'y년mm월';
-    case 'zh-CN':
-      return 'y年mm月';
-    default:
-      return 'MM y';
-  }
-};
-const datePickerOptionsByLocale = (language: string, labelToday: string, labelClear: string) => {
-  const isRTL = ['ar', 'dv', 'ha', 'he', 'ks', 'ku', 'ps', 'fa', 'ur', 'yi'].includes(language);
-  const locale = language || 'en';
-  return {
-    days: Info.weekdays('long', { locale }),
-    daysShort: Info.weekdays('short', { locale }),
-    daysMin: Info.weekdays('narrow', { locale }),
-    months: Info.months('long', { locale }),
-    monthsShort: Info.months('short', { locale }),
-    today: labelToday,
-    monthsTitle: t('System', 'Months', null, false),
-    clear: labelClear,
-    weekStart: Info.getStartOfWeek({ locale }) - 1, // Luxon returns 1-7, flowbite expects 0-6
-    format: 'dd/mm/yyyy',
-    titleFormat: titleFormat(language),
-    rtl: isRTL,
-  };
-};
-
-const validateLocale = (language: string) => {
-  try {
-    Intl.getCanonicalLocales(language);
-    return language;
-  } catch (_err) {
-    return 'en';
-  }
-};
+const fieldChromeStyle = (showError: boolean): CSSProperties => ({
+  borderColor: showError
+    ? 'var(--color-theme-control-border-error)'
+    : 'var(--color-theme-control-border)',
+  backgroundColor: showError
+    ? 'var(--color-theme-control-bg-error)'
+    : 'var(--color-theme-control-bg)',
+  color: showError ? 'var(--color-theme-control-text-error)' : 'var(--color-theme-control-text)',
+});
 
 const DatePickerComponent = React.forwardRef(
   (
@@ -82,103 +53,92 @@ const DatePickerComponent = React.forwardRef(
       labelClear,
       label = '',
       disabled = false,
-      placeholder = 'Select a date',
+      placeholder,
       hasErrors = false,
       errorMessage = '',
       value,
       autoComplete = 'off',
-      id = uniqueID(),
-      language = 'en',
+      id,
+      language,
       dateFormat,
       hideLabel = true,
       inputClassName = '',
       className = '',
       name = 'datePicker',
       onChange,
-      clearFieldAction: _clearFieldAction = () => {},
+      onBlur,
+      onFocus,
+      onClick,
+      clearFieldAction,
+      labelAccessory,
+      latched = false,
     }: DatePickerProps,
     forwardedRef: Ref<HTMLInputElement | null>
   ) => {
-    const ref = useRef<HTMLInputElement | null>(null);
+    const chrome = useResolvedDatePickerChrome({ language, dateFormat, labelToday, labelClear });
+    const picker = useDatePicker({
+      id,
+      language: chrome.language,
+      labelToday: chrome.labelToday,
+      labelClear: chrome.labelClear,
+      monthsTitle: chrome.monthsTitle,
+      dateFormat: chrome.dateFormat,
+      value,
+      onChange,
+    });
     useImperativeHandle<HTMLInputElement | null, HTMLInputElement | null>(
       forwardedRef,
-      () => ref.current
+      () => picker.inputRef.current
     );
-
     const showError = Boolean(hasErrors || errorMessage);
-    const fieldStyles = showError
-      ? `${inputClassName || ''} border-2 rounded-lg`
-      : `${inputClassName || ''} rounded-lg`;
-    const fieldStyle: CSSProperties = {
-      borderColor: showError
-        ? 'var(--color-theme-control-border-error)'
-        : 'var(--color-theme-control-border)',
-      backgroundColor: showError
-        ? 'var(--color-theme-control-bg-error)'
-        : 'var(--color-theme-control-bg)',
-      color: showError
-        ? 'var(--color-theme-control-text-error)'
-        : 'var(--color-theme-control-text)',
-    };
-
-    const instance = useRef<Datepicker | null>(null);
-    const locale = validateLocale(language);
-
-    useEffect(() => {
-      const mounted = mountDatePicker({
-        input: ref.current,
-        locale,
-        labelToday,
-        labelClear,
-        dateFormat,
-        value,
-        onChange,
-      });
-      instance.current = mounted.picker;
-      return () => {
-        mounted.stop();
-      };
-    }, [id, locale, labelToday, labelClear, dateFormat, value, onChange]);
-
-    useEffect(() => {
-      if (instance?.current) {
-        if (value) {
-          instance.current.setDate(new Date(value));
-        } else {
-          instance.current.setDate({ clear: true });
-        }
-      }
-    }, [instance, value]);
+    const showClear = Boolean(clearFieldAction) && hasBound(value);
+    const fieldStyles = `${inputClassName || ''} ${showError ? 'border-2' : ''} rounded-lg`;
 
     return (
       <div className="tw-content tw-content--chrome">
-        <div id="tw-container" className={`absolute z-50 ${className} tw-datepicker`} />
-        <div className="tw-datepicker flex flex-col gap-1.5">
-          <Label htmlFor={id} hideLabel={hideLabel} hasErrors={Boolean(hasErrors || errorMessage)}>
+        <div className={`flex flex-col gap-1.5 ${className}`}>
+          <Label htmlFor={picker.instanceId} hideLabel={hideLabel} hasErrors={showError}>
             {label}
+            {labelAccessory}
           </Label>
-          <div className="relative w-72">
+          <div className="relative w-full min-w-0">
             <input
-              id={id}
+              id={picker.instanceId}
               // @ts-ignore
               datepicker="true"
               datepicker-autohide="true"
               datepicker-buttons="true"
               datepicker-autoselect-today="true"
               type="text"
-              lang={locale}
+              lang={picker.locale}
               name={name}
-              ref={ref}
+              ref={picker.inputRef}
               disabled={disabled}
+              onBlur={onBlur}
+              onFocus={onFocus}
+              onClick={onClick}
+              data-latched={latched || undefined}
               className={`block w-full flex-1 border p-2.5 text-sm placeholder:text-(--color-theme-control-placeholder) focus:outline-hidden ${
                 showError
                   ? 'focus:border-(--color-theme-control-border-error) focus:[box-shadow:0_0_0_4px_var(--color-theme-control-error-ring)]'
-                  : 'focus:border-(--color-theme-control-border-focus) focus:[box-shadow:0_0_0_4px_var(--color-theme-control-ring)]'
-              } ${fieldStyles} disabled:text-(--color-theme-control-text-disabled)`}
-              style={fieldStyle}
-              placeholder={placeholder}
+                  : 'focus:border-(--color-theme-accent-supporting) focus:[box-shadow:0_0_0_4px_color-mix(in_srgb,var(--color-theme-accent-supporting)_25%,transparent)]'
+              } ${showClear ? 'pr-16' : 'pr-10'} ${fieldStyles} disabled:text-(--color-theme-control-text-disabled)`}
+              style={fieldChromeStyle(showError)}
+              placeholder={placeholder ?? dateFormatPlaceholder(chrome.dateFormat)}
               autoComplete={autoComplete}
             />
+            {showClear ? (
+              <button
+                type="button"
+                onClick={clearFieldAction}
+                disabled={disabled}
+                data-testid="clear-field-button"
+                className="absolute right-8 top-1/2 z-10 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-md text-(--color-theme-control-clear-fg) hover:cursor-pointer hover:text-(--color-theme-control-clear-hover-fg) focus:outline-hidden disabled:opacity-50"
+              >
+                <XMarkIcon className="h-3.5 w-3.5" />
+                <Translate className="sr-only">Clear</Translate>
+              </button>
+            ) : null}
             <div className="flex absolute inset-y-0 right-0 items-center pr-3 pointer-events-none">
               <svg
                 aria-hidden="true"
@@ -203,4 +163,4 @@ const DatePickerComponent = React.forwardRef(
 );
 
 export type { DatePickerProps };
-export { DatePickerComponent, datePickerOptionsByLocale, validateLocale };
+export { DatePickerComponent };
