@@ -2,10 +2,11 @@ import { Template } from './Template.js';
 import type { Params } from './Template.js';
 
 type FieldErrorInit = {
-  /** JSON Pointer to the offending field, e.g. `/metadata/date`. */
+  /** Dotted path to the offending field, e.g. `metadata.date`; empty for the whole input. */
   pointer: string;
-  code: string;
-  /** English text with `{placeholders}`; the translation key. */
+  /** Stable identifier of the failure; the translation key. */
+  type: string;
+  /** English text with `{placeholders}`. */
   template: string;
   params?: Params;
 };

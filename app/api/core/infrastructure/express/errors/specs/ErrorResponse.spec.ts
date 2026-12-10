@@ -68,12 +68,12 @@ describe('ErrorResponse', () => {
   describe('ValidationError', () => {
     const error = new ValidationError([
       {
-        pointer: '/body/date',
-        code: 'invalid_date',
+        pointer: 'body.date',
+        type: 'invalid_date',
         template: 'must be a date ({format})',
         params: { format: 'YYYY-MM-DD' },
       },
-      { pointer: '', code: 'required', template: "must have required property 'title'" },
+      { pointer: '', type: 'required', template: "must have required property 'title'" },
     ]);
 
     it('should answer 422 with every field in the legacy and the new shape', () => {
@@ -86,7 +86,7 @@ describe('ErrorResponse', () => {
         body: {
           error: 'validation failed',
           prettyMessage:
-            "validation failed\n/body/date: must be a date (YYYY-MM-DD)\nmust have required property 'title'",
+            "validation failed\nbody.date: must be a date (YYYY-MM-DD)\nmust have required property 'title'",
           validations: [
             {
               instancePath: '/body/date',
@@ -105,8 +105,8 @@ describe('ErrorResponse', () => {
           detail: 'validation failed',
           errors: [
             {
-              pointer: '/body/date',
-              code: 'invalid_date',
+              pointer: 'body.date',
+              type: 'invalid_date',
               template: 'must be a date ({format})',
               params: { format: 'YYYY-MM-DD' },
               message: 'must be a date (YYYY-MM-DD)',
@@ -115,7 +115,7 @@ describe('ErrorResponse', () => {
             },
             {
               pointer: '',
-              code: 'required',
+              type: 'required',
               template: "must have required property 'title'",
               message: "must have required property 'title'",
               instancePath: '',
@@ -129,7 +129,7 @@ describe('ErrorResponse', () => {
 
   describe('ValidationError of a named rule', () => {
     const nameTaken = () =>
-      new ValidationError([{ pointer: '', code: 'taken', template: 'The name is taken' }], {
+      new ValidationError([{ pointer: '', type: 'taken', template: 'The name is taken' }], {
         code: 'thing.name_taken',
       });
 

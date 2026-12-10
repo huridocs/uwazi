@@ -18,7 +18,7 @@ export class ThesaurusNameAlreadyExistsError extends ValidationError {
       [
         {
           pointer: '',
-          code,
+          type: code,
           template: 'A thesaurus with name "{name}" already exists',
           params: { name },
         },
