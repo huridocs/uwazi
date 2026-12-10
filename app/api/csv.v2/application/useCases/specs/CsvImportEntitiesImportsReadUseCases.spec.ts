@@ -8,12 +8,15 @@ import {
 } from '../../../domain/CsvImport.js';
 import { CsvImportRowError, RowErrorCode } from '../../../domain/CsvImportRowError.js';
 import { CSVImportEntitiesFactories } from '../../../infrastructure/factories/CSVImportEntitiesFactories.js';
+import { UserRole } from '#shared/types/userSchema.js';
 import {
   applyCsvJobBackendFlags,
   clearCsvStores,
   csvJobBackendConfigs,
   itWithContext,
 } from '../../../specs/csvBackendTest.js';
+
+const admin = { id: 'admin-user', role: UserRole.ADMIN };
 
 describe('CsvImportEntities imports read use cases (integration)', () => {
   beforeAll(async () => {
@@ -61,7 +64,7 @@ describe('CsvImportEntities imports read use cases (integration)', () => {
       await csvImportEntitiesImportsDS.insert(one);
       await csvImportEntitiesImportsDS.insert(two);
 
-      const result = await listUseCase.execute();
+      const result = await listUseCase.execute({ requester: admin });
 
       expect(result.rows).toEqual(
         expect.arrayContaining([
@@ -115,7 +118,7 @@ describe('CsvImportEntities imports read use cases (integration)', () => {
 
       await csvImportEntitiesImportsDS.insert(failed);
 
-      const result = await listUseCase.execute();
+      const result = await listUseCase.execute({ requester: admin });
       const row = result.rows.find(item => item.id === failed.id);
 
       expect(row?.failure).toEqual(
@@ -160,7 +163,7 @@ describe('CsvImportEntities imports read use cases (integration)', () => {
 
       await csvImportEntitiesImportsDS.insert(csvImport);
 
-      const result = await getUseCase.execute({ id: csvImport.id });
+      const result = await getUseCase.execute({ id: csvImport.id, requester: admin });
 
       expect(result).toEqual(
         expect.objectContaining({
@@ -219,7 +222,7 @@ describe('CsvImportEntities imports read use cases (integration)', () => {
           }),
         ]);
 
-        const result = await getUseCase.execute({ id: csvImport.id });
+        const result = await getUseCase.execute({ id: csvImport.id, requester: admin });
 
         expect(result).toEqual(
           expect.objectContaining({
@@ -241,5 +244,54 @@ describe('CsvImportEntities imports read use cases (integration)', () => {
         );
       }
     );
+
+    describe('whether the requester can manage each import', () => {
+      const f = getFixturesFactory();
+      const editorId = f.idString('managing-editor');
+      const insertImport = async (id: string, createdBy: string) =>
+        CSVImportEntitiesFactories.CSVImportDSDefault().insert(
+          CsvImportDomain.create({
+            id,
+            templateId: 'template-a',
+            file: { originalName: 'a.csv', mimeType: 'text/csv', size: 1 },
+            createdBy,
+            thesauriValuesCreation: ThesauriValuesCreation.Rejected,
+          })
+        );
+
+      itWithContext('should tell an editor which imports in the list are theirs', async () => {
+        await insertImport(f.idString('editors-import'), editorId);
+        await insertImport(f.idString('admins-import'), f.idString('some-admin'));
+
+        const { rows } =
+          await CSVImportEntitiesFactories.listCsvImportEntitiesImportsUseCaseDefault().execute({
+            requester: { id: editorId, role: UserRole.EDITOR },
+          });
+
+        expect(rows.map(({ id, canManage }) => ({ id, canManage }))).toEqual(
+          expect.arrayContaining([
+            { id: f.idString('editors-import'), canManage: true },
+            { id: f.idString('admins-import'), canManage: false },
+          ])
+        );
+      });
+
+      itWithContext('should tell an editor whether a single import is theirs', async () => {
+        await insertImport(f.idString('admins-import'), f.idString('some-admin'));
+        const getUseCase = CSVImportEntitiesFactories.getCsvImportEntitiesImportUseCaseDefault();
+
+        const asEditor = await getUseCase.execute({
+          id: f.idString('admins-import'),
+          requester: { id: editorId, role: UserRole.EDITOR },
+        });
+        const asAdmin = await getUseCase.execute({
+          id: f.idString('admins-import'),
+          requester: admin,
+        });
+
+        expect(asEditor.canManage).toBe(false);
+        expect(asAdmin.canManage).toBe(true);
+      });
+    });
   });
 });
