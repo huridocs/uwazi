@@ -1,25 +1,27 @@
-import { GetRelationshipTypesUseCaseFactory } from '#api/core/infrastructure/factories/GetRelationshipTypesUseCaseFactory.js';
-import { RelationTypesQueryServiceFactory } from '#api/relationships/query/factory/RelationTypesQueryServiceFactory.js';
+import type { ServerApiClient } from '#api-client';
 import { createServerRelationshipTypesService } from '../ServerRelationshipTypesService.js';
 
-const ctx = { headers: { cookie: 'session=1' } };
-const service = createServerRelationshipTypesService(ctx);
+const getAll = jest.fn();
+const countByTypes = jest.fn();
+const api = { relationshipTypes: { getAll, countByTypes } } as unknown as ServerApiClient;
+const service = createServerRelationshipTypesService(api);
 
 describe('ServerRelationshipTypesService', () => {
-  afterEach(() => {
-    jest.restoreAllMocks();
+  beforeEach(() => {
+    jest.clearAllMocks();
   });
 
-  it('getAll returns rows with string _id', async () => {
-    jest.spyOn(GetRelationshipTypesUseCaseFactory, 'default').mockReturnValue({
-      execute: async () => [
-        { id: 'rel1', name: 'Related to' },
-        { id: 'rel2', name: 'Part of' },
+  it('getAll returns rows from the SSR API client', async () => {
+    getAll.mockResolvedValue({
+      rows: [
+        { _id: 'rel1', name: 'Related to' },
+        { _id: 'rel2', name: 'Part of' },
       ],
-    } as never);
+    });
 
     const [data, error] = await service.getAll();
 
+    expect(getAll).toHaveBeenCalledWith();
     expect(error).toBeUndefined();
     expect(data).toEqual([
       { _id: 'rel1', name: 'Related to' },
@@ -27,14 +29,12 @@ describe('ServerRelationshipTypesService', () => {
     ]);
   });
 
-  it('countByTypes returns every relation type count', async () => {
-    jest.spyOn(RelationTypesQueryServiceFactory, 'default').mockReturnValue({
-      countByTypes: async () => ({ rel1: 2, rel2: 0 }),
-      countByType: async () => 0,
-    } as never);
+  it('countByTypes returns counts from the SSR API client', async () => {
+    countByTypes.mockResolvedValue({ rel1: 2, rel2: 0 });
 
     const [data, error] = await service.countByTypes();
 
+    expect(countByTypes).toHaveBeenCalledWith();
     expect(error).toBeUndefined();
     expect(data).toEqual({ rel1: 2, rel2: 0 });
   });

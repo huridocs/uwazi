@@ -5,10 +5,12 @@ import { TemplateSchema } from '#shared/types/templateType.js';
 import { TemplateFacade } from '#api/core/infrastructure/facades/TemplateFacade.js';
 import { ThesauriDAOFactory } from '#api/core/infrastructure/factories/ThesauriDAOFactory.js';
 import { TemplatesDAOFactory } from '#api/core/infrastructure/factories/TemplatesDAOFactory.js';
-import { PostgresTemplateMapper } from '#api/core/infrastructure/postgresql/template/PostgresTemplateMapper.js';
+import {
+  PostgresTemplateMapper,
+  TemplateRow,
+} from '#api/core/infrastructure/postgresql/template/PostgresTemplateMapper.js';
 import { MongoTemplateMapper } from '#api/core/infrastructure/mongodb/template/MongoTemplateMapper.js';
 import { TemplateDBO } from '#api/core/infrastructure/mongodb/template/DBOs/TemplateDBO.js';
-import { TemplateRow } from '#api/core/infrastructure/postgresql/template/PostgresTemplateMapper.js';
 
 type TemplateDaoShape = (TemplateRow | TemplateDBO) & { name?: string };
 

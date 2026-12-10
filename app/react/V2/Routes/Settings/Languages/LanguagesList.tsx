@@ -1,16 +1,14 @@
 /* eslint-disable react/jsx-props-no-spreading */
 import React, { useState } from 'react';
-import { IncomingHttpHeaders } from 'http';
-import { useLoaderData, LoaderFunction } from 'react-router';
+import { useLoaderData } from 'react-router';
 import { useAtomValue } from 'jotai';
 import { Row, createColumnHelper } from '@tanstack/react-table';
 import type { TableFeatures } from '#V2/Components/UI/Table/tableFeatures.js';
-import { Translate, I18NApi, t } from '#app/I18N/index.js';
-import { RequestParams } from '#app/utils/RequestParams.js';
-import { FetchResponseError } from '#shared/JSONRequest.js';
+import { Translate, t } from '#app/I18N/index.js';
 import { settingsAtom } from '#app/V2/atoms/settingsAtom.js';
 import { Button, Table, ConfirmationModal } from '#V2/Components/UI/index.js';
-import { useApiCaller } from '#V2/CustomHooks/useApiCaller.js';
+import { useRequestStatus } from '#V2/atoms/requestStatusAtom.js';
+import { useServices } from '#V2/services/index.js';
 import { registerTask, notify as bridgeNotify } from '#V2/utils/notifyBridge.js';
 import { SettingsContent } from '#app/V2/Components/Layouts/SettingsContent.js';
 import { LanguageSchema } from '#shared/types/commonTypes.js';
@@ -29,15 +27,11 @@ import {
 
 const columnHelper = createColumnHelper<TableFeatures, TableLanguages>();
 
-const languagesListLoader =
-  (headers?: IncomingHttpHeaders): LoaderFunction =>
-  async () =>
-    I18NApi.getLanguages(new RequestParams({}, headers));
-
 // eslint-disable-next-line max-statements
 const LanguagesList = () => {
   const { languages: collectionLanguages = [] } = useAtomValue(settingsAtom);
-  const { requestAction } = useApiCaller();
+  const { languages: languagesService } = useServices();
+  const { notify } = useRequestStatus();
   const [modalProps, setModalProps] = useState({});
   const [showModal, setShowModal] = useState(false);
   const [showInstallModal, setShowInstallModal] = useState(false);
@@ -47,24 +41,6 @@ const LanguagesList = () => {
     l => !collectionLanguages.find(cl => cl.key === l.key)
   );
   const languages = toTableLanguages(availableLanguages, collectionLanguages);
-
-  const handleAction =
-    (
-      successMessage: string,
-      action: { (requestParams: RequestParams): Promise<Response> },
-      key: string,
-      currentLanguage?: LanguageSchema
-    ) =>
-    async () => {
-      setShowModal(false);
-      if (currentLanguage) {
-        await requestAction(
-          action,
-          new RequestParams({ [key]: currentLanguage.key }),
-          successMessage
-        );
-      }
-    };
 
   const confirmAction = (
     message: string,
@@ -86,34 +62,49 @@ const LanguagesList = () => {
   };
 
   const resetModal = (row: Row<TableFeatures, LanguageSchema>) => {
-    confirmAction(
-      'You are about to reset a language.',
-      'Reset',
-      handleAction(
-        t('System', 'Language reset success', null, false),
-        I18NApi.populateTranslations,
-        'locale',
-        row.original as LanguageSchema
-      )
-    );
+    confirmAction('You are about to reset a language.', 'Reset', async () => {
+      setShowModal(false);
+      const language = row.original as LanguageSchema;
+      const [, error] = await languagesService.populateTranslations(language.key);
+      if (error) {
+        notify(
+          'error',
+          t('System', 'An error occurred', null, false),
+          undefined,
+          error.detail ?? error.message
+        );
+        return;
+      }
+      notify('success', t('System', 'Language reset success', null, false));
+    });
   };
 
   const setDefaultLanguage = async (row: Row<TableFeatures, LanguageSchema>) => {
-    await handleAction(
-      t('System', 'Default language change success', null, false),
-      I18NApi.setDefaultLanguage,
-      'key',
-      row.original as LanguageSchema
-    )();
+    const language = row.original as LanguageSchema;
+    const [, error] = await languagesService.setDefaultLanguage(language.key);
+    if (error) {
+      notify(
+        'error',
+        t('System', 'An error occurred', null, false),
+        undefined,
+        error.detail ?? error.message
+      );
+      return;
+    }
+    notify('success', t('System', 'Default language change success', null, false));
   };
 
   const uninstallModal = (row: Row<TableFeatures, LanguageSchema>) => {
     confirmAction('You are about to uninstall a language.', 'Uninstall', async () => {
       setShowModal(false);
       const language = row.original as LanguageSchema;
-      const response = await I18NApi.deleteLanguage(new RequestParams({ key: language.key }));
-      if (response instanceof FetchResponseError) {
-        bridgeNotify(t('System', 'An error occurred', null, false), 'error', response.message);
+      const [, error] = await languagesService.deleteLanguage(language.key);
+      if (error) {
+        bridgeNotify(
+          t('System', 'An error occurred', null, false),
+          'error',
+          error.detail ?? error.message
+        );
       } else {
         registerTask('language-uninstall', t('System', 'Uninstalling language', null, false));
       }
@@ -193,4 +184,4 @@ const LanguagesList = () => {
 };
 
 export type { TableLanguages };
-export { LanguagesList, languagesListLoader };
+export { LanguagesList };

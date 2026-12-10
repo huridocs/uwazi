@@ -8,7 +8,7 @@ import { LanguageISO6391Schema, languageSchema } from '#shared/types/commonSchem
 import { LanguageISO6391 } from '#shared/types/commonTypes.js';
 import { AddLanguageController } from '#api/core/infrastructure/express/language/AddLanguageController.js';
 import { DeleteLanguageController } from '#api/core/infrastructure/express/language/DeleteLanguageController.js';
-import { AvailableLanguagesQueryServiceFactory } from '#api/core/infrastructure/factories/AvailableLanguagesQueryServiceFactory.js';
+import { GetLanguagesController } from '#api/core/infrastructure/express/language/GetLanguagesController.js';
 import needsAuthorization from '#api/auth/authMiddleware.js';
 import { GetTranslationsController } from './GetTranslationsController.js';
 import { GetTranslationEntriesController } from './GetTranslationEntriesController.js';
@@ -22,9 +22,7 @@ type DeleteTranslationRequest = Request & { query: { key: LanguageISO6391 } };
 const translationsRoutes = (app: Application) => {
   app.get('/api/translations', GetTranslationsController.createHandler());
 
-  app.get('/api/languages', async (_req, res) => {
-    res.json(await AvailableLanguagesQueryServiceFactory.default().execute());
-  });
+  app.get('/api/languages', GetLanguagesController.createHandler());
 
   app.post(
     '/api/translations/import',
