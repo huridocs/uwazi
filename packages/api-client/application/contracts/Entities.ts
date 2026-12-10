@@ -12,4 +12,15 @@ type EntityQuery = {
 /** One row on success; `{ rows: [] }` comes back as a 404 ServerApiError. */
 type EntitiesResponse = { rows: EntitySchema[] };
 
-export type { EntityQuery, EntitiesResponse };
+/** GET /api/v2/entities/count_by_template — entities per template id the caller can read, zeros included. */
+type EntityCountsByTemplateResponse = Record<string, number>;
+
+/** GET /api/v2/entities/count_by_template?templateId */
+type EntityCountByTemplateQuery = { templateId: string };
+
+export type {
+  EntityQuery,
+  EntitiesResponse,
+  EntityCountsByTemplateResponse,
+  EntityCountByTemplateQuery,
+};

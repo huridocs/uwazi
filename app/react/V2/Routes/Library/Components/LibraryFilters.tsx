@@ -3,7 +3,7 @@ import { GlobeAltIcon, LockClosedIcon } from '@heroicons/react/24/outline';
 import { useAtomValue } from 'jotai';
 import { Translate } from '#app/I18N/index.js';
 import { templatesAtom } from '#V2/atoms/templatesAtom.js';
-import { localeAtom, userAtom } from '#V2/atoms/index.js';
+import { localeAtom, settingsAtom, userAtom } from '#V2/atoms/index.js';
 import { NeedAuthorization } from '#V2/Components/UI/NeedAuthorization.js';
 import type {
   LibraryAggregations,
@@ -74,6 +74,13 @@ const statusCounts = (aggregations: LibraryAggregations) => {
 const activeFilterCount = (filters: LibraryFiltersState) =>
   Object.values(filters).reduce((sum, values) => sum + values.length, 0);
 
+const useLibraryFiltersChrome = () => ({
+  templates: useAtomValue(templatesAtom),
+  locale: useAtomValue(localeAtom) || 'en',
+  dateFormat: useAtomValue(settingsAtom).dateFormat || 'dd/MM/yyyy',
+  applyPermissions: useAtomValue(userAtom)?.role === UserRole.ADMIN,
+});
+
 const LibraryFilters = ({
   aggregations,
   filters,
@@ -87,9 +94,7 @@ const LibraryFilters = ({
   onClear,
   chips = [],
 }: LibraryFiltersProps) => {
-  const templates = useAtomValue(templatesAtom);
-  const locale = useAtomValue(localeAtom) || 'en';
-  const applyPermissions = useAtomValue(userAtom)?.role === UserRole.ADMIN;
+  const { templates, locale, dateFormat, applyPermissions } = useLibraryFiltersChrome();
   const selection = { typeIds: filters.type ?? [], status: filters.status ?? [] };
   const { publishedCount, restrictedCount, showStatus } = statusCounts(aggregations);
   const propertyFacets = visibleFilterProperties(templates, selection.typeIds, aggregations);
@@ -145,6 +150,7 @@ const LibraryFilters = ({
               filters={filters}
               setFilter={setFilter}
               locale={locale}
+              dateFormat={dateFormat}
               typeIds={selection.typeIds}
               andFilters={andFilters}
               onAndFiltersChange={onAndFiltersChange}

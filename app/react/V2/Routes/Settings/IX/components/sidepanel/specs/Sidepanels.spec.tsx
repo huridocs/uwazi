@@ -24,6 +24,42 @@ import { PDFSidepanel } from '../PDFSidepanel.js';
 import { PropertySidepanel } from '../PropertySidepanel.js';
 import * as sidepanelFunctions from '../../../helpers/sidepanelFunctions.js';
 
+jest.mock('#V2/Components/Forms/DatePicker/DatePicker.js', () => {
+  const { secondsToISODate } = jest.requireActual('#V2/shared/dateHelpers.js');
+  const { fromPickerMs } = jest.requireActual(
+    '#V2/Components/Forms/DatePicker/datePickerBounds.js'
+  );
+  return {
+    DatePicker: ({
+      value,
+      name,
+      id,
+      clearFieldAction,
+      errorMessage,
+    }: {
+      value?: number;
+      name?: string;
+      id?: string;
+      clearFieldAction?: () => void;
+      errorMessage?: React.ReactNode;
+    }) => {
+      const seconds = fromPickerMs(value ?? null, false);
+      const iso = seconds === null ? '' : secondsToISODate(seconds) || '';
+      return (
+        <div>
+          <input type="date" name={name} id={id} value={iso} readOnly />
+          {clearFieldAction ? (
+            <button type="button" onClick={clearFieldAction} data-testid="clear-field-button">
+              Clear
+            </button>
+          ) : null}
+          {errorMessage}
+        </div>
+      );
+    },
+  };
+});
+
 const renderPDFSidepanel = (
   suggestion: any,
   property: ClientPropertySchema,

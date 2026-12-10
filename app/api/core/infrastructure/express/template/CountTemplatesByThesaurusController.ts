@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { AbstractController } from '#api/common.v2/infrastructure/AbstractController.js';
 import { ThesaurusNotFoundError } from '#api/core/domain/thesaurus/errors.js';
-import { TemplatesDAOFactory } from '#api/core/infrastructure/factories/TemplatesDAOFactory.js';
+import { TemplatesQueryServiceFactory } from '#api/core/infrastructure/factories/TemplatesQueryServiceFactory.js';
 import { ThesauriDAOFactory } from '#api/core/infrastructure/factories/ThesauriDAOFactory.js';
 
 const RequestSchema = z.object({
@@ -23,8 +23,7 @@ class CountTemplatesByThesaurusController extends AbstractController<RequestDto>
       throw new ThesaurusNotFoundError(requestDto._id);
     }
 
-    const dao = TemplatesDAOFactory.default();
-    const count = await dao.countByThesauri(requestDto._id);
+    const count = await TemplatesQueryServiceFactory.default().countByThesaurus(requestDto._id);
 
     const responseDto: ResponseDto = count;
 

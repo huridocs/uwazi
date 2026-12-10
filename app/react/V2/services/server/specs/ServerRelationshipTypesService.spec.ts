@@ -1,14 +1,13 @@
 import type { ServerApiClient } from '#api-client';
-import { RelationTypesQueryServiceFactory } from '#api/relationships/query/factory/RelationTypesQueryServiceFactory.js';
 import { createServerRelationshipTypesService } from '../ServerRelationshipTypesService.js';
 
 const getAll = jest.fn();
-const api = { relationshipTypes: { getAll } } as unknown as ServerApiClient;
+const countByTypes = jest.fn();
+const api = { relationshipTypes: { getAll, countByTypes } } as unknown as ServerApiClient;
 const service = createServerRelationshipTypesService(api);
 
 describe('ServerRelationshipTypesService', () => {
-  afterEach(() => {
-    jest.restoreAllMocks();
+  beforeEach(() => {
     jest.clearAllMocks();
   });
 
@@ -30,14 +29,12 @@ describe('ServerRelationshipTypesService', () => {
     ]);
   });
 
-  it('countByTypes still uses the query factory (not on the SSR client)', async () => {
-    jest.spyOn(RelationTypesQueryServiceFactory, 'default').mockReturnValue({
-      countByTypes: async () => ({ rel1: 2, rel2: 0 }),
-      countByType: async () => 0,
-    } as never);
+  it('countByTypes returns counts from the SSR API client', async () => {
+    countByTypes.mockResolvedValue({ rel1: 2, rel2: 0 });
 
     const [data, error] = await service.countByTypes();
 
+    expect(countByTypes).toHaveBeenCalledWith();
     expect(error).toBeUndefined();
     expect(data).toEqual({ rel1: 2, rel2: 0 });
   });

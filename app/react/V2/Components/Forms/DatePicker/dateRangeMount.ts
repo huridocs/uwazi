@@ -2,59 +2,72 @@
 import DateRangePicker from 'flowbite-datepicker/DateRangePicker';
 //@ts-ignore
 import Datepicker from 'flowbite-datepicker/Datepicker';
-import { datePickerOptionsByLocale } from './DatePickerComponent.js';
-import { dateFromTimestamp, hasBound } from './rangeTimestamp.js';
+import { applyFlowbiteLocale } from './applyFlowbiteLocale.js';
+import {
+  bindWeekendDowChrome,
+  sharedDatepickerChrome,
+  tagDatepickerChrome,
+} from './datepickerChrome.js';
 
-const applyFlowbiteLocale = (
-  locale: string,
-  labels: { today: string; clear: string },
-  dateFormat?: string
-) => {
-  const format = dateFormat?.replace(/YYYY/g, 'yyyy').replace(/DD/g, 'dd').toLowerCase();
-  Object.assign(Datepicker.locales, {
-    [locale]: {
-      ...datePickerOptionsByLocale(locale, labels.today, labels.clear),
-      ...(format && { format }),
-    },
-  });
-  return format;
-};
-
-const rangePickerConfig = (
-  locale: string,
-  format: string | undefined,
-  inputs: Array<HTMLInputElement | null>
-) => ({
+const rangePickerConfig = ({
+  locale,
+  format,
   inputs,
-  container: '#tw-container',
+}: {
+  locale: string;
+  format: string | undefined;
+  inputs: Array<HTMLInputElement | null>;
+}) => ({
+  inputs,
   language: locale,
   locales: { [locale]: Datepicker.locales[locale] },
-  Mode: 1,
-  todayBtnMode: 1,
-  todayBtn: true,
-  clearBtn: true,
-  autohide: true,
+  ...sharedDatepickerChrome,
+  allowOneSidedRange: true,
   ...(format && { format }),
 });
 
-const timestampFromChange = (event: Event): number | null => {
-  if (!(event instanceof CustomEvent)) return null;
-  const { detail } = event;
-  if (typeof detail !== 'object' || detail === null || !('date' in detail)) return null;
-  const { date } = detail;
-  return date instanceof Date ? date.getTime() : null;
+const boundTimestamp = (datepicker: { dates?: number[] } | undefined): number | null => {
+  const value = datepicker?.dates?.[0];
+  return typeof value === 'number' ? value : null;
 };
 
-const listenForDate = (
-  element: HTMLInputElement | null,
-  onSelected?: (timestamp: number | null) => void
-) => {
-  const handler = (event: Event) => {
-    onSelected?.(timestampFromChange(event));
+const bindCoalescedBoundEmits = ({
+  picker,
+  fromEl,
+  toEl,
+  onFromDateSelected,
+  onToDateSelected,
+}: {
+  picker: { datepickers?: Array<{ dates?: number[] }> };
+  fromEl: HTMLInputElement | null;
+  toEl: HTMLInputElement | null;
+  onFromDateSelected?: (timestamp: number | null) => void;
+  onToDateSelected?: (timestamp: number | null) => void;
+}) => {
+  let stopped = false;
+  let emitScheduled = false;
+  const emitBoundsFromPicker = () => {
+    emitScheduled = false;
+    if (stopped) {
+      return;
+    }
+    const [fromPicker, toPicker] = picker.datepickers ?? [];
+    onFromDateSelected?.(boundTimestamp(fromPicker));
+    onToDateSelected?.(boundTimestamp(toPicker));
   };
-  element?.addEventListener('changeDate', handler);
+  const scheduleEmit = () => {
+    if (stopped || emitScheduled) {
+      return;
+    }
+    emitScheduled = true;
+    queueMicrotask(emitBoundsFromPicker);
+  };
+  fromEl?.addEventListener('changeDate', scheduleEmit);
+  toEl?.addEventListener('changeDate', scheduleEmit);
   return () => {
-    element?.removeEventListener('changeDate', handler);
+    stopped = true;
+    fromEl?.removeEventListener('changeDate', scheduleEmit);
+    toEl?.removeEventListener('changeDate', scheduleEmit);
   };
 };
 
@@ -65,9 +78,8 @@ const mountDateRange = ({
   locale,
   labelToday,
   labelClear,
+  monthsTitle,
   dateFormat,
-  from,
-  to,
   onFromDateSelected,
   onToDateSelected,
 }: {
@@ -77,25 +89,44 @@ const mountDateRange = ({
   locale: string;
   labelToday: string;
   labelClear: string;
+  monthsTitle: string;
   dateFormat?: string;
-  from?: number;
-  to?: number;
   onFromDateSelected?: (timestamp: number | null) => void;
   onToDateSelected?: (timestamp: number | null) => void;
 }) => {
-  const format = applyFlowbiteLocale(locale, { today: labelToday, clear: labelClear }, dateFormat);
-  const picker = new DateRangePicker(container, rangePickerConfig(locale, format, [fromEl, toEl]));
-  if (hasBound(from) || hasBound(to)) {
-    picker.setDates(dateFromTimestamp(from), dateFromTimestamp(to));
-  }
-  const stopFrom = listenForDate(fromEl, onFromDateSelected);
-  const stopTo = listenForDate(toEl, onToDateSelected);
+  const { format, weekStart } = applyFlowbiteLocale(
+    locale,
+    { today: labelToday, clear: labelClear, monthsTitle },
+    dateFormat
+  );
+  const picker = new DateRangePicker(
+    container,
+    rangePickerConfig({ locale, format, inputs: [fromEl, toEl] })
+  );
+  picker.datepickers?.forEach((bound: { picker?: { element?: Element | null } }, index: number) => {
+    tagDatepickerChrome(bound, index === 0 ? fromEl : toEl);
+  });
+  const stopEmits = bindCoalescedBoundEmits({
+    picker,
+    fromEl,
+    toEl,
+    onFromDateSelected,
+    onToDateSelected,
+  });
+  const stopFromChrome = bindWeekendDowChrome(fromEl, weekStart);
+  const stopToChrome = bindWeekendDowChrome(toEl, weekStart);
   return {
     picker,
     stop() {
-      stopFrom();
-      stopTo();
-      if (picker?.hide instanceof Function) picker.hide();
+      stopEmits();
+      stopFromChrome?.();
+      stopToChrome?.();
+      if (picker?.hide instanceof Function) {
+        picker.hide();
+      }
+      if (picker?.destroy instanceof Function) {
+        picker.destroy();
+      }
     },
   };
 };

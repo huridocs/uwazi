@@ -12,7 +12,7 @@ import {
 import { tenants } from '#api/tenants/index.js';
 import { testingEnvironment } from '#api/utils/testingEnvironment.js';
 
-import type { ServerApiClient } from '../../../application/ServerApiClient.js';
+import type { ServerApiClient } from '../../ServerApiClient.js';
 import { ParityHarness, callers } from './ParityHarness.js';
 
 const harness = new ParityHarness(paragraphExtractionRoutes);

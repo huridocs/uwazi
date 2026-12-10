@@ -1,7 +1,6 @@
 import { GetRelationshipsAnchorsController } from '#api/relationships/query/express/GetRelationshipsAnchorsController.js';
 import { GetRelationshipsSummaryController } from '#api/relationships/query/express/GetRelationshipsSummaryController.js';
 
-import type { RelationshipsResource } from '../../application/ServerApiClient.js';
 import type {
   RelationshipsAnchorsQuery,
   RelationshipsAnchorsResponse,
@@ -10,7 +9,7 @@ import type {
 } from '../../application/contracts/Relationships.js';
 import type { ControllerInvoker } from '../ControllerInvoker.js';
 
-class RelationshipsClient implements RelationshipsResource {
+class RelationshipsClient {
   constructor(private readonly invoker: ControllerInvoker) {}
 
   async getSummary(query: RelationshipsSummaryQuery) {

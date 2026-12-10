@@ -1,10 +1,9 @@
 import { GetLanguagesController } from '#api/core/infrastructure/express/language/GetLanguagesController.js';
 
-import type { LanguagesResource } from '../../application/ServerApiClient.js';
 import type { LanguagesResponse } from '../../application/contracts/Languages.js';
 import type { ControllerInvoker } from '../ControllerInvoker.js';
 
-class LanguagesClient implements LanguagesResource {
+class LanguagesClient {
   constructor(private readonly invoker: ControllerInvoker) {}
 
   async getAll() {

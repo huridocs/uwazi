@@ -4,9 +4,10 @@ import { ClientThesaurus, Template } from '#app/apiResponseTypes.js';
 import { Translate } from '#app/I18N/index.js';
 import type { LibraryAggregations } from '#shared/types/librarySearch.js';
 import { UserRole } from '#shared/types/userSchema.js';
-import { userAtom } from '#V2/atoms/index.js';
+import { settingsAtom, userAtom } from '#V2/atoms/index.js';
 import type { Chip } from './Components/ActiveFiltersSheet.js';
 import { resolveFilterChipParts } from './filterChipLabel.js';
+import { clearNumericRangeBound, isNumericRangeSlots } from './libraryRangeFilters.js';
 import type { LibraryFiltersState } from './libraryUrlState.js';
 import { libraryFiltersPatch } from './pruneLibraryFilters.js';
 import { useLibraryUrlState } from './useLibraryUrlState.js';
@@ -17,7 +18,10 @@ const removeFilterValue = (
   value: string
 ): LibraryFiltersState => {
   const next = { ...filters };
-  next[key] = (next[key] ?? []).filter(item => item !== value);
+  const current = next[key] ?? [];
+  next[key] = isNumericRangeSlots(current)
+    ? clearNumericRangeBound(current, value)
+    : current.filter(item => item !== value);
   if (!next[key]?.length) {
     delete next[key];
   }
@@ -34,12 +38,14 @@ const chipLabel = (chip: {
   aggregations: LibraryAggregations;
   thesauri: ClientThesaurus[];
   typeIds?: string[];
+  dateFormat?: string;
 }): ReactNode => {
   const parts = resolveFilterChipParts(chip.key, chip.value, {
     templates: chip.templates,
     aggregations: chip.aggregations,
     thesauri: chip.thesauri,
     typeIds: chip.typeIds,
+    dateFormat: chip.dateFormat,
   });
   return (
     <>
@@ -66,10 +72,14 @@ const useLibraryChips = ({
   updateUrl: ReturnType<typeof useLibraryUrlState>['updateUrl'];
 }): Chip[] => {
   const applyPermissions = useAtomValue(userAtom)?.role === UserRole.ADMIN;
+  const dateFormat = useAtomValue(settingsAtom).dateFormat || 'dd/MM/yyyy';
   return useMemo(() => {
     const items: Chip[] = [];
     Object.entries(urlState.filters).forEach(([key, values]) => {
       values.forEach(value => {
+        if (value === '') {
+          return;
+        }
         items.push({
           key: `${key}:${value}`,
           label: chipLabel({
@@ -79,6 +89,7 @@ const useLibraryChips = ({
             aggregations,
             thesauri,
             typeIds: urlState.filters.type,
+            dateFormat,
           }),
           color:
             key === 'type' ? templates.find(template => template._id === value)?.color : undefined,
@@ -108,6 +119,7 @@ const useLibraryChips = ({
           aggregations,
           thesauri,
           typeIds: urlState.filters.type,
+          dateFormat,
         }),
         onRemove: () => {
           const next = urlState.permissionFilters.filter(
@@ -118,7 +130,7 @@ const useLibraryChips = ({
       });
     });
     return items;
-  }, [aggregations, applyPermissions, templates, thesauri, updateUrl, urlState]);
+  }, [aggregations, applyPermissions, dateFormat, templates, thesauri, updateUrl, urlState]);
 };
 
 export { useLibraryChips };

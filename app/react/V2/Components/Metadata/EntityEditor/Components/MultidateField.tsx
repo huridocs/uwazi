@@ -1,14 +1,16 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { Controller, FieldValues, Path, RegisterOptions, useFormContext } from 'react-hook-form';
 import { XCircleIcon } from '@heroicons/react/24/outline';
 import { Translate } from '#app/I18N/index.js';
-import { InputField } from '#V2/Components/Forms/index.js';
-import { secondsToISODate, parseLocalizedDate } from '#V2/shared/dateHelpers.js';
+import uniqueID from '#shared/uniqueID.js';
+import { DatePicker } from '#V2/Components/Forms/DatePicker/DatePicker.js';
+import { fromPickerMs, toPickerMs } from '#V2/Components/Forms/DatePicker/datePickerBounds.js';
 import {
   EntityFieldError,
   EntityFieldLabel,
   getFieldErrorState,
 } from '../functions/fieldErrorState.js';
+import { syncRowKeys } from '../functions/syncRowKeys.js';
 import { EntityField } from './EntityField.js';
 import { FieldClearButton } from './FieldClearButton.js';
 
@@ -33,6 +35,8 @@ const MultidateField = <TFormValues extends FieldValues = FieldValues>({
   disabled,
 }: MultidateFieldProps<TFormValues>) => {
   const { control } = useFormContext<TFormValues>();
+  const entriesRef = useRef<DateEntry[]>([{ value: null }]);
+  const rowKeysRef = useRef<string[]>([uniqueID()]);
   const required = Boolean(registerOptions?.required);
 
   return (
@@ -54,6 +58,8 @@ const MultidateField = <TFormValues extends FieldValues = FieldValues>({
         }}
         render={({ field: { onChange, onBlur, value, ref }, fieldState }) => {
           const entries = toDateEntries(value);
+          entriesRef.current = entries;
+          const rowKeys = syncRowKeys(rowKeysRef.current, entries.length);
           const hasDate = entries.some(entry => entry.value !== null);
           const { showError, message } = getFieldErrorState(fieldState);
 
@@ -61,48 +67,70 @@ const MultidateField = <TFormValues extends FieldValues = FieldValues>({
             <div className="flex flex-col gap-1.5">
               <div className="flex items-start justify-between gap-2">
                 <EntityFieldLabel
-                  htmlFor={`${field}.0.value`}
+                  htmlFor={`${field}.0`}
                   context={context}
                   label={label}
                   required={Boolean(registerOptions?.required)}
                   showError={showError}
                 />
                 {hasDate && !disabled ? (
-                  <FieldClearButton onClick={() => onChange([{ value: null }])} />
+                  <FieldClearButton
+                    onClick={() => {
+                      rowKeysRef.current = [uniqueID()];
+                      onChange([{ value: null }]);
+                    }}
+                  />
                 ) : null}
               </div>
               <div className="flex flex-col gap-2">
                 {entries.map((entry, currentIndex) => (
-                  <div
-                    key={`${field}-${entry.value ?? 'empty'}-${entries.length}`}
-                    className="flex items-center gap-2"
-                  >
-                    <InputField
-                      id={`${field}.${currentIndex}.value`}
-                      hideLabel
-                      type="date"
-                      disabled={disabled}
-                      ref={currentIndex === 0 ? ref : undefined}
-                      onBlur={onBlur}
-                      value={entry.value !== null ? (secondsToISODate(entry.value) ?? '') : ''}
-                      hasErrors={showError}
-                      className="max-w-48"
-                      onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-                        const seconds = e.target.value ? parseLocalizedDate(e.target.value) : null;
-                        const nextEntries = entries.map((current, indexToUpdate) =>
-                          indexToUpdate === currentIndex ? { ...current, value: seconds } : current
-                        );
-                        onChange(nextEntries);
-                      }}
-                    />
+                  <div key={rowKeys[currentIndex]} className="flex items-center gap-2">
+                    <div className="min-w-0 flex-1">
+                      <DatePicker
+                        id={`${field}.${currentIndex}`}
+                        hideLabel
+                        disabled={disabled}
+                        hasErrors={showError}
+                        value={toPickerMs(entry.value)}
+                        onBlur={onBlur}
+                        ref={currentIndex === 0 ? ref : undefined}
+                        clearFieldAction={
+                          !disabled && entry.value !== null
+                            ? () => {
+                                const latest = entriesRef.current;
+                                onChange(
+                                  latest.map((current, indexToUpdate) =>
+                                    indexToUpdate === currentIndex
+                                      ? { ...current, value: null }
+                                      : current
+                                  )
+                                );
+                              }
+                            : undefined
+                        }
+                        onChange={timestamp => {
+                          const seconds = fromPickerMs(timestamp, false);
+                          const latest = entriesRef.current;
+                          onChange(
+                            latest.map((current, indexToUpdate) =>
+                              indexToUpdate === currentIndex
+                                ? { ...current, value: seconds }
+                                : current
+                            )
+                          );
+                        }}
+                      />
+                    </div>
                     <button
                       type="button"
                       disabled={disabled}
                       onClick={() => {
                         if (entries.length === 1) {
+                          rowKeysRef.current = [uniqueID()];
                           onChange([{ value: null }]);
                           return;
                         }
+                        rowKeysRef.current = rowKeys.filter((_, index) => index !== currentIndex);
                         onChange(
                           entries.filter((_, indexToDelete) => indexToDelete !== currentIndex)
                         );
@@ -117,7 +145,10 @@ const MultidateField = <TFormValues extends FieldValues = FieldValues>({
                   <button
                     type="button"
                     disabled={disabled}
-                    onClick={() => onChange([...entries, { value: null }])}
+                    onClick={() => {
+                      rowKeysRef.current = [...rowKeys, uniqueID()];
+                      onChange([...entries, { value: null }]);
+                    }}
                     className="rounded-lg border border-border px-3 py-2 text-sm"
                   >
                     <Translate>Add date</Translate>

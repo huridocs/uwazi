@@ -2,12 +2,18 @@ import type { CSSProperties } from 'react';
 
 type ThemeScopeStyle = CSSProperties & Record<string, string>;
 
-const copyThemeScopeStyle = (from?: HTMLElement | null): ThemeScopeStyle => {
-  if (typeof document === 'undefined') return {};
-  const scope =
-    from?.closest<HTMLElement>('.tw-content') ||
+const themeScopeElement = (from?: HTMLElement | null) => {
+  if (typeof document === 'undefined') return null;
+  return (
+    from?.closest<HTMLElement>('.tw-content[data-theme-mode]') ||
     document.querySelector<HTMLElement>('.tw-content[data-theme-mode]') ||
-    document.querySelector<HTMLElement>('.tw-content');
+    from?.closest<HTMLElement>('.tw-content') ||
+    document.querySelector<HTMLElement>('.tw-content')
+  );
+};
+
+const copyThemeScopeStyle = (from?: HTMLElement | null): ThemeScopeStyle => {
+  const scope = themeScopeElement(from);
   if (!scope) return {};
   const copied: ThemeScopeStyle = {};
   const { style } = scope;

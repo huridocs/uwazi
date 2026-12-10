@@ -51,15 +51,16 @@ const canonicalLibraryPath = (pathname: string): string => {
   return trimmed || '/';
 };
 
+const rangeBoundToSlot = (value: unknown): string =>
+  value !== undefined && value !== null && value !== '' ? String(value) : '';
+
 const rangeFromRecord = (record: { from?: unknown; to?: unknown }): string[] => {
-  const range: string[] = [];
-  if (record.from !== undefined && record.from !== null && record.from !== '') {
-    range.push(String(record.from));
+  if (!('from' in record) && !('to' in record)) {
+    return [];
   }
-  if (record.to !== undefined && record.to !== null && record.to !== '') {
-    range.push(String(record.to));
-  }
-  return range;
+  const from = rangeBoundToSlot(record.from);
+  const to = rangeBoundToSlot(record.to);
+  return from || to ? [from, to] : [];
 };
 
 const filterValueToList = (value: unknown): string[] => {

@@ -1,4 +1,4 @@
-export type { ServerApiClient } from './application/ServerApiClient.js';
+export type { ServerApiClient } from './infrastructure/ServerApiClient.js';
 export { ServerApiError } from './application/ServerApiError.js';
 export type * from './application/contracts/RelationshipTypes.js';
 export type * from './application/contracts/Settings.js';

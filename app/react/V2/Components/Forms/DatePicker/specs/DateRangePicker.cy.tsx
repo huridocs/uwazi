@@ -2,23 +2,42 @@ import React from 'react';
 import 'cypress-axe';
 import { mount } from 'cypress/react';
 import { DateRangePicker } from '#app/V2/Components/Forms/index.js';
+import type { DateRangePickerProps } from '../DateRangePickerComponent.js';
+import { visiblePicker } from './datepickerCyHelpers.js';
+
+const Fixture = ({
+  from,
+  to,
+  onFromDateSelected,
+  onToDateSelected,
+  onClear,
+  dateFormat,
+}: Pick<
+  DateRangePickerProps,
+  'from' | 'to' | 'onFromDateSelected' | 'onToDateSelected' | 'onClear' | 'dateFormat'
+>) => (
+  <div className="tw-container">
+    <DateRangePicker
+      id="drp-test"
+      language="es"
+      labelToday="Hoy"
+      labelClear="Limpiar"
+      placeholderStart="Inicio"
+      placeholderEnd="Fin"
+      from={from}
+      to={to}
+      onFromDateSelected={onFromDateSelected}
+      onToDateSelected={onToDateSelected}
+      onClear={onClear}
+      dateFormat={dateFormat}
+    />
+  </div>
+);
 
 describe('DateRangePicker (V2 Forms)', () => {
-  const defaultProps = {
-    language: 'es',
-    labelToday: 'Hoy',
-    labelClear: 'Limpiar',
-    placeholderStart: 'Inicio',
-    placeholderEnd: 'Fin',
-  };
-
   it('should be accessible', () => {
     cy.injectAxe();
-    mount(
-      <div className="tw-container">
-        <DateRangePicker {...defaultProps} />
-      </div>
-    );
+    mount(<Fixture />);
     cy.checkA11y();
   });
 
@@ -26,18 +45,12 @@ describe('DateRangePicker (V2 Forms)', () => {
     const fromTimestamp = 1698537600000; // Oct 29, 2023
     const toTimestamp = 1698624000000; // Oct 30, 2023
 
-    mount(
-      <div className="tw-container">
-        <DateRangePicker {...defaultProps} from={fromTimestamp} to={toTimestamp} />
-      </div>
-    );
+    mount(<Fixture from={fromTimestamp} to={toTimestamp} />);
 
-    // Both inputs should exist and be able to open
-    cy.get('#from').should('exist');
-    cy.get('#to').should('exist');
+    cy.get('#drp-test-from').should('exist');
+    cy.get('#drp-test-to').should('exist');
 
-    // Click to verify datepicker opens
-    cy.get('#from').click();
+    cy.get('#drp-test-from').click();
     cy.get('.datepicker').should('be.visible');
   });
 
@@ -45,49 +58,28 @@ describe('DateRangePicker (V2 Forms)', () => {
     const onFromDateSelected = cy.stub().as('onFromDateSelected');
     const onToDateSelected = cy.stub().as('onToDateSelected');
 
-    mount(
-      <div className="tw-container">
-        <DateRangePicker
-          {...defaultProps}
-          onFromDateSelected={onFromDateSelected}
-          onToDateSelected={onToDateSelected}
-        />
-      </div>
-    );
+    mount(<Fixture onFromDateSelected={onFromDateSelected} onToDateSelected={onToDateSelected} />);
 
-    // Click on from input to open datepicker
-    cy.get('#from').click();
+    cy.get('#drp-test-from').click();
 
-    // Select a date
     cy.get('.datepicker').should('be.visible');
     cy.get('.days .day').contains('15').click({ force: true });
 
-    // Verify callback was called with a timestamp (number)
     cy.get('@onFromDateSelected').should('have.been.calledOnce');
-    cy.get('@onFromDateSelected').then(stub => {
-      const callArg = (stub as any).getCall(0).args[0];
-      expect(callArg).to.be.a('number');
-      expect(callArg).to.be.greaterThan(0);
-    });
+    cy.get('@onFromDateSelected').its('args.0.0').should('be.a', 'number').and('be.gt', 0);
   });
 
-  it('should select today using today button', () => {
+  it('should select a day from the calendar', () => {
     const onFromDateSelected = cy.stub().as('onFromDateSelected');
 
-    mount(
-      <div className="tw-container">
-        <DateRangePicker {...defaultProps} onFromDateSelected={onFromDateSelected} />
-      </div>
-    );
+    mount(<Fixture onFromDateSelected={onFromDateSelected} />);
 
-    // Click on from input to open datepicker
-    cy.get('#from').click();
-    cy.get('.datepicker').should('be.visible');
-
-    // Click the today button (Spanish: "Hoy")
-    cy.contains('button', 'Hoy').click();
-
-    // Callback should be called with a timestamp
+    cy.get('#drp-test-from').click();
+    visiblePicker().should('be.visible');
+    visiblePicker()
+      .find('.datepicker-cell.day:not(.prev):not(.next)')
+      .first()
+      .click({ force: true });
     cy.get('@onFromDateSelected').should('have.been.called');
   });
 
@@ -96,21 +88,10 @@ describe('DateRangePicker (V2 Forms)', () => {
     const fromTimestamp = 1698537600000;
     const toTimestamp = 1698624000000;
 
-    mount(
-      <div className="tw-container">
-        <DateRangePicker
-          {...defaultProps}
-          from={fromTimestamp}
-          to={toTimestamp}
-          onClear={onClear}
-        />
-      </div>
-    );
+    mount(<Fixture from={fromTimestamp} to={toTimestamp} onClear={onClear} />);
 
-    // Click the clear button for the from field (using InputField's data-testid)
     cy.get('[data-testid="clear-field-button"]').first().click();
 
-    // Verify callback was called
     cy.get('@onClear').should('have.been.calledWith', 'from');
   });
 
@@ -118,24 +99,12 @@ describe('DateRangePicker (V2 Forms)', () => {
     const fromTimestamp = 1698537600000;
     const toTimestamp = 1698624000000;
 
-    // Test that dateFormat still works when explicitly provided
-    mount(
-      <div className="tw-container">
-        <DateRangePicker
-          {...defaultProps}
-          from={fromTimestamp}
-          to={toTimestamp}
-          dateFormat="yyyy-mm-dd"
-        />
-      </div>
-    );
+    mount(<Fixture from={fromTimestamp} to={toTimestamp} dateFormat="yyyy-mm-dd" />);
 
-    // Component should render without errors
-    cy.get('#from').should('exist');
-    cy.get('#to').should('exist');
+    cy.get('#drp-test-from').should('exist');
+    cy.get('#drp-test-to').should('exist');
 
-    // Should be able to open the datepicker
-    cy.get('#from').click();
+    cy.get('#drp-test-from').click();
     cy.get('.datepicker').should('be.visible');
   });
 });
