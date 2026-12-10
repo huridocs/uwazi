@@ -21,7 +21,12 @@ import { PreviewProperty } from '#api/core/domain/template/PreviewProperty.js';
 import { V1RelationshipProperty } from '#api/core/domain/template/V1RelationshipProperty.js';
 import { PropertyValueInput } from '#api/core/application/propertyAssignmentCreatorService/PropertyAssignmentCreatorService.js';
 import { CsvHeaderAnalyzer } from '../CsvHeaderAnalyzer.js';
-import { CsvEntitiesImportMapper, AppliedValueIndex } from '../CsvEntitiesImportMapper.js';
+import {
+  CsvEntitiesImportMapper,
+  AppliedValueIndex,
+  SelectValuesContext,
+} from '../CsvEntitiesImportMapper.js';
+import { ThesauriValuesCreation } from '../../../domain/CsvImport.js';
 import { CsvImportThesaurusValueNotFoundError } from '../CsvImportRowProcessingError.js';
 
 const TEMPLATE_ID = 'template-1';
@@ -49,6 +54,7 @@ const buildAssignments = (params: {
   headers: string[];
   rowValues: string[];
   thesaurusIndex?: AppliedValueIndex;
+  selectValues?: SelectValuesContext;
   relationshipIndex?: Map<
     string,
     Map<string, { label: string; matches: Array<{ sharedId: string; templateId: string }> }>
@@ -58,6 +64,10 @@ const buildAssignments = (params: {
   const {
     properties,
     thesaurusIndex = new Map(),
+    selectValues = {
+      thesaurusNames: new Map(),
+      thesauriValuesCreation: ThesauriValuesCreation.Allowed,
+    },
     relationshipIndex = new Map(),
     attachmentLookup,
   } = params;
@@ -77,6 +87,7 @@ const buildAssignments = (params: {
     sanitizedHeaders,
     rowValues,
     thesaurusIndex,
+    selectValues,
     relationshipIndex,
     languages: LANGUAGES,
     defaultLanguage: DEFAULT_LANGUAGE,
@@ -138,51 +149,93 @@ describe('CsvEntitiesImportMapper', () => {
     });
   });
 
-  it('should fail a select value that is not in the thesaurus', () => {
+  describe('when a select value is not in the thesaurus', () => {
     const select = new SelectProperty({
       id: 'select',
-      name: 'country',
-      label: 'Country',
+      name: 'country_of_origin',
+      label: 'Country of origin',
       template: TEMPLATE_ID,
       content: 'countries',
     });
-
-    const build = () =>
-      buildAssignments({
-        properties: [select],
-        headers: ['country'],
-        rowValues: ['Portugal'],
-        thesaurusIndex: new Map([
-          mapThesaurus('countries', [{ label: 'Brazil', valueId: 'id-brazil' }]),
-        ]),
-      });
-
-    expect(build).toThrow(CsvImportThesaurusValueNotFoundError);
-    expect(build).toThrow(
-      expect.objectContaining({ property: 'country', column: 'country', rawValue: 'Portugal' })
-    );
-  });
-
-  it('should fail a multiselect when any of its values is not in the thesaurus', () => {
     const multiselect = new MultiSelectProperty({
       id: 'multi',
-      name: 'countries',
-      label: 'Countries',
+      name: 'visited_countries',
+      label: 'Visited countries',
       template: TEMPLATE_ID,
       content: 'countries',
     });
+    const thesaurusIndex: AppliedValueIndex = new Map([
+      mapThesaurus('countries', [{ label: 'Brazil', valueId: 'id-brazil' }]),
+    ]);
+    const thesaurusNames = new Map([['countries', 'Countries']]);
 
-    const build = () =>
-      buildAssignments({
-        properties: [multiselect],
-        headers: ['countries'],
-        rowValues: ['Brazil|Portugal'],
-        thesaurusIndex: new Map([
-          mapThesaurus('countries', [{ label: 'Brazil', valueId: 'id-brazil' }]),
-        ]),
-      });
+    it('should fail the row and tell an editor they cannot add thesaurus values', () => {
+      const build = () =>
+        buildAssignments({
+          properties: [select],
+          headers: ['country_of_origin'],
+          rowValues: ['Portugal'],
+          thesaurusIndex,
+          selectValues: {
+            thesaurusNames,
+            thesauriValuesCreation: ThesauriValuesCreation.Rejected,
+          },
+        });
 
-    expect(build).toThrow(expect.objectContaining({ property: 'countries', rawValue: 'Portugal' }));
+      expect(build).toThrow(CsvImportThesaurusValueNotFoundError);
+      expect(build).toThrow(
+        '"Portugal" is not a value of the thesaurus "Countries" used by "Country of origin". ' +
+          "Editors can't add new thesaurus values: check the spelling, or ask an admin to add it."
+      );
+      expect(build).toThrow(
+        expect.objectContaining({
+          property: 'country_of_origin',
+          propertyLabel: 'Country of origin',
+          thesaurusName: 'Countries',
+          column: 'country_of_origin',
+          rawValue: 'Portugal',
+        })
+      );
+    });
+
+    it('should not mention editors when the import may create thesaurus values', () => {
+      expect(() =>
+        buildAssignments({
+          properties: [select],
+          headers: ['country_of_origin'],
+          rowValues: ['Portugal'],
+          thesaurusIndex,
+          selectValues: {
+            thesaurusNames,
+            thesauriValuesCreation: ThesauriValuesCreation.Allowed,
+          },
+        })
+      ).toThrow(
+        new CsvImportThesaurusValueNotFoundError({
+          property: 'country_of_origin',
+          propertyLabel: 'Country of origin',
+          thesaurusName: 'Countries',
+          column: 'country_of_origin',
+          rawValue: 'Portugal',
+          thesauriValuesCreation: ThesauriValuesCreation.Allowed,
+        }).message
+      );
+    });
+
+    it('should fail a multiselect when any of its values is not in the thesaurus', () => {
+      expect(() =>
+        buildAssignments({
+          properties: [multiselect],
+          headers: ['visited_countries'],
+          rowValues: ['Brazil|Portugal'],
+          thesaurusIndex,
+          selectValues: {
+            thesaurusNames,
+            thesauriValuesCreation: ThesauriValuesCreation.Rejected,
+          },
+        })
+      ).toThrow(expect.objectContaining({ property: 'visited_countries', rawValue: 'Portugal' }));
+    });
   });
 
   // eslint-disable-next-line max-statements

@@ -117,7 +117,12 @@ const stageRows = async (
 
 const insertImport = async (
   csvImportsDS: { insert: (doc: any) => Promise<void> },
-  params: { importId: string; templateId: string; userId: string }
+  params: {
+    importId: string;
+    templateId: string;
+    userId: string;
+    thesauriValuesCreation?: ThesauriValuesCreation;
+  }
 ) => {
   const csvImport = CsvImportDomain.withStorage(
     CsvImportDomain.create({
@@ -125,7 +130,7 @@ const insertImport = async (
       templateId: params.templateId,
       createdBy: params.userId,
       file: { originalName: 'import.csv', mimeType: 'text/csv', size: 10 },
-      thesauriValuesCreation: ThesauriValuesCreation.Allowed,
+      thesauriValuesCreation: params.thesauriValuesCreation ?? ThesauriValuesCreation.Allowed,
     }),
     `csv-imports/${params.importId}/original.csv`
   );
@@ -1168,6 +1173,7 @@ describe('CsvImportEntitiesJob (integration)', () => {
         importId,
         templateId: selectTemplateId,
         userId: fixturesFactory.idString('import-entities-unknown-thesaurus-value-user'),
+        thesauriValuesCreation: ThesauriValuesCreation.Rejected,
       });
       await thesauriValuesDS.replacePendingValues(importId, [
         CsvImportThesauriValues.create({
@@ -1199,6 +1205,9 @@ describe('CsvImportEntitiesJob (integration)', () => {
           code: RowErrorCode.ThesaurusValueNotFound,
           property: 'country',
           rawValue: 'Portugal',
+          message:
+            '"Portugal" is not a value of the thesaurus "csvImportCountries" used by "country". ' +
+            "Editors can't add new thesaurus values: check the spelling, or ask an admin to add it.",
         }),
       ]);
       const entities = await fetchEntitiesByTemplate(entitiesDS, selectTemplateId);

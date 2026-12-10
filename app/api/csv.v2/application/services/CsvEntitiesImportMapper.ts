@@ -17,6 +17,7 @@ import { normalizeCsvThesaurusLabel } from './CsvThesaurusLabelNormalizer.js';
 import { CsvImportRelationshipResolutionError } from './CsvImportRowProcessingError.js';
 import { CsvImportValueRequiredError } from './CsvImportValueRequiredError.js';
 import { CsvImportThesaurusValueNotFoundError } from './CsvImportThesaurusValueNotFoundError.js';
+import { ThesauriValuesCreation } from '../../domain/CsvImport.js';
 
 type RelationshipUnresolvedToken = {
   token: string;
@@ -124,11 +125,18 @@ const resolveSelectionValue = (thesaurusId: string, raw: string, index: AppliedV
   return map.get(key);
 };
 
+/** What a select value that is not in its thesaurus is reported with. */
+type SelectValuesContext = {
+  thesaurusNames: Map<string, string>;
+  thesauriValuesCreation: ThesauriValuesCreation;
+};
+
 const resolveSelectionValueOrFail = (params: {
   property: SelectProperty;
   column: string;
   raw: string;
   thesaurusIndex: AppliedValueIndex;
+  selectValues: SelectValuesContext;
 }) => {
   const selection = resolveSelectionValue(
     params.property.content,
@@ -138,8 +146,12 @@ const resolveSelectionValueOrFail = (params: {
   if (!selection) {
     throw new CsvImportThesaurusValueNotFoundError({
       property: params.property.name,
+      propertyLabel: params.property.label,
+      thesaurusName:
+        params.selectValues.thesaurusNames.get(params.property.content) ?? params.property.content,
       column: params.column,
       rawValue: params.raw,
+      thesauriValuesCreation: params.selectValues.thesauriValuesCreation,
     });
   }
   return selection;
@@ -169,14 +181,22 @@ const buildSelectAssignment = ({
   value,
   language,
   thesaurusIndex,
+  selectValues,
 }: {
   property: SelectProperty;
   column: string;
   value: string;
   language: LanguageISO6391;
   thesaurusIndex: AppliedValueIndex;
+  selectValues: SelectValuesContext;
 }): MappedAssignment => {
-  const selection = resolveSelectionValueOrFail({ property, column, raw: value, thesaurusIndex });
+  const selection = resolveSelectionValueOrFail({
+    property,
+    column,
+    raw: value,
+    thesaurusIndex,
+    selectValues,
+  });
   return {
     name: property.name,
     value: [{ value: selection.valueId }],
@@ -190,18 +210,22 @@ const buildMultiselectAssignments = ({
   value,
   language,
   thesaurusIndex,
+  selectValues,
 }: {
   property: SelectProperty;
   column: string;
   value: string;
   language: LanguageISO6391;
   thesaurusIndex: AppliedValueIndex;
+  selectValues: SelectValuesContext;
 }): MappedAssignment[] => {
   const entries = value
     .split(/[|;]/)
     .map(v => v.trim())
     .filter(Boolean)
-    .map(part => resolveSelectionValueOrFail({ property, column, raw: part, thesaurusIndex }));
+    .map(part =>
+      resolveSelectionValueOrFail({ property, column, raw: part, thesaurusIndex, selectValues })
+    );
 
   if (!entries.length) {
     return [];
@@ -463,6 +487,7 @@ const buildAssignmentsForLanguage = ({
   sanitizedHeaders,
   rowValues,
   thesaurusIndex,
+  selectValues,
   attachmentLookup,
 }: {
   property: Property;
@@ -473,6 +498,7 @@ const buildAssignmentsForLanguage = ({
   sanitizedHeaders: string[];
   rowValues: string[];
   thesaurusIndex: AppliedValueIndex;
+  selectValues: SelectValuesContext;
   attachmentLookup?: (filename: string) => number | undefined;
 }): MappedAssignment[] => {
   const value = getValueForLanguage({
@@ -521,8 +547,15 @@ const buildAssignmentsForLanguage = ({
       languagesPerHeader: headerAnalysis.languagesPerHeader,
     });
     return property.type === 'select'
-      ? [buildSelectAssignment({ property, column, value, language, thesaurusIndex })]
-      : buildMultiselectAssignments({ property, column, value, language, thesaurusIndex });
+      ? [buildSelectAssignment({ property, column, value, language, thesaurusIndex, selectValues })]
+      : buildMultiselectAssignments({
+          property,
+          column,
+          value,
+          language,
+          thesaurusIndex,
+          selectValues,
+        });
   }
 
   if (property.type === 'date') {
@@ -561,6 +594,7 @@ const buildAssignmentsForLanguages = (params: {
   sanitizedHeaders: string[];
   rowValues: string[];
   thesaurusIndex: AppliedValueIndex;
+  selectValues: SelectValuesContext;
   attachmentLookup?: (filename: string) => number | undefined;
 }) => {
   const { languages } = params;
@@ -576,6 +610,7 @@ const buildAssignmentsForLanguages = (params: {
         sanitizedHeaders: params.sanitizedHeaders,
         rowValues: params.rowValues,
         thesaurusIndex: params.thesaurusIndex,
+        selectValues: params.selectValues,
         attachmentLookup: params.attachmentLookup,
       })
     );
@@ -630,6 +665,7 @@ function buildAssignmentsForProperty(params: {
   sanitizedHeaders: string[];
   rowValues: string[];
   thesaurusIndex: AppliedValueIndex;
+  selectValues: SelectValuesContext;
   relationshipIndex: RelationshipValueIndex;
   attachmentLookup?: (filename: string) => number | undefined;
 }): MappedAssignment[] {
@@ -641,6 +677,7 @@ function buildAssignmentsForProperty(params: {
     sanitizedHeaders,
     rowValues,
     thesaurusIndex,
+    selectValues,
     relationshipIndex,
     attachmentLookup,
   } = params;
@@ -665,6 +702,7 @@ function buildAssignmentsForProperty(params: {
     sanitizedHeaders,
     rowValues,
     thesaurusIndex,
+    selectValues,
     attachmentLookup,
   });
 }
@@ -731,6 +769,7 @@ class CsvEntitiesImportMapper {
     sanitizedHeaders: string[];
     rowValues: string[];
     thesaurusIndex: AppliedValueIndex;
+    selectValues: SelectValuesContext;
     relationshipIndex: RelationshipValueIndex;
     languages: LanguageISO6391[];
     defaultLanguage: LanguageISO6391;
@@ -743,6 +782,7 @@ class CsvEntitiesImportMapper {
       sanitizedHeaders,
       rowValues,
       thesaurusIndex,
+      selectValues,
       relationshipIndex,
       languages,
       defaultLanguage,
@@ -760,6 +800,7 @@ class CsvEntitiesImportMapper {
         sanitizedHeaders,
         rowValues,
         thesaurusIndex,
+        selectValues,
         relationshipIndex,
         attachmentLookup,
       })
@@ -768,4 +809,4 @@ class CsvEntitiesImportMapper {
 }
 
 export { CsvEntitiesImportMapper };
-export type { MappedAssignment, AppliedValueIndex, RelationshipValueIndex };
+export type { MappedAssignment, AppliedValueIndex, RelationshipValueIndex, SelectValuesContext };

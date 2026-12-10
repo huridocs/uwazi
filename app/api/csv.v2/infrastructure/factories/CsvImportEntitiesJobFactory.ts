@@ -119,6 +119,7 @@ class CsvImportEntitiesJobFactory {
       rowErrorsDS: dataSources.rowErrorsDS,
       thesauriValuesDS: dataSources.thesauriValuesDS,
       templatesDS: services.templatesDS,
+      thesauriDS: ThesauriDataSourceFactory.default(),
       settingsDS: services.settingsDS,
       entitiesService: services.entitiesService,
       entitiesDS: services.entitiesDS,

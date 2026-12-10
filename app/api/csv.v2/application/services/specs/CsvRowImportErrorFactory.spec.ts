@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { ApplicationError, ValidationError } from '#errors';
 import { RowErrorCode } from '../../../domain/CsvImportRowError.js';
+import { ThesauriValuesCreation } from '../../../domain/CsvImport.js';
 import { CsvRowImportErrorFactory } from '../CsvRowImportErrorFactory.js';
 import {
   CsvImportFileNotFoundError,
@@ -50,16 +51,27 @@ describe('CsvRowImportErrorFactory', () => {
       rowIndex: 3,
       error: new CsvImportThesaurusValueNotFoundError({
         property: 'country',
+        propertyLabel: 'Country of origin',
+        thesaurusName: 'Countries',
         column: 'country__en',
         rawValue: 'Portugal',
+        thesauriValuesCreation: ThesauriValuesCreation.Rejected,
       }),
     });
 
     expect(rowError.code).toBe(RowErrorCode.ThesaurusValueNotFound);
-    expect(rowError.message).toBe('"Portugal" is not a value of the thesaurus used by "country".');
+    expect(rowError.message).toBe(
+      '"Portugal" is not a value of the thesaurus "Countries" used by "Country of origin". ' +
+        "Editors can't add new thesaurus values: check the spelling, or ask an admin to add it."
+    );
     expect(rowError.property).toBe('country');
     expect(rowError.rawValue).toBe('Portugal');
-    expect(rowError.details).toEqual({ column: 'country__en' });
+    expect(rowError.details).toEqual({
+      column: 'country__en',
+      propertyLabel: 'Country of origin',
+      thesaurusName: 'Countries',
+      thesauriValuesCreation: 'rejected',
+    });
   });
 
   it('maps relationship not-found errors to RELATIONSHIP_NOT_FOUND', () => {

@@ -156,7 +156,12 @@ const mapThesaurusValueNotFoundError = (input: BuildRowErrorInput) => {
     message: error.message,
     property: error.property,
     rawValue: error.rawValue,
-    details: { column: error.column },
+    details: {
+      column: error.column,
+      propertyLabel: error.propertyLabel,
+      thesaurusName: error.thesaurusName,
+      thesauriValuesCreation: error.thesauriValuesCreation,
+    },
   });
 };
 
