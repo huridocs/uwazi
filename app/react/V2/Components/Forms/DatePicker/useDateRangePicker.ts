@@ -1,6 +1,7 @@
-import { useEffect, useRef, type MutableRefObject, type ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import uniqueID from '#shared/uniqueID.js';
-import { validateLocale } from './DatePickerComponent.js';
+import { validateLocale } from './datePickerLocale.js';
+import { emitUnlessSyncing } from './emitUnlessSyncing.js';
 import { mountDateRange } from './dateRangeMount.js';
 import { dateFromTimestamp, hasBound } from './rangeTimestamp.js';
 
@@ -12,6 +13,7 @@ type UseDateRangePickerArgs = {
   language?: string;
   labelToday: string;
   labelClear: string;
+  monthsTitle: string;
   dateFormat?: string;
   from?: number;
   to?: number;
@@ -27,6 +29,13 @@ const syncDates = (picker: PickerInstance | null, from?: number, to?: number) =>
     hasBound(from) ? dateFromTimestamp(from) : { clear: true },
     hasBound(to) ? dateFromTimestamp(to) : { clear: true }
   );
+};
+
+const holdSyncingForQueuedEmits = (syncingRef: { current: boolean }) => {
+  syncingRef.current = true;
+  queueMicrotask(() => {
+    syncingRef.current = false;
+  });
 };
 
 const useBoundRefs = (from?: number, to?: number) => {
@@ -53,22 +62,12 @@ const usePickerElements = (
   return { divRef, fromRef, toRef, onFromRef, onToRef, pickerRef, syncingRef };
 };
 
-const emitUnlessSyncing = (
-  syncingRef: MutableRefObject<boolean>,
-  handler: SelectedHandler,
-  timestamp: number | null
-) => {
-  if (syncingRef.current) {
-    return;
-  }
-  handler?.(timestamp);
-};
-
 const useDateRangePicker = ({
   id,
   language = 'en',
   labelToday,
   labelClear,
+  monthsTitle,
   dateFormat,
   from,
   to,
@@ -78,8 +77,8 @@ const useDateRangePicker = ({
   onToDateSelected,
   onClear,
 }: UseDateRangePickerArgs) => {
-  const instanceId = useRef(id ?? `drp${uniqueID()}`).current;
-  const containerId = `drp-${instanceId}-tw-container`;
+  const instanceId = useRef(`drp${uniqueID()}`).current;
+  const rangeId = id ?? instanceId;
   const { divRef, fromRef, toRef, onFromRef, onToRef, pickerRef, syncingRef } = usePickerElements(
     onFromDateSelected,
     onToDateSelected
@@ -90,23 +89,19 @@ const useDateRangePicker = ({
   useEffect(() => {
     const mounted = mountDateRange({
       container: divRef.current,
-      calendarContainer: `#${containerId}`,
       fromEl: fromRef.current,
       toEl: toRef.current,
       locale,
       labelToday,
       labelClear,
+      monthsTitle,
       dateFormat,
       onFromDateSelected: timestamp => emitUnlessSyncing(syncingRef, onFromRef.current, timestamp),
       onToDateSelected: timestamp => emitUnlessSyncing(syncingRef, onToRef.current, timestamp),
     });
     pickerRef.current = mounted.picker;
-    syncingRef.current = true;
-    try {
-      syncDates(mounted.picker, fromBoundRef.current, toBoundRef.current);
-    } finally {
-      syncingRef.current = false;
-    }
+    syncDates(mounted.picker, fromBoundRef.current, toBoundRef.current);
+    holdSyncingForQueuedEmits(syncingRef);
     return () => {
       mounted.stop();
       pickerRef.current = null;
@@ -115,8 +110,8 @@ const useDateRangePicker = ({
     locale,
     labelToday,
     labelClear,
+    monthsTitle,
     dateFormat,
-    containerId,
     divRef,
     fromRef,
     toRef,
@@ -129,17 +124,12 @@ const useDateRangePicker = ({
   ]);
 
   useEffect(() => {
-    syncingRef.current = true;
-    try {
-      syncDates(pickerRef.current, from, to);
-    } finally {
-      syncingRef.current = false;
-    }
+    syncDates(pickerRef.current, from, to);
+    holdSyncingForQueuedEmits(syncingRef);
   }, [from, to, pickerRef, syncingRef]);
 
   return {
-    instanceId,
-    containerId,
+    instanceId: rangeId,
     divRef,
     fromRef,
     toRef,

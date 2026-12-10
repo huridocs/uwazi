@@ -1,7 +1,7 @@
 import { DateTime } from 'luxon';
-import { fromPickerMs, toPickerMs } from '../dateFacetBounds.js';
+import { fromPickerMs, toPickerMs } from '../datePickerBounds.js';
 
-describe('dateFacetBounds', () => {
+describe('datePickerBounds', () => {
   it('round-trips a from bound as V1 floating UTC seconds', () => {
     const seconds = Math.floor(DateTime.utc(2020, 1, 15).toSeconds());
     const pickerMs = toPickerMs(seconds);
@@ -18,8 +18,9 @@ describe('dateFacetBounds', () => {
     expect(utc.minute).toBe(59);
   });
 
-  it('clears null picker values', () => {
-    expect(fromPickerMs(null, false)).toBeUndefined();
+  it('clears null picker values and null seconds', () => {
+    expect(fromPickerMs(null, false)).toBeNull();
     expect(toPickerMs(undefined)).toBeUndefined();
+    expect(toPickerMs(null)).toBeUndefined();
   });
 });

@@ -2,38 +2,23 @@
 import DateRangePicker from 'flowbite-datepicker/DateRangePicker';
 //@ts-ignore
 import Datepicker from 'flowbite-datepicker/Datepicker';
-import { datePickerOptionsByLocale } from './DatePickerComponent.js';
-import { bindWeekendDowChrome, sharedDatepickerChrome } from './datepickerChrome.js';
-
-const applyFlowbiteLocale = (
-  locale: string,
-  labels: { today: string; clear: string },
-  dateFormat?: string
-) => {
-  const format = dateFormat?.replace(/YYYY/g, 'yyyy').replace(/DD/g, 'dd').toLowerCase();
-  const localeOptions = datePickerOptionsByLocale(locale, labels.today, labels.clear);
-  Object.assign(Datepicker.locales, {
-    [locale]: {
-      ...localeOptions,
-      ...(format && { format }),
-    },
-  });
-  return { format, weekStart: localeOptions.weekStart as number };
-};
+import { applyFlowbiteLocale } from './applyFlowbiteLocale.js';
+import {
+  bindWeekendDowChrome,
+  sharedDatepickerChrome,
+  tagDatepickerChrome,
+} from './datepickerChrome.js';
 
 const rangePickerConfig = ({
   locale,
   format,
   inputs,
-  calendarContainer,
 }: {
   locale: string;
   format: string | undefined;
   inputs: Array<HTMLInputElement | null>;
-  calendarContainer: string;
 }) => ({
   inputs,
-  container: calendarContainer,
   language: locale,
   locales: { [locale]: Datepicker.locales[locale] },
   ...sharedDatepickerChrome,
@@ -41,68 +26,99 @@ const rangePickerConfig = ({
   ...(format && { format }),
 });
 
-const timestampFromChange = (event: Event): number | null => {
-  if (!(event instanceof CustomEvent)) return null;
-  const { detail } = event;
-  if (typeof detail !== 'object' || detail === null || !('date' in detail)) return null;
-  const { date } = detail;
-  return date instanceof Date ? date.getTime() : null;
+const boundTimestamp = (datepicker: { dates?: number[] } | undefined): number | null => {
+  const value = datepicker?.dates?.[0];
+  return typeof value === 'number' ? value : null;
 };
 
-const listenForDate = (
-  element: HTMLInputElement | null,
-  onSelected?: (timestamp: number | null) => void
-) => {
-  const handler = (event: Event) => {
-    onSelected?.(timestampFromChange(event));
+const bindCoalescedBoundEmits = ({
+  picker,
+  fromEl,
+  toEl,
+  onFromDateSelected,
+  onToDateSelected,
+}: {
+  picker: { datepickers?: Array<{ dates?: number[] }> };
+  fromEl: HTMLInputElement | null;
+  toEl: HTMLInputElement | null;
+  onFromDateSelected?: (timestamp: number | null) => void;
+  onToDateSelected?: (timestamp: number | null) => void;
+}) => {
+  let stopped = false;
+  let emitScheduled = false;
+  const emitBoundsFromPicker = () => {
+    emitScheduled = false;
+    if (stopped) {
+      return;
+    }
+    const [fromPicker, toPicker] = picker.datepickers ?? [];
+    onFromDateSelected?.(boundTimestamp(fromPicker));
+    onToDateSelected?.(boundTimestamp(toPicker));
   };
-  element?.addEventListener('changeDate', handler);
+  const scheduleEmit = () => {
+    if (stopped || emitScheduled) {
+      return;
+    }
+    emitScheduled = true;
+    queueMicrotask(emitBoundsFromPicker);
+  };
+  fromEl?.addEventListener('changeDate', scheduleEmit);
+  toEl?.addEventListener('changeDate', scheduleEmit);
   return () => {
-    element?.removeEventListener('changeDate', handler);
+    stopped = true;
+    fromEl?.removeEventListener('changeDate', scheduleEmit);
+    toEl?.removeEventListener('changeDate', scheduleEmit);
   };
 };
 
 const mountDateRange = ({
   container,
-  calendarContainer = '#tw-container',
   fromEl,
   toEl,
   locale,
   labelToday,
   labelClear,
+  monthsTitle,
   dateFormat,
   onFromDateSelected,
   onToDateSelected,
 }: {
   container: HTMLInputElement | null;
-  calendarContainer?: string;
   fromEl: HTMLInputElement | null;
   toEl: HTMLInputElement | null;
   locale: string;
   labelToday: string;
   labelClear: string;
+  monthsTitle: string;
   dateFormat?: string;
   onFromDateSelected?: (timestamp: number | null) => void;
   onToDateSelected?: (timestamp: number | null) => void;
 }) => {
   const { format, weekStart } = applyFlowbiteLocale(
     locale,
-    { today: labelToday, clear: labelClear },
+    { today: labelToday, clear: labelClear, monthsTitle },
     dateFormat
   );
   const picker = new DateRangePicker(
     container,
-    rangePickerConfig({ locale, format, inputs: [fromEl, toEl], calendarContainer })
+    rangePickerConfig({ locale, format, inputs: [fromEl, toEl] })
   );
-  const stopFrom = listenForDate(fromEl, onFromDateSelected);
-  const stopTo = listenForDate(toEl, onToDateSelected);
+  picker.datepickers?.forEach((bound: { picker?: { element?: Element | null } }, index: number) => {
+    tagDatepickerChrome(bound, index === 0 ? fromEl : toEl);
+  });
+  const stopEmits = bindCoalescedBoundEmits({
+    picker,
+    fromEl,
+    toEl,
+    onFromDateSelected,
+    onToDateSelected,
+  });
   const stopFromChrome = bindWeekendDowChrome(fromEl, weekStart);
   const stopToChrome = bindWeekendDowChrome(toEl, weekStart);
   return {
     picker,
     stop() {
-      stopFrom();
-      stopTo();
+      stopEmits();
       stopFromChrome?.();
       stopToChrome?.();
       if (picker?.hide instanceof Function) {

@@ -65,6 +65,47 @@ jest.mock('#V2/Routes/Entity/Components/context/MetadataEditingContext.js', () =
   useMetadataEditing: () => ({ isEditing: true }),
 }));
 
+jest.mock('#V2/Components/Forms/DatePicker/DatePicker.js', () => {
+  const { secondsToISODate } = jest.requireActual('#V2/shared/dateHelpers.js');
+  const { fromPickerMs } = jest.requireActual(
+    '#V2/Components/Forms/DatePicker/datePickerBounds.js'
+  );
+  return {
+    DatePicker: ({
+      label,
+      value,
+      onFocus,
+      onClick,
+      disabled,
+      labelAccessory,
+    }: {
+      label?: React.ReactNode;
+      value?: number;
+      onFocus?: () => void;
+      onClick?: () => void;
+      disabled?: boolean;
+      labelAccessory?: React.ReactNode;
+    }) => {
+      const seconds = fromPickerMs(value ?? null, false);
+      const iso = seconds === null ? '' : secondsToISODate(seconds) || '';
+      return (
+        <label>
+          {label}
+          {labelAccessory}
+          <input
+            aria-label="Date"
+            value={iso}
+            readOnly
+            disabled={disabled}
+            onFocus={onFocus}
+            onClick={onClick}
+          />
+        </label>
+      );
+    },
+  };
+});
+
 const pdfFillHost = (overrides: Partial<PdfFillHost> = {}): PdfFillHost => ({
   isEditing: true,
   language: 'en',

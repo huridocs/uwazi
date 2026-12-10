@@ -1,7 +1,6 @@
 import React, { useRef, type ReactNode } from 'react';
-import { t } from '#app/I18N/index.js';
 import { DateRangePicker } from '#V2/Components/Forms/index.js';
-import { fromPickerMs, toPickerMs } from './dateFacetBounds.js';
+import { fromPickerMs, toPickerMs } from '#V2/Components/Forms/DatePicker/datePickerBounds.js';
 import { FacetCard } from './FacetCard.js';
 
 type DateFacetProps = {
@@ -22,8 +21,8 @@ const DateFacet = ({
   to,
   onChange,
   open = true,
-  locale = 'en',
-  dateFormat = 'dd/MM/yyyy',
+  locale,
+  dateFormat,
 }: DateFacetProps) => {
   const rangeRef = useRef({ from, to });
   rangeRef.current = { from, to };
@@ -34,24 +33,32 @@ const DateFacet = ({
           hideLabel
           language={locale}
           dateFormat={dateFormat}
-          labelToday={t('System', 'Today', null, false)}
-          labelClear={t('System', 'Clear', null, false)}
           from={toPickerMs(from)}
           to={toPickerMs(to)}
-          className="relative z-20"
-          onFromDateSelected={timestamp =>
-            onChange({ from: fromPickerMs(timestamp, false), to: rangeRef.current.to })
-          }
-          onToDateSelected={timestamp =>
-            onChange({ from: rangeRef.current.from, to: fromPickerMs(timestamp, true) })
-          }
+          onFromDateSelected={timestamp => {
+            const next = {
+              from: fromPickerMs(timestamp, false) ?? undefined,
+              to: rangeRef.current.to,
+            };
+            rangeRef.current = next;
+            onChange(next);
+          }}
+          onToDateSelected={timestamp => {
+            const next = {
+              from: rangeRef.current.from,
+              to: fromPickerMs(timestamp, true) ?? undefined,
+            };
+            rangeRef.current = next;
+            onChange(next);
+          }}
           onClear={field => {
             const { from: currentFrom, to: currentTo } = rangeRef.current;
-            if (field === 'from') {
-              onChange({ from: undefined, to: currentTo });
-              return;
-            }
-            onChange({ from: currentFrom, to: undefined });
+            const next =
+              field === 'from'
+                ? { from: undefined, to: currentTo }
+                : { from: currentFrom, to: undefined };
+            rangeRef.current = next;
+            onChange(next);
           }}
         />
       </div>
