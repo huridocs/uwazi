@@ -34,7 +34,7 @@ describe('CancelCsvImportEntitiesImportUseCase', () => {
         .mockResolvedValueOnce({ getDataOrThrow: () => cancelledImport }),
       cancel: jest.fn().mockResolvedValue(undefined),
     };
-    const sockets = { emitToTenantAdmins: jest.fn() };
+    const sockets = { emitToTenantAdminsAndEditors: jest.fn() };
     const useCase = new CancelCsvImportEntitiesImportUseCase({
       csvImportEntitiesImportsDS: csvImportEntitiesImportsDS as any,
       sockets: sockets as any,
@@ -50,12 +50,12 @@ describe('CancelCsvImportEntitiesImportUseCase', () => {
       cancelled: true,
     });
     expect(csvImportEntitiesImportsDS.cancel).toHaveBeenCalledTimes(1);
-    expect(sockets.emitToTenantAdmins).toHaveBeenCalledWith(
+    expect(sockets.emitToTenantAdminsAndEditors).toHaveBeenCalledWith(
       'test-tenant',
       'csvImport:import:cancelled',
       { importId: csvImport.id }
     );
-    expect(sockets.emitToTenantAdmins).toHaveBeenCalledTimes(1);
+    expect(sockets.emitToTenantAdminsAndEditors).toHaveBeenCalledTimes(1);
   });
 
   it('returns no-op for terminal imports without rewriting status', async () => {
@@ -73,7 +73,7 @@ describe('CancelCsvImportEntitiesImportUseCase', () => {
       getById: jest.fn().mockResolvedValue({ getDataOrThrow: () => csvImport }),
       cancel: jest.fn().mockResolvedValue(undefined),
     };
-    const sockets = { emitToTenantAdmins: jest.fn() };
+    const sockets = { emitToTenantAdminsAndEditors: jest.fn() };
     const useCase = new CancelCsvImportEntitiesImportUseCase({
       csvImportEntitiesImportsDS: csvImportEntitiesImportsDS as any,
       sockets: sockets as any,

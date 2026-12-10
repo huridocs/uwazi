@@ -63,9 +63,13 @@ class CancelCsvImportEntitiesImportUseCase extends AbstractUseCase<Input, Output
     ).getDataOrThrow();
 
     if (refreshed.status === CsvImportStatus.Cancelled) {
-      this.deps.sockets.emitToTenantAdmins(tenants.current().name, 'csvImport:import:cancelled', {
-        importId: refreshed.id,
-      });
+      this.deps.sockets.emitToTenantAdminsAndEditors(
+        tenants.current().name,
+        'csvImport:import:cancelled',
+        {
+          importId: refreshed.id,
+        }
+      );
     }
 
     return {

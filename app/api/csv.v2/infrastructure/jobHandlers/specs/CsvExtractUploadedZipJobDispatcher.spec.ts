@@ -108,7 +108,7 @@ describe('CsvExtractUploadedZipJob (integration)', () => {
     });
 
     itWithContext(
-      'should emit start/progress/success to tenant admins and extract files',
+      'should emit start/progress/success to tenant admins and editors and extract files',
       async () => {
         const { csvImportsDS, fileStorage, job, sockets, jobsDispatcher } = setUp();
         const id = f.idString('zip-happy');
@@ -156,21 +156,21 @@ describe('CsvExtractUploadedZipJob (integration)', () => {
         const updated = (await csvImportsDS.getById(id)).getDataOrThrow();
         expect(updated.status).toBe(CsvImportStatus.ExtractingFilesDone);
         expect(updated.failure ?? undefined).toBeUndefined();
-        expect(sockets.emitToTenantAdmins).toHaveBeenCalledWith(
+        expect(sockets.emitToTenantAdminsAndEditors).toHaveBeenCalledWith(
           tenants.current().name,
           'csvImport:extract:start',
           {
             importId: id,
           }
         );
-        expect(sockets.emitToTenantAdmins).toHaveBeenCalledWith(
+        expect(sockets.emitToTenantAdminsAndEditors).toHaveBeenCalledWith(
           tenants.current().name,
           'csvImport:extract:success',
           {
             importId: id,
           }
         );
-        expect(sockets.emitToTenantAdmins).toHaveBeenCalledWith(
+        expect(sockets.emitToTenantAdminsAndEditors).toHaveBeenCalledWith(
           tenants.current().name,
           'csvImport:extract:progress',
           expect.objectContaining({
@@ -179,7 +179,7 @@ describe('CsvExtractUploadedZipJob (integration)', () => {
             processedFiles: expect.any(Number),
           })
         );
-        expect(sockets.emitToTenantAdmins).toHaveBeenCalledWith(
+        expect(sockets.emitToTenantAdminsAndEditors).toHaveBeenCalledWith(
           tenants.current().name,
           'csvImport:extract:progress',
           expect.objectContaining({
