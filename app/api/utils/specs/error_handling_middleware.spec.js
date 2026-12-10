@@ -305,7 +305,7 @@ describe('Error handling middleware', () => {
         expect.objectContaining({
           type: 'validation_error',
           error: 'validation failed',
-          prettyMessage: 'validation failed\n/title: Title is required',
+          prettyMessage: 'validation failed\ntitle: Title is required',
           requestId: contextRequestId,
         })
       );
