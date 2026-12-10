@@ -13,3 +13,4 @@ export type * from './application/contracts/Entities.js';
 export type * from './application/contracts/Pages.js';
 export type * from './application/contracts/ParagraphExtraction.js';
 export type * from './application/contracts/Relationships.js';
+export type * from './application/contracts/Languages.js';

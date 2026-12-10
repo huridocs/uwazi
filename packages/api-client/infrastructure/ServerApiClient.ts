@@ -2,6 +2,7 @@ import { ControllerInvoker } from './ControllerInvoker.js';
 import { ActivityLogClient } from './resources/ActivityLogClient.js';
 import { DatavizClient } from './resources/DatavizClient.js';
 import { EntitiesClient } from './resources/EntitiesClient.js';
+import { LanguagesClient } from './resources/LanguagesClient.js';
 import { PagesClient } from './resources/PagesClient.js';
 import { ParagraphExtractionClient } from './resources/ParagraphExtractionClient.js';
 import { RelationshipsClient } from './resources/RelationshipsClient.js';
@@ -47,6 +48,8 @@ class ServerApiClient {
   readonly paragraphExtraction = new ParagraphExtractionClient(ServerApiClient.invoker);
 
   readonly activityLog = new ActivityLogClient(ServerApiClient.invoker);
+
+  readonly languages = new LanguagesClient(ServerApiClient.invoker);
 }
 
 /** The one client the server uses: it holds no per-request state. */

@@ -1,25 +1,12 @@
-import { UsersQueryServiceFactory } from '#api/core/infrastructure/factories/UsersQueryServiceFactory.js';
-import type { UserProfile } from '#api/core/application/contracts/UserReadModels.js';
+import type { ServerApiClient } from '#api-client';
 import type { User } from '#shared/contracts/Users.js';
 import { ApiError } from '#shared/apiClient/ApiError.js';
-import { toApiError } from '#shared/apiClient/index.js';
 import type { UserSchema } from '#shared/types/userType.js';
 import type { ApiResponse } from '#V2/api/ApiResponse.js';
 import type { UsersService } from '../contracts/UsersService.js';
 import type { ServiceRequestOptions } from '../contracts/ServiceRequestOptions.js';
 import { notImplemented } from './notImplemented.js';
-import type { ServerServiceContext } from './types.js';
-
-const mapUsers = (users: UserProfile[]): User[] =>
-  users.map(user => ({
-    _id: user._id,
-    username: user.username,
-    role: user.role,
-    email: user.email,
-    groups: user.groups,
-    using2fa: user.using2fa,
-    accountLocked: user.accountLocked,
-  }));
+import { toServiceError } from './toServiceError.js';
 
 const mapCurrentUser = (user: UserSchema): User => ({
   _id: user._id?.toString(),
@@ -34,29 +21,34 @@ const mapCurrentUser = (user: UserSchema): User => ({
   accountLocked: user.accountLocked,
 });
 
-const createServerUsersService = (ctx: ServerServiceContext): UsersService => ({
+const createServerUsersService = (api: ServerApiClient): UsersService => ({
   getAll: async (_options?: ServiceRequestOptions): Promise<ApiResponse<User[]>> => {
     try {
-      const users = await UsersQueryServiceFactory.default().listUsers();
-      return [mapUsers(users), undefined];
+      const users = await api.users.getAll();
+      return [users, undefined];
     } catch (e) {
-      return [undefined as never, toApiError(e)];
+      return [undefined as never, toServiceError(e)];
     }
   },
 
   getCurrent: async (): Promise<ApiResponse<User>> => {
-    if (!ctx.user?._id) {
-      return [
-        undefined as never,
-        new ApiError('Unauthorized', {
-          kind: 'http',
-          status: 401,
-          code: 'UNAUTHORIZED',
-        }),
-      ];
-    }
+    try {
+      const user = await api.users.getCurrent();
+      if (!user || !('_id' in user) || !user._id) {
+        return [
+          undefined as never,
+          new ApiError('Unauthorized', {
+            kind: 'http',
+            status: 401,
+            code: 'UNAUTHORIZED',
+          }),
+        ];
+      }
 
-    return [mapCurrentUser(ctx.user), undefined];
+      return [mapCurrentUser(user as UserSchema), undefined];
+    } catch (e) {
+      return [undefined as never, toServiceError(e)];
+    }
   },
 
   upsert: async () => notImplemented<unknown>(),

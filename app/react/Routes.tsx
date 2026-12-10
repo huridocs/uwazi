@@ -38,7 +38,8 @@ import {
   RelationshipTypes,
   createRelationshipTypesLoader,
 } from '#V2/Routes/Settings/RelationshipTypes/index.js';
-import { LanguagesList, languagesListLoader } from '#V2/Routes/Settings/Languages/LanguagesList.js';
+import { LanguagesList } from '#V2/Routes/Settings/Languages/LanguagesList.js';
+import { createLanguagesLoader } from '#V2/Routes/Settings/Languages/createLanguagesLoader.js';
 import { Account, createAccountLoader } from '#V2/Routes/Settings/Account/index.js';
 import { IXdashboardLoader, IXDashboard } from '#V2/Routes/Settings/IX/IXDashboard.js';
 import { IXSuggestions, IXSuggestionsLoader } from '#V2/Routes/Settings/IX/IXSuggestions.js';
@@ -486,7 +487,7 @@ const getRoutesLayout = ({
       <Route
         path="languages"
         element={adminsOnlyRoute(<LanguagesList />)}
-        loader={languagesListLoader(headers)}
+        loader={createLanguagesLoader(services)(headers)}
       />
       <Route path="translations">
         <Route
