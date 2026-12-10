@@ -140,6 +140,7 @@ class CsvImportEntitiesJobFactory {
       rowsDS: dataSources.rowsDS,
       rowErrorsDS: dataSources.rowErrorsDS,
       relationshipValuesDS: dataSources.relationshipValuesDS,
+      thesauriValuesDS: dataSources.thesauriValuesDS,
       entitiesDS: services.entitiesDS,
     };
   }

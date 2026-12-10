@@ -8,6 +8,7 @@ import {
   CsvImportPropertyValidationError,
   CsvImportRelationshipResolutionError,
   CsvImportRowEmptyError,
+  CsvImportThesaurusValueNotFoundError,
 } from '../CsvImportRowProcessingError.js';
 
 const createZodValidationError = () => {
@@ -40,6 +41,25 @@ describe('CsvRowImportErrorFactory', () => {
       filename: 'missing.pdf',
       column: 'files',
     });
+  });
+
+  it('maps thesaurus values that do not exist to THESAURUS_VALUE_NOT_FOUND', () => {
+    const rowError = CsvRowImportErrorFactory.fromException({
+      generateId: () => 'error-id',
+      importId: 'import-1',
+      rowIndex: 3,
+      error: new CsvImportThesaurusValueNotFoundError({
+        property: 'country',
+        column: 'country__en',
+        rawValue: 'Portugal',
+      }),
+    });
+
+    expect(rowError.code).toBe(RowErrorCode.ThesaurusValueNotFound);
+    expect(rowError.message).toBe('"Portugal" is not a value of the thesaurus used by "country".');
+    expect(rowError.property).toBe('country');
+    expect(rowError.rawValue).toBe('Portugal');
+    expect(rowError.details).toEqual({ column: 'country__en' });
   });
 
   it('maps relationship not-found errors to RELATIONSHIP_NOT_FOUND', () => {

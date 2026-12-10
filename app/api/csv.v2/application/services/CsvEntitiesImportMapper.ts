@@ -16,6 +16,7 @@ import { ANY_TEMPLATE_RELATIONSHIP_KEY } from './CsvPreflightRelationshipsServic
 import { normalizeCsvThesaurusLabel } from './CsvThesaurusLabelNormalizer.js';
 import { CsvImportRelationshipResolutionError } from './CsvImportRowProcessingError.js';
 import { CsvImportValueRequiredError } from './CsvImportValueRequiredError.js';
+import { CsvImportThesaurusValueNotFoundError } from './CsvImportThesaurusValueNotFoundError.js';
 
 type RelationshipUnresolvedToken = {
   token: string;
@@ -123,24 +124,59 @@ const resolveSelectionValue = (thesaurusId: string, raw: string, index: AppliedV
   return map.get(key);
 };
 
+const resolveSelectionValueOrFail = (params: {
+  property: SelectProperty;
+  column: string;
+  raw: string;
+  thesaurusIndex: AppliedValueIndex;
+}) => {
+  const selection = resolveSelectionValue(
+    params.property.content,
+    params.raw,
+    params.thesaurusIndex
+  );
+  if (!selection) {
+    throw new CsvImportThesaurusValueNotFoundError({
+      property: params.property.name,
+      column: params.column,
+      rawValue: params.raw,
+    });
+  }
+  return selection;
+};
+
+const selectColumnFor = (params: {
+  propName: string;
+  language: LanguageISO6391;
+  defaultLanguage: LanguageISO6391;
+  languagesPerHeader: Record<string, Set<string>>;
+}) => {
+  const languages = params.languagesPerHeader[params.propName];
+  const resolvedLanguage = languages?.has(params.defaultLanguage)
+    ? params.defaultLanguage
+    : params.language;
+  return languages?.has(resolvedLanguage)
+    ? `${params.propName}__${resolvedLanguage}`
+    : params.propName;
+};
+
 const isSelectProperty = (property: Property): property is SelectProperty =>
   property.type === 'select' || property.type === 'multiselect';
 
 const buildSelectAssignment = ({
   property,
+  column,
   value,
   language,
   thesaurusIndex,
 }: {
   property: SelectProperty;
+  column: string;
   value: string;
   language: LanguageISO6391;
   thesaurusIndex: AppliedValueIndex;
-}): MappedAssignment | null => {
-  const selection = resolveSelectionValue(property.content, value, thesaurusIndex);
-  if (!selection) {
-    return null;
-  }
+}): MappedAssignment => {
+  const selection = resolveSelectionValueOrFail({ property, column, raw: value, thesaurusIndex });
   return {
     name: property.name,
     value: [{ value: selection.valueId }],
@@ -150,11 +186,13 @@ const buildSelectAssignment = ({
 
 const buildMultiselectAssignments = ({
   property,
+  column,
   value,
   language,
   thesaurusIndex,
 }: {
   property: SelectProperty;
+  column: string;
   value: string;
   language: LanguageISO6391;
   thesaurusIndex: AppliedValueIndex;
@@ -163,8 +201,7 @@ const buildMultiselectAssignments = ({
     .split(/[|;]/)
     .map(v => v.trim())
     .filter(Boolean)
-    .map(part => resolveSelectionValue(property.content, part, thesaurusIndex))
-    .filter(Boolean);
+    .map(part => resolveSelectionValueOrFail({ property, column, raw: part, thesaurusIndex }));
 
   if (!entries.length) {
     return [];
@@ -174,7 +211,7 @@ const buildMultiselectAssignments = ({
     {
       name: property.name,
       value: entries.map(entry => ({
-        value: entry!.valueId,
+        value: entry.valueId,
       })),
       language,
     },
@@ -476,13 +513,16 @@ const buildAssignmentsForLanguage = ({
     }
   }
 
-  if (property.type === 'select' && isSelectProperty(property)) {
-    const assignment = buildSelectAssignment({ property, value, language, thesaurusIndex });
-    return assignment ? [assignment] : [];
-  }
-
-  if (property.type === 'multiselect' && isSelectProperty(property)) {
-    return buildMultiselectAssignments({ property, value, language, thesaurusIndex });
+  if (isSelectProperty(property)) {
+    const column = selectColumnFor({
+      propName: property.name,
+      language,
+      defaultLanguage,
+      languagesPerHeader: headerAnalysis.languagesPerHeader,
+    });
+    return property.type === 'select'
+      ? [buildSelectAssignment({ property, column, value, language, thesaurusIndex })]
+      : buildMultiselectAssignments({ property, column, value, language, thesaurusIndex });
   }
 
   if (property.type === 'date') {

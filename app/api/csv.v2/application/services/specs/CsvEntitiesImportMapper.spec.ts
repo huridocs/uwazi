@@ -22,6 +22,7 @@ import { V1RelationshipProperty } from '#api/core/domain/template/V1Relationship
 import { PropertyValueInput } from '#api/core/application/propertyAssignmentCreatorService/PropertyAssignmentCreatorService.js';
 import { CsvHeaderAnalyzer } from '../CsvHeaderAnalyzer.js';
 import { CsvEntitiesImportMapper, AppliedValueIndex } from '../CsvEntitiesImportMapper.js';
+import { CsvImportThesaurusValueNotFoundError } from '../CsvImportRowProcessingError.js';
 
 const TEMPLATE_ID = 'template-1';
 const DEFAULT_LANGUAGE = 'en' as LanguageISO6391;
@@ -135,6 +136,53 @@ describe('CsvEntitiesImportMapper', () => {
     multiselectAssignments.forEach(assignment => {
       expect(getValueEntries(assignment.value).map(v => v.value)).toEqual(['id-foo', 'id-baz']);
     });
+  });
+
+  it('should fail a select value that is not in the thesaurus', () => {
+    const select = new SelectProperty({
+      id: 'select',
+      name: 'country',
+      label: 'Country',
+      template: TEMPLATE_ID,
+      content: 'countries',
+    });
+
+    const build = () =>
+      buildAssignments({
+        properties: [select],
+        headers: ['country'],
+        rowValues: ['Portugal'],
+        thesaurusIndex: new Map([
+          mapThesaurus('countries', [{ label: 'Brazil', valueId: 'id-brazil' }]),
+        ]),
+      });
+
+    expect(build).toThrow(CsvImportThesaurusValueNotFoundError);
+    expect(build).toThrow(
+      expect.objectContaining({ property: 'country', column: 'country', rawValue: 'Portugal' })
+    );
+  });
+
+  it('should fail a multiselect when any of its values is not in the thesaurus', () => {
+    const multiselect = new MultiSelectProperty({
+      id: 'multi',
+      name: 'countries',
+      label: 'Countries',
+      template: TEMPLATE_ID,
+      content: 'countries',
+    });
+
+    const build = () =>
+      buildAssignments({
+        properties: [multiselect],
+        headers: ['countries'],
+        rowValues: ['Brazil|Portugal'],
+        thesaurusIndex: new Map([
+          mapThesaurus('countries', [{ label: 'Brazil', valueId: 'id-brazil' }]),
+        ]),
+      });
+
+    expect(build).toThrow(expect.objectContaining({ property: 'countries', rawValue: 'Portugal' }));
   });
 
   // eslint-disable-next-line max-statements

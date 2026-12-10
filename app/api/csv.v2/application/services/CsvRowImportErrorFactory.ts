@@ -8,6 +8,7 @@ import {
   CsvImportRelationshipResolutionError,
   CsvImportRowEmptyError,
   CsvImportValueRequiredError,
+  CsvImportThesaurusValueNotFoundError,
   CsvRelationshipUnresolvedToken,
 } from './CsvImportRowProcessingError.js';
 
@@ -141,6 +142,24 @@ const mapValueRequiredError = (input: BuildRowErrorInput) => {
   });
 };
 
+const mapThesaurusValueNotFoundError = (input: BuildRowErrorInput) => {
+  const { importId, rowIndex, error } = input;
+  if (!(error instanceof CsvImportThesaurusValueNotFoundError)) {
+    return undefined;
+  }
+
+  return CsvImportRowError.create({
+    id: input.generateId(),
+    importId,
+    rowIndex,
+    code: RowErrorCode.ThesaurusValueNotFound,
+    message: error.message,
+    property: error.property,
+    rawValue: error.rawValue,
+    details: { column: error.column },
+  });
+};
+
 const mapPropertyValidationError = (input: BuildRowErrorInput) => {
   const { importId, rowIndex, error } = input;
   if (!(error instanceof CsvImportPropertyValidationError)) {
@@ -231,6 +250,7 @@ const mapKnownError = (input: BuildRowErrorInput) => {
     mapEntityNotFoundInTemplateError,
     mapEmptyRowError,
     mapValueRequiredError,
+    mapThesaurusValueNotFoundError,
     mapPropertyValidationError,
     mapZodError,
     mapValidationError,

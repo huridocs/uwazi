@@ -24,6 +24,7 @@ import {
 import { CsvImportRow } from '../../../domain/CsvImportRow.js';
 import { RowErrorCode } from '../../../domain/CsvImportRowError.js';
 import { CsvImportRelationshipValues } from '../../../domain/CsvImportRelationshipValues.js';
+import { CsvImportThesauriValues } from '../../../domain/CsvImportThesauriValues.js';
 import { CsvImportEntitiesJob } from '../CsvImportEntitiesJob.js';
 import { CsvImportEntitiesJobFactory } from '../../../infrastructure/factories/CsvImportEntitiesJobFactory.js';
 import { cleanupCsvV2QueueJobsByImportIds } from '../../../specs/helpers/queueTestCleanup.js';
@@ -75,7 +76,13 @@ const fixtures = {
       fixturesFactory.property('image_field', 'image'),
       fixturesFactory.property('media_field', 'media'),
     ]),
+    fixturesFactory.template('csvImportSelectTemplate', [
+      fixturesFactory.property('country', 'select', {
+        content: fixturesFactory.id('csvImportCountries').toString(),
+      }),
+    ]),
   ],
+  dictionaries: [fixturesFactory.thesauri('csvImportCountries', [['brazil-id', 'Brazil']])],
 };
 
 const createCallbacks = () => ({
@@ -156,12 +163,19 @@ const buildUseCase = () => {
       }),
   }) as jest.Mocked<JobsDispatcher>;
 
-  const { useCase, csvImportsDS, rowsDS, rowErrorsDS, entitiesDS, relationshipValuesDS } =
-    CsvImportEntitiesJobFactory.build({
-      fileStorage,
-      batchSize: 2,
-      jobsDispatcher,
-    });
+  const {
+    useCase,
+    csvImportsDS,
+    rowsDS,
+    rowErrorsDS,
+    entitiesDS,
+    relationshipValuesDS,
+    thesauriValuesDS,
+  } = CsvImportEntitiesJobFactory.build({
+    fileStorage,
+    batchSize: 2,
+    jobsDispatcher,
+  });
 
   return {
     useCase,
@@ -170,6 +184,7 @@ const buildUseCase = () => {
     rowErrorsDS,
     entitiesDS,
     relationshipValuesDS,
+    thesauriValuesDS,
     jobsDispatcher,
   };
 };
@@ -255,6 +270,7 @@ describe('CsvImportEntitiesJob (integration)', () => {
   const relatedTemplateId = fixtures.templates[1]._id.toString();
   const dateTemplateId = fixtures.templates[2]._id.toString();
   const multilingualTemplateId = fixtures.templates[3]._id.toString();
+  const selectTemplateId = fixtures.templates[4]._id.toString();
   const createdImportIds: string[] = [];
 
   beforeAll(async () => {
@@ -1140,5 +1156,55 @@ describe('CsvImportEntitiesJob (integration)', () => {
         expect(error.message).toContain('Invalid value for "published_date".');
       }
     );
+
+    itWithContext('should fail a row whose thesaurus value does not exist', async () => {
+      const { useCase, csvImportsDS, rowsDS, rowErrorsDS, entitiesDS, thesauriValuesDS } =
+        buildUseCase();
+      const importId = fixturesFactory.idString('import-entities-unknown-thesaurus-value');
+      createdImportIds.push(importId);
+      const countriesId = fixtures.dictionaries[0]._id.toString();
+
+      await insertImport(csvImportsDS, {
+        importId,
+        templateId: selectTemplateId,
+        userId: fixturesFactory.idString('import-entities-unknown-thesaurus-value-user'),
+      });
+      await thesauriValuesDS.replacePendingValues(importId, [
+        CsvImportThesauriValues.create({
+          id: fixturesFactory.idString(`${importId}-thesauri-values`),
+          importId,
+          thesaurusId: countriesId,
+          createdAt: Date.now(),
+          entries: [],
+        }),
+      ]);
+      await thesauriValuesDS.markAsApplied({
+        importId,
+        thesaurusId: countriesId,
+        appliedAt: Date.now(),
+        appliedValues: [{ label: 'Brazil', valueId: 'brazil-id' }],
+        stats: { valuesObserved: 2, valuesCreated: 0 },
+      });
+      await stageRows(rowsDS, {
+        importId,
+        csv: ['title,country', 'Known country,Brazil', 'Unknown country,Portugal'].join('\n'),
+      });
+
+      await useCase.execute({ importId, callbacks: createCallbacks() });
+
+      const persistedErrors = await rowErrorsDS.getByImport(importId);
+      expect(persistedErrors).toEqual([
+        expect.objectContaining({
+          rowIndex: 1,
+          code: RowErrorCode.ThesaurusValueNotFound,
+          property: 'country',
+          rawValue: 'Portugal',
+        }),
+      ]);
+      const entities = await fetchEntitiesByTemplate(entitiesDS, selectTemplateId);
+      expect(
+        entities.map(entity => entity.getTranslation('en' as LanguageISO6391).title.value[0].value)
+      ).toEqual(['Known country']);
+    });
   });
 });
