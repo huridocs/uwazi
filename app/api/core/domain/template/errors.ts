@@ -105,7 +105,7 @@ export class InvalidStyleTypeError extends ApplicationError<{ type: string }> {
 
 export class TemplateWithDuplicatedPropertyError extends ValidationError {
   constructor(property: Property, conflictingProperty?: Property) {
-    const field = { pointer: '', code: 'uniquePropertyFields' };
+    const field = { pointer: '', type: 'uniquePropertyFields' };
     super(
       [
         conflictingProperty
@@ -138,7 +138,7 @@ export class InheritedPropertyCanNotBeDeleted extends ValidationError {
       [
         {
           pointer: '',
-          code: 'noDeleteInheritedProperty',
+          type: 'noDeleteInheritedProperty',
           template:
             'Properties can not be deleted because are being inherited: [properties={properties}]',
           params: { properties: properties.map(p => p.name).join(',') },
@@ -484,8 +484,8 @@ export class TemplatePropertiesSwapNames extends ValidationError {
     super(
       [
         {
-          pointer: `/${propertyName}`,
-          code: 'propertiesSwapNames',
+          pointer: propertyName,
+          type: 'propertiesSwapNames',
           template: 'Properties cannot swap names',
         },
       ],
@@ -499,8 +499,8 @@ export class TemplateBeingProcessed extends ValidationError {
     super(
       [
         {
-          pointer: '/processing',
-          code: 'templateBeingProcessed',
+          pointer: 'processing',
+          type: 'templateBeingProcessed',
           template: 'template is being processed you can not update it yet',
         },
       ],

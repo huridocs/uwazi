@@ -101,8 +101,8 @@ class ErrorMapper {
         code: error.code ?? 'validation.failed',
         category: 'validation',
         message: error.message,
-        validation: error.errors.map(({ pointer, code, message }) =>
-          ErrorMapper.issue({ field: ErrorMapper.domainPath(pointer), code, message }, fieldMap)
+        validation: error.errors.map(({ pointer, type, message }) =>
+          ErrorMapper.issue({ field: pointer, code: type, message }, fieldMap)
         ),
       };
     }
@@ -140,11 +140,6 @@ class ErrorMapper {
       category: 'unexpected',
       message: error instanceof Error ? error.message : String(error),
     };
-  }
-
-  /** `/values/0` → `values.0`, the form the field maps use. */
-  private static domainPath(pointer: string) {
-    return pointer.replace(/^\//, '').replaceAll('/', '.');
   }
 
   /** `issue.field` arrives as the domain path and leaves as what the user sent, when mapped. */
