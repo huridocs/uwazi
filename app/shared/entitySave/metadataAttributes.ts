@@ -55,6 +55,30 @@ const withAttributes = (
   return { ...entry, attributes };
 };
 
+const valueKey = (value: unknown): string => {
+  try {
+    return JSON.stringify(value) ?? '';
+  } catch {
+    return '';
+  }
+};
+
+const attributesByUniqueValue = (stored: StoredPropertyAttributes) => {
+  const counts = new Map<string, number>();
+  stored.values.forEach(value => {
+    const key = valueKey(value);
+    counts.set(key, (counts.get(key) ?? 0) + 1);
+  });
+  const byValue = new Map<string, string[] | undefined>();
+  stored.values.forEach((value, index) => {
+    const key = valueKey(value);
+    if (counts.get(key) === 1) {
+      byValue.set(key, stored.attributes[index]);
+    }
+  });
+  return byValue;
+};
+
 const applyStoredAttributes = (
   wrapped: MetadataObjectSchema[],
   stored: StoredPropertyAttributes | undefined
@@ -62,10 +86,11 @@ const applyStoredAttributes = (
   if (!stored) {
     return wrapped;
   }
-  if (stored.attributes.length !== wrapped.length) {
-    return wrapped;
+  if (wrapped.length === 1 && stored.attributes.length === 1) {
+    return [withAttributes(wrapped[0], stored.attributes[0])];
   }
-  return wrapped.map((entry, index) => withAttributes(entry, stored.attributes[index]));
+  const byValue = attributesByUniqueValue(stored);
+  return wrapped.map(entry => withAttributes(entry, byValue.get(valueKey(entry.value))));
 };
 
 const omitMetadataAttributes = <T extends object>(entity: T): Omit<T, 'metadataAttributes'> => {

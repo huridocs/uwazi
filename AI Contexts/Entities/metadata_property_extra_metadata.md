@@ -127,7 +127,7 @@ V2 holds the entry for text, markdown, date, numeric, generated id, link, image,
 
 Select and multiselect build the next selection from the current form entries. A value that is still selected, and that appears once, keeps the `attributes` of that current entry. A different selected value is a new object and has no `attributes`. Two current entries with the same value are not matched: the new object does not receive either entry's key.
 
-V1 cannot bind a text input to `{ value, attributes }`. Load unwraps to the raw value and stores a sidecar, `metadataAttributes`. Save wraps the raw values back into `{ value }` and copies the sidecar by position only when the wrapped list is the same length. A shorter or longer list is left as the form sent it. The sidecar is removed before the request.
+V1 cannot bind a text input to `{ value, attributes }`. Load unwraps to the raw value and stores a sidecar, `metadataAttributes`. Save wraps the raw values back into `{ value }`. A single wrapped entry copies the sidecar by position, so editing that one value keeps `attributes`. A longer list copies `attributes` onto a wrapped value only when that value appears once in the sidecar. A newly checked value does not receive `attributes` from a value that was unchecked, and two sidecar entries with the same value are not matched. The sidecar is removed before the request.
 
 ## Translations
 

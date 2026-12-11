@@ -236,10 +236,10 @@ describe('wrapEntityMetadata', () => {
     expect(wrappedEntity).not.toHaveProperty('metadataAttributes');
   });
 
-  it('does not copy attributes onto a different list of values', () => {
+  it('keeps attributes on the values that stay selected', () => {
     const entity = {
       title: 'A title',
-      metadata: { tags: ['kept', 'also-kept'] },
+      metadata: { tags: ['kept', 'new', 'also-kept'] },
       metadataAttributes: {
         tags: {
           values: ['kept', 'removed', 'also-kept'],
@@ -249,8 +249,23 @@ describe('wrapEntityMetadata', () => {
     };
     const wrappedEntity = wrapEntityMetadata(entity, template);
     expect(wrappedEntity.metadata).toEqual({
-      tags: [{ value: 'kept' }, { value: 'also-kept' }],
+      tags: [
+        { value: 'kept', attributes: ['ai_generated'] },
+        { value: 'new' },
+        { value: 'also-kept', attributes: [] },
+      ],
     });
+    const duplicate = wrapEntityMetadata(
+      {
+        title: 'A title',
+        metadata: { tags: ['a'] },
+        metadataAttributes: {
+          tags: { values: ['a', 'a'], attributes: [['ai_generated'], ['sync_off']] },
+        },
+      },
+      template
+    );
+    expect(duplicate.metadata).toEqual({ tags: [{ value: 'a' }] });
   });
 });
 
