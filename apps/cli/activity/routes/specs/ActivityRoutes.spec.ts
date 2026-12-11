@@ -8,8 +8,10 @@ describe('ActivityRoutes', () => {
     ]);
   });
 
-  it('should only need MongoDB and PostgreSQL, never Redis or the session store', () => {
-    ActivityRoutes.all().forEach(r => expect(r.needs).toEqual({ redis: false, sessions: false }));
+  it('should only need MongoDB and a PostgreSQL replica, never Redis or the session store', () => {
+    ActivityRoutes.all().forEach(r =>
+      expect(r.needs).toEqual({ redis: false, sessions: false, database: 'replica' })
+    );
   });
 
   it('should default the limit to 20 when the request is empty', () => {
