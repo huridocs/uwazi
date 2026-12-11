@@ -4,6 +4,8 @@ import { FileStorage } from '#api/core/application/contracts/FileStorage.js';
 import { FileContents } from '#api/core/domain/files/FileContents.js';
 import { CsvImportEntitiesImportsDataSource } from '../contracts/CsvImportEntitiesImportsDataSource.js';
 import { CsvImportFailedRowsCsvDoesNotExistError } from '../../domain/csvImporErrors.js';
+import { CsvImportManagementPolicy, Requester } from '../services/CsvImportManagementPolicy.js';
+import { CsvImportNotManageableError } from '../services/CsvImportNotManageableError.js';
 
 type Deps = {
   csvImportEntitiesImportsDS: CsvImportEntitiesImportsDataSource;
@@ -12,6 +14,7 @@ type Deps = {
 
 type Input = {
   id: string;
+  requester: Requester;
 };
 
 type Output = {
@@ -42,6 +45,9 @@ class DownloadCsvImportFailedRowsCsvUseCase extends AbstractUseCase<Input, Outpu
     const csvImport = (
       await this.deps.csvImportEntitiesImportsDS.getById(input.id)
     ).getDataOrThrow();
+    if (!CsvImportManagementPolicy.canManage(input.requester, csvImport)) {
+      throw new CsvImportNotManageableError(csvImport.id);
+    }
     const reportPath = getReportPathOrThrow(input.id, csvImport.rowErrors?.reportPath);
     const { filename, destination } = parseReportPath(reportPath);
     const fileInput = {
