@@ -32,7 +32,17 @@ describe('UsersRoutes', () => {
   });
 
   it('should only need MongoDB and PostgreSQL, never Redis', () => {
-    UsersRoutes.all().forEach(r => expect(r.needs).toEqual({ redis: false, sessions: false }));
+    UsersRoutes.all().forEach(r =>
+      expect(r.needs).toMatchObject({ redis: false, sessions: false })
+    );
+  });
+
+  it('should read only stats from a PostgreSQL replica', () => {
+    const fromReplica = UsersRoutes.all()
+      .filter(r => r.needs.database === 'replica')
+      .map(r => r.command.join(' '));
+
+    expect(fromReplica).toEqual(['users stats']);
   });
 
   it.each(['create', 'update', 'delete', 'list', 'stats', 'recover-password'])(

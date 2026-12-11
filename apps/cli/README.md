@@ -56,6 +56,31 @@ Missing variables fail with `config.missing` (exit 1) before anything connects.
 `TENANTS_BACKEND` (`mongo`, the default, or `postgres`) chooses where the tenant registry is read
 and written, as it does for the server.
 
+#### Read replica
+
+The reporting commands — `usage report`, `users stats`, `activity list` and `sessions last` —
+read PostgreSQL from a read replica when one is configured, so a sweep over every tenant does
+not load the primary:
+
+- `POSTGRES_READ_HOST` — the replica endpoint. In the HA cluster that is the HAProxy `replicas`
+  listener on the cluster VIP, not PgBouncer.
+- `POSTGRES_READ_PORT` — its port (HAProxy `replicas`: `5001`). Defaults to `POSTGRES_PORT`.
+
+They connect as `POSTGRES_APP_USER` to `POSTGRES_DB`. Left unset, these commands read the primary,
+as every other command does. Both are optional, so a missing one is not a `config.missing`.
+
+What operations needs to know:
+
+- The variables must reach the container: add them to the CLI's env file and pass them on in
+  the `uwazi-cli` wrapper, which forwards each variable by name.
+- Replicas lag the primary by a few seconds, so these commands may not show the very latest
+  changes.
+- There is no fallback: if no replica is up, these commands fail.
+- A replica cancels a query that holds back replaying the primary's changes for longer than
+  `max_standby_streaming_delay` (30 s by default). The command then runs once more for that
+  tenant; if that is cancelled too, the tenant fails with the error and, with `--all-tenants`,
+  the other tenants still report.
+
 ## Input
 
 | Option                | Meaning                                                                                                                                                                            |

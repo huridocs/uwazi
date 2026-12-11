@@ -8,8 +8,10 @@ describe('SessionsRoutes', () => {
     ]);
   });
 
-  it('should need the session store, not Redis', () => {
-    SessionsRoutes.all().forEach(r => expect(r.needs).toEqual({ redis: false, sessions: true }));
+  it('should need the session store and a PostgreSQL replica, not Redis', () => {
+    SessionsRoutes.all().forEach(r =>
+      expect(r.needs).toEqual({ redis: false, sessions: true, database: 'replica' })
+    );
   });
 
   it('should take an empty request and reject unknown fields, tenant included', () => {
