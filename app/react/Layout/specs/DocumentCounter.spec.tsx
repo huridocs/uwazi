@@ -1,6 +1,6 @@
 import { shallow, ShallowWrapper } from 'enzyme';
 import React from 'react';
-import { enzymeAt, enzymeProps } from '#app/utils/enzymeNode.js';
+import { enzymeProps } from '#app/utils/enzymeNode.js';
 import { DocumentCounter, EntityCounterProps } from '#app/Layout/DocumentCounter.js';
 
 describe('DocumentCounter', () => {
@@ -25,10 +25,11 @@ describe('DocumentCounter', () => {
   describe('relationships content', () => {
     it('should show the relationships count', () => {
       render();
-      expect(enzymeAt(component.children().get(0), 0)).toBe(3);
-      expect(enzymeProps(component.children().get(1)).children).toBe('relationships');
-      expect(enzymeAt(enzymeAt(component.children().get(3), 0), 1)).toBe('100');
-      expect(enzymeProps(component.children().get(4)).children).toBe('entities');
+      const translate = enzymeProps(component.children().get(0));
+      expect(translate.children).toBe(
+        '**{{relationships}}** relationships, **{{entities}}** entities'
+      );
+      expect(translate.params).toEqual({ relationships: 3, entities: '100' });
     });
   });
 
@@ -36,22 +37,30 @@ describe('DocumentCounter', () => {
     it('should show the number of selected, shown and total entities', () => {
       delete props.totalConnectionsCount;
       render();
-      expect(enzymeAt(component.children().get(0), 1)).toBe(1);
-      expect(enzymeProps(component.children().get(2)).children).toBe('selected of');
-      expect(enzymeAt(component.children().get(3), 1)).toBe(5);
-      expect(enzymeProps(component.children().get(5)).children).toBe('shown of');
-      expect(enzymeAt(component.children().get(6), 1)).toBe('100');
-      expect(enzymeProps(component.children().get(7)).children).toBe('entities');
+      const translate = enzymeProps(component.children().get(0));
+      expect(translate.children).toBe(
+        '**{{selected}}** selected of **{{shown}}** shown of **{{total}}** entities'
+      );
+      expect(translate.params).toEqual({ selected: 1, shown: 5, total: '100' });
+    });
+
+    it('should not show the selected count when there is no selection', () => {
+      delete props.totalConnectionsCount;
+      props.selectedEntitiesCount = 0;
+      render();
+      const translate = enzymeProps(component.children().get(0));
+      expect(translate.children).toBe('**{{shown}}** shown of **{{total}}** entities');
+      expect(translate.params).toEqual({ shown: 5, total: '100' });
     });
 
     it('should show a + sign next to the total entities when hitsTotalRelation has the gte flag', () => {
       props.hitsTotalRelation = 'gte';
       render();
-      expect(component.text()).toContain('100+');
+      expect(enzymeProps(component.children().get(0)).params).toMatchObject({ entities: '100+' });
 
       delete props.totalConnectionsCount;
       render();
-      expect(component.text()).toContain('100+');
+      expect(enzymeProps(component.children().get(0)).params).toMatchObject({ total: '100+' });
     });
   });
 });

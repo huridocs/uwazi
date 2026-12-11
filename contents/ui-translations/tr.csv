@@ -5,6 +5,7 @@ Key,Turkish
 """{label}"" uses a different relationship type than the property with the same name in another template. Properties with the same name must use the same relationship type and related template. Rename this property to save the template.","""{label}"" uses a different relationship type than the property with the same name in another template. Properties with the same name must use the same relationship type and related template. Rename this property to save the template."
 """Costa Rica""","""Kosta Rika"""
 """the status""~5","""hukuki durum""~5"
+{{empty}} of {{total}} other languages empty,{{empty}} of {{total}} other languages empty
 *land,*istan
 *please keep this key secret and don't share it.,*Lütfen bu anahtarı gizli tutun ve kimseyle paylaşmayın.
 + Add data source,+ Veri kaynağı ekle
@@ -20,6 +21,7 @@ A dependent service is unavailable,A dependent service is unavailable
 A friendly hand for serious work — I'll act in the context shown above.,Ciddi işler için dostça bir yardım — Yukarıda gösterilen bağlamda hareket edeceğim.
 A generated ID will be the default title.,"Oluşturulan kimlik, varsayılan başlık olacaktır."
 A label like this already exists in this template,A label like this already exists in this template
+"A shorter bar: the collection's menu after the logo at a smaller size, utilities at the end.","Daha kısa bir çubuk: logodan sonra daha küçük koleksiyon menüsü, sonda yardımcılar."
 A source template must,Bir kaynak şablonu şunları içermelidir:
 A target template needs to have the following properties,Bir hedef şablonunun aşağıdaki özelliklere sahip olması gerekir
 "A thesaurus with name ""{name}"" already exists","A thesaurus with name ""{name}"" already exists"
@@ -94,6 +96,7 @@ Added at the end of the thesaurus.,Added at the end of the thesaurus.
 Added in,Added in
 Added language,Eklenen dil
 Added new user,Yeni kullanıcı eklendi
+"Added relation type ""{{name}}""","Added relation type ""{{name}}"""
 "Added relation type ""{name}""","""{name}"" ilişki türü eklendi"
 added to hub with the following errors:,Aşağıdaki hatalarla hub'a eklendi:
 added to hub.,hub'a eklendi.
@@ -461,6 +464,7 @@ Default template set successfully.,Varsayılan şablon başarıyla ayarlandı.
 Default View,Varsayılan Görünüm
 Delete,Sil
 DELETE,Sil
+Delete {{count}} files,Delete {{count}} files
 Delete entities and documents,Varlıkları ve belgeleri sil
 Delete entry,Girdiyi sil
 Delete file,Dosyayı sil
@@ -519,6 +523,7 @@ Done creating thesauri,Thesaurus değerlerinin oluşturulması tamamlandı
 Done extracting files,Dosyaların çıkarılması tamamlandı
 Done scanning,Tarama tamamlandı
 Download,Özel filtre için belgeler
+Download {{count}} files,Download {{count}} files
 Download a third-party authenticator app from your mobile store.,Mobil uygulama mağazasından bir üçüncü taraf kimlik doğrulama uygulamasını indirin.
 Download all,Hepsini indir
 Download failed rows,Başarısız satırları indir
@@ -584,6 +589,7 @@ Entities created,Oluşturulan varlıklar
 Entities reference non-existent templates: {templateIds},Entities reference non-existent templates: {templateIds}
 Entities updated,Güncellenen varlıklar
 Entity,Varlık
+Entity {{sharedId}} not found,Entity {{sharedId}} not found
 Entity creation stage completed.,Varlık oluşturma aşaması tamamlandı.
 Entity deleted,Varlık silindi
 Entity Page,Varlık Sayfası
@@ -614,6 +620,7 @@ Exporting entities to CSV,Varlıkları CSV'ye dışa aktarma
 Extension Token,Uzantı Jetonu
 External embed,Dış kaynaklı gömme
 External iframe code,Harici iframe kodu
+Extra tall,Çok yüksek
 Extract new paragraphs,Yeni paragrafları ayıkla
 Extract paragraphs,Paragrafları ayıklayın
 Extracting files,Dosyalar çıkarılıyor
@@ -652,6 +659,7 @@ files,dosyalar
 Files and database usage,Dosya ve veritabanı kullanımı
 Files list,Dosya listesi
 Fill,Doldur
+Fill {{languages}} from {{language}},Fill {{languages}} from {{language}}
 Filter,Filtre
 Filter unauthorized relationships,"Varsayılan olarak, kısıtlanmış varlıklara yönelen ilişkiler anonim kullanıcılar tarafından görülebilir, ancak bağlantılı değildir. Bu özellik etkinleştirildiğinde, bu ilişkiler tamamen gizlenir ve böylece genel kullanıcıların kısıtlanmış içeriğin varlığından haberdar olmaları engellenir."
 Filters,Filtreler
@@ -710,6 +718,7 @@ Groups,Gruplar
 Header and button preview,Başlık ve düğme önizlemesi
 Header bar,Üst çubuk
 Header bar active background,Başlık çubuğunun etkin arka planı
+Header bar active link,Üst bilgi etkin bağlantısı
 Header bar background,Başlık çubuğunun arka planı
 Header bar divider,Başlık çubuğu ayırıcısı
 Header bar hover background,Başlık çubuğunun fareyle üzerine gelindiğinde görünen arka plan
@@ -754,6 +763,7 @@ Ids are invalid: {ids} ({thesaurus}).,Ids are invalid: {ids} ({thesaurus}).
 "If you want to continue, please type","Devam etmek istiyorsanız, lütfen yazın"
 Image,Görüntü
 Image doesn't match the required size.,"Görsel, istenen boyuta uymuyor."
+Image doesn't match the required size. Actual: {{actual}}. Expected: {{expected}},Image doesn't match the required size. Actual: {{actual}}. Expected: {{expected}}
 Import,İçe aktar
 Import asset,Dosya içe aktar
 Import CSV,CSV'yi içe aktar
@@ -875,6 +885,9 @@ Login,Giriş
 Login button,Giriş
 Login failed,Giriş başarısız
 Login failed. Check your username and password.,Giriş yapılamadı. Kullanıcı adınızı ve parolanızı kontrol edin.
+"Logo and the collection menu at the start, utilities at the end. The default arrangement.","Başta logo ve koleksiyon menüsü, sonda yardımcılar. Varsayılan düzen."
+"Logo at the start, the collection's menu centred in the bar, utilities at the end.","Başta logo, çubuğun ortasında koleksiyon menüsü, sonda yardımcılar."
+"Logo at the start; the collection's menu, then the utilities, at the end.","Başta logo; sonda koleksiyon menüsü, ardından yardımcılar."
 Logout,Çıkış
 Longitude,Boylam
 Longitude must be between -180 and 180,"Boylam, -180 ile 180 arasında olmalıdır"
@@ -930,6 +943,8 @@ Max number of slices,En fazla dilim sayısı
 Media,Medya
 Members,Üyeler
 Menu,Menü
+Menu at end,Sonda menü
+Menu centred,Ortalanmış menü
 Message,Mesaj
 Message sent,Mesaj gönderildi
 Meta description,Meta açıklama
@@ -1000,6 +1015,7 @@ New user,Yeni kullanıcı
 New value in,New value in
 Next,Sonraki
 No,Hayır
+No {{language}} {{label}} yet,No {{language}} {{label}} yet
 No attachments,Ek yok
 No audio or video on this entity,Bu varlıkta ses veya video yok
 No chart types match your search.,Aramanızla eşleşen grafik türü bulunamadı.
@@ -1189,6 +1205,7 @@ Please type in letters and numbers from the image to start the export.,Dışa ak
 Portrait,Dikey
 Pre-filled from your selection. Edit as needed.,Seçiminize göre önceden doldurulmuştur. Gerektiği şekilde düzenleyin.
 Predefined translation for locale {locale} is not available,Predefined translation for locale {locale} is not available
+"Predefined translation key ""{key}"" is not available for locale ""{language}"".","Predefined translation key ""{key}"" is not available for locale ""{language}""."
 Preflight scan completed.,Ön tarama tamamlandı.
 Preparing required relationships.,Gerekli ilişkilerin hazırlanması.
 Preparing required thesauri values.,Gerekli thesaurus değerlerinin hazırlanması.
@@ -1220,6 +1237,7 @@ Process selected,Seçilenleri işle
 Processed,İşlendi
 Processed rows,İşlenen satırlar
 Processing,İşleniyor
+Processing {{count}} entities,Processing {{count}} entities
 Progress,İlerleme
 Properties,Özellikler
 Properties can not be deleted because are being inherited: [properties={properties}],Properties can not be deleted because are being inherited: [properties={properties}]
@@ -1286,6 +1304,7 @@ RAW,RAW
 "Re-runs the query against your current collection. Use this after importing
                         or editing entities—not when changing chart settings (save handles that).","Sorguyu mevcut koleksiyonunuzda yeniden çalıştırır. Bunu, varlıkları içe aktardıktan
 veya düzenledikten sonra kullanın; grafik ayarlarını değiştirirken değil (bu işlem kaydetme işlemiyle halledilir)."
+Re-translate {{language}} {{label}},Re-translate {{language}} {{label}}
 Re-uploaded document,Yeniden yüklenen belge
 Ready,Hazır
 Receiving email,E-posta alma
@@ -1331,6 +1350,7 @@ Remember username,Kullanıcı adını hatırla
 Remote public form destination not configured,Remote public form destination not configured
 Remote Server Unreachable,Uzak Sunucuya Erişilemiyor
 Remove,Kaldır
+Remove {{title}} from selection,Remove {{title}} from selection
 Remove data source,Veri kaynağını kaldır
 Remove filter,Filtreyi kaldır
 Remove from connection,Bağlantıyı kes
@@ -1563,6 +1583,7 @@ Source Template,Kaynak Şablonu
 Source template with id {id} was not found,Source template with id {id} was not found
 Source's role in the relationship Source-Target.,Kaynak-Hedef ilişkisinde kaynağın rolü.
 Stage,Aşama
+Standard,Standart
 stat*,hukuk*
 State,Eyalet
 Statistics,İstatistikler
@@ -1604,6 +1625,7 @@ Table of Contents,İçindekiler
 Table of contents,İçindekiler
 Table of contents saved successfully,İçindekiler başarıyla kaydedildi
 Table view,Tablo görünümü
+Tall,Yüksek
 Target and Source template cannot be the same,Target and Source template cannot be the same
 Target entity,Hedef varlık
 Target entity type,Hedef varlık türü
@@ -1887,8 +1909,10 @@ Use image,Görseli kullan
 değiştirin."
 Use this image?,Bu görsel kullanılsın mı?
 Use URL,URL'yi kullan
+Used in {{count}} refs — cannot delete,Used in {{count}} refs — cannot delete
 Used in {n} refs — cannot delete,{n} referansta kullanılıyor — silinemez
 Used in templates — cannot delete,Şablonlarda kullanılıyor — silinemez
+Used in templates and {{count}} refs — cannot delete,Used in templates and {{count}} refs — cannot delete
 Used in templates and {n} refs — cannot delete,Şablonlarda ve {n} referansta kullanılmaktadır — silinemez
 User,Kullanıcı
 User {id} not found,User {id} not found
@@ -1962,6 +1986,7 @@ With your Uwazi username.,Uwazi kullanıcı adınızla.
 words that start with these letters,bu harflerle başlayan kelimeler
 "words that start with these letters, such as jurisdiction and jurists","bu harflerle başlayan kelimeler, hukuk ve hukuki gibi"
 "words together and in that order, unlike without quotes","kelimeler bir arada ve bu sırayla, tırnak olmadan yazılandan farklı"
+Write the {{language}} {{label}} first,Write the {{language}} {{label}} first
 x,x
 x less,daha az
 x more,daha az
@@ -1989,13 +2014,29 @@ Zoom in,Yakınlaştır
 Zoom in library view,Kütüphane görünümünü yakınlaştır
 Zoom out,Uzaklaştır
 Zoom out library view,Kütüphane görünümünü uzaklaştır
-Standard,Standart
-Menu centred,Ortalanmış menü
-Menu at end,Sonda menü
-Tall,Yüksek
-Extra tall,Çok yüksek
-Header bar active link,Üst bilgi etkin bağlantısı
-"Logo and the collection menu at the start, utilities at the end. The default arrangement.","Başta logo ve koleksiyon menüsü, sonda yardımcılar. Varsayılan düzen."
-"Logo at the start, the collection's menu centred in the bar, utilities at the end.","Başta logo, çubuğun ortasında koleksiyon menüsü, sonda yardımcılar."
-"Logo at the start; the collection's menu, then the utilities, at the end.","Başta logo; sonda koleksiyon menüsü, ardından yardımcılar."
-"A shorter bar: the collection's menu after the logo at a smaller size, utilities at the end.","Daha kısa bir çubuk: logodan sonra daha küçük koleksiyon menüsü, sonda yardımcılar."
+"Selected {{selected}} of {{total}}","Selected {{selected}} of {{total}}"
+"{{selected}} of {{total}}","{{selected}} of {{total}}"
+"Selected **{{selected}}** of **{{total}}**","Selected **{{selected}}** of **{{total}}**"
+"Show all {{count}} files","Show all {{count}} files"
+"Copy {{count}} field","Copy {{count}} field"
+"Copy {{count}} fields","Copy {{count}} fields"
+"Delete {{count}} files?","Delete {{count}} files?"
+"Are you sure you want to delete {{count}} files?","Are you sure you want to delete {{count}} files?"
+"Are you sure you want to delete ""{{name}}""?","Are you sure you want to delete ""{{name}}""?"
+"Are you sure you want to delete {{count}} relationships? This action cannot be undone.","Are you sure you want to delete {{count}} relationships? This action cannot be undone."
+"Showing the top {{cap}} of {{total}} relationships","Showing the top {{cap}} of {{total}} relationships"
+"Showing **{{from}}-{{to}}** of **{{total}}**","Showing **{{from}}-{{to}}** of **{{total}}**"
+"**{{start}}-{{end}}** of **{{total}}**","**{{start}}-{{end}}** of **{{total}}**"
+"**{{current}}** of **{{total}}** hubs","**{{current}}** of **{{total}}** hubs"
+"**{{selected}}** selected of **{{shown}}** shown of **{{total}}** entities","**{{selected}}** selected of **{{shown}}** shown of **{{total}}** entities"
+"**{{shown}}** shown of **{{total}}** entities","**{{shown}}** shown of **{{total}}** entities"
+"**{{relationships}}** relationships, **{{entities}}** entities","**{{relationships}}** relationships, **{{entities}}** entities"
+"Show more — {{count}} remaining","Show more — {{count}} remaining"
+"Delete {{count}} entity?","Delete {{count}} entity?"
+"Delete {{count}} entities?","Delete {{count}} entities?"
+"Uploading {{filename}} {{progress}}%","Uploading {{filename}} {{progress}}%"
+"Updating template properties across {{count}} entities ...","Updating template properties across {{count}} entities ..."
+"Re-translate {{language}} from {{source}}","Re-translate {{language}} from {{source}}"
+"Re-translate {{language}} from {{source}} — replaces what is there","Re-translate {{language}} from {{source}} — replaces what is there"
+"Select {{name}}, {{type}}, {{size}}","Select {{name}}, {{type}}, {{size}}"
+"Select {{name}}, {{type}}, {{size}}, {{duration}}","Select {{name}}, {{type}}, {{size}}, {{duration}}"

@@ -5,6 +5,7 @@ Key,French
 """{label}"" uses a different relationship type than the property with the same name in another template. Properties with the same name must use the same relationship type and related template. Rename this property to save the template.","""{label}"" uses a different relationship type than the property with the same name in another template. Properties with the same name must use the same relationship type and related template. Rename this property to save the template."
 """Costa Rica""","""Costa Rica"""
 """the status""~5","""le statut""~5"
+{{empty}} of {{total}} other languages empty,{{empty}} of {{total}} other languages empty
 *land,*lande
 *please keep this key secret and don't share it.,*Veuillez garder cette clé secrète et ne la communiquez à personne.
 + Add data source,+ Ajouter une source de données
@@ -20,6 +21,7 @@ A dependent service is unavailable,A dependent service is unavailable
 A friendly hand for serious work — I'll act in the context shown above.,Une main amicale pour un travail sérieux — Je vais agir dans le contexte présenté ci-dessus.
 A generated ID will be the default title.,Un identifiant généré sera le titre par défaut.
 A label like this already exists in this template,A label like this already exists in this template
+"A shorter bar: the collection's menu after the logo at a smaller size, utilities at the end.","Une barre plus basse : le menu de la collection après le logo en plus petit, utilitaires à la fin."
 A source template must,Un modèle source doit
 A target template needs to have the following properties,Un modèle cible doit posséder les propriétés suivantes
 "A thesaurus with name ""{name}"" already exists","A thesaurus with name ""{name}"" already exists"
@@ -94,6 +96,7 @@ Added at the end of the thesaurus.,Added at the end of the thesaurus.
 Added in,Added in
 Added language,Langue ajoutée
 Added new user,Ajout d'un nouvel utilisateur
+"Added relation type ""{{name}}""","Added relation type ""{{name}}"""
 "Added relation type ""{name}""","Ajout du type de relation ""{name}"""
 added to hub with the following errors:,Ajouté au hub avec les erreurs suivantes :
 added to hub.,ajouté au hub.
@@ -461,6 +464,7 @@ Default template set successfully.,Le modèle par défaut a été défini avec s
 Default View,Affichage par défaut
 Delete,Effacer
 DELETE,Effacer
+Delete {{count}} files,Delete {{count}} files
 Delete entities and documents,Supprimer des entités et des documents
 Delete entry,Supprimer l’entrée
 Delete file,Supprimer le fichier
@@ -519,6 +523,7 @@ Done creating thesauri,La création des thésaurus est terminée
 Done extracting files,Extraction des fichiers terminée
 Done scanning,La numérisation est terminée
 Download,Télécharger
+Download {{count}} files,Download {{count}} files
 Download a third-party authenticator app from your mobile store.,Téléchargez une application d'authentification tierce depuis votre boutique d'applications mobile.
 Download all,Tout télécharger
 Download failed rows,Télécharger les lignes en échec
@@ -584,6 +589,7 @@ Entities created,Entités créées
 Entities reference non-existent templates: {templateIds},Entities reference non-existent templates: {templateIds}
 Entities updated,Entités mises à jour
 Entity,Entité
+Entity {{sharedId}} not found,Entity {{sharedId}} not found
 Entity creation stage completed.,La phase de création de l'entité est terminée.
 Entity deleted,Entité supprimée
 Entity Page,Page d'entité
@@ -614,6 +620,7 @@ Exporting entities to CSV,Exporter des entités vers CSV
 Extension Token,Jeton d'extension
 External embed,Intégration externe
 External iframe code,Code iframe externe
+Extra tall,Très grande
 Extract new paragraphs,Extraire de nouveaux paragraphes
 Extract paragraphs,Extraire des paragraphes
 Extracting files,Extraction de fichiers
@@ -652,6 +659,7 @@ files,fichiers
 Files and database usage,Utilisation des fichiers et de la base de données
 Files list,Liste des fichiers
 Fill,Remplir
+Fill {{languages}} from {{language}},Fill {{languages}} from {{language}}
 Filter,Filtre
 Filter unauthorized relationships,"Par défaut, les relations pointant vers des entités restreintes sont visibles par les utilisateurs anonymes, mais sans lien actif. Lorsque cette option est activée, ces relations sont entièrement masquées, empêchant les utilisateurs publics de savoir qu'un contenu restreint existe."
 Filters,Filtres
@@ -710,6 +718,7 @@ Groups,Groupes
 Header and button preview,Aperçu de l'en-tête et du bouton
 Header bar,Barre d'en-tête
 Header bar active background,Arrière-plan actif de la barre d'en-tête
+Header bar active link,Lien actif de la barre d'en-tête
 Header bar background,Arrière-plan de la barre d'en-tête
 Header bar divider,Séparateur de barre d'en-tête
 Header bar hover background,Arrière-plan de la barre d'en-tête au survol
@@ -754,6 +763,7 @@ Ids are invalid: {ids} ({thesaurus}).,Ids are invalid: {ids} ({thesaurus}).
 "If you want to continue, please type","Si vous voulez continuer, veuillez taper"
 Image,Image
 Image doesn't match the required size.,La taille de l'image ne correspond pas à celle requise.
+Image doesn't match the required size. Actual: {{actual}}. Expected: {{expected}},Image doesn't match the required size. Actual: {{actual}}. Expected: {{expected}}
 Import,Importer
 Import asset,Importer un élément
 Import CSV,Importer CSV
@@ -875,6 +885,9 @@ Login,Connexion
 Login button,Bouton de Connexion
 Login failed,Échec de la connexion
 Login failed. Check your username and password.,La connexion a échoué. Vérifiez votre nom d'utilisateur et votre mot de passe.
+"Logo and the collection menu at the start, utilities at the end. The default arrangement.","Logo et menu de la collection au début, utilitaires à la fin. Disposition par défaut."
+"Logo at the start, the collection's menu centred in the bar, utilities at the end.","Logo au début, menu de la collection centré dans la barre, utilitaires à la fin."
+"Logo at the start; the collection's menu, then the utilities, at the end.","Logo au début ; le menu de la collection, puis les utilitaires, à la fin."
 Logout,Se déconnecter
 Longitude,Longitude
 Longitude must be between -180 and 180,La longitude doit être comprise entre -180 et 180
@@ -931,6 +944,8 @@ Max number of slices,Nombre maximal de parts
 Media,Médias
 Members,Membres
 Menu,Menu
+Menu at end,Menu à la fin
+Menu centred,Menu centré
 Message,Message
 Message sent,Message envoyé
 Meta description,Méta-description
@@ -1001,6 +1016,7 @@ New user,Nouvel utilisateur
 New value in,New value in
 Next,Suivant
 No,Non
+No {{language}} {{label}} yet,No {{language}} {{label}} yet
 No attachments,Pas de pièces jointes
 No audio or video on this entity,Cette entité ne comporte ni audio ni vidéo
 No chart types match your search.,Aucun type de graphique ne correspond à votre recherche.
@@ -1190,6 +1206,7 @@ Please type in letters and numbers from the image to start the export.,Veuillez 
 Portrait,Portrait
 Pre-filled from your selection. Edit as needed.,Prérempli en fonction de votre sélection. Modifiez si nécessaire.
 Predefined translation for locale {locale} is not available,Predefined translation for locale {locale} is not available
+"Predefined translation key ""{key}"" is not available for locale ""{language}"".","Predefined translation key ""{key}"" is not available for locale ""{language}""."
 Preflight scan completed.,La vérification préalable est terminée.
 Preparing required relationships.,Préparation des relations requises.
 Preparing required thesauri values.,Préparation des valeurs requises du thésaurus.
@@ -1221,6 +1238,7 @@ Process selected,Traiter la sélection
 Processed,Traité
 Processed rows,Lignes traitées
 Processing,Traitement
+Processing {{count}} entities,Processing {{count}} entities
 Progress,Progression
 Properties,Propriétés
 Properties can not be deleted because are being inherited: [properties={properties}],Properties can not be deleted because are being inherited: [properties={properties}]
@@ -1287,6 +1305,7 @@ RAW,RAW
 "Re-runs the query against your current collection. Use this after importing
                         or editing entities—not when changing chart settings (save handles that).","Réexécute la requête sur votre collection actuelle. Utilisez cette fonction après avoir importé
 ou modifié des entités — et non lorsque vous modifiez les paramètres du graphique (la sauvegarde s'en charge)."
+Re-translate {{language}} {{label}},Re-translate {{language}} {{label}}
 Re-uploaded document,Document remis en ligne
 Ready,Prêt
 Receiving email,Reception d'e-mail
@@ -1331,6 +1350,7 @@ Remember username,Se souvenir du nom d'utilisateur
 Remote public form destination not configured,Remote public form destination not configured
 Remote Server Unreachable,Serveur distant inaccessible
 Remove,Supprimer
+Remove {{title}} from selection,Remove {{title}} from selection
 Remove data source,Retirer la source de données
 Remove filter,Retirer le filtre
 Remove from connection,Déconnecter
@@ -1563,6 +1583,7 @@ Source Template,Modèle source
 Source template with id {id} was not found,Source template with id {id} was not found
 Source's role in the relationship Source-Target.,Le rôle de la source dans la relation source-cible.
 Stage,Étape
+Standard,Standard
 stat*,stat*
 State,État
 Statistics,Statistiques
@@ -1604,6 +1625,7 @@ Table of Contents,Table des matières
 Table of contents,Table des matières
 Table of contents saved successfully,La table des matières a été enregistrée avec succès
 Table view,Vue tabulaire
+Tall,Grande
 Target and Source template cannot be the same,Target and Source template cannot be the same
 Target entity,Entité cible
 Target entity type,Type d'entité cible
@@ -1887,8 +1909,10 @@ Use image,Utiliser l'image
  nécessaire."
 Use this image?,Utiliser cette image ?
 Use URL,Utiliser l'URL
+Used in {{count}} refs — cannot delete,Used in {{count}} refs — cannot delete
 Used in {n} refs — cannot delete,Utilisé dans {n} références — ne peut pas être supprimé
 Used in templates — cannot delete,Utilisé dans des modèles — ne peut pas être supprimé
+Used in templates and {{count}} refs — cannot delete,Used in templates and {{count}} refs — cannot delete
 Used in templates and {n} refs — cannot delete,Utilisé dans des modèles et {n} références — ne peut pas être supprimé
 User,Utilisateur
 User {id} not found,User {id} not found
@@ -1962,6 +1986,7 @@ With your Uwazi username.,Avec votre nom d'utilisateur Uwazi.
 words that start with these letters,mots qui commencent par ces lettres
 "words that start with these letters, such as jurisdiction and jurists","mots qui commencent par ces lettres, comme juridiction et juristes"
 "words together and in that order, unlike without quotes","mots ensemble et dans cet ordre, différent de sans guillemets"
+Write the {{language}} {{label}} first,Write the {{language}} {{label}} first
 x,x
 x less,x en moins
 x more,x en plus
@@ -1989,13 +2014,29 @@ Zoom in,Zoom avant
 Zoom in library view,Zoom avant sur la vue de la bibliothèque
 Zoom out,Zoom arrière
 Zoom out library view,Zoom arrière sur la vue de la bibliothèque
-Standard,Standard
-Menu centred,Menu centré
-Menu at end,Menu à la fin
-Tall,Grande
-Extra tall,Très grande
-Header bar active link,Lien actif de la barre d'en-tête
-"Logo and the collection menu at the start, utilities at the end. The default arrangement.","Logo et menu de la collection au début, utilitaires à la fin. Disposition par défaut."
-"Logo at the start, the collection's menu centred in the bar, utilities at the end.","Logo au début, menu de la collection centré dans la barre, utilitaires à la fin."
-"Logo at the start; the collection's menu, then the utilities, at the end.","Logo au début ; le menu de la collection, puis les utilitaires, à la fin."
-"A shorter bar: the collection's menu after the logo at a smaller size, utilities at the end.","Une barre plus basse : le menu de la collection après le logo en plus petit, utilitaires à la fin."
+"Selected {{selected}} of {{total}}","Selected {{selected}} of {{total}}"
+"{{selected}} of {{total}}","{{selected}} of {{total}}"
+"Selected **{{selected}}** of **{{total}}**","Selected **{{selected}}** of **{{total}}**"
+"Show all {{count}} files","Show all {{count}} files"
+"Copy {{count}} field","Copy {{count}} field"
+"Copy {{count}} fields","Copy {{count}} fields"
+"Delete {{count}} files?","Delete {{count}} files?"
+"Are you sure you want to delete {{count}} files?","Are you sure you want to delete {{count}} files?"
+"Are you sure you want to delete ""{{name}}""?","Are you sure you want to delete ""{{name}}""?"
+"Are you sure you want to delete {{count}} relationships? This action cannot be undone.","Are you sure you want to delete {{count}} relationships? This action cannot be undone."
+"Showing the top {{cap}} of {{total}} relationships","Showing the top {{cap}} of {{total}} relationships"
+"Showing **{{from}}-{{to}}** of **{{total}}**","Showing **{{from}}-{{to}}** of **{{total}}**"
+"**{{start}}-{{end}}** of **{{total}}**","**{{start}}-{{end}}** of **{{total}}**"
+"**{{current}}** of **{{total}}** hubs","**{{current}}** of **{{total}}** hubs"
+"**{{selected}}** selected of **{{shown}}** shown of **{{total}}** entities","**{{selected}}** selected of **{{shown}}** shown of **{{total}}** entities"
+"**{{shown}}** shown of **{{total}}** entities","**{{shown}}** shown of **{{total}}** entities"
+"**{{relationships}}** relationships, **{{entities}}** entities","**{{relationships}}** relationships, **{{entities}}** entities"
+"Show more — {{count}} remaining","Show more — {{count}} remaining"
+"Delete {{count}} entity?","Delete {{count}} entity?"
+"Delete {{count}} entities?","Delete {{count}} entities?"
+"Uploading {{filename}} {{progress}}%","Uploading {{filename}} {{progress}}%"
+"Updating template properties across {{count}} entities ...","Updating template properties across {{count}} entities ..."
+"Re-translate {{language}} from {{source}}","Re-translate {{language}} from {{source}}"
+"Re-translate {{language}} from {{source}} — replaces what is there","Re-translate {{language}} from {{source}} — replaces what is there"
+"Select {{name}}, {{type}}, {{size}}","Select {{name}}, {{type}}, {{size}}"
+"Select {{name}}, {{type}}, {{size}}, {{duration}}","Select {{name}}, {{type}}, {{size}}, {{duration}}"

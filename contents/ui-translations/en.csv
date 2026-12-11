@@ -5,6 +5,7 @@ Key,English
 """{label}"" uses a different relationship type than the property with the same name in another template. Properties with the same name must use the same relationship type and related template. Rename this property to save the template.","""{label}"" uses a different relationship type than the property with the same name in another template. Properties with the same name must use the same relationship type and related template. Rename this property to save the template."
 """Costa Rica""","""Costa Rica"""
 """the status""~5","""the status""~5"
+{{empty}} of {{total}} other languages empty,{{empty}} of {{total}} other languages empty
 *land,*land
 *please keep this key secret and don't share it.,*please keep this key secret and don't share it.
 + Add data source,+ Add data source
@@ -20,6 +21,7 @@ A dependent service is unavailable,A dependent service is unavailable
 A friendly hand for serious work — I'll act in the context shown above.,A friendly hand for serious work — I'll act in the context shown above.
 A generated ID will be the default title.,A generated ID will be the default title.
 A label like this already exists in this template,A label like this already exists in this template
+"A shorter bar: the collection's menu after the logo at a smaller size, utilities at the end.","A shorter bar: the collection's menu after the logo at a smaller size, utilities at the end."
 A source template must,A source template must
 A target template needs to have the following properties,A target template needs to have the following properties
 "A thesaurus with name ""{name}"" already exists","A thesaurus with name ""{name}"" already exists"
@@ -94,6 +96,7 @@ Added at the end of the thesaurus.,Added at the end of the thesaurus.
 Added in,Added in
 Added language,Added language
 Added new user,Added new user
+"Added relation type ""{{name}}""","Added relation type ""{{name}}"""
 "Added relation type ""{name}""","Added relation type ""{name}"""
 added to hub with the following errors:,added to hub with the following errors:
 added to hub.,added to hub.
@@ -461,6 +464,7 @@ Default template set successfully.,Default template set successfully.
 Default View,Default View
 Delete,Delete
 DELETE,DELETE
+Delete {{count}} files,Delete {{count}} files
 Delete entities and documents,Delete entities and documents
 Delete entry,Delete entry
 Delete file,Delete file
@@ -519,6 +523,7 @@ Done creating thesauri,Done creating thesauri
 Done extracting files,Done extracting files
 Done scanning,Done scanning
 Download,Download
+Download {{count}} files,Download {{count}} files
 Download a third-party authenticator app from your mobile store.,Download a third-party authenticator app from your mobile store.
 Download all,Download all
 Download failed rows,Download failed rows
@@ -584,6 +589,7 @@ Entities created,Entities created
 Entities reference non-existent templates: {templateIds},Entities reference non-existent templates: {templateIds}
 Entities updated,Entities updated
 Entity,Entity
+Entity {{sharedId}} not found,Entity {{sharedId}} not found
 Entity creation stage completed.,Entity creation stage completed.
 Entity deleted,Entity deleted
 Entity Page,Entity Page
@@ -614,6 +620,7 @@ Exporting entities to CSV,Exporting entities to CSV
 Extension Token,Extension Token
 External embed,External embed
 External iframe code,External iframe code
+Extra tall,Extra tall
 Extract new paragraphs,Extract new paragraphs
 Extract paragraphs,Extract paragraphs
 Extracting files,Extracting files
@@ -652,6 +659,7 @@ files,files
 Files and database usage,Files and database usage
 Files list,Files list
 Fill,Fill
+Fill {{languages}} from {{language}},Fill {{languages}} from {{language}}
 Filter,Filter
 Filter unauthorized relationships,"By default, relationships pointing to restricted entities are visible to anonymous users but not linked. When enabled, these relationships are completely hidden, preventing public users from knowing restricted content exists."
 Filters,Filters
@@ -710,6 +718,7 @@ Groups,Groups
 Header and button preview,Header and button preview
 Header bar,Header bar
 Header bar active background,Header bar active background
+Header bar active link,Header bar active link
 Header bar background,Header bar background
 Header bar divider,Header bar divider
 Header bar hover background,Header bar hover background
@@ -754,6 +763,7 @@ Ids are invalid: {ids} ({thesaurus}).,Ids are invalid: {ids} ({thesaurus}).
 "If you want to continue, please type","If you want to continue, please type"
 Image,Image
 Image doesn't match the required size.,Image doesn't match the required size.
+Image doesn't match the required size. Actual: {{actual}}. Expected: {{expected}},Image doesn't match the required size. Actual: {{actual}}. Expected: {{expected}}
 Import,Import
 Import asset,Import asset
 Import CSV,Import CSV
@@ -875,6 +885,9 @@ Login,Login
 Login button,Login
 Login failed,Login failed
 Login failed. Check your username and password.,Login failed. Check your username and password.
+"Logo and the collection menu at the start, utilities at the end. The default arrangement.","Logo and the collection menu at the start, utilities at the end. The default arrangement."
+"Logo at the start, the collection's menu centred in the bar, utilities at the end.","Logo at the start, the collection's menu centred in the bar, utilities at the end."
+"Logo at the start; the collection's menu, then the utilities, at the end.","Logo at the start; the collection's menu, then the utilities, at the end."
 Logout,Logout
 Longitude,Longitude
 Longitude must be between -180 and 180,Longitude must be between -180 and 180
@@ -931,6 +944,8 @@ Max number of slices,Max number of slices
 Media,Media
 Members,Members
 Menu,Menu
+Menu at end,Menu at end
+Menu centred,Menu centred
 Message,Message
 Message sent,Message sent
 Meta description,Meta description
@@ -1001,6 +1016,7 @@ New user,New user
 New value in,New value in
 Next,Next
 No,No
+No {{language}} {{label}} yet,No {{language}} {{label}} yet
 No attachments,No attachments
 No audio or video on this entity,No audio or video on this entity
 No chart types match your search.,No chart types match your search.
@@ -1190,6 +1206,7 @@ Please type in letters and numbers from the image to start the export.,Please ty
 Portrait,Portrait
 Pre-filled from your selection. Edit as needed.,Pre-filled from your selection. Edit as needed.
 Predefined translation for locale {locale} is not available,Predefined translation for locale {locale} is not available
+"Predefined translation key ""{key}"" is not available for locale ""{language}"".","Predefined translation key ""{key}"" is not available for locale ""{language}""."
 Preflight scan completed.,Preflight scan completed.
 Preparing required relationships.,Preparing required relationships.
 Preparing required thesauri values.,Preparing required thesauri values.
@@ -1221,6 +1238,7 @@ Process selected,Process selected
 Processed,Processed
 Processed rows,Processed rows
 Processing,Processing
+Processing {{count}} entities,Processing {{count}} entities
 Progress,Progress
 Properties,Properties
 Properties can not be deleted because are being inherited: [properties={properties}],Properties can not be deleted because are being inherited: [properties={properties}]
@@ -1287,6 +1305,7 @@ RAW,RAW
 "Re-runs the query against your current collection. Use this after importing
                         or editing entities—not when changing chart settings (save handles that).","Re-runs the query against your current collection. Use this after importing
                         or editing entities—not when changing chart settings (save handles that)."
+Re-translate {{language}} {{label}},Re-translate {{language}} {{label}}
 Re-uploaded document,Re-uploaded document
 Ready,Ready
 Receiving email,Receiving email
@@ -1332,6 +1351,7 @@ Remember username,Remember username
 Remote public form destination not configured,Remote public form destination not configured
 Remote Server Unreachable,Remote Server Unreachable
 Remove,Remove
+Remove {{title}} from selection,Remove {{title}} from selection
 Remove data source,Remove data source
 Remove filter,Remove filter
 Remove from connection,Remove from connection
@@ -1564,6 +1584,7 @@ Source Template,Source Template
 Source template with id {id} was not found,Source template with id {id} was not found
 Source's role in the relationship Source-Target.,Source's role in the relationship Source-Target.
 Stage,Stage
+Standard,Standard
 stat*,stat*
 State,State
 Statistics,Statistics
@@ -1605,6 +1626,7 @@ Table of Contents,Table of Contents
 Table of contents,Table of contents
 Table of contents saved successfully,Table of contents saved successfully
 Table view,Table view
+Tall,Tall
 Target and Source template cannot be the same,Target and Source template cannot be the same
 Target entity,Target entity
 Target entity type,Target entity type
@@ -1888,8 +1910,10 @@ Use image,Use image
                 needed."
 Use this image?,Use this image?
 Use URL,Use URL
+Used in {{count}} refs — cannot delete,Used in {{count}} refs — cannot delete
 Used in {n} refs — cannot delete,Used in {n} refs — cannot delete
 Used in templates — cannot delete,Used in templates — cannot delete
+Used in templates and {{count}} refs — cannot delete,Used in templates and {{count}} refs — cannot delete
 Used in templates and {n} refs — cannot delete,Used in templates and {n} refs — cannot delete
 User,User
 User {id} not found,User {id} not found
@@ -1963,6 +1987,7 @@ With your Uwazi username.,With your Uwazi username.
 words that start with these letters,words that start with these letters
 "words that start with these letters, such as jurisdiction and jurists","words that start with these letters, such as jurisdiction and jurists"
 "words together and in that order, unlike without quotes","words together and in that order, unlike without quotes"
+Write the {{language}} {{label}} first,Write the {{language}} {{label}} first
 x,x
 x less,less
 x more,more
@@ -1990,13 +2015,29 @@ Zoom in,Zoom in
 Zoom in library view,Zoom in library view
 Zoom out,Zoom out
 Zoom out library view,Zoom out library view
-Standard,Standard
-Menu centred,Menu centred
-Menu at end,Menu at end
-Tall,Tall
-Extra tall,Extra tall
-Header bar active link,Header bar active link
-"Logo and the collection menu at the start, utilities at the end. The default arrangement.","Logo and the collection menu at the start, utilities at the end. The default arrangement."
-"Logo at the start, the collection's menu centred in the bar, utilities at the end.","Logo at the start, the collection's menu centred in the bar, utilities at the end."
-"Logo at the start; the collection's menu, then the utilities, at the end.","Logo at the start; the collection's menu, then the utilities, at the end."
-"A shorter bar: the collection's menu after the logo at a smaller size, utilities at the end.","A shorter bar: the collection's menu after the logo at a smaller size, utilities at the end."
+"Selected {{selected}} of {{total}}","Selected {{selected}} of {{total}}"
+"{{selected}} of {{total}}","{{selected}} of {{total}}"
+"Selected **{{selected}}** of **{{total}}**","Selected **{{selected}}** of **{{total}}**"
+"Show all {{count}} files","Show all {{count}} files"
+"Copy {{count}} field","Copy {{count}} field"
+"Copy {{count}} fields","Copy {{count}} fields"
+"Delete {{count}} files?","Delete {{count}} files?"
+"Are you sure you want to delete {{count}} files?","Are you sure you want to delete {{count}} files?"
+"Are you sure you want to delete ""{{name}}""?","Are you sure you want to delete ""{{name}}""?"
+"Are you sure you want to delete {{count}} relationships? This action cannot be undone.","Are you sure you want to delete {{count}} relationships? This action cannot be undone."
+"Showing the top {{cap}} of {{total}} relationships","Showing the top {{cap}} of {{total}} relationships"
+"Showing **{{from}}-{{to}}** of **{{total}}**","Showing **{{from}}-{{to}}** of **{{total}}**"
+"**{{start}}-{{end}}** of **{{total}}**","**{{start}}-{{end}}** of **{{total}}**"
+"**{{current}}** of **{{total}}** hubs","**{{current}}** of **{{total}}** hubs"
+"**{{selected}}** selected of **{{shown}}** shown of **{{total}}** entities","**{{selected}}** selected of **{{shown}}** shown of **{{total}}** entities"
+"**{{shown}}** shown of **{{total}}** entities","**{{shown}}** shown of **{{total}}** entities"
+"**{{relationships}}** relationships, **{{entities}}** entities","**{{relationships}}** relationships, **{{entities}}** entities"
+"Show more — {{count}} remaining","Show more — {{count}} remaining"
+"Delete {{count}} entity?","Delete {{count}} entity?"
+"Delete {{count}} entities?","Delete {{count}} entities?"
+"Uploading {{filename}} {{progress}}%","Uploading {{filename}} {{progress}}%"
+"Updating template properties across {{count}} entities ...","Updating template properties across {{count}} entities ..."
+"Re-translate {{language}} from {{source}}","Re-translate {{language}} from {{source}}"
+"Re-translate {{language}} from {{source}} — replaces what is there","Re-translate {{language}} from {{source}} — replaces what is there"
+"Select {{name}}, {{type}}, {{size}}","Select {{name}}, {{type}}, {{size}}"
+"Select {{name}}, {{type}}, {{size}}, {{duration}}","Select {{name}}, {{type}}, {{size}}, {{duration}}"

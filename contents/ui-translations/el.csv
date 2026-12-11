@@ -5,6 +5,7 @@ Key,Greek
 """{label}"" uses a different relationship type than the property with the same name in another template. Properties with the same name must use the same relationship type and related template. Rename this property to save the template.","""{label}"" uses a different relationship type than the property with the same name in another template. Properties with the same name must use the same relationship type and related template. Rename this property to save the template."
 """Costa Rica""","""Κόστα Ρίκα"""
 """the status""~5","""η κατάσταση""~5"
+{{empty}} of {{total}} other languages empty,{{empty}} of {{total}} other languages empty
 *land,*λανδία
 *please keep this key secret and don't share it.,*κρατήστε μυστικό αυτό το κλειδί και μην το μοιραστείτε με κανέναν.
 + Add data source,+ Προσθήκη πηγής δεδομένων
@@ -20,6 +21,7 @@ A dependent service is unavailable,A dependent service is unavailable
 A friendly hand for serious work — I'll act in the context shown above.,Ένα φιλικό χέρι για σοβαρή δουλειά — Θα ενεργήσω σύμφωνα με το πλαίσιο που παρουσιάζεται παραπάνω.
 A generated ID will be the default title.,Ως προεπιλεγμένος τίτλος θα χρησιμοποιηθεί ένα αυτόματα παραγόμενο αναγνωριστικό.
 A label like this already exists in this template,A label like this already exists in this template
+"A shorter bar: the collection's menu after the logo at a smaller size, utilities at the end.","Πιο κοντή μπάρα: το μενού συλλογής μετά το λογότυπο σε μικρότερο μέγεθος, βοηθητικά στο τέλος."
 A source template must,Ένα πρότυπο προέλευσης πρέπει
 A target template needs to have the following properties,Ένα πρότυπο προορισμού πρέπει να έχει τις ακόλουθες ιδιότητες
 "A thesaurus with name ""{name}"" already exists","A thesaurus with name ""{name}"" already exists"
@@ -94,6 +96,7 @@ Added at the end of the thesaurus.,Added at the end of the thesaurus.
 Added in,Added in
 Added language,Προστέθηκε γλώσσα
 Added new user,Προστέθηκε νέος χρήστης
+"Added relation type ""{{name}}""","Added relation type ""{{name}}"""
 "Added relation type ""{name}""",Προστέθηκε ο τύπος σχέσης «{name}»
 added to hub with the following errors:,προστέθηκε στον κόμβο με τα ακόλουθα σφάλματα:
 added to hub.,προστέθηκε στον κόμβο.
@@ -460,6 +463,7 @@ Default template set successfully.,Το προεπιλεγμένο πρότυπ�
 Default View,Προεπιλεγμένη προβολή
 Delete,Διαγραφή
 DELETE,ΔΙΑΓΡΑΦΗ
+Delete {{count}} files,Delete {{count}} files
 Delete entities and documents,Διαγραφή οντοτήτων και εγγράφων
 Delete entry,Διαγραφή εγγραφής
 Delete file,Διαγραφή αρχείου
@@ -518,6 +522,7 @@ Done creating thesauri,Ολοκληρώθηκε η δημιουργία των �
 Done extracting files,Ολοκληρώθηκε η εξαγωγή των αρχείων
 Done scanning,Ολοκληρώθηκε η σάρωση
 Download,Λήψη
+Download {{count}} files,Download {{count}} files
 Download a third-party authenticator app from your mobile store.,Κατεβάστε μια εφαρμογή πιστοποίησης ταυτότητας από το το κατάστημα εφαρμογών της συσκευής σας.
 Download all,Λήψη όλων
 Download failed rows,Λήψη σειρών που απέτυχαν
@@ -583,6 +588,7 @@ Entities created,Δημιουργημένες οντότητες
 Entities reference non-existent templates: {templateIds},Entities reference non-existent templates: {templateIds}
 Entities updated,Ενημερωμένες οντότητες
 Entity,Οντότητα
+Entity {{sharedId}} not found,Entity {{sharedId}} not found
 Entity creation stage completed.,Ολοκληρώθηκε το στάδιο δημιουργίας της οντότητας.
 Entity deleted,Η οντότητα διαγράφηκε
 Entity Page,Σελίδα οντότητας
@@ -613,6 +619,7 @@ Exporting entities to CSV,Εξαγωγή οντοτήτων σε CSV
 Extension Token,Token επέκτασης
 External embed,Εξωτερική ενσωμάτωση
 External iframe code,Εξωτερικός κώδικας iframe
+Extra tall,Πολύ ψηλή
 Extract new paragraphs,Εξαγωγή νέων παραγράφων
 Extract paragraphs,Εξαγωγή παραγράφων
 Extracting files,Εξαγωγή αρχείων
@@ -651,6 +658,7 @@ files,αρχεία
 Files and database usage,Χρήση αρχείων και βάσης δεδομένων
 Files list,Λίστα αρχείων
 Fill,Συμπλήρωση
+Fill {{languages}} from {{language}},Fill {{languages}} from {{language}}
 Filter,Φίλτρο
 Filter unauthorized relationships,"Από προεπιλογή, οι σχέσεις που οδηγούν σε περιορισμένες οντότητες είναι ορατές σε ανώνυμους χρήστες, αλλά χωρίς ενεργό σύνδεσμο. Όταν αυτή η επιλογή είναι ενεργοποιημένη, αυτές οι σχέσεις αποκρύπτονται πλήρως, εμποδίζοντας τους δημόσιους χρήστες να γνωρίζουν ότι υπάρχει περιορισμένο περιεχόμενο."
 Filters,Φίλτρα
@@ -709,6 +717,7 @@ Groups,Ομάδες
 Header and button preview,Προεπισκόπηση επικεφαλίδας και κουμπιού
 Header bar,Μπάρα κεφαλίδας
 Header bar active background,Ενεργό φόντο της γραμμής κεφαλίδας
+Header bar active link,Ενεργός σύνδεσμος κεφαλίδας
 Header bar background,Φόντο της γραμμής κεφαλίδας
 Header bar divider,Διαχωριστικό γραμμής κεφαλίδας
 Header bar hover background,Φόντο της γραμμής κεφαλίδας κατά την τοποθέτηση του ποντικιού πάνω της
@@ -753,6 +762,7 @@ Ids are invalid: {ids} ({thesaurus}).,Ids are invalid: {ids} ({thesaurus}).
 "If you want to continue, please type","Αν θέλετε να συνεχίσετε, πληκτρολογήστε"
 Image,Εικόνα
 Image doesn't match the required size.,Η εικόνα δεν έχει το απαιτούμενο μέγεθος.
+Image doesn't match the required size. Actual: {{actual}}. Expected: {{expected}},Image doesn't match the required size. Actual: {{actual}}. Expected: {{expected}}
 Import,Εισαγωγή
 Import asset,Εισαγωγή αρχείου
 Import CSV,Εισαγωγή CSV
@@ -874,6 +884,9 @@ Login,Σύνδεση
 Login button,Σύνδεση
 Login failed,Η σύνδεση απέτυχε
 Login failed. Check your username and password.,Η σύνδεση απέτυχε. Ελέγξτε το όνομα χρήστη και τον κωδικό πρόσβασης.
+"Logo and the collection menu at the start, utilities at the end. The default arrangement.","Λογότυπο και μενού συλλογής στην αρχή, βοηθητικά στο τέλος. Η προεπιλεγμένη διάταξη."
+"Logo at the start, the collection's menu centred in the bar, utilities at the end.","Λογότυπο στην αρχή, μενού συλλογής στο κέντρο της μπάρας, βοηθητικά στο τέλος."
+"Logo at the start; the collection's menu, then the utilities, at the end.",Λογότυπο στην αρχή· το μενού συλλογής και μετά τα βοηθητικά στο τέλος.
 Logout,Αποσύνδεση
 Longitude,Γεωγραφικό μήκος
 Longitude must be between -180 and 180,Το γεωγραφικό μήκος πρέπει να κυμαίνεται μεταξύ -180 και 180
@@ -930,6 +943,8 @@ Max number of slices,Μέγιστος αριθμός τμημάτων
 Media,Πολυμέσα
 Members,Μέλη
 Menu,Μενού
+Menu at end,Μενού στο τέλος
+Menu centred,Μενού στο κέντρο
 Message,Μήνυμα
 Message sent,Το μήνυμα στάλθηκε
 Meta description,Meta περιγραφή
@@ -1000,6 +1015,7 @@ New user,Νέος χρήστης
 New value in,New value in
 Next,Επόμενο
 No,Όχι
+No {{language}} {{label}} yet,No {{language}} {{label}} yet
 No attachments,Δεν υπάρχουν συνημμένα αρχεία
 No audio or video on this entity,Δεν υπάρχει ήχος ή βίντεο για αυτή την οντότητα
 No chart types match your search.,Δεν υπάρχουν τύποι γραφημάτων που να αντιστοιχούν στην αναζήτησή σας.
@@ -1189,6 +1205,7 @@ Please type in letters and numbers from the image to start the export.,Πληκ�
 Portrait,Κατακόρυφο
 Pre-filled from your selection. Edit as needed.,Έχει συμπληρωθεί εκ των προτέρων με βάση την επιλογή σας. Επεξεργαστείτε το όπως κρίνετε απαραίτητο.
 Predefined translation for locale {locale} is not available,Predefined translation for locale {locale} is not available
+"Predefined translation key ""{key}"" is not available for locale ""{language}"".","Predefined translation key ""{key}"" is not available for locale ""{language}""."
 Preflight scan completed.,Ολοκληρώθηκε ο προκαταρκτικός έλεγχος.
 Preparing required relationships.,Προετοιμασία των απαιτούμενων σχέσεων.
 Preparing required thesauri values.,Προετοιμασία των απαιτούμενων τιμών του θησαυρού όρων.
@@ -1220,6 +1237,7 @@ Process selected,Επεξεργασία επιλεγμένων
 Processed,Επεξεργασμένο
 Processed rows,Επεξεργασμένες σειρές
 Processing,Επεξεργασία σε εξέλιξη
+Processing {{count}} entities,Processing {{count}} entities
 Progress,Πρόοδος
 Properties,Ιδιότητες
 Properties can not be deleted because are being inherited: [properties={properties}],Properties can not be deleted because are being inherited: [properties={properties}]
@@ -1286,6 +1304,7 @@ RAW,RAW
 "Re-runs the query against your current collection. Use this after importing
                         or editing entities—not when changing chart settings (save handles that).","Εκτελεί εκ νέου την ερώτηση στην τρέχουσα συλλογή σας. Χρησιμοποιήστε αυτή τη λειτουργία μετά την εισαγωγή
  ή την επεξεργασία οντοτήτων — όχι όταν αλλάζετε τις ρυθμίσεις του γραφήματος (αυτό το χειρίζεται η αποθήκευση)."
+Re-translate {{language}} {{label}},Re-translate {{language}} {{label}}
 Re-uploaded document,Επαναφορτωμένο έγγραφο
 Ready,Έτοιμο
 Receiving email,Λήψη email
@@ -1331,6 +1350,7 @@ Remember username,Να θυμάσαι το όνομα χρήστη
 Remote public form destination not configured,Remote public form destination not configured
 Remote Server Unreachable,Απομακρυσμένος διακομιστής μη προσβάσιμος
 Remove,Αφαίρεση
+Remove {{title}} from selection,Remove {{title}} from selection
 Remove data source,Αφαίρεση πηγής δεδομένων
 Remove filter,Αφαίρεση φίλτρου
 Remove from connection,Αποσύνδεση
@@ -1563,6 +1583,7 @@ Source Template,Πρότυπο πηγής
 Source template with id {id} was not found,Source template with id {id} was not found
 Source's role in the relationship Source-Target.,Ο ρόλος της πηγής στη σχέση πηγή-στόχος.
 Stage,Στάδιο
+Standard,Τυπική
 stat*,δικαιο*
 State,Πολιτεία
 Statistics,Στατιστικά στοιχεία
@@ -1604,6 +1625,7 @@ Table of Contents,Πίνακας περιεχομένων
 Table of contents,Πίνακας περιεχομένων
 Table of contents saved successfully,Ο πίνακας περιεχομένων αποθηκεύτηκε με επιτυχία
 Table view,Προβολή πίνακα
+Tall,Ψηλή
 Target and Source template cannot be the same,Target and Source template cannot be the same
 Target entity,Οντότητα-στόχος
 Target entity type,Τύπος οντότητας-στόχου
@@ -1887,8 +1909,10 @@ Use image,Χρήση εικόνας
  χρειαστεί."
 Use this image?,Χρήση αυτής της εικόνας;
 Use URL,Χρήση URL
+Used in {{count}} refs — cannot delete,Used in {{count}} refs — cannot delete
 Used in {n} refs — cannot delete,Χρησιμοποιείται σε {n} αναφορές — δεν είναι δυνατή η διαγραφή
 Used in templates — cannot delete,Χρησιμοποιείται σε πρότυπα — δεν είναι δυνατή η διαγραφή
+Used in templates and {{count}} refs — cannot delete,Used in templates and {{count}} refs — cannot delete
 Used in templates and {n} refs — cannot delete,Χρησιμοποιείται σε πρότυπα και {n} αναφορές — δεν είναι δυνατή η διαγραφή
 User,Χρήστης
 User {id} not found,User {id} not found
@@ -1962,6 +1986,7 @@ With your Uwazi username.,Με το όνομα χρήστη σας στο Uwazi.
 words that start with these letters,λέξεις που αρχίζουν με αυτά τα γράμματα
 "words that start with these letters, such as jurisdiction and jurists","λέξεις που αρχίζουν με αυτά τα γράμματα, όπως δικαιοσύνη και δικαιώματα"
 "words together and in that order, unlike without quotes","οι λέξεις μαζί και με αυτή τη σειρά, διαφορετικά από ό,τι χωρίς εισαγωγικά"
+Write the {{language}} {{label}} first,Write the {{language}} {{label}} first
 x,x
 x less,λιγότερα
 x more,περισσότερα
@@ -1989,13 +2014,29 @@ Zoom in,Μεγέθυνση
 Zoom in library view,Μεγέθυνση προβολής βιβλιοθήκης
 Zoom out,Σμίκρυνση
 Zoom out library view,Σμίκρυνση προβολής βιβλιοθήκης
-Standard,Τυπική
-Menu centred,Μενού στο κέντρο
-Menu at end,Μενού στο τέλος
-Tall,Ψηλή
-Extra tall,Πολύ ψηλή
-Header bar active link,Ενεργός σύνδεσμος κεφαλίδας
-"Logo and the collection menu at the start, utilities at the end. The default arrangement.","Λογότυπο και μενού συλλογής στην αρχή, βοηθητικά στο τέλος. Η προεπιλεγμένη διάταξη."
-"Logo at the start, the collection's menu centred in the bar, utilities at the end.","Λογότυπο στην αρχή, μενού συλλογής στο κέντρο της μπάρας, βοηθητικά στο τέλος."
-"Logo at the start; the collection's menu, then the utilities, at the end.",Λογότυπο στην αρχή· το μενού συλλογής και μετά τα βοηθητικά στο τέλος.
-"A shorter bar: the collection's menu after the logo at a smaller size, utilities at the end.","Πιο κοντή μπάρα: το μενού συλλογής μετά το λογότυπο σε μικρότερο μέγεθος, βοηθητικά στο τέλος."
+"Selected {{selected}} of {{total}}","Selected {{selected}} of {{total}}"
+"{{selected}} of {{total}}","{{selected}} of {{total}}"
+"Selected **{{selected}}** of **{{total}}**","Selected **{{selected}}** of **{{total}}**"
+"Show all {{count}} files","Show all {{count}} files"
+"Copy {{count}} field","Copy {{count}} field"
+"Copy {{count}} fields","Copy {{count}} fields"
+"Delete {{count}} files?","Delete {{count}} files?"
+"Are you sure you want to delete {{count}} files?","Are you sure you want to delete {{count}} files?"
+"Are you sure you want to delete ""{{name}}""?","Are you sure you want to delete ""{{name}}""?"
+"Are you sure you want to delete {{count}} relationships? This action cannot be undone.","Are you sure you want to delete {{count}} relationships? This action cannot be undone."
+"Showing the top {{cap}} of {{total}} relationships","Showing the top {{cap}} of {{total}} relationships"
+"Showing **{{from}}-{{to}}** of **{{total}}**","Showing **{{from}}-{{to}}** of **{{total}}**"
+"**{{start}}-{{end}}** of **{{total}}**","**{{start}}-{{end}}** of **{{total}}**"
+"**{{current}}** of **{{total}}** hubs","**{{current}}** of **{{total}}** hubs"
+"**{{selected}}** selected of **{{shown}}** shown of **{{total}}** entities","**{{selected}}** selected of **{{shown}}** shown of **{{total}}** entities"
+"**{{shown}}** shown of **{{total}}** entities","**{{shown}}** shown of **{{total}}** entities"
+"**{{relationships}}** relationships, **{{entities}}** entities","**{{relationships}}** relationships, **{{entities}}** entities"
+"Show more — {{count}} remaining","Show more — {{count}} remaining"
+"Delete {{count}} entity?","Delete {{count}} entity?"
+"Delete {{count}} entities?","Delete {{count}} entities?"
+"Uploading {{filename}} {{progress}}%","Uploading {{filename}} {{progress}}%"
+"Updating template properties across {{count}} entities ...","Updating template properties across {{count}} entities ..."
+"Re-translate {{language}} from {{source}}","Re-translate {{language}} from {{source}}"
+"Re-translate {{language}} from {{source}} — replaces what is there","Re-translate {{language}} from {{source}} — replaces what is there"
+"Select {{name}}, {{type}}, {{size}}","Select {{name}}, {{type}}, {{size}}"
+"Select {{name}}, {{type}}, {{size}}, {{duration}}","Select {{name}}, {{type}}, {{size}}, {{duration}}"

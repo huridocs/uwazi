@@ -5,6 +5,7 @@ Key,Russian
 """{label}"" uses a different relationship type than the property with the same name in another template. Properties with the same name must use the same relationship type and related template. Rename this property to save the template.","""{label}"" uses a different relationship type than the property with the same name in another template. Properties with the same name must use the same relationship type and related template. Rename this property to save the template."
 """Costa Rica""","""Коста-Рика"""
 """the status""~5","""правовой статус""~5"
+{{empty}} of {{total}} other languages empty,{{empty}} of {{total}} other languages empty
 *land,*ландия
 *please keep this key secret and don't share it.,"*Пожалуйста, держите этот ключ в секрете и никому его не сообщайте."
 + Add data source,+ Добавить источник данных
@@ -20,6 +21,7 @@ A dependent service is unavailable,A dependent service is unavailable
 A friendly hand for serious work — I'll act in the context shown above.,Дружеская помощь в серьезном деле — я буду действовать в соответствии с приведенным выше контекстом.
 A generated ID will be the default title.,Сгенерированный идентификатор будет назначен заголовком по умолчанию
 A label like this already exists in this template,A label like this already exists in this template
+"A shorter bar: the collection's menu after the logo at a smaller size, utilities at the end.","Более низкая панель: меню коллекции после логотипа меньшего размера, служебные элементы в конце."
 A source template must,Шаблон источника должен
 A target template needs to have the following properties,Шаблон цели должен обладать следующими свойствами
 "A thesaurus with name ""{name}"" already exists","A thesaurus with name ""{name}"" already exists"
@@ -94,6 +96,7 @@ Added at the end of the thesaurus.,Added at the end of the thesaurus.
 Added in,Added in
 Added language,Добавлен язык
 Added new user,Добавлен новый пользователь
+"Added relation type ""{{name}}""","Added relation type ""{{name}}"""
 "Added relation type ""{name}""","Добавлен тип отношения ""{name}"""
 added to hub with the following errors:,добавлено в хаб со следующими ошибками:
 added to hub.,добавлено в хаб.
@@ -461,6 +464,7 @@ Default template set successfully.,Шаблон по умолчанию уста
 Default View,Вид по умолчанию
 Delete,Удалить
 DELETE,Удалить
+Delete {{count}} files,Delete {{count}} files
 Delete entities and documents,Удаление объектов и документов
 Delete entry,Удалить запись
 Delete file,Удалить файл
@@ -519,6 +523,7 @@ Done creating thesauri,Создание тезаурусов завершено
 Done extracting files,Извлечение файлов завершено
 Done scanning,Сканирование завершено
 Download,Скачать
+Download {{count}} files,Download {{count}} files
 Download a third-party authenticator app from your mobile store.,Загрузите приложение-аутентификатор стороннего разработчика из магазина приложений на вашем мобильном устройстве.
 Download all,Скачать всё
 Download failed rows,"Скачать строки, по которым произошла ошибка"
@@ -584,6 +589,7 @@ Entities created,Созданные объекты
 Entities reference non-existent templates: {templateIds},Entities reference non-existent templates: {templateIds}
 Entities updated,Обновленные объекты
 Entity,Объект
+Entity {{sharedId}} not found,Entity {{sharedId}} not found
 Entity creation stage completed.,Этап создания объектов завершён.
 Entity deleted,Объект удален
 Entity Page,Страница объекта
@@ -614,6 +620,7 @@ Exporting entities to CSV,Экспортировать объекты в CSV
 Extension Token,Токен расширения
 External embed,Внешнее встраивание
 External iframe code,Внешний код iframe
+Extra tall,Очень высокая
 Extract new paragraphs,Извлечь новые абзацы
 Extract paragraphs,Извлечь абзацы
 Extracting files,Извлечение файлов
@@ -652,6 +659,7 @@ files,файлы
 Files and database usage,Использование файлов и баз данных
 Files list,Список файлов
 Fill,Заполнить
+Fill {{languages}} from {{language}},Fill {{languages}} from {{language}}
 Filter,Фильтр
 Filter unauthorized relationships,"По умолчанию связи, указывающие на объекты с ограниченным доступом, видны анонимным пользователям, но не являются кликабельными. При включении этой опции такие связи полностью скрываются, чтобы публичные пользователи не знали о существовании ограниченного контента."
 Filters,Фильтры
@@ -710,6 +718,7 @@ Groups,Группы
 Header and button preview,Предварительный просмотр заголовка и кнопки
 Header bar,Полоса заголовка
 Header bar active background,Активный фон верхней панели
+Header bar active link,Активная ссылка шапки
 Header bar background,Фон верхней панели
 Header bar divider,Разделитель верхней панели
 Header bar hover background,Фон верхней панели при наведении курсора
@@ -754,6 +763,7 @@ Ids are invalid: {ids} ({thesaurus}).,Ids are invalid: {ids} ({thesaurus}).
 "If you want to continue, please type","Если вы хотите продолжить, пожалуйста, введите"
 Image,Изображение
 Image doesn't match the required size.,Изображение не соответствует требуемому размеру.
+Image doesn't match the required size. Actual: {{actual}}. Expected: {{expected}},Image doesn't match the required size. Actual: {{actual}}. Expected: {{expected}}
 Import,Импортировать
 Import asset,Импортировать ресурс
 Import CSV,Импортировать CSV
@@ -875,6 +885,9 @@ Login,Войти
 Login button,Войти
 Login failed,Ошибка авторизации
 Login failed. Check your username and password.,Не удалось войти. Проверьте имя пользователя и пароль.
+"Logo and the collection menu at the start, utilities at the end. The default arrangement.","Логотип и меню коллекции в начале, служебные элементы в конце. Расположение по умолчанию."
+"Logo at the start, the collection's menu centred in the bar, utilities at the end.","Логотип в начале, меню коллекции по центру панели, служебные элементы в конце."
+"Logo at the start; the collection's menu, then the utilities, at the end.","Логотип в начале; меню коллекции, затем служебные элементы — в конце."
 Logout,Выйти
 Longitude,Долгота
 Longitude must be between -180 and 180,Долгота должна находиться в диапазоне от -180 до 180
@@ -931,6 +944,8 @@ Max number of slices,Макс. число долей
 Media,Медиа
 Members,Участники
 Menu,Меню
+Menu at end,Меню в конце
+Menu centred,Меню по центру
 Message,Сообщение
 Message sent,Сообщение отправлено
 Meta description,Метаописание
@@ -1001,6 +1016,7 @@ New user,Новый пользователь
 New value in,New value in
 Next,Следующий
 No,Нет
+No {{language}} {{label}} yet,No {{language}} {{label}} yet
 No attachments,Нет вложений
 No audio or video on this entity,Для этого объекта отсутствуют аудио- и видеоматериалы
 No chart types match your search.,Ни один из типов диаграмм не соответствует вашему запросу.
@@ -1188,6 +1204,7 @@ Please type in letters and numbers from the image to start the export.,"Пожа
 Portrait,Книжная
 Pre-filled from your selection. Edit as needed.,Поле уже заполнено в соответствии с вашим выбором. При необходимости внесите изменения.
 Predefined translation for locale {locale} is not available,Predefined translation for locale {locale} is not available
+"Predefined translation key ""{key}"" is not available for locale ""{language}"".","Predefined translation key ""{key}"" is not available for locale ""{language}""."
 Preflight scan completed.,Предварительное сканирование завершено.
 Preparing required relationships.,Подготовка необходимых связей.
 Preparing required thesauri values.,Подготовка необходимых значений тезауруса.
@@ -1219,6 +1236,7 @@ Process selected,Обработать выбранное
 Processed,Обработано
 Processed rows,Обработанные строки
 Processing,Обработка
+Processing {{count}} entities,Processing {{count}} entities
 Progress,Прогресс
 Properties,Свойства
 Properties can not be deleted because are being inherited: [properties={properties}],Properties can not be deleted because are being inherited: [properties={properties}]
@@ -1284,6 +1302,7 @@ Range,Диапазон
 RAW,RAW
 "Re-runs the query against your current collection. Use this after importing
                         or editing entities—not when changing chart settings (save handles that).",Повторно запускает запрос по текущей коллекции. Используйте эту функцию после импорта или редактирования объектов — но не при изменении настроек диаграммы (это уже учитывается при сохранении).
+Re-translate {{language}} {{label}},Re-translate {{language}} {{label}}
 Re-uploaded document,Повторно загруженный документ
 Ready,Готово
 Receiving email,Электронная почта получателя
@@ -1328,6 +1347,7 @@ Remember username,Запомнить имя пользователя
 Remote public form destination not configured,Remote public form destination not configured
 Remote Server Unreachable,Не удается установить соединение с удаленным сервером
 Remove,Удалить
+Remove {{title}} from selection,Remove {{title}} from selection
 Remove data source,Удалить источник данных
 Remove filter,Удалить фильтр
 Remove from connection,Удалить связь
@@ -1560,6 +1580,7 @@ Source Template,Исходный шаблон
 Source template with id {id} was not found,Source template with id {id} was not found
 Source's role in the relationship Source-Target.,"Роль источника в отношениях ""источник-цель""."
 Stage,Этап
+Standard,Стандарт
 stat*,стат*
 State,Состояние
 Statistics,Статистика
@@ -1601,6 +1622,7 @@ Table of Contents,Содержание
 Table of contents,Содержание
 Table of contents saved successfully,Оглавление успешно сохранено
 Table view,Табличный вид
+Tall,Высокая
 Target and Source template cannot be the same,Target and Source template cannot be the same
 Target entity,Целевой объект
 Target entity type,Тип целевого объекта
@@ -1883,8 +1905,10 @@ Use image,Использовать изображение
 если это требуется."
 Use this image?,Использовать это изображение?
 Use URL,Использовать URL
+Used in {{count}} refs — cannot delete,Used in {{count}} refs — cannot delete
 Used in {n} refs — cannot delete,Используется в {n} ссылках — удалить нельзя
 Used in templates — cannot delete,Используется в шаблонах — удалить нельзя
+Used in templates and {{count}} refs — cannot delete,Used in templates and {{count}} refs — cannot delete
 Used in templates and {n} refs — cannot delete,Используется в шаблонах и {n} ссылках — удалить нельзя
 User,Пользователь
 User {id} not found,User {id} not found
@@ -1958,6 +1982,7 @@ With your Uwazi username.,С именем пользователя Uwazi.
 words that start with these letters,"слова, которые начинаются с этих букв"
 "words that start with these letters, such as jurisdiction and jurists","слова, которые начинаются с этих букв, например юрисдикция и юрисдикционный"
 "words together and in that order, unlike without quotes","слова вместе и в этом порядке, иначе чем без кавычек"
+Write the {{language}} {{label}} first,Write the {{language}} {{label}} first
 x,x
 x less,меньше
 x more,больше
@@ -1985,13 +2010,29 @@ Zoom in,Увеличить масштаб
 Zoom in library view,Увеличить масштаб просмотра библиотеки
 Zoom out,Уменьшить масштаб
 Zoom out library view,Уменьшить масштаб просмотра библиотеки
-Standard,Стандарт
-Menu centred,Меню по центру
-Menu at end,Меню в конце
-Tall,Высокая
-Extra tall,Очень высокая
-Header bar active link,Активная ссылка шапки
-"Logo and the collection menu at the start, utilities at the end. The default arrangement.","Логотип и меню коллекции в начале, служебные элементы в конце. Расположение по умолчанию."
-"Logo at the start, the collection's menu centred in the bar, utilities at the end.","Логотип в начале, меню коллекции по центру панели, служебные элементы в конце."
-"Logo at the start; the collection's menu, then the utilities, at the end.","Логотип в начале; меню коллекции, затем служебные элементы — в конце."
-"A shorter bar: the collection's menu after the logo at a smaller size, utilities at the end.","Более низкая панель: меню коллекции после логотипа меньшего размера, служебные элементы в конце."
+"Selected {{selected}} of {{total}}","Selected {{selected}} of {{total}}"
+"{{selected}} of {{total}}","{{selected}} of {{total}}"
+"Selected **{{selected}}** of **{{total}}**","Selected **{{selected}}** of **{{total}}**"
+"Show all {{count}} files","Show all {{count}} files"
+"Copy {{count}} field","Copy {{count}} field"
+"Copy {{count}} fields","Copy {{count}} fields"
+"Delete {{count}} files?","Delete {{count}} files?"
+"Are you sure you want to delete {{count}} files?","Are you sure you want to delete {{count}} files?"
+"Are you sure you want to delete ""{{name}}""?","Are you sure you want to delete ""{{name}}""?"
+"Are you sure you want to delete {{count}} relationships? This action cannot be undone.","Are you sure you want to delete {{count}} relationships? This action cannot be undone."
+"Showing the top {{cap}} of {{total}} relationships","Showing the top {{cap}} of {{total}} relationships"
+"Showing **{{from}}-{{to}}** of **{{total}}**","Showing **{{from}}-{{to}}** of **{{total}}**"
+"**{{start}}-{{end}}** of **{{total}}**","**{{start}}-{{end}}** of **{{total}}**"
+"**{{current}}** of **{{total}}** hubs","**{{current}}** of **{{total}}** hubs"
+"**{{selected}}** selected of **{{shown}}** shown of **{{total}}** entities","**{{selected}}** selected of **{{shown}}** shown of **{{total}}** entities"
+"**{{shown}}** shown of **{{total}}** entities","**{{shown}}** shown of **{{total}}** entities"
+"**{{relationships}}** relationships, **{{entities}}** entities","**{{relationships}}** relationships, **{{entities}}** entities"
+"Show more — {{count}} remaining","Show more — {{count}} remaining"
+"Delete {{count}} entity?","Delete {{count}} entity?"
+"Delete {{count}} entities?","Delete {{count}} entities?"
+"Uploading {{filename}} {{progress}}%","Uploading {{filename}} {{progress}}%"
+"Updating template properties across {{count}} entities ...","Updating template properties across {{count}} entities ..."
+"Re-translate {{language}} from {{source}}","Re-translate {{language}} from {{source}}"
+"Re-translate {{language}} from {{source}} — replaces what is there","Re-translate {{language}} from {{source}} — replaces what is there"
+"Select {{name}}, {{type}}, {{size}}","Select {{name}}, {{type}}, {{size}}"
+"Select {{name}}, {{type}}, {{size}}, {{duration}}","Select {{name}}, {{type}}, {{size}}, {{duration}}"

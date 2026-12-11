@@ -53,7 +53,16 @@ const getFileCardModel = (file: EntityFile, duration: number | undefined) => {
     fileTypeLabel,
     fileSize,
     fileDuration,
-    ariaLabel: `${t('System', 'Select', null, false)} ${fileName}, ${fileTypeLabel}, ${fileSize}${fileDuration ? `, ${fileDuration}` : ''}`,
+    ariaLabel: t(
+      'System',
+      fileDuration
+        ? 'Select {{name}}, {{type}}, {{size}}, {{duration}}'
+        : 'Select {{name}}, {{type}}, {{size}}',
+      null,
+      false,
+      undefined,
+      { name: fileName, type: fileTypeLabel, size: fileSize, duration: fileDuration }
+    ),
   };
 };
 

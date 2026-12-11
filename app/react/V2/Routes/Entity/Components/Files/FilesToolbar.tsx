@@ -40,7 +40,7 @@ const useActionBarWidth = () => {
 };
 
 const downloadLabel = (downloadCount: number) =>
-  `${t('System', 'Download', null, false)} ${downloadCount} ${t('System', 'files', null, false)}`;
+  t('System', 'Download {{count}} files', null, false, undefined, { count: downloadCount });
 
 const downloadButton = ({
   folded,
@@ -95,6 +95,9 @@ const FilesToolbar = ({
   const allSelected = totalCount > 0 && selectedCount === totalCount;
   const { barRef, folded } = useActionBarWidth();
   const showDownload = downloadCount > 0 && hasSelection;
+  const deleteLabel = t('System', 'Delete {{count}} files', null, false, undefined, {
+    count: selectedCount,
+  });
 
   return (
     <div ref={barRef} className="flex w-full items-center justify-between gap-2">
@@ -138,7 +141,9 @@ const FilesToolbar = ({
         )}
         {folded && showSelectionActions ? (
           <span className="text-xs tabular-nums text-ink-secondary">
-            {selectedCount} <Translate>of</Translate> {totalCount}
+            <Translate params={{ selected: selectedCount, total: totalCount }}>
+              {'{{selected}} of {{total}}'}
+            </Translate>
           </span>
         ) : null}
       </div>
@@ -146,19 +151,18 @@ const FilesToolbar = ({
         <div className={`flex shrink-0 items-center ${folded ? 'gap-1' : 'gap-4'}`}>
           {folded ? null : (
             <span className="text-xs text-ink-secondary">
-              <Translate>Selected</Translate> {selectedCount} <Translate>of</Translate> {totalCount}
+              <Translate params={{ selected: selectedCount, total: totalCount }}>
+                {'Selected {{selected}} of {{total}}'}
+              </Translate>
             </span>
           )}
           {showDownload ? downloadButton({ folded, downloadCount, onDownloadSelected }) : null}
           <EntityWriteAuthorization>
             {folded ? (
-              <PortalTooltip
-                content={`${t('System', 'Delete', null, false)} ${selectedCount} ${t('System', 'files', null, false)}`}
-                placement="top"
-              >
+              <PortalTooltip content={deleteLabel} placement="top">
                 <button
                   type="button"
-                  aria-label={`${t('System', 'Delete', null, false)} ${selectedCount} ${t('System', 'files', null, false)}`}
+                  aria-label={deleteLabel}
                   onClick={onDeleteSelected}
                   data-testid="files-bulk-delete"
                   className={`${iconButtonClass} text-seal hover:bg-seal-tint`}

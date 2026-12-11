@@ -46,6 +46,26 @@ describe('Translate', () => {
     expect(getByText('Fallback')).toBeInTheDocument();
   });
 
+  it('interpolates {{params}} placeholders in the translated text', () => {
+    const { getByText } = renderWithAtoms({
+      context: 'System',
+      translationKey: 'welcomeName',
+      children: 'Hello {{name}}, welcome!',
+      params: { name: 'Juan' },
+    });
+    expect(getByText('Hola Juan, bienvenido!')).toBeInTheDocument();
+  });
+
+  it('leaves missing {{params}} placeholders unchanged', () => {
+    const { getByText } = renderWithAtoms({
+      context: 'System',
+      translationKey: 'welcomeName',
+      children: 'Hello {{name}}, welcome!',
+      params: {},
+    });
+    expect(getByText('Hola {{name}}, bienvenido!')).toBeInTheDocument();
+  });
+
   it('should render children when translations atom is undefined', () => {
     initialValues = [
       [translationsAtom, undefined],

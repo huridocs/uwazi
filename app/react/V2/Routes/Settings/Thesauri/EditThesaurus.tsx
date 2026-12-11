@@ -149,8 +149,14 @@ const EditThesaurus = () => {
               >
                 <Translate>Remove</Translate>
               </Button>
-              <Translate>Selected</Translate> {selectedThesaurusValue.length}
-              <Translate>of</Translate> {thesaurusValues.length}
+              <Translate
+                params={{
+                  selected: selectedThesaurusValue.length,
+                  total: thesaurusValues.length,
+                }}
+              >
+                {'Selected {{selected}} of {{total}}'}
+              </Translate>
             </div>
           )}
           {selectedThesaurusValue.length === 0 && (

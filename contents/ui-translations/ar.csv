@@ -5,6 +5,7 @@ Key,Arabic
 """{label}"" uses a different relationship type than the property with the same name in another template. Properties with the same name must use the same relationship type and related template. Rename this property to save the template.","""{label}"" uses a different relationship type than the property with the same name in another template. Properties with the same name must use the same relationship type and related template. Rename this property to save the template."
 """Costa Rica""","""كوستاريكا"""
 """the status""~5","""الوضع القانوني""~5"
+{{empty}} of {{total}} other languages empty,{{empty}} of {{total}} other languages empty
 *land,*ستان
 *please keep this key secret and don't share it.,*يرجى الحفاظ على سرية هذا الرمز وعدم مشاركته مع أي شخص.
 + Add data source,+ إضافة مصدر بيانات
@@ -20,6 +21,7 @@ A dependent service is unavailable,A dependent service is unavailable
 A friendly hand for serious work — I'll act in the context shown above.,يد ودودة لعمل جاد — سأتصرف وفقاً للسياق الموضح أعلاه.
 A generated ID will be the default title.,سيكون معرف تم إنشاؤه العنوان.
 A label like this already exists in this template,A label like this already exists in this template
+"A shorter bar: the collection's menu after the logo at a smaller size, utilities at the end.",شريط أقصر: قائمة المجموعة بعد الشعار بحجم أصغر، والأدوات في النهاية.
 A source template must,يجب أن يستوفي القالب المصدر ما يلي:
 A target template needs to have the following properties,يجب أن يتضمن القالب المستهدف الخصائص التالية
 "A thesaurus with name ""{name}"" already exists","A thesaurus with name ""{name}"" already exists"
@@ -94,6 +96,7 @@ Added at the end of the thesaurus.,Added at the end of the thesaurus.
 Added in,Added in
 Added language,لغة مضافة
 Added new user,تمت إضافة مستخدم جديد
+"Added relation type ""{{name}}""","Added relation type ""{{name}}"""
 "Added relation type ""{name}""","تمت إضافة نوع العلاقة ""{name}"""
 added to hub with the following errors:,تمت إضافته إلى المركز مع الأخطاء التالية:
 added to hub.,أُضيفت إلى المركز.
@@ -460,6 +463,7 @@ Default template set successfully.,تم تعيين القالب الافتراض
 Default View,العرض الافتراضي
 Delete,حذف
 DELETE,حذف
+Delete {{count}} files,Delete {{count}} files
 Delete entities and documents,حذف الكيانات والمستندات
 Delete entry,حذف الإدخال
 Delete file,مسح الملف
@@ -518,6 +522,7 @@ Done creating thesauri,تم الانتهاء من إنشاء قوائم المر
 Done extracting files,تم استخراج الملفات
 Done scanning,انتهى المسح
 Download,تحميل
+Download {{count}} files,Download {{count}} files
 Download a third-party authenticator app from your mobile store.,قم بتنزيل تطبيق مصادقة تابع لجهة خارجية من متجر التطبيقات على هاتفك المحمول.
 Download all,تنزيل الكل
 Download failed rows,تنزيل الصفوف التي فشل تحميلها
@@ -583,6 +588,7 @@ Entities created,الكيانات التي تم إنشاؤها
 Entities reference non-existent templates: {templateIds},Entities reference non-existent templates: {templateIds}
 Entities updated,الكيانات التي تم تحديثها
 Entity,كيان
+Entity {{sharedId}} not found,Entity {{sharedId}} not found
 Entity creation stage completed.,اكتملت مرحلة إنشاء الكيان.
 Entity deleted,تم حذف الكيان
 Entity Page,صفحة الكيان
@@ -613,6 +619,7 @@ Exporting entities to CSV,تصدير كيانات (إدخالات) إلى ملف
 Extension Token,رمز الإضافة
 External embed,التضمين الخارجي
 External iframe code,رمز iframe الخارجي
+Extra tall,مرتفع جداً
 Extract new paragraphs,استخراج فقرات جديدة
 Extract paragraphs,استخراج الفقرات
 Extracting files,استخراج الملفات
@@ -651,6 +658,7 @@ files,الملفات
 Files and database usage,استخدام الملفات وقواعد البيانات
 Files list,قائمة الملفات
 Fill,تعبئة
+Fill {{languages}} from {{language}},Fill {{languages}} from {{language}}
 Filter,تصفية
 Filter unauthorized relationships,بشكل افتراضي، تكون العلاقات التي تشير إلى كيانات محظورة مرئية للمستخدمين المجهولين، لكنها غير مرتبطة. وعند تمكين هذه الميزة، تُخفى هذه العلاقات تمامًا، مما يمنع المستخدمين العاديين من معرفة وجود محتوى محظور.
 Filters,قوائم تصفيه البيانات
@@ -709,6 +717,7 @@ Groups,مجموعات
 Header and button preview,معاينة العنوان والزر
 Header bar,شريط الترويسة
 Header bar active background,خلفية شريط العنوان النشط
+Header bar active link,رابط نشط في شريط الترويسة
 Header bar background,خلفية شريط العنوان
 Header bar divider,فاصل شريط العنوان
 Header bar hover background,خلفية شريط العنوان عند تمرير المؤشر فوقه
@@ -753,6 +762,7 @@ Ids are invalid: {ids} ({thesaurus}).,Ids are invalid: {ids} ({thesaurus}).
 "If you want to continue, please type",إذا كنت ترغب في المتابعة، يرجى كتابة
 Image,صورة
 Image doesn't match the required size.,الصورة لا تتوافق مع الحجم المطلوب.
+Image doesn't match the required size. Actual: {{actual}}. Expected: {{expected}},Image doesn't match the required size. Actual: {{actual}}. Expected: {{expected}}
 Import,استيراد
 Import asset,استيراد الأصول
 Import CSV,استيراد ملف القيم المفصولة بفواصل
@@ -874,6 +884,9 @@ Login,تسجيل الدخول
 Login button,زر تسجيل الدخول
 Login failed,فشل عملية الدخول
 Login failed. Check your username and password.,تعذر تسجيل الدخول. تحقق من اسم المستخدم وكلمة المرور.
+"Logo and the collection menu at the start, utilities at the end. The default arrangement.",الشعار وقائمة المجموعة في البداية، والأدوات في النهاية. الترتيب الافتراضي.
+"Logo at the start, the collection's menu centred in the bar, utilities at the end.",الشعار في البداية، قائمة المجموعة في وسط الشريط، والأدوات في النهاية.
+"Logo at the start; the collection's menu, then the utilities, at the end.",الشعار في البداية؛ قائمة المجموعة ثم الأدوات في النهاية.
 Logout,تسجيل خروج
 Longitude,خط الطول
 Longitude must be between -180 and 180,يجب أن يكون خط الطول بين -180 و180
@@ -930,6 +943,8 @@ Max number of slices,الحد الأقصى لعدد الشرائح
 Media,وسائط
 Members,أعضاء
 Menu,قائمة التحكم
+Menu at end,قائمة في النهاية
+Menu centred,قائمة في الوسط
 Message,رسالة
 Message sent,تم إرسال الرسالة
 Meta description,الوصف التعريفي
@@ -1000,6 +1015,7 @@ New user,مستخدم جديد
 New value in,New value in
 Next,التالي
 No,لا
+No {{language}} {{label}} yet,No {{language}} {{label}} yet
 No attachments,لا توجد مرفقات
 No audio or video on this entity,لا يوجد صوت أو فيديو لهذا الكيان
 No chart types match your search.,لا توجد أنواع من الرسوم البيانية تتطابق مع بحثك.
@@ -1189,6 +1205,7 @@ Please type in letters and numbers from the image to start the export.,يرجى 
 Portrait,عمودي
 Pre-filled from your selection. Edit as needed.,تم ملؤها مسبقًا وفقًا لاختيارك. قم بتعديلها حسب الحاجة.
 Predefined translation for locale {locale} is not available,Predefined translation for locale {locale} is not available
+"Predefined translation key ""{key}"" is not available for locale ""{language}"".","Predefined translation key ""{key}"" is not available for locale ""{language}""."
 Preflight scan completed.,اكتمل الفحص التمهيدي.
 Preparing required relationships.,إعداد العلاقات المطلوبة.
 Preparing required thesauri values.,إعداد قيم المعجم المصطلحي المطلوبة.
@@ -1220,6 +1237,7 @@ Process selected,معالجة العناصر المحددة
 Processed,تمت معالجته
 Processed rows,الصفوف التي تمت معالجتها
 Processing,معالجة
+Processing {{count}} entities,Processing {{count}} entities
 Progress,التقدم
 Properties,الخصائص
 Properties can not be deleted because are being inherited: [properties={properties}],Properties can not be deleted because are being inherited: [properties={properties}]
@@ -1286,6 +1304,7 @@ RAW,RAW
 "Re-runs the query against your current collection. Use this after importing
                         or editing entities—not when changing chart settings (save handles that).","إعادة تشغيل الاستعلام على المجموعة الحالية. استخدم هذه الميزة بعد استيراد
  أو تعديل الكيانات — وليس عند تغيير إعدادات المخطط (فعمليّة الحفظ تتولى ذلك)."
+Re-translate {{language}} {{label}},Re-translate {{language}} {{label}}
 Re-uploaded document,وثيقة أعيد تحميلها
 Ready,جاهز
 Receiving email,البريد الالكتروني المستقبل
@@ -1331,6 +1350,7 @@ Remember username,تذكّر اسم المستخدم
 Remote public form destination not configured,Remote public form destination not configured
 Remote Server Unreachable,لا يمكن الوصول إلى الخادم البعيد
 Remove,إزالة
+Remove {{title}} from selection,Remove {{title}} from selection
 Remove data source,إزالة مصدر البيانات
 Remove filter,إزالة عامل التصفية
 Remove from connection,إزالة من الارتباط
@@ -1563,6 +1583,7 @@ Source Template,قالب المصدر
 Source template with id {id} was not found,Source template with id {id} was not found
 Source's role in the relationship Source-Target.,دور المصدر في العلاقة بين المصدر والهدف.
 Stage,المرحلة
+Standard,قياسي
 stat*,قانون*
 State,الولاية
 Statistics,الإحصاءات
@@ -1604,6 +1625,7 @@ Table of Contents,جدول المحتويات
 Table of contents,جدول المحتويات
 Table of contents saved successfully,تم حفظ جدول المحتويات بنجاح
 Table view,معاينة الجدول
+Tall,مرتفع
 Target and Source template cannot be the same,Target and Source template cannot be the same
 Target entity,الكيان المستهدف
 Target entity type,نوع الكيان المستهدف
@@ -1887,8 +1909,10 @@ Use image,استخدام الصورة
  لزم الأمر."
 Use this image?,استخدام هذه الصورة؟
 Use URL,استخدام عنوان URL
+Used in {{count}} refs — cannot delete,Used in {{count}} refs — cannot delete
 Used in {n} refs — cannot delete,تم استخدامه في {n} مرجع — لا يمكن حذفه
 Used in templates — cannot delete,يُستخدم في القوالب — لا يمكن حذفه
+Used in templates and {{count}} refs — cannot delete,Used in templates and {{count}} refs — cannot delete
 Used in templates and {n} refs — cannot delete,يُستخدم في القوالب و{n} مرجعًا — لا يمكن حذفه
 User,المستخدم
 User {id} not found,User {id} not found
@@ -1962,6 +1986,7 @@ With your Uwazi username.,باسم مستخدم Uwazi.
 words that start with these letters,كلمات تبدأ بهذه الأحرف
 "words that start with these letters, such as jurisdiction and jurists",كلمات تبدأ بهذه الأحرف، مثل قانون وقانوني
 "words together and in that order, unlike without quotes",الكلمات معًا وبهذا الترتيب، بخلاف كتابتها بلا علامات تنصيص
+Write the {{language}} {{label}} first,Write the {{language}} {{label}} first
 x,x
 x less,X أقل
 x more,X أكثر
@@ -1989,13 +2014,29 @@ Zoom in,تكبير
 Zoom in library view,تكبير في المعاينة المكتبية
 Zoom out,تصغير
 Zoom out library view,تصغير في المعاينة المكتبية
-Standard,قياسي
-Menu centred,قائمة في الوسط
-Menu at end,قائمة في النهاية
-Tall,مرتفع
-Extra tall,مرتفع جداً
-Header bar active link,رابط نشط في شريط الترويسة
-"Logo and the collection menu at the start, utilities at the end. The default arrangement.",الشعار وقائمة المجموعة في البداية، والأدوات في النهاية. الترتيب الافتراضي.
-"Logo at the start, the collection's menu centred in the bar, utilities at the end.",الشعار في البداية، قائمة المجموعة في وسط الشريط، والأدوات في النهاية.
-"Logo at the start; the collection's menu, then the utilities, at the end.",الشعار في البداية؛ قائمة المجموعة ثم الأدوات في النهاية.
-"A shorter bar: the collection's menu after the logo at a smaller size, utilities at the end.",شريط أقصر: قائمة المجموعة بعد الشعار بحجم أصغر، والأدوات في النهاية.
+"Selected {{selected}} of {{total}}","Selected {{selected}} of {{total}}"
+"{{selected}} of {{total}}","{{selected}} of {{total}}"
+"Selected **{{selected}}** of **{{total}}**","Selected **{{selected}}** of **{{total}}**"
+"Show all {{count}} files","Show all {{count}} files"
+"Copy {{count}} field","Copy {{count}} field"
+"Copy {{count}} fields","Copy {{count}} fields"
+"Delete {{count}} files?","Delete {{count}} files?"
+"Are you sure you want to delete {{count}} files?","Are you sure you want to delete {{count}} files?"
+"Are you sure you want to delete ""{{name}}""?","Are you sure you want to delete ""{{name}}""?"
+"Are you sure you want to delete {{count}} relationships? This action cannot be undone.","Are you sure you want to delete {{count}} relationships? This action cannot be undone."
+"Showing the top {{cap}} of {{total}} relationships","Showing the top {{cap}} of {{total}} relationships"
+"Showing **{{from}}-{{to}}** of **{{total}}**","Showing **{{from}}-{{to}}** of **{{total}}**"
+"**{{start}}-{{end}}** of **{{total}}**","**{{start}}-{{end}}** of **{{total}}**"
+"**{{current}}** of **{{total}}** hubs","**{{current}}** of **{{total}}** hubs"
+"**{{selected}}** selected of **{{shown}}** shown of **{{total}}** entities","**{{selected}}** selected of **{{shown}}** shown of **{{total}}** entities"
+"**{{shown}}** shown of **{{total}}** entities","**{{shown}}** shown of **{{total}}** entities"
+"**{{relationships}}** relationships, **{{entities}}** entities","**{{relationships}}** relationships, **{{entities}}** entities"
+"Show more — {{count}} remaining","Show more — {{count}} remaining"
+"Delete {{count}} entity?","Delete {{count}} entity?"
+"Delete {{count}} entities?","Delete {{count}} entities?"
+"Uploading {{filename}} {{progress}}%","Uploading {{filename}} {{progress}}%"
+"Updating template properties across {{count}} entities ...","Updating template properties across {{count}} entities ..."
+"Re-translate {{language}} from {{source}}","Re-translate {{language}} from {{source}}"
+"Re-translate {{language}} from {{source}} — replaces what is there","Re-translate {{language}} from {{source}} — replaces what is there"
+"Select {{name}}, {{type}}, {{size}}","Select {{name}}, {{type}}, {{size}}"
+"Select {{name}}, {{type}}, {{size}}, {{duration}}","Select {{name}}, {{type}}, {{size}}, {{duration}}"

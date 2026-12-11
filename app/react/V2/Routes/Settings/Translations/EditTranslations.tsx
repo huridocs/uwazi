@@ -11,7 +11,7 @@ import {
   ActionFunction,
   useFetcher,
 } from 'react-router';
-import { InformationCircleIcon } from '@heroicons/react/20/solid';
+import { ArrowPathIcon, InformationCircleIcon } from '@heroicons/react/20/solid';
 import { IncomingHttpHeaders } from 'http';
 import { useForm } from 'react-hook-form';
 import RenderIfVisibleModule from 'react-render-if-visible';
@@ -24,6 +24,7 @@ import { Button, ToggleButton, ConfirmNavigationModal } from '#V2/Components/UI/
 import { resolveDefaultExport } from '#shared/resolveDefaultExport.js';
 import * as translationsAPI from '#V2/api/translations/index.js';
 import * as settingsAPI from '#V2/api/settings/index.js';
+import * as languagesAPI from '#V2/api/languages/index.js';
 import { useRequestStatus } from '#V2/atoms/requestStatusAtom.js';
 import { availableLanguages } from '#shared/language/index.js';
 import { Settings } from '#shared/types/settingsType.js';
@@ -306,6 +307,45 @@ const useBlockedModal = (blocker: { state: string }, setShowModal: (open: boolea
   }, [blocker, setShowModal]);
 };
 
+const useResetTranslationKey = (
+  contextId: string | undefined,
+  setValue: (name: string, value: string, options?: { shouldDirty?: boolean }) => void
+) => {
+  const { notify } = useRequestStatus();
+  const [resettingField, setResettingField] = useState<string | null>(null);
+
+  const resetTranslationKey = async ({
+    locale,
+    key,
+    fieldKey,
+  }: {
+    locale: string;
+    key: string;
+    fieldKey: string;
+  }) => {
+    if (contextId !== 'System') return;
+
+    setResettingField(fieldKey);
+    const [result, error] = await languagesAPI.getTranslationKeyDefault(locale, key);
+    setResettingField(null);
+
+    if (error || !result) {
+      notify(
+        'error',
+        t('System', 'An error occurred', null, false),
+        undefined,
+        error?.detail ?? error?.message
+      );
+      return;
+    }
+
+    setValue(fieldKey, result.value, { shouldDirty: false });
+    notify('success', t('System', 'Translations reset successfully', null, false));
+  };
+
+  return { resetTranslationKey, resettingField };
+};
+
 const useEditTranslations = () => {
   const loaded = useLoadedTranslations();
   const [hideTranslated, setHideTranslated] = useState(false);
@@ -316,6 +356,10 @@ const useEditTranslations = () => {
     loaded.translations,
     loaded.defaultLanguageKey,
     formState.form.reset
+  );
+  const { resetTranslationKey, resettingField } = useResetTranslationKey(
+    loaded.contextId,
+    (name, value, options) => formState.form.setValue(name as any, value, options)
   );
   const tablesData = useMemo(
     () => calculateTableData(loaded.contextTerms, formState.defaultFormValues, hideTranslated),
@@ -337,6 +381,8 @@ const useEditTranslations = () => {
     getFieldState: formState.form.getFieldState,
     liveFormValues: formState.liveFormValues,
     blocker: formState.blocker,
+    resetTranslationKey,
+    resettingField,
     formSubmit: async (data: { formValues: formValuesType }) =>
       submitTranslationForm(fetcher, data, loaded.translations),
     importFile: async (event: React.ChangeEvent<HTMLInputElement>) =>
@@ -363,6 +409,8 @@ const EditTranslations = () => {
     showModal,
     setShowModal,
     blocker,
+    resetTranslationKey,
+    resettingField,
   } = useEditTranslations();
 
   return (
@@ -431,6 +479,17 @@ const EditTranslations = () => {
                                   <Translate>Value</Translate>
                                 </div>
                               </th>
+                              {contextId === 'System' && (
+                                <th
+                                  scope="col"
+                                  className="px-6 py-3"
+                                  aria-label={t('System', 'Reset', null, false)}
+                                >
+                                  <div className="inline-flex">
+                                    <Translate className="sr-only">Reset</Translate>
+                                  </div>
+                                </th>
+                              )}
                             </tr>
                           </thead>
                           <tbody>
@@ -443,6 +502,7 @@ const EditTranslations = () => {
                                 value.languageIndex,
                                 value.termIndex
                               );
+                              const isResetting = resettingField === value.fieldKey;
                               return (
                                 <tr key={value.fieldKey}>
                                   <td className="px-6 py-2">{value.language}</td>
@@ -456,7 +516,7 @@ const EditTranslations = () => {
                                     <InputField
                                       id={value.fieldKey}
                                       hideLabel
-                                      disabled={isSubmitting}
+                                      disabled={isSubmitting || isResetting}
                                       {...register(value.fieldKey as any, { required: true })}
                                       value={currentValue}
                                       clearFieldAction={() =>
@@ -472,6 +532,27 @@ const EditTranslations = () => {
                                       }
                                     />
                                   </td>
+                                  {contextId === 'System' && (
+                                    <td className="px-6 py-2">
+                                      <Button
+                                        variant="ghost"
+                                        type="button"
+                                        size="small"
+                                        disabled={isSubmitting || isResetting}
+                                        data-testid={`reset-translation-${value.translationStatus.languageKey}`}
+                                        onClick={async () =>
+                                          resetTranslationKey({
+                                            locale: value.translationStatus.languageKey || '',
+                                            key: title,
+                                            fieldKey: value.fieldKey,
+                                          })
+                                        }
+                                      >
+                                        <Translate className="sr-only">Reset</Translate>
+                                        <ArrowPathIcon className="w-4" />
+                                      </Button>
+                                    </td>
+                                  )}
                                 </tr>
                               );
                             })}

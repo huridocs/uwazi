@@ -62,7 +62,7 @@ const TemplatesEditor = () => {
 
   const notifyTemplateProcessing = useCallback(() => {
     const details = entityCount
-      ? `${t('System', 'Processing', null, false)} ${entityCount} ${t('System', 'entities', null, false)}`
+      ? t('System', 'Processing {{count}} entities', null, false, undefined, { count: entityCount })
       : undefined;
     notify(
       'warning',
@@ -278,9 +278,9 @@ const TemplatesEditor = () => {
     <div className="w-full flex flex-col gap-2">
       <div className="flex justify-between mb-1">
         <div className="font-medium text-ink-muted text-xs">
-          <Translate>Updating template properties across</Translate>
-          <span> {entityCount} </span>
-          <Translate>entities</Translate> ...
+          <Translate params={{ count: entityCount }}>
+            {'Updating template properties across {{count}} entities ...'}
+          </Translate>
         </div>
         <span className="text-sm font-medium text-ink-muted">{progress.percent.toFixed(2)}%</span>
       </div>

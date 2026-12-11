@@ -5,6 +5,7 @@ Key,Burmese
 """{label}"" uses a different relationship type than the property with the same name in another template. Properties with the same name must use the same relationship type and related template. Rename this property to save the template.","""{label}"" uses a different relationship type than the property with the same name in another template. Properties with the same name must use the same relationship type and related template. Rename this property to save the template."
 """Costa Rica""","""ကိုစတာရီကာ"""
 """the status""~5","""ဥပဒေရေးရာ အခြေအနေ""~5"
+{{empty}} of {{total}} other languages empty,{{empty}} of {{total}} other languages empty
 *land,*လန်
 *please keep this key secret and don't share it.,*ဒီသော့ကို လျှို့ဝှက်ထားပြီး မမျှဝေပါနှင့်။
 + Add data source,+ ဒေတာရင်းမြစ် ထည့်ပါ
@@ -20,6 +21,7 @@ A dependent service is unavailable,A dependent service is unavailable
 A friendly hand for serious work — I'll act in the context shown above.,အရေးကြီးသော အလုပ်များအတွက် မိတ်ဆွေတစ်ဦးလို ကူညီပေးမည့်သူ — အထက်တွင် ပြထားသည့် အကြောင်းအရာအရ ကျွန်ုပ် လုပ်ဆောင်ပါမည်။
 A generated ID will be the default title.,ထုတ်ပေးသည့် ID သည် ပုံသေမူလ ခေါင်းစဉ် ဖြစ်ပါမည်။
 A label like this already exists in this template,A label like this already exists in this template
+"A shorter bar: the collection's menu after the logo at a smaller size, utilities at the end.",ပိုတိုသော ဘား- လိုဂိုနောက်တွင် ပိုသေးသော စုစည်းမှု မီနူး၊ အဆုံးတွင် အသုံးအဆောင်များ။
 A source template must,အရင်းအမြစ်ပုံစံသည်
 A target template needs to have the following properties,ပစ်မှတ်ပုံစံတစ်ခုတွင် အောက်ပါ အင်္ဂါရပ်များ ပါရှိရမည်။
 "A thesaurus with name ""{name}"" already exists","A thesaurus with name ""{name}"" already exists"
@@ -94,6 +96,7 @@ Added at the end of the thesaurus.,Added at the end of the thesaurus.
 Added in,Added in
 Added language,ထည့်သွင်းထားသော ဘာသာစကား
 Added new user,အသုံးပြုသူအသစ် ထည့်သွင်းခဲ့သည်။
+"Added relation type ""{{name}}""","Added relation type ""{{name}}"""
 "Added relation type ""{name}""","ဆက်နွယ်မှုအမျိုးအစား ""{name}"" ကို ထည့်သွင်းခဲ့သည်။"
 added to hub with the following errors:,အောက်ပါအမှားများဖြင့် hub သို့ ထည့်သွင်းခဲ့သည်။
 added to hub.,hub သို့ ထည့်သွင်းခဲ့သည်။
@@ -454,6 +457,7 @@ Default template set successfully.,မူလပုံစံကို အော�
 Default View,မူလ ပြသမှု
 Delete,ဖျက်ရန်
 DELETE,ဖျက်ရန်
+Delete {{count}} files,Delete {{count}} files
 Delete entities and documents,အဖွဲ့အစည်းများနှင့် စာရွက်စာတမ်းများကို ဖျက်ပစ်ပါ။
 Delete entry,မှတ်တမ်း ဖျက်ရန်
 Delete file,ဖိုင်ကို ဖျက်ပါ
@@ -512,6 +516,7 @@ Done creating thesauri,အဓိပ္ပာယ်တူစာရင်းမျ
 Done extracting files,ဖိုင်များ ထုတ်ယူပြီးပါပြီ။
 Done scanning,စကင်လုပ်ပြီးပါပြီ
 Download,ဒေါင်းလုဒ်လုပ်ရန်
+Download {{count}} files,Download {{count}} files
 Download a third-party authenticator app from your mobile store.,သင့်မိုဘိုင်းစတိုးမှ တတိယပါတီ အတည်ပြုအက်ပ်ကို ဒေါင်းလုဒ်ဆွဲပါ။
 Download all,အားလုံးကို ဒေါင်းလုဒ်လုပ်ပါ
 Download failed rows,ဒေါင်းလုဒ် မအောင်မြင်သော အတန်းများ
@@ -577,6 +582,7 @@ Entities created,အဖွဲ့အစည်းများ ဖန်တီး�
 Entities reference non-existent templates: {templateIds},Entities reference non-existent templates: {templateIds}
 Entities updated,အဖွဲ့အစည်းများ အပ်ဒိတ်လုပ်ပြီးပါပြီ။
 Entity,ဖြည့်သွင်းချက်
+Entity {{sharedId}} not found,Entity {{sharedId}} not found
 Entity creation stage completed.,အဖွဲ့အစည်းဖန်တီးခြင်းအဆင့်ပြီးစီးပါပြီ။
 Entity deleted,အဖွဲ့အစည်း ဖျက်သွားပါပြီ။
 Entity Page,အဖွဲ့အစည်းစာမျက်နှာ
@@ -607,6 +613,7 @@ Exporting entities to CSV,ဖြည့်သွင်းချက်များ
 Extension Token,တိုးချဲ့တိုကင်
 External embed,ပြင်ပထည့်သွင်းခြင်း
 External iframe code,ပြင်ပ iframe ကုဒ်
+Extra tall,အလွန်မြင့်
 Extract new paragraphs,အပိုဒ်အသစ်များကို ထုတ်ယူပါ။
 Extract paragraphs,အပိုဒ်များကို ထုတ်ယူပါ
 Extracting files,ဖိုင်များ ထုတ်ယူခြင်း
@@ -645,6 +652,7 @@ files,ဖိုင်များ
 Files and database usage,ဖိုင်များနှင့် ဒေတာဘေ့စ် အသုံးပြုမှု
 Files list,ဖိုင်စာရင်း
 Fill,ဖြည့်ရန်
+Fill {{languages}} from {{language}},Fill {{languages}} from {{language}}
 Filter,စစ်ထုတ်
 Filter unauthorized relationships,မူလအနေဖြင့် ကန့်သတ်ထားသော အဖွဲ့အစည်းများဆီသို့ ညွှန်ပြထားသည့် ဆက်နွယ်မှုများကို အမည်မသိအသုံးပြုသူများ မြင်နိုင်သော်လည်း ချိတ်ဆက်၍ မရပါ။ ဖွင့်ထားပါက ဤဆက်နွယ်မှုများအားလုံးကို လုံးဝ ဖျောက်ပစ်ကာ အများပြည်သူအသုံးပြုသူများအား ကန့်သတ်ထားသော အကြောင်းအရာ ရှိကြောင်း မသိစေရန် တားဆီးပေးသည်။
 Filters,စစ်ထုတ်မှုများ
@@ -703,6 +711,7 @@ Groups,အုပ်စုများ
 Header and button preview,ခေါင်းစီးနှင့် ခလုတ် ကြိုကြည့်
 Header bar,ခေါင်းစီးဘား
 Header bar active background,ခေါင်းစီးဘား လှုပ်ရှားနေသော နောက်ခံ
+Header bar active link,ခေါင်းစီး လင့်ခ် အသက်ဝင်
 Header bar background,ခေါင်းစီးဘား နောက်ခံ
 Header bar divider,ခေါင်းစီးဘား ခွဲခြားတံ
 Header bar hover background,ခေါင်းစီးဘား hover နောက်ခံ
@@ -746,6 +755,7 @@ Ids are invalid: {ids} ({thesaurus}).,Ids are invalid: {ids} ({thesaurus}).
 "If you want to continue, please type",ဆက်လက်ဆောင်ရွက်လိုပါက ကျေးဇူးပြု၍ စာရိုက်ပါ
 Image,ပုံ
 Image doesn't match the required size.,ပုံသည် လိုအပ်သည့် အရွယ်အစားနှင့် မကိုက်ညီပါ။
+Image doesn't match the required size. Actual: {{actual}}. Expected: {{expected}},Image doesn't match the required size. Actual: {{actual}}. Expected: {{expected}}
 Import,ထည့်သွင်းရန်
 Import asset,Asset တင်သွင်းပါ
 Import CSV,CSV ထည့်သွင်းရန်
@@ -867,6 +877,9 @@ Login,လော့ဂ်အင်ဝင်ရန်
 Login button,လော့ဂ်အင်ဝင်ရန် ခလုတ်
 Login failed,လော့ဂ်အင်ဝင်၍ မရပါ
 Login failed. Check your username and password.,လော့ဂ်အင် မအောင်မြင်ပါ။ အသုံးပြုသူ အမည်နှင့် စကားဝှက်ကို စစ်ဆေးပါ။
+"Logo and the collection menu at the start, utilities at the end. The default arrangement.",အစတွင် လိုဂိုနှင့် စုစည်းမှု မီနူး၊ အဆုံးတွင် အသုံးအဆောင်များ။ ပုံမှန် စီစဉ်မှု။
+"Logo at the start, the collection's menu centred in the bar, utilities at the end.",အစတွင် လိုဂို၊ ဘားအလယ်တွင် စုစည်းမှု မီနူး၊ အဆုံးတွင် အသုံးအဆောင်များ။
+"Logo at the start; the collection's menu, then the utilities, at the end.",အစတွင် လိုဂို၊ အဆုံးတွင် စုစည်းမှု မီနူးနှင့် အသုံးအဆောင်များ။
 Logout,ထွက်ရန်
 Longitude,လောင်ဂျီကျု
 Longitude must be between -180 and 180,လောင်ဂျီတွဒ်သည် -180 နှင့် 180 ကြားတွင် ဖြစ်ရမည်။
@@ -922,6 +935,8 @@ Max number of slices,အများဆုံး အပိုင်းအရေ�
 Media,မီဒီယာ
 Members,အဖွဲ့ဝင်များ
 Menu,မီနူး
+Menu at end,မီနူး အဆုံး
+Menu centred,မီနူး အလယ်
 Message,မက်ဆေ့ချ်
 Message sent,မက်ဆေ့ခ်ျ ပို့ပြီးပါပြီ။
 Meta description,မက်တာ ဖော်ပြချက်
@@ -990,6 +1005,7 @@ New user,အသုံးပြုသူအသစ်
 New value in,New value in
 Next,ရှေ့သို့
 No,မရှိပါ
+No {{language}} {{label}} yet,No {{language}} {{label}} yet
 No attachments,တွဲချိတ်မှုများ မရှိပါ
 No audio or video on this entity,ဤအရာတွင် အသံ သို့မဟုတ် ဗီဒီယို မရှိပါ။
 No chart types match your search.,ဂရပ်ဇယားအမျိုးအစားများသည် သင့်ရှာဖွေမှုနှင့် မကိုက်ညီပါ။
@@ -1175,6 +1191,7 @@ Please type in letters and numbers from the image to start the export.,ကျေ
 Portrait,ထောင်လိုက်
 Pre-filled from your selection. Edit as needed.,သင်ရွေးချယ်ထားသည့်အတိုင်း ကြိုဖြည့်ထားပါသည်။ လိုအပ်သလို တည်းဖြတ်နိုင်ပါသည်။
 Predefined translation for locale {locale} is not available,Predefined translation for locale {locale} is not available
+"Predefined translation key ""{key}"" is not available for locale ""{language}"".","Predefined translation key ""{key}"" is not available for locale ""{language}""."
 Preflight scan completed.,အစမှစစ်ဆေးမှု ပြီးစီးပါပြီ။
 Preparing required relationships.,လိုအပ်သော ဆက်နွယ်မှုများကို ပြင်ဆင်ခြင်း။
 Preparing required thesauri values.,လိုအပ်သော အဓိပ္ပာယ်တူစာရင်းတန်ဖိုးများကို ပြင်ဆင်နေပါသည်။
@@ -1206,6 +1223,7 @@ Process selected,ရွေးချယ်ထားသည်များကို
 Processed,စိစစ်ပြီးစီး
 Processed rows,စိစစ်ပြီးစီးသော တန်းများ
 Processing,စီမံဆောင်ရွက်နေသည်
+Processing {{count}} entities,Processing {{count}} entities
 Progress,တိုးတက်မှု
 Properties,ထူးခြားချက်များ
 Properties can not be deleted because are being inherited: [properties={properties}],Properties can not be deleted because are being inherited: [properties={properties}]
@@ -1270,6 +1288,7 @@ Range,အပိုင်းအခြား
 RAW,မပြင်ဆင်ထားသော
 "Re-runs the query against your current collection. Use this after importing
                         or editing entities—not when changing chart settings (save handles that).",သင့်လက်ရှိ စုစည်းမှုပေါ်တွင် မေးခွန်းကို ထပ်မံ ပြေးသည်။ အဖွဲ့အစည်းများကို တင်သွင်းခြင်း သို့မဟုတ် တည်းဖြတ်ပြီးနောက်တွင်သာ အသုံးပြုပါ—ဂရပ်ဇယားဆက်တင်များကို ပြောင်းလဲသည့်အခါ မဟုတ်ပါ (ထိုဆက်တင်များကို သိမ်းဆည်းရန် လက်ကိုင်များကိုသာ သိမ်းဆည်းပါ)။
+Re-translate {{language}} {{label}},Re-translate {{language}} {{label}}
 Re-uploaded document,ပြန်တင်ထားသောစာရွက်စာတမ်း
 Ready,ပြင်ဆင်ပြီး
 Receiving email,အီးမေးလ် လက်ခံခြင်း
@@ -1314,6 +1333,7 @@ Remember username,အသုံးပြုသူ အမည်ကို မှတ
 Remote public form destination not configured,Remote public form destination not configured
 Remote Server Unreachable,အဝေးဆာဗာ မရောက်နိုင်ပါ
 Remove,ဖယ်ရှားရန်
+Remove {{title}} from selection,Remove {{title}} from selection
 Remove data source,ဒေတာရင်းမြစ် ဖယ်ရန်
 Remove filter,စစ်ထုတ်မှု ဖယ်ရန်
 Remove from connection,ချိတ်ဆက်မှုမှ ဖယ်ရှားပါ
@@ -1546,6 +1566,7 @@ Source Template,အရင်းအမြစ် ပုံစံ
 Source template with id {id} was not found,Source template with id {id} was not found
 Source's role in the relationship Source-Target.,Source-Target ဆက်နွယ်မှုတွင် Source ၏ အခန်းကဏ္ဍ။
 Stage,အဆင့်
+Standard,စံ
 stat*,ဥပဒေ*
 State,ပြည်နယ်
 Statistics,စာရင်းအင်း
@@ -1587,6 +1608,7 @@ Table of Contents,မာတိကာ
 Table of contents,မာတိကာ
 Table of contents saved successfully,အကြောင်းအရာဇယားကို အောင်မြင်စွာ သိမ်းဆည်းပြီးပါပြီ။
 Table view,ဇယားမြင်ကွင်း
+Tall,မြင့်
 Target and Source template cannot be the same,Target and Source template cannot be the same
 Target entity,ပစ်မှတ်အဖွဲ့အစည်း
 Target entity type,ပစ်မှတ်အဖွဲ့အစည်းအမျိုးအစား
@@ -1859,8 +1881,10 @@ Use image,ပုံကို သုံးရန်
                 needed.",ဤ iframe ကို ပြင်ပဆိုဒ်များတွင် အသုံးပြုပါ။ လိုအပ်ပါက URL တွင် locale query parameter ကို ပြောင်းလဲပါ။
 Use this image?,ဤပုံကို သုံးမလား။
 Use URL,URL ကို အသုံးပြုပါ
+Used in {{count}} refs — cannot delete,Used in {{count}} refs — cannot delete
 Used in {n} refs — cannot delete,{n} ကိုးကားချက်များတွင် အသုံးပြုထားသည် — ဖျက်၍ မရနိုင်ပါ။
 Used in templates — cannot delete,ပုံစံများတွင် အသုံးပြုထားသည် — ဖျက်၍ မရနိုင်ပါ။
+Used in templates and {{count}} refs — cannot delete,Used in templates and {{count}} refs — cannot delete
 Used in templates and {n} refs — cannot delete,ပုံစံများနှင့် {n} ကိုးကားချက်များတွင် အသုံးပြုသည် — ဖျက်၍ မရနိုင်ပါ။
 User,အသုံးပြုသူ
 User {id} not found,User {id} not found
@@ -1934,6 +1958,7 @@ With your Uwazi username.,Uwazi အသုံးပြုသူ အမည်ဖ�
 words that start with these letters,ဤအက္ခရာများဖြင့် စသော စကားလုံးများ
 "words that start with these letters, such as jurisdiction and jurists",ဤအက္ခရာများဖြင့် စသော စကားလုံးများ၊ ဥပဒေ နှင့် ဥပဒေရေးရာ ကဲ့သို့
 "words together and in that order, unlike without quotes",စကားလုံးများ အစဉ်အတိုင်း အတူတကွ၊ ကိုးကားပုဒ်မပါလျှင် မတူ
+Write the {{language}} {{label}} first,Write the {{language}} {{label}} first
 x,အက်စ်
 x less,x လျော့
 x more,x ပို
@@ -1961,13 +1986,29 @@ Zoom in,ချုံ့သည်
 Zoom in library view,စာကြည့်တိုက် မြင်ကွင်းကို ချုံ့သည်
 Zoom out,ချဲ့သည်
 Zoom out library view,စာကြည့်တိုက် မြင်ကွင်းကို ချဲ့သည်
-Standard,စံ
-Menu centred,မီနူး အလယ်
-Menu at end,မီနူး အဆုံး
-Tall,မြင့်
-Extra tall,အလွန်မြင့်
-Header bar active link,ခေါင်းစီး လင့်ခ် အသက်ဝင်
-"Logo and the collection menu at the start, utilities at the end. The default arrangement.",အစတွင် လိုဂိုနှင့် စုစည်းမှု မီနူး၊ အဆုံးတွင် အသုံးအဆောင်များ။ ပုံမှန် စီစဉ်မှု။
-"Logo at the start, the collection's menu centred in the bar, utilities at the end.",အစတွင် လိုဂို၊ ဘားအလယ်တွင် စုစည်းမှု မီနူး၊ အဆုံးတွင် အသုံးအဆောင်များ။
-"Logo at the start; the collection's menu, then the utilities, at the end.",အစတွင် လိုဂို၊ အဆုံးတွင် စုစည်းမှု မီနူးနှင့် အသုံးအဆောင်များ။
-"A shorter bar: the collection's menu after the logo at a smaller size, utilities at the end.",ပိုတိုသော ဘား- လိုဂိုနောက်တွင် ပိုသေးသော စုစည်းမှု မီနူး၊ အဆုံးတွင် အသုံးအဆောင်များ။
+"Selected {{selected}} of {{total}}","Selected {{selected}} of {{total}}"
+"{{selected}} of {{total}}","{{selected}} of {{total}}"
+"Selected **{{selected}}** of **{{total}}**","Selected **{{selected}}** of **{{total}}**"
+"Show all {{count}} files","Show all {{count}} files"
+"Copy {{count}} field","Copy {{count}} field"
+"Copy {{count}} fields","Copy {{count}} fields"
+"Delete {{count}} files?","Delete {{count}} files?"
+"Are you sure you want to delete {{count}} files?","Are you sure you want to delete {{count}} files?"
+"Are you sure you want to delete ""{{name}}""?","Are you sure you want to delete ""{{name}}""?"
+"Are you sure you want to delete {{count}} relationships? This action cannot be undone.","Are you sure you want to delete {{count}} relationships? This action cannot be undone."
+"Showing the top {{cap}} of {{total}} relationships","Showing the top {{cap}} of {{total}} relationships"
+"Showing **{{from}}-{{to}}** of **{{total}}**","Showing **{{from}}-{{to}}** of **{{total}}**"
+"**{{start}}-{{end}}** of **{{total}}**","**{{start}}-{{end}}** of **{{total}}**"
+"**{{current}}** of **{{total}}** hubs","**{{current}}** of **{{total}}** hubs"
+"**{{selected}}** selected of **{{shown}}** shown of **{{total}}** entities","**{{selected}}** selected of **{{shown}}** shown of **{{total}}** entities"
+"**{{shown}}** shown of **{{total}}** entities","**{{shown}}** shown of **{{total}}** entities"
+"**{{relationships}}** relationships, **{{entities}}** entities","**{{relationships}}** relationships, **{{entities}}** entities"
+"Show more — {{count}} remaining","Show more — {{count}} remaining"
+"Delete {{count}} entity?","Delete {{count}} entity?"
+"Delete {{count}} entities?","Delete {{count}} entities?"
+"Uploading {{filename}} {{progress}}%","Uploading {{filename}} {{progress}}%"
+"Updating template properties across {{count}} entities ...","Updating template properties across {{count}} entities ..."
+"Re-translate {{language}} from {{source}}","Re-translate {{language}} from {{source}}"
+"Re-translate {{language}} from {{source}} — replaces what is there","Re-translate {{language}} from {{source}} — replaces what is there"
+"Select {{name}}, {{type}}, {{size}}","Select {{name}}, {{type}}, {{size}}"
+"Select {{name}}, {{type}}, {{size}}, {{duration}}","Select {{name}}, {{type}}, {{size}}, {{duration}}"

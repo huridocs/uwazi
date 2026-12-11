@@ -48,12 +48,16 @@ const LibraryPagination = ({
   return (
     <div className="flex shrink-0 items-center gap-2 text-xs text-ink-secondary">
       {compact ? null : (
-        <p className="flex items-center gap-1.5">
-          <span className="tabular-nums text-ink">
-            {formatCount(start, locale)}-{formatCount(end, locale)}
-          </span>
-          <Translate>of</Translate>
-          <span className="tabular-nums text-ink">{formatCount(total, locale)}</span>
+        <p className="flex items-center gap-1.5 tabular-nums [&_strong]:font-normal [&_strong]:text-ink">
+          <Translate
+            params={{
+              start: formatCount(start, locale),
+              end: formatCount(end, locale),
+              total: formatCount(total, locale),
+            }}
+          >
+            {'**{{start}}-{{end}}** of **{{total}}**'}
+          </Translate>
           <span aria-hidden className="text-ink-muted">
             ·
           </span>

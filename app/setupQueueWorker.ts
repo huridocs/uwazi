@@ -151,6 +151,11 @@ function setupQueueWorker(props?: Props) {
       logger.info('Connected to MongoDB');
       const adapter = queueAdapterFor(config.queueBackend);
       logger.info('Polling the job queue', { queueBackend: config.queueBackend });
+      if (config.defaultTenant.featureFlags?.postgresCore && config.queueBackend === 'mongo') {
+        logger.warning(
+          'FEATURE_FLAG_POSTGRES_CORE is on but QUEUE_BACKEND is mongo; postgresCore tenant jobs are written to Postgres and this worker will not process them. Set QUEUE_BACKEND=postgres.'
+        );
+      }
       const queueWorker = new QueueWorker(config.queueName, adapter, logger, captureError);
 
       await tenants.setupTenants();

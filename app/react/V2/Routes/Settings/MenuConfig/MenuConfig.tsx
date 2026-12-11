@@ -154,12 +154,18 @@ const MenuConfig = () => {
               >
                 <Translate>Delete</Translate>
               </Button>
-              <Translate>Selected</Translate>&nbsp;{Object.keys(selectedLinks).length}&nbsp;
-              <Translate>of</Translate>&nbsp;
-              {linkState.reduce(
-                (acc, link) => acc + (link.type === 'group' ? (link.subRows?.length || 1) + 1 : 1),
-                0
-              )}
+              <Translate
+                params={{
+                  selected: Object.keys(selectedLinks).length,
+                  total: linkState.reduce(
+                    (acc, link) =>
+                      acc + (link.type === 'group' ? (link.subRows?.length || 1) + 1 : 1),
+                    0
+                  ),
+                }}
+              >
+                {'Selected {{selected}} of {{total}}'}
+              </Translate>
             </div>
           )}
           {Object.keys(selectedLinks).length === 0 && (

@@ -109,6 +109,45 @@ describe('core translations by-item routes', () => {
       });
     });
 
+    describe('/api/translations/defaultKey', () => {
+      it('should return the shipped CSV value without changing stored translations', async () => {
+        const before = await testingEnvironment.db.getAllFrom('translationsV2');
+
+        const response = await request(app)
+          .get('/api/translations/defaultKey')
+          .query({ locale: 'es', key: 'Search' });
+
+        expect(response.status).toBe(200);
+        expect(response.body).toEqual({ locale: 'es', key: 'Search', value: 'Buscar' });
+        expect(await testingEnvironment.db.getAllFrom('translationsV2')).toEqual(before);
+      });
+
+      it('should respond 422 when there are no predefined translations for the locale', async () => {
+        const response = await request(app)
+          .get('/api/translations/defaultKey')
+          .query({ locale: 'zz', key: 'Search' });
+
+        expect(response.status).toBe(422);
+        expect(response.body).toMatchObject({
+          error: 'Predefined translation for locale zz is not available',
+          type: 'translation.predefined_not_available',
+          params: { locale: 'zz' },
+        });
+      });
+
+      it('should respond 422 when the key is not predefined', async () => {
+        const response = await request(app)
+          .get('/api/translations/defaultKey')
+          .query({ locale: 'es', key: 'NotARealKey' });
+
+        expect(response.status).toBe(422);
+        expect(response.body).toMatchObject({
+          type: 'translation.predefined_key_not_found',
+          params: { language: 'es', key: 'NotARealKey' },
+        });
+      });
+    });
+
     describe('/api/v2/translations', () => {
       it('should update the translations and emit translationKeysChange event', async () => {
         const response = await request(app)

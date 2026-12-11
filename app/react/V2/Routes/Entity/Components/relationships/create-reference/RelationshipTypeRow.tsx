@@ -10,17 +10,22 @@ const nanoTooltipTheme = {
 
 const blockedTooltip = (inUse: boolean, count: number | undefined) => {
   if (inUse && count !== undefined && count > 0) {
-    return t('System', 'Used in templates and {n} refs — cannot delete', null, false).replace(
-      '{n}',
-      String(count)
+    return t(
+      'System',
+      'Used in templates and {{count}} refs — cannot delete',
+      null,
+      false,
+      undefined,
+      {
+        count,
+      }
     );
   }
   if (inUse) return t('System', 'Used in templates — cannot delete', null, false);
   if (count !== undefined && count > 0) {
-    return t('System', 'Used in {n} refs — cannot delete', null, false).replace(
-      '{n}',
-      String(count)
-    );
+    return t('System', 'Used in {{count}} refs — cannot delete', null, false, undefined, {
+      count,
+    });
   }
   return undefined;
 };

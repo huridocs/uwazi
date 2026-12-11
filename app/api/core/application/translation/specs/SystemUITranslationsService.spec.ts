@@ -1,4 +1,5 @@
 import { PredefinedUITranslations } from '#api/core/application/contracts/PredefinedUITranslations.js';
+import { PredefinedTranslationKeyNotFound } from '#api/core/domain/translation/errors.js';
 import { SystemUITranslationsServiceFactory } from '#api/core/infrastructure/factories/SystemUITranslationsServiceFactory.js';
 import { ExecutionContext } from '#api/core/libs/ExecutionContext.js';
 import { UITranslationNotAvailable } from '#api/i18n/defaultTranslations.js';
@@ -169,6 +170,42 @@ describe('SystemUITranslationsService', () => {
 
         await expect(service.applyDefaults('es', new Map())).rejects.toThrow(
           'This operation must be called within a transaction'
+        );
+      });
+    });
+
+    describe('applyDefaultsForKey', () => {
+      const resetKey = async (locale: LanguageISO6391, key: string) =>
+        withContext(async () => {
+          const service = SystemUITranslationsServiceFactory.default({ predefinedTranslations });
+          const defaults = await service.getDefaultsForKey(locale, key);
+          await ExecutionContext.transactionManager.run(async () =>
+            service.applyDefaults(locale, defaults)
+          );
+          return defaults.get(locale)?.[key];
+        });
+
+      it('should overwrite only the given key for the locale', async () => {
+        await resetKey('es', 'Search');
+
+        expect(await valuesFor('es')).toEqual({
+          Search: 'Buscar',
+          Legacy: 'Antiguo',
+        });
+      });
+
+      it('should not change other keys on sibling languages that already have them', async () => {
+        await resetKey('es', 'Search');
+
+        expect(await valuesFor('en')).toEqual({
+          Search: 'My search',
+          Filters: 'My filters',
+        });
+      });
+
+      it('should reject a key that is not in the predefined CSV', async () => {
+        await expect(resetKey('es', 'Legacy')).rejects.toBeInstanceOf(
+          PredefinedTranslationKeyNotFound
         );
       });
     });

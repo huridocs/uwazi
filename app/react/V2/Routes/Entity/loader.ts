@@ -3,6 +3,7 @@ import { IncomingHttpHeaders } from 'http';
 import { FetchResponseError } from '#shared/JSONRequest.js';
 import { getStore } from '#shared/atomStore/index.js';
 import { isClient } from '#app/utils/index.js';
+import { t } from '#app/I18N/index.js';
 import { localeAtom, settingsAtom } from '#app/V2/atoms/index.js';
 import { getDocumentPlaintext } from '#V2/api/files/index.js';
 import { ApiError } from '#shared/apiClient/index.js';
@@ -25,7 +26,7 @@ const entityNotFoundError = (sharedId: string) =>
   new ApiError('Not found', {
     kind: 'http',
     status: 404,
-    detail: `Entity ${sharedId} not found`,
+    detail: t('System', 'Entity {{sharedId}} not found', null, false, undefined, { sharedId }),
   });
 
 type RelationshipQueryInput = {

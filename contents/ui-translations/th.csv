@@ -5,6 +5,7 @@ Key,Thai
 """{label}"" uses a different relationship type than the property with the same name in another template. Properties with the same name must use the same relationship type and related template. Rename this property to save the template.","""{label}"" uses a different relationship type than the property with the same name in another template. Properties with the same name must use the same relationship type and related template. Rename this property to save the template."
 """Costa Rica""","""คอสตาริกา"""
 """the status""~5","""สถานภาพ ทางกฎหมาย""~5"
+{{empty}} of {{total}} other languages empty,{{empty}} of {{total}} other languages empty
 *land,*แลนด์
 *please keep this key secret and don't share it.,*โปรดเก็บรหัสนี้ไว้เป็นความลับและอย่าเปิดเผยให้ใครทราบ
 + Add data source,+ เพิ่มแหล่งข้อมูล
@@ -20,6 +21,7 @@ A dependent service is unavailable,A dependent service is unavailable
 A friendly hand for serious work — I'll act in the context shown above.,มือที่อบอุ่นสำหรับงานที่จริงจัง — ฉันจะดำเนินการตามบริบทที่แสดงไว้ข้างต้น
 A generated ID will be the default title.,ID ที่สร้างขึ้นจะเป็นชื่อเริ่มต้น
 A label like this already exists in this template,A label like this already exists in this template
+"A shorter bar: the collection's menu after the logo at a smaller size, utilities at the end.",แถบสั้นลง: เมนูคอลเลกชันหลังโลโก้ขนาดเล็กลง ยูทิลิตี้ด้านท้าย
 A source template must,แม่แบบต้นแบบต้อง
 A target template needs to have the following properties,แม่แบบเป้าหมายต้องมีคุณสมบัติต่อไปนี้
 "A thesaurus with name ""{name}"" already exists","A thesaurus with name ""{name}"" already exists"
@@ -94,6 +96,7 @@ Added at the end of the thesaurus.,Added at the end of the thesaurus.
 Added in,Added in
 Added language,เพิ่มภาษา
 Added new user,เพิ่มผู้ใช้ใหม่
+"Added relation type ""{{name}}""","Added relation type ""{{name}}"""
 "Added relation type ""{name}""","เพิ่มประเภทความสัมพันธ์ ""{name}"""
 added to hub with the following errors:,ได้เพิ่มเข้าไปใน hub พร้อมกับข้อผิดพลาดดังต่อไปนี้:
 added to hub.,เพิ่มเข้าไปใน hub.
@@ -461,6 +464,7 @@ Default template set successfully.,ตั้งค่าแม่แบบเร
 Default View,มุมมองเริ่มต้น
 Delete,ลบ
 DELETE,ลบ
+Delete {{count}} files,Delete {{count}} files
 Delete entities and documents,ลบเอนทิตีและเอกสาร
 Delete entry,ลบรายการ
 Delete file,ลบไฟล์
@@ -519,6 +523,7 @@ Done creating thesauri,การสร้างพจนานุกรมคำ
 Done extracting files,การดึงไฟล์เสร็จแล้ว
 Done scanning,การสแกนเสร็จแล้ว
 Download,ดาวน์โหลด
+Download {{count}} files,Download {{count}} files
 Download a third-party authenticator app from your mobile store.,ดาวน์โหลดแอปยืนยันตัวตนของบุคคลที่สามจากร้านแอปบนมือถือของคุณ
 Download all,ดาวน์โหลดทั้งหมด
 Download failed rows,ดาวน์โหลดแถวที่ล้มเหลว
@@ -584,6 +589,7 @@ Entities created,เอนทิตีที่สร้างขึ้น
 Entities reference non-existent templates: {templateIds},Entities reference non-existent templates: {templateIds}
 Entities updated,เอนทิตีที่อัปเดตแล้ว
 Entity,รายการ
+Entity {{sharedId}} not found,Entity {{sharedId}} not found
 Entity creation stage completed.,ขั้นตอนการสร้างเอนทิตีเสร็จสิ้นแล้ว
 Entity deleted,ได้ลบเอนทิตีแล้ว
 Entity Page,หน้าเอนทิตี
@@ -614,6 +620,7 @@ Exporting entities to CSV,โหลดรายการเป็น CSV
 Extension Token,โทเคนส่วนขยาย
 External embed,การฝังจากแหล่งภายนอก
 External iframe code,โค้ด iframe ภายนอก
+Extra tall,สูงพิเศษ
 Extract new paragraphs,แยกเป็นย่อหน้าใหม่
 Extract paragraphs,คัดลอกย่อหน้า
 Extracting files,การดึงไฟล์
@@ -652,6 +659,7 @@ files,ไฟล์
 Files and database usage,การใช้ไฟล์และฐานข้อมูล
 Files list,รายการไฟล์
 Fill,ใส่ค่า
+Fill {{languages}} from {{language}},Fill {{languages}} from {{language}}
 Filter,ตัวกรอง
 Filter unauthorized relationships,ตามค่าเริ่มต้น ความสัมพันธ์ที่ชี้ไปยังเอนทิตีที่ถูกจำกัดจะปรากฏให้ผู้ใช้ที่ไม่ระบุตัวตนเห็นได้ แต่ไม่มีการเชื่อมโยง เมื่อเปิดใช้งาน ความสัมพันธ์เหล่านี้จะถูกซ่อนไว้อย่างสมบูรณ์ เพื่อป้องกันไม่ให้ผู้ใช้ทั่วไปทราบว่าเนื้อหาที่ถูกจำกัดนั้นมีอยู่
 Filters,ตัวกรอง
@@ -710,6 +718,7 @@ Groups,กลุ่ม
 Header and button preview,ตัวอย่างส่วนหัวและปุ่ม
 Header bar,แถบส่วนหัว
 Header bar active background,พื้นหลังของแถบหัวเรื่องที่ใช้งานอยู่
+Header bar active link,ลิงก์ที่ใช้งานบนส่วนหัว
 Header bar background,พื้นหลังของแถบหัวเรื่อง
 Header bar divider,เส้นแบ่งแถบหัวเรื่อง
 Header bar hover background,พื้นหลังเมื่อนำเมาส์ไปวางบนแถบหัวเรื่อง
@@ -754,6 +763,7 @@ Ids are invalid: {ids} ({thesaurus}).,Ids are invalid: {ids} ({thesaurus}).
 "If you want to continue, please type",ถ้าคุณต้องการดำเนินการต่อ กรุณาพิมพ์
 Image,รูปภาพ
 Image doesn't match the required size.,ภาพไม่ตรงกับขนาดที่กำหนด
+Image doesn't match the required size. Actual: {{actual}}. Expected: {{expected}},Image doesn't match the required size. Actual: {{actual}}. Expected: {{expected}}
 Import,นำเข้า
 Import asset,นำเข้าสินทรัพย์
 Import CSV,นำเข้า CSV
@@ -875,6 +885,9 @@ Login,เข้าสู่ระบบ
 Login button,กดเพื่อเข้าสู่ระบบ
 Login failed,การเข้าสู่ระบบล้มเหลว
 Login failed. Check your username and password.,เข้าสู่ระบบไม่สำเร็จ ตรวจสอบชื่อผู้ใช้และรหัสผ่าน
+"Logo and the collection menu at the start, utilities at the end. The default arrangement.",โลโก้และเมนูคอลเลกชันด้านต้น ยูทิลิตี้ด้านท้าย การจัดเรียงเริ่มต้น
+"Logo at the start, the collection's menu centred in the bar, utilities at the end.",โลโก้ด้านต้น เมนูคอลเลกชันตรงกลางแถบ ยูทิลิตี้ด้านท้าย
+"Logo at the start; the collection's menu, then the utilities, at the end.",โลโก้ด้านต้น; เมนูคอลเลกชันแล้วตามด้วยยูทิลิตี้ด้านท้าย
 Logout,ออกจากระบบ
 Longitude,พิกัดลองจิจูด
 Longitude must be between -180 and 180,เส้นลองจิจูดต้องอยู่ระหว่าง -180 ถึง 180
@@ -931,6 +944,8 @@ Max number of slices,จำนวนชิ้นสูงสุด
 Media,สื่อ
 Members,สมาชิก
 Menu,เมนู
+Menu at end,เมนูท้าย
+Menu centred,เมนูตรงกลาง
 Message,ข้อความ
 Message sent,ส่งข้อความแล้ว
 Meta description,คำอธิบายเมตา
@@ -1001,6 +1016,7 @@ New user,ผู้ใช้ใหม่
 New value in,New value in
 Next,ต่อไป
 No,เลขที่
+No {{language}} {{label}} yet,No {{language}} {{label}} yet
 No attachments,ไม่พบสิ่งที่แนบมา
 No audio or video on this entity,ไม่มีเสียงหรือวิดีโอสำหรับข้อมูลนี้
 No chart types match your search.,ไม่มีประเภทกราฟใดที่ตรงกับผลการค้นหาของคุณ
@@ -1190,6 +1206,7 @@ Please type in letters and numbers from the image to start the export.,กรุ
 Portrait,แนวตั้ง
 Pre-filled from your selection. Edit as needed.,ข้อมูลถูกกรอกไว้ล่วงหน้าตามการเลือกของคุณแล้ว สามารถแก้ไขได้ตามต้องการ
 Predefined translation for locale {locale} is not available,Predefined translation for locale {locale} is not available
+"Predefined translation key ""{key}"" is not available for locale ""{language}"".","Predefined translation key ""{key}"" is not available for locale ""{language}""."
 Preflight scan completed.,การสแกนตรวจสอบเบื้องต้นเสร็จสิ้นแล้ว
 Preparing required relationships.,เตรียมความสัมพันธ์ที่จำเป็น
 Preparing required thesauri values.,กำลังเตรียมค่าในพจนานุกรมคำพ้องความหมายที่จำเป็น
@@ -1221,6 +1238,7 @@ Process selected,กระบวนการที่เลือกแล้ว
 Processed,ได้รับการประมวลผลแล้ว
 Processed rows,แถวที่ได้รับการประมวลผล
 Processing,กำลังประมวลผล
+Processing {{count}} entities,Processing {{count}} entities
 Progress,ความก้าวหน้า
 Properties,คุณสมบัติ
 Properties can not be deleted because are being inherited: [properties={properties}],Properties can not be deleted because are being inherited: [properties={properties}]
@@ -1287,6 +1305,7 @@ RAW,RAW
 "Re-runs the query against your current collection. Use this after importing
                         or editing entities—not when changing chart settings (save handles that).","เรียกใช้คำสั่งนี้อีกครั้งกับคอลเลกชันปัจจุบันของคุณ ใช้คำสั่งนี้หลังจากนำเข้า
 หรือแก้ไขเอนทิตี — ไม่ใช่เมื่อปรับเปลี่ยนการตั้งค่าแผนภูมิ (ระบบจะจัดการส่วนนั้นให้แล้ว)"
+Re-translate {{language}} {{label}},Re-translate {{language}} {{label}}
 Re-uploaded document,เอกสารที่อัปโหลดใหม่
 Ready,พร้อมแล้ว
 Receiving email,รับอีเมล
@@ -1332,6 +1351,7 @@ Remember username,จดจำชื่อผู้ใช้
 Remote public form destination not configured,Remote public form destination not configured
 Remote Server Unreachable,ไม่สามารถติดต่อกับเซิร์ฟเวอร์ระยะไกลได้
 Remove,ลบ
+Remove {{title}} from selection,Remove {{title}} from selection
 Remove data source,ลบแหล่งข้อมูล
 Remove filter,ลบตัวกรอง
 Remove from connection,ตัดการเชื่อมต่อ
@@ -1564,6 +1584,7 @@ Source Template,แม่แบบต้นฉบับ
 Source template with id {id} was not found,Source template with id {id} was not found
 Source's role in the relationship Source-Target.,บทบาทของ Source ในความสัมพันธ์ระหว่าง Source และ Target
 Stage,ขั้นตอน
+Standard,มาตรฐาน
 stat*,นิติ*
 State,รัฐ
 Statistics,สถิติ
@@ -1605,6 +1626,7 @@ Table of Contents,สารบัญ
 Table of contents,สารบัญ
 Table of contents saved successfully,สารบัญได้รับการบันทึกสำเร็จแล้ว
 Table view,มุมมองตาราง
+Tall,สูง
 Target and Source template cannot be the same,Target and Source template cannot be the same
 Target entity,เอนทิตีเป้าหมาย
 Target entity type,ประเภทเอนทิตีเป้าหมาย
@@ -1888,8 +1910,10 @@ Use image,ใช้ภาพ
 ตามความจำเป็น"
 Use this image?,ใช้ภาพนี้หรือไม่
 Use URL,ใช้ URL
+Used in {{count}} refs — cannot delete,Used in {{count}} refs — cannot delete
 Used in {n} refs — cannot delete,ใช้ใน {n} การอ้างอิง — ไม่สามารถลบได้
 Used in templates — cannot delete,ใช้ในเทมเพลต — ไม่สามารถลบได้
+Used in templates and {{count}} refs — cannot delete,Used in templates and {{count}} refs — cannot delete
 Used in templates and {n} refs — cannot delete,ใช้ในเทมเพลตและ {n} การอ้างอิง — ไม่สามารถลบได้
 User,ผู้ใช้
 User {id} not found,User {id} not found
@@ -1963,6 +1987,7 @@ With your Uwazi username.,ด้วยชื่อผู้ใช้ Uwazi
 words that start with these letters,คำที่ขึ้นต้นด้วยตัวอักษรเหล่านี้
 "words that start with these letters, such as jurisdiction and jurists",คำที่ขึ้นต้นด้วยตัวอักษรเหล่านี้ เช่น นิติศาสตร์และนิติบุคคล
 "words together and in that order, unlike without quotes",คำรวมกันตามลำดับนั้น ต่างจากเมื่อไม่มีเครื่องหมายคำพูด
+Write the {{language}} {{label}} first,Write the {{language}} {{label}} first
 x,x
 x less,ลดขนาดลง
 x more,เพิ่มขนาดขึ้น
@@ -1990,13 +2015,29 @@ Zoom in,ขยายเข้า
 Zoom in library view,ขยายเข้าไปยังมุมมองไลบรารี
 Zoom out,ขยายออก
 Zoom out library view,ขยายออกไปยังมุมมองไลบรารี
-Standard,มาตรฐาน
-Menu centred,เมนูตรงกลาง
-Menu at end,เมนูท้าย
-Tall,สูง
-Extra tall,สูงพิเศษ
-Header bar active link,ลิงก์ที่ใช้งานบนส่วนหัว
-"Logo and the collection menu at the start, utilities at the end. The default arrangement.",โลโก้และเมนูคอลเลกชันด้านต้น ยูทิลิตี้ด้านท้าย การจัดเรียงเริ่มต้น
-"Logo at the start, the collection's menu centred in the bar, utilities at the end.",โลโก้ด้านต้น เมนูคอลเลกชันตรงกลางแถบ ยูทิลิตี้ด้านท้าย
-"Logo at the start; the collection's menu, then the utilities, at the end.",โลโก้ด้านต้น; เมนูคอลเลกชันแล้วตามด้วยยูทิลิตี้ด้านท้าย
-"A shorter bar: the collection's menu after the logo at a smaller size, utilities at the end.",แถบสั้นลง: เมนูคอลเลกชันหลังโลโก้ขนาดเล็กลง ยูทิลิตี้ด้านท้าย
+"Selected {{selected}} of {{total}}","Selected {{selected}} of {{total}}"
+"{{selected}} of {{total}}","{{selected}} of {{total}}"
+"Selected **{{selected}}** of **{{total}}**","Selected **{{selected}}** of **{{total}}**"
+"Show all {{count}} files","Show all {{count}} files"
+"Copy {{count}} field","Copy {{count}} field"
+"Copy {{count}} fields","Copy {{count}} fields"
+"Delete {{count}} files?","Delete {{count}} files?"
+"Are you sure you want to delete {{count}} files?","Are you sure you want to delete {{count}} files?"
+"Are you sure you want to delete ""{{name}}""?","Are you sure you want to delete ""{{name}}""?"
+"Are you sure you want to delete {{count}} relationships? This action cannot be undone.","Are you sure you want to delete {{count}} relationships? This action cannot be undone."
+"Showing the top {{cap}} of {{total}} relationships","Showing the top {{cap}} of {{total}} relationships"
+"Showing **{{from}}-{{to}}** of **{{total}}**","Showing **{{from}}-{{to}}** of **{{total}}**"
+"**{{start}}-{{end}}** of **{{total}}**","**{{start}}-{{end}}** of **{{total}}**"
+"**{{current}}** of **{{total}}** hubs","**{{current}}** of **{{total}}** hubs"
+"**{{selected}}** selected of **{{shown}}** shown of **{{total}}** entities","**{{selected}}** selected of **{{shown}}** shown of **{{total}}** entities"
+"**{{shown}}** shown of **{{total}}** entities","**{{shown}}** shown of **{{total}}** entities"
+"**{{relationships}}** relationships, **{{entities}}** entities","**{{relationships}}** relationships, **{{entities}}** entities"
+"Show more — {{count}} remaining","Show more — {{count}} remaining"
+"Delete {{count}} entity?","Delete {{count}} entity?"
+"Delete {{count}} entities?","Delete {{count}} entities?"
+"Uploading {{filename}} {{progress}}%","Uploading {{filename}} {{progress}}%"
+"Updating template properties across {{count}} entities ...","Updating template properties across {{count}} entities ..."
+"Re-translate {{language}} from {{source}}","Re-translate {{language}} from {{source}}"
+"Re-translate {{language}} from {{source}} — replaces what is there","Re-translate {{language}} from {{source}} — replaces what is there"
+"Select {{name}}, {{type}}, {{size}}","Select {{name}}, {{type}}, {{size}}"
+"Select {{name}}, {{type}}, {{size}}, {{duration}}","Select {{name}}, {{type}}, {{size}}, {{duration}}"

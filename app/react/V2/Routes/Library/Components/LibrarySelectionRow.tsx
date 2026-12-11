@@ -138,7 +138,9 @@ const LibrarySelectionRow = ({
             <button
               type="button"
               data-part="remove"
-              aria-label={`Remove ${hit.title} from selection`}
+              aria-label={t('System', 'Remove {{title}} from selection', null, false, undefined, {
+                title: hit.title,
+              })}
               title={t('System', 'Remove from selection', null, false)}
               onClick={event => {
                 event.stopPropagation();

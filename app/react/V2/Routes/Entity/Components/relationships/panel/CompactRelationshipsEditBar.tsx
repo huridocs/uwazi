@@ -83,7 +83,9 @@ const CompactRelationshipsEditBar = ({
         {hasSelection && (
           <div className="flex items-center gap-0.5">
             <span className="text-xs text-ink-secondary">
-              <Translate>Selected</Translate> {selectedCount} <Translate>of</Translate> {totalCount}
+              <Translate params={{ selected: selectedCount, total: totalCount }}>
+                {'Selected {{selected}} of {{total}}'}
+              </Translate>
             </span>
             <RelationshipIconTip
               label={deleteLabel}
