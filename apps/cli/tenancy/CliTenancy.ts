@@ -29,6 +29,11 @@ class CliTenancy {
   static async all(): Promise<Tenant[]> {
     const stored = await TenantsDataSourceFactory.default().all();
 
+    // A single-tenant instance has no registry row: its tenant is the configured default.
+    if (stored.length === 0) {
+      return [tenants.tenants[config.defaultTenant.name]];
+    }
+
     return stored.map(CliTenancy.register);
   }
 

@@ -1,9 +1,9 @@
 # Uwazi
 
 Flexible database application for capturing and organizing document collections (HURIDOCS).
-React SPA (server-side rendered) + Express API running in a single process; MongoDB (legacy)
-and PostgreSQL (V2). Two migrations are in flight — back-end V1→V2 and Mongo→Postgres,
-front-end Redux→Jotai. New code follows V2 patterns; the area docs say what that means.
+React SPA (server-side rendered) + Express API running in a single process on PostgreSQL.
+The back-end V1→V2 and front-end Redux→Jotai migrations are in flight. New code follows V2
+patterns; the area docs say what that means.
 
 ## Rules
 

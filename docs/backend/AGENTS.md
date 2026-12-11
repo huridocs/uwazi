@@ -23,9 +23,9 @@ when its domain model is thin, a bag of properties with little behaviour. Thinne
 to collapse layers; the model is expected to grow into them. `architecture.md` defines what each
 layer holds.
 
-Two databases: MongoDB (legacy) and PostgreSQL (V2), and a Mongo→Postgres migration is in progress.
-Which one backs a given module is decided per tenant by feature flags — read the module's own
-factory to find out rather than assuming, and keep both paths working.
+PostgreSQL is the database. MongoDB is legacy and is being removed; until then the `postgresCore`
+feature flag still selects it per tenant. New modules are Postgres-only. Read a module's factory
+to see which path it uses.
 
 Elasticsearch backs search. A change to indexed data may require a reindex — say so in your summary.
 
@@ -41,7 +41,6 @@ Elasticsearch backs search. A change to indexed data may require a reindex — s
 
 **Run** — `yarn hot` (server + webpack + types), `yarn dev-worker`, `yarn dev-queue`.
 
-**Migrations** — `yarn add-migration schema|pg-data|data <name> <description>` to scaffold,
-`yarn migrate --new` to run all kinds (plain `yarn migrate` runs Mongo ones only),
-`yarn migrate --status` to see what is pending, `yarn migrate-and-reindex` when indexed data
-changed, `yarn reindex` for Elasticsearch alone.
+**Migrations** — `yarn add-migration schema|pg-data <name> <description>` to scaffold,
+`yarn migrate --new` to run pending migrations, `yarn migrate --status` to see what is pending,
+`yarn reindex` for Elasticsearch alone.
