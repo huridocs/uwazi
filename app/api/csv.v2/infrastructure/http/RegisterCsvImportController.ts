@@ -24,6 +24,7 @@ export class RegisterCsvImportController extends AbstractController<RequestBody>
       template,
       file: this.request.inputFile,
       userId: user._id,
+      userRole: user.role,
     });
     this.jsonResponse(response);
   }

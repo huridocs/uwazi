@@ -104,6 +104,7 @@ class CsvCreateThesauriValuesJob extends CsvCleanupAwareJob<Input, void, Deps> {
   }
 
   private async applyPendingThesaurusValues(params: {
+    csvImport: CsvImport;
     pendingDoc: CsvImportThesauriValues;
     index: number;
     total: number;
@@ -112,9 +113,9 @@ class CsvCreateThesauriValuesJob extends CsvCleanupAwareJob<Input, void, Deps> {
     result: PendingValuesProcessingResult;
     updatedDoc: CsvImportThesauriValues;
   }> {
-    const { pendingDoc, index, total, callbacks } = params;
+    const { csvImport, pendingDoc, index, total, callbacks } = params;
     const { diff, appliedValues } = await this.transactionManager.run(async () =>
-      this.pendingValuesApplier.apply(pendingDoc)
+      this.pendingValuesApplier.apply(pendingDoc, csvImport.thesauriValuesCreation)
     );
     if (diff.valuesToAppend.length && Object.keys(diff.translations).length) {
       await UpdateEntriesByContextUseCaseFactory.default().execute({
@@ -235,6 +236,7 @@ class CsvCreateThesauriValuesJob extends CsvCleanupAwareJob<Input, void, Deps> {
         index += 1;
         // eslint-disable-next-line no-await-in-loop
         const { updatedDoc } = await this.applyPendingThesaurusValues({
+          csvImport,
           pendingDoc,
           index,
           total: pendingDocs.length,

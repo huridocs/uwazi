@@ -3,6 +3,8 @@ import { V1WebSocketsWrapper } from '#api/core/infrastructure/services/V1WebSock
 import { tenants } from '#api/tenants/tenantContext.js';
 import { CsvImportStatus } from '../../domain/CsvImport.js';
 import { CsvImportEntitiesImportsDataSource } from '../contracts/CsvImportEntitiesImportsDataSource.js';
+import { CsvImportManagementPolicy, Requester } from '../services/CsvImportManagementPolicy.js';
+import { CsvImportNotManageableError } from '../services/CsvImportNotManageableError.js';
 
 type Deps = {
   csvImportEntitiesImportsDS: CsvImportEntitiesImportsDataSource;
@@ -11,6 +13,7 @@ type Deps = {
 
 type Input = {
   id: string;
+  requester: Requester;
 };
 
 type Output = {
@@ -31,10 +34,20 @@ class CancelCsvImportEntitiesImportUseCase extends AbstractUseCase<Input, Output
     super(deps);
   }
 
-  async execute(input: Input): Promise<Output> {
+  private async getManageableImport(input: Input) {
     const csvImport = (
       await this.deps.csvImportEntitiesImportsDS.getById(input.id)
     ).getDataOrThrow();
+
+    if (!CsvImportManagementPolicy.canManage(input.requester, csvImport)) {
+      throw new CsvImportNotManageableError(csvImport.id);
+    }
+
+    return csvImport;
+  }
+
+  async execute(input: Input): Promise<Output> {
+    const csvImport = await this.getManageableImport(input);
 
     if (csvImport.status === CsvImportStatus.Cancelled) {
       return { id: csvImport.id, status: csvImport.status, cancelled: true };
@@ -50,9 +63,13 @@ class CancelCsvImportEntitiesImportUseCase extends AbstractUseCase<Input, Output
     ).getDataOrThrow();
 
     if (refreshed.status === CsvImportStatus.Cancelled) {
-      this.deps.sockets.emitToTenantAdmins(tenants.current().name, 'csvImport:import:cancelled', {
-        importId: refreshed.id,
-      });
+      this.deps.sockets.emitToTenantAdminsAndEditors(
+        tenants.current().name,
+        'csvImport:import:cancelled',
+        {
+          importId: refreshed.id,
+        }
+      );
     }
 
     return {

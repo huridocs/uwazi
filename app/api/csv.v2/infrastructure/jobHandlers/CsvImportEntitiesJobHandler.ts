@@ -60,30 +60,34 @@ export class CsvImportEntitiesJobHandler extends UwaziJobHandler<Params> {
         userId: params.userId,
         callbacks: {
           onStart: ({ importId }) => {
-            this.deps.sockets.emitToTenantAdmins(tenantName, 'csvImport:import:start', {
+            this.deps.sockets.emitToTenantAdminsAndEditors(tenantName, 'csvImport:import:start', {
               importId,
             });
           },
           onSuccess: ({ importId }) => {
-            this.deps.sockets.emitToTenantAdmins(tenantName, 'csvImport:import:success', {
+            this.deps.sockets.emitToTenantAdminsAndEditors(tenantName, 'csvImport:import:success', {
               importId,
             });
           },
           onProgress: info => {
             // eslint-disable-next-line @typescript-eslint/no-floating-promises
             heartbeat();
-            this.deps.sockets.emitToTenantAdmins(tenantName, 'csvImport:import:progress', {
-              importId: info.importId,
-              processedRows: info.processedRows,
-              totalRows: info.totalRows,
-              batchIndex: info.batchIndex,
-              batchCount: info.batchCount,
-              entitiesCreatedInBatch: info.entitiesCreatedInBatch,
-              entitiesUpdatedInBatch: info.entitiesUpdatedInBatch,
-            });
+            this.deps.sockets.emitToTenantAdminsAndEditors(
+              tenantName,
+              'csvImport:import:progress',
+              {
+                importId: info.importId,
+                processedRows: info.processedRows,
+                totalRows: info.totalRows,
+                batchIndex: info.batchIndex,
+                batchCount: info.batchCount,
+                entitiesCreatedInBatch: info.entitiesCreatedInBatch,
+                entitiesUpdatedInBatch: info.entitiesUpdatedInBatch,
+              }
+            );
           },
           onError: ({ importId, error }: { importId: string; error: Error }) => {
-            this.deps.sockets.emitToTenantAdmins(tenantName, 'csvImport:import:error', {
+            this.deps.sockets.emitToTenantAdminsAndEditors(tenantName, 'csvImport:import:error', {
               importId,
               message: error.message,
             });

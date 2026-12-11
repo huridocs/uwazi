@@ -57,4 +57,5 @@ export interface CsvImportDBO {
     }>;
   };
   filesCleanup?: 'pending' | 'done' | 'failed';
+  thesauriValuesCreation?: 'allowed' | 'rejected';
 }

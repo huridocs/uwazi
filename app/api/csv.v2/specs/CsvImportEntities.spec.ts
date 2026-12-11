@@ -16,6 +16,9 @@ import { CsvExtractUploadedZipJobHandler } from '#api/csv.v2/infrastructure/jobH
 import { CsvImportEntities } from '../CsvImportEntities.js';
 import { CSVImportEntitiesFactories } from '#api/csv.v2/infrastructure/factories/CSVImportEntitiesFactories.js';
 import { ExecutionContext } from '#api/core/libs/ExecutionContext.js';
+import { UserRole } from '#shared/types/userSchema.js';
+import { testingPG } from '#api/utils/testing_pg.js';
+import { ObjectId } from 'mongodb';
 import {
   applyCsvJobBackendFlags,
   clearCsvStores,
@@ -35,6 +38,20 @@ class FakeCsvExtractUploadedZipJobDispatcher {
     await heartbeat();
   }
 }
+
+const storedThesauriValuesCreation = async (id: string, postgresCore: boolean) => {
+  if (postgresCore) {
+    const { rows } = await testingPG.pool!.query(
+      `SELECT "thesauri_values_creation" FROM csv_imports WHERE "_id" = $1`,
+      [id]
+    );
+    return rows[0]?.thesauri_values_creation;
+  }
+  const doc = await testingEnvironment.db.getCollection('csv_imports')!.findOne({
+    _id: new ObjectId(id),
+  });
+  return doc?.thesauriValuesCreation;
+};
 
 describe('CsvImportEntities (integration)', () => {
   const createdImportIds: string[] = [];
@@ -116,6 +133,7 @@ describe('CsvImportEntities (integration)', () => {
         template: 'template-1',
         file: inputFile,
         userId: f.idString('uploader'),
+        userRole: UserRole.ADMIN,
       });
       createdImportIds.push(result.id);
 
@@ -172,6 +190,7 @@ describe('CsvImportEntities (integration)', () => {
           template: 'template-1',
           file: inputFile,
           userId: f.idString('uploader'),
+          userRole: UserRole.ADMIN,
         });
         createdImportIds.push(result.id);
 
@@ -219,6 +238,37 @@ describe('CsvImportEntities (integration)', () => {
             }),
           }),
         ]);
+      }
+    );
+
+    it.each([
+      { userRole: UserRole.ADMIN, expected: 'allowed' },
+      { userRole: UserRole.EDITOR, expected: 'rejected' },
+    ])(
+      'should record that an import started by an $userRole has thesauri values creation $expected',
+      async ({ userRole, expected }) => {
+        await testingEnvironment.runWithContext(async () => {
+          const { useCase } = setUp();
+          const tmpDir = uniqueSubdir('uploads');
+          const inputFile = await createUploadedInputFile({
+            dir: tmpDir,
+            filename: 'uploaded.csv',
+            contents: 'title\nhello',
+            mimetype: 'text/csv',
+            originalname: 'my.csv',
+          });
+          createdTempDirs.push(tmpDir);
+
+          const result = await useCase.execute({
+            template: 'template-1',
+            file: inputFile,
+            userId: getFixturesFactory().idString('uploader'),
+            userRole,
+          });
+          createdImportIds.push(result.id);
+
+          expect(await storedThesauriValuesCreation(result.id, postgresCore)).toBe(expected);
+        });
       }
     );
   });

@@ -4,7 +4,7 @@ import { CsvImportRowErrorsDataSource } from '../../contracts/CsvImportRowErrors
 import { CsvImportRowsDataSource } from '../../contracts/CsvImportRowsDataSource.js';
 import { CsvImportsDataSource } from '../../contracts/CsvImportsDataSource.js';
 import { Result } from '#api/core/libs/Result.js';
-import { CsvImportDomain } from '../../../domain/CsvImport.js';
+import { CsvImportDomain, ThesauriValuesCreation } from '../../../domain/CsvImport.js';
 import { CsvImportRow } from '../../../domain/CsvImportRow.js';
 import { CsvImportRowError, RowErrorCode } from '../../../domain/CsvImportRowError.js';
 import { persistRowErrorsReport } from '../CsvImportEntitiesErrorReporting.js';
@@ -20,6 +20,7 @@ const createImportDoc = (id: string) =>
         mimeType: 'text/csv',
         size: 10,
       },
+      thesauriValuesCreation: ThesauriValuesCreation.Allowed,
     }),
     `csv-imports/${id}/original.csv`
   );
