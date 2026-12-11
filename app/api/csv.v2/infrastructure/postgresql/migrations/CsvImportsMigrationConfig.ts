@@ -20,6 +20,7 @@ export const CsvImportsMigrationConfig: MigrationConfig = {
       extraction: doc.extraction ?? null,
       failure: doc.failure ?? null,
       row_errors: doc.rowErrors ?? null,
+      thesauri_values_creation: doc.thesauriValuesCreation ?? 'allowed',
     };
   },
 };

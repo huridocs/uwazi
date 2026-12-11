@@ -6,7 +6,7 @@ import { UserRole } from '#shared/types/userSchema.js';
 import { permissionsContext } from '#api/permissions/permissionsContext.js';
 import { JobsDispatcher } from '#api/core/libs/queue/application/contracts/JobsDispatcher.js';
 import { TestUtils } from '#api/common.v2/utils/Test.js';
-import { CsvImportDomain } from '../../../domain/CsvImport.js';
+import { CsvImportDomain, ThesauriValuesCreation } from '../../../domain/CsvImport.js';
 import { CsvImportRelationshipPendingValues } from '../../../domain/CsvImportRelationshipPendingValues.js';
 import { CsvCreateRelationshipEntitiesJobFactory } from '../../../infrastructure/factories/CsvCreateRelationshipEntitiesJobFactory.js';
 import { cleanupCsvV2QueueJobsByImportIds } from '../../../specs/helpers/queueTestCleanup.js';
@@ -98,6 +98,7 @@ describe('CsvCreateRelationshipEntitiesJob (integration)', () => {
           templateId: importTemplateId,
           createdBy: userId,
           file: { originalName: 'import.csv', mimeType: 'text/csv', size: 10 },
+          thesauriValuesCreation: ThesauriValuesCreation.Allowed,
         }),
         `csv-imports/${importId}/original.csv`
       );

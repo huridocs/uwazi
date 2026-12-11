@@ -1973,6 +1973,7 @@ You can also enter this secret key into your Authenticator app.,You can also ent
 You can create metadata templates in,You can create metadata templates in
 "You can delete at most 10,000 entities at once.","You can delete at most 10,000 entities at once."
 "You can embed advanced components like maps, charts and entity lists in your page.","You can embed advanced components like maps, charts and entity lists in your page."
+"You can only manage the CSV imports you started. Import ""{importId}"" is not yours.","You can only manage the CSV imports you started. Import ""{importId}"" is not yours."
 You do not have write permission on all entities,You do not have write permission on all entities
 You have tried to create a CommonProperty with wrong properties. isCommonProperty = false,You have tried to create a CommonProperty with wrong properties. isCommonProperty = false
 You have unsaved changes. Discard them? This action cannot be undone.,You have unsaved changes. Discard them? This action cannot be undone.

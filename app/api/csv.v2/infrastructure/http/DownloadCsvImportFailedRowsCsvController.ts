@@ -7,6 +7,7 @@ import {
   CsvImportFailedRowsCsvDoesNotExistError,
 } from '../../domain/csvImporErrors.js';
 import { CSVImportEntitiesFactories } from '../factories/CSVImportEntitiesFactories.js';
+import { CsvImportNotManageableError } from '../../application/services/CsvImportNotManageableError.js';
 
 const ParamsSchema = z.object({
   id: z.string(),
@@ -24,12 +25,16 @@ export class DownloadCsvImportFailedRowsCsvController extends AbstractController
   @MapErrors([
     [CsvImportDoesNotExistError, 404],
     [CsvImportFailedRowsCsvDoesNotExistError, 404],
+    [CsvImportNotManageableError, 403],
   ])
   protected async handle(): Promise<void> {
     const { id } = ParamsSchema.parse(this.request.params || {});
     const useCase = CSVImportEntitiesFactories.downloadCsvImportFailedRowsCsvUseCaseDefault();
 
-    const { fileContents, filename } = await useCase.execute({ id });
+    const { fileContents, filename } = await useCase.execute({
+      id,
+      requester: { id: this.user._id, role: this.user.role },
+    });
     this.setDownloadHeaders(filename);
     await pipeline(fileContents.read(), this.response);
   }

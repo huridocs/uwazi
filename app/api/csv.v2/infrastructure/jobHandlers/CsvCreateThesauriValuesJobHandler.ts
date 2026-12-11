@@ -63,7 +63,7 @@ export class CsvCreateThesauriValuesJobHandler extends UwaziJobHandler<Params> {
         userId: params.userId,
         callbacks: {
           onStart: ({ importId }: { importId: string }) => {
-            this.deps.sockets.emitToTenantAdmins(
+            this.deps.sockets.emitToTenantAdminsAndEditors(
               tenantName,
               'csvImport:preflight:thesauri:create:start',
               { importId }
@@ -72,7 +72,7 @@ export class CsvCreateThesauriValuesJobHandler extends UwaziJobHandler<Params> {
           onProgress: (info: ThesauriCreationProgress) => {
             // eslint-disable-next-line @typescript-eslint/no-floating-promises
             heartbeat();
-            this.deps.sockets.emitToTenantAdmins(
+            this.deps.sockets.emitToTenantAdminsAndEditors(
               tenantName,
               'csvImport:preflight:thesauri:create:progress',
               {
@@ -85,14 +85,14 @@ export class CsvCreateThesauriValuesJobHandler extends UwaziJobHandler<Params> {
             );
           },
           onSuccess: ({ importId }: { importId: string }) => {
-            this.deps.sockets.emitToTenantAdmins(
+            this.deps.sockets.emitToTenantAdminsAndEditors(
               tenantName,
               'csvImport:preflight:thesauri:create:success',
               { importId }
             );
           },
           onError: ({ importId, error }: { importId: string; error: Error }) => {
-            this.deps.sockets.emitToTenantAdmins(
+            this.deps.sockets.emitToTenantAdminsAndEditors(
               tenantName,
               'csvImport:preflight:thesauri:create:error',
               { importId, message: error.message }

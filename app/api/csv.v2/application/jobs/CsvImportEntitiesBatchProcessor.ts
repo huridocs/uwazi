@@ -118,6 +118,10 @@ const processSingleBatchRow = async (params: {
       headerAnalysis: params.context.headerAnalysis,
       template: params.context.template,
       thesaurusIndex: params.context.thesaurusIndex,
+      selectValues: {
+        thesaurusNames: params.context.thesaurusNames,
+        thesauriValuesCreation: params.context.csvImport.thesauriValuesCreation,
+      },
       relationshipIndex: params.context.relationshipIndex,
       languages: params.context.languages,
       defaultLanguage: params.context.defaultLanguage,
