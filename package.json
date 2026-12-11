@@ -67,6 +67,7 @@
     "generateAutomaticTranslationConfig": "tsx ./scripts/scripts.v2/generateAutomaticTranslationConfig.ts",
     "check-translations": "tsx ./scripts/checkTranslations/index.ts",
     "check-translations-integrity": "tsx ./scripts/checkTranslations/checkCsvIntegrityCli.ts",
+    "check-schema-migration-release": "tsx ./scripts/scripts.v2/checkSchemaMigrationRelease.ts",
     "check-untranslated-csv": "tsx ./scripts/checkTranslations/untranslatedCsvCli.ts",
     "update-translations-csv": "tsx ./scripts/checkTranslations/updateCsvCli.ts",
     "describe-database": "node ./scripts/describeDatabase.mjs",

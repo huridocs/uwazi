@@ -1,6 +1,11 @@
 # Migrations
 
-**Read this when:** you are adding or changing a migration.
+**Read this when:** you are adding or changing a migration, writing code that reads or writes a
+table, column or field this branch adds, or judging whether a change is safe to deploy.
+
+> **New code serves traffic before the migration runs.** A Postgres schema migration ships in a
+> release of its own, one release before any code that reads or writes what it adds. CI enforces
+> this — see [Backward compatibility](#backward-compatibility).
 
 ## Three kinds
 
@@ -131,9 +136,26 @@ or request a reindex. This applies to Mongo migrations too.
 
 ## Backward compatibility
 
-Migrations and deployments are decoupled. A migration may run while the previous version of the
-application is still serving traffic, and the new version may start before the migration finishes.
-**Both versions of the code must work against the data throughout that window.**
+Migrations and deployments are decoupled, and the order is fixed. A deploy:
+
+1. stops the job workers;
+2. **queues** the migration job (`yarn migrate --new --async`) — nothing is applied yet;
+3. restarts the backends, two at a time, on the new version — **new code now serves traffic**;
+4. starts the job workers, which only now pick up the migration job and apply the schema and data
+   migrations.
+
+So the new code always runs against the old schema first, for as long as the rollout and the
+migration queue take, and the previous version keeps running against the new schema while the
+backends restart. **Both versions of the code must work against the data throughout that window.**
+
+The consequence for schema migrations is a hard rule: **a new Postgres schema migration ships in a
+release of its own, before the code that reads or writes what it adds.** Code that inserts a new
+column, filters on it or reads it from a new table fails in production until the migration lands;
+a passing test suite does not show it, because every test database runs the whole sequence first.
+The `Schema migration release` CI check fails a pull request that adds a schema migration together
+with anything other than the migration's own files, the blank state dump, `package.json` and docs.
+When the code genuinely does not depend on the migration, label the pull request
+`schema-migration-with-code`.
 
 In practice:
 

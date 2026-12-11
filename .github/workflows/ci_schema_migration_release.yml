@@ -1,0 +1,55 @@
+name: Schema migration release
+
+# Deploys start the new backends before Postgres schema migrations run (the
+# migration job is only queued during the deploy and picked up once the workers
+# restart), so a new schema migration must ship in a release of its own, before
+# any code that reads or writes what it adds. See "Backward compatibility" in
+# docs/backend/migrations.md.
+#
+# Add the `schema-migration-with-code` label to a pull request whose code truly
+# does not depend on its migration.
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, labeled, unlabeled]
+    branches: [production]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  schema_migration_release:
+    if: ${{ !contains(github.event.pull_request.labels.*.name, 'schema-migration-with-code') }}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+      - name: Use Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+      - name: Cache node modules
+        uses: actions/cache@v4
+        with:
+          path: ./node_modules
+          key: ${{ runner.os }}-yarn-${{ hashFiles('**/yarn.lock') }}-${{ hashFiles('patches/**') }}
+          restore-keys: |
+            ${{ runner.os }}-yarn-
+      - name: Cache Yarn
+        uses: actions/cache@v4
+        with:
+          path: ~/.yarn/berry
+          key: ${{ runner.os }}-yarn-cache-${{ hashFiles('**/yarn.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-yarn-cache-
+      - name: Enable Corepack
+        run: corepack enable
+      - name: install dependencies
+        run: yarn install
+      - run: yarn check-schema-migration-release origin/${{ github.event.pull_request.base.ref }}

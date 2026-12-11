@@ -35,7 +35,10 @@ Elasticsearch backs search. A change to indexed data may require a reindex — s
 2. **Before writing or changing a spec, read `docs/backend/testing.md`.**
 3. **Before editing a V1 module** (anything in `app/api` outside `core/` and `*.v2/`), also read
    `docs/backend/v1-legacy.md`.
-4. **Before adding a migration, read `docs/backend/migrations.md`.**
+4. **Before adding a migration, read `docs/backend/migrations.md`.** Read it too before writing
+   code that reads or writes a table, column or field this branch adds, and before answering
+   whether a change is backwards compatible or safe to deploy. New code serves traffic before
+   migrations run, so a schema migration ships one release ahead of the code that uses it.
 
 ## Commands
 
