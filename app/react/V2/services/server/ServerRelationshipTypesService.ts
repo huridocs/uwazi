@@ -1,25 +1,18 @@
-import { GetRelationshipTypesUseCaseFactory } from '#api/core/infrastructure/factories/GetRelationshipTypesUseCaseFactory.js';
-import { RelationTypesQueryServiceFactory } from '#api/relationships/query/factory/RelationTypesQueryServiceFactory.js';
+import type { ServerApiClient } from '#api-client';
 import type { RelationshipType } from '#shared/contracts/RelationshipType.js';
-import { toApiError } from '#shared/apiClient/index.js';
 import type { ApiResponse } from '#V2/api/ApiResponse.js';
 import type { RelationshipTypesService } from '../contracts/RelationshipTypesService.js';
 import type { ServiceRequestOptions } from '../contracts/ServiceRequestOptions.js';
 import { notImplemented } from './notImplemented.js';
-import type { ServerServiceContext } from './types.js';
+import { toServiceError } from './toServiceError.js';
 
-const serializeRows = (rows: { id: string; name: string }[]): RelationshipType[] =>
-  rows.map(row => ({ _id: row.id, name: row.name }));
-
-const createServerRelationshipTypesService = (
-  _ctx: ServerServiceContext
-): RelationshipTypesService => ({
+const createServerRelationshipTypesService = (api: ServerApiClient): RelationshipTypesService => ({
   getAll: async (_options?: ServiceRequestOptions): Promise<ApiResponse<RelationshipType[]>> => {
     try {
-      const rows = await GetRelationshipTypesUseCaseFactory.default().execute({});
-      return [serializeRows(rows), undefined];
+      const { rows } = await api.relationshipTypes.getAll();
+      return [rows, undefined];
     } catch (e) {
-      return [undefined as never, toApiError(e)];
+      return [undefined as never, toServiceError(e)];
     }
   },
 
@@ -27,9 +20,9 @@ const createServerRelationshipTypesService = (
     _options?: ServiceRequestOptions
   ): Promise<ApiResponse<{ [id: string]: number }>> => {
     try {
-      return [await RelationTypesQueryServiceFactory.default().countByTypes()];
+      return [await api.relationshipTypes.countByTypes()];
     } catch (e) {
-      return [undefined as never, toApiError(e)];
+      return [undefined as never, toServiceError(e)];
     }
   },
 

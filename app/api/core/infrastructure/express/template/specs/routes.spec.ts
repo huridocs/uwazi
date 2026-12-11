@@ -263,7 +263,7 @@ describe('templates routes', () => {
       expect(response.body.validations).toMatchObject([
         {
           keyword: 'entityViewPageExists',
-          instancePath: '.templates',
+          instancePath: '/templates',
           message: 'The selected page does not exist',
         },
       ]);

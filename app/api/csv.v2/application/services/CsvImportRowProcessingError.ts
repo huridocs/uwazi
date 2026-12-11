@@ -4,6 +4,7 @@ import { CsvImportPropertyValidationError } from './CsvImportPropertyValidationE
 import { CsvImportRelationshipResolutionError } from './CsvImportRelationshipResolutionError.js';
 import { CsvImportRowEmptyError } from './CsvImportRowEmptyError.js';
 import { CsvImportValueRequiredError } from './CsvImportValueRequiredError.js';
+import { CsvImportThesaurusValueNotFoundError } from './CsvImportThesaurusValueNotFoundError.js';
 import type {
   RelationshipResolutionReason,
   CsvImportFileNotFoundErrorParams,
@@ -28,4 +29,5 @@ export {
   CsvImportPropertyValidationError,
   CsvImportRowEmptyError,
   CsvImportValueRequiredError,
+  CsvImportThesaurusValueNotFoundError,
 };

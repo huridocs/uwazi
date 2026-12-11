@@ -1,5 +1,6 @@
 import type { V2Services } from '../types.js';
 import { httpEntitiesService } from './HttpEntitiesService.js';
+import { httpLanguagesService } from './HttpLanguagesService.js';
 import { httpRelationshipTypesService } from './HttpRelationshipTypesService.js';
 import { httpRelationshipsQueryService } from './HttpRelationshipsQueryService.js';
 import { httpSearchService } from './HttpSearchService.js';
@@ -17,6 +18,7 @@ const httpServices: V2Services = {
   relationshipTypes: httpRelationshipTypesService,
   relationshipsQuery: httpRelationshipsQueryService,
   search: httpSearchService,
+  languages: httpLanguagesService,
 };
 
 export {
@@ -27,5 +29,6 @@ export {
   httpRelationshipTypesService,
   httpRelationshipsQueryService,
   httpSearchService,
+  httpLanguagesService,
   httpServices,
 };

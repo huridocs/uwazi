@@ -1,5 +1,6 @@
 import { httpServices } from '#V2/services/http/index.js';
 import type { EntitiesService } from '#V2/services/contracts/EntitiesService.js';
+import type { LanguagesService } from '#V2/services/contracts/LanguagesService.js';
 import type { RelationshipTypesService } from '#V2/services/contracts/RelationshipTypesService.js';
 import type { RelationshipsQueryService } from '#V2/services/contracts/RelationshipsQueryService.js';
 import type { SearchService } from '#V2/services/contracts/SearchService.js';
@@ -18,6 +19,7 @@ type TestServiceOverrides = {
   relationshipTypes?: Partial<RelationshipTypesService>;
   relationshipsQuery?: Partial<RelationshipsQueryService>;
   search?: Partial<SearchService>;
+  languages?: Partial<LanguagesService>;
 };
 
 const createTestServices = (overrides?: TestServiceOverrides): V2Services => {
@@ -36,6 +38,7 @@ const createTestServices = (overrides?: TestServiceOverrides): V2Services => {
     relationshipTypes: { ...defaults.relationshipTypes, ...overrides.relationshipTypes },
     relationshipsQuery: { ...defaults.relationshipsQuery, ...overrides.relationshipsQuery },
     search: { ...defaults.search, ...overrides.search },
+    languages: { ...defaults.languages, ...overrides.languages },
   };
 };
 

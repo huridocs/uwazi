@@ -1,4 +1,5 @@
 import type { EntitiesService } from './contracts/EntitiesService.js';
+import type { LanguagesService } from './contracts/LanguagesService.js';
 import type { RelationshipTypesService } from './contracts/RelationshipTypesService.js';
 import type { RelationshipsQueryService } from './contracts/RelationshipsQueryService.js';
 import type { SearchService } from './contracts/SearchService.js';
@@ -16,6 +17,7 @@ interface V2Services {
   relationshipTypes: RelationshipTypesService;
   relationshipsQuery: RelationshipsQueryService;
   search: SearchService;
+  languages: LanguagesService;
 }
 
 export type { V2Services };

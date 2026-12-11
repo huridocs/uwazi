@@ -22,8 +22,8 @@ class LegacyPageService implements PageService {
     if (result.isError()) {
       throw new ValidationError([
         {
-          pointer: '.templates',
-          code: 'entityViewPageExists',
+          pointer: 'templates',
+          type: 'entityViewPageExists',
           template: 'The selected page does not exist',
         },
       ]);
@@ -34,8 +34,8 @@ class LegacyPageService implements PageService {
     if (!page.entityView) {
       throw new ValidationError([
         {
-          pointer: '.templates',
-          code: 'entityViewPageIsEnabled',
+          pointer: 'templates',
+          type: 'entityViewPageIsEnabled',
           template: 'The selected page is not enabled for entity view',
         },
       ]);

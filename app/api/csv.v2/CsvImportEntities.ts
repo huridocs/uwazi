@@ -3,7 +3,8 @@ import { FileStorage } from '#api/core/application/contracts/FileStorage.js';
 import { JobsDispatcher } from '#api/core/libs/queue/application/contracts/JobsDispatcher.js';
 import { InputFile } from '#api/core/infrastructure/files/InputFile.js';
 import { CsvImportsDataSource } from './application/contracts/CsvImportsDataSource.js';
-import { CsvImportDomain } from './domain/CsvImport.js';
+import { UserRole } from '#shared/types/userSchema.js';
+import { CsvImportDomain, ThesauriValuesCreation } from './domain/CsvImport.js';
 import { CsvExtractUploadedZipJobHandler } from './infrastructure/jobHandlers/CsvExtractUploadedZipJobHandler.js';
 
 type Deps = {
@@ -12,10 +13,14 @@ type Deps = {
   jobsDispatcher: JobsDispatcher;
 };
 
+const thesauriValuesCreationFor = (role: `${UserRole}`) =>
+  role === UserRole.ADMIN ? ThesauriValuesCreation.Allowed : ThesauriValuesCreation.Rejected;
+
 export type RegisterCsvImportInput = {
   template: string;
   file: InputFile;
   userId: string;
+  userRole: `${UserRole}`;
 };
 
 export type RegisterCsvImportOutput = {
@@ -39,6 +44,7 @@ export class CsvImportEntities extends AbstractUseCase<
       templateId,
       file: { originalName: originalFilename, mimeType, size },
       createdBy: input.userId,
+      thesauriValuesCreation: thesauriValuesCreationFor(input.userRole),
     });
 
     const destination = `csv-imports/${id}`;

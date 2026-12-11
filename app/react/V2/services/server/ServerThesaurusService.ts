@@ -1,22 +1,18 @@
-import { ThesauriDAOFactory } from '#api/core/infrastructure/factories/ThesauriDAOFactory.js';
+import type { ServerApiClient } from '#api-client';
 import type { Thesaurus } from '#shared/contracts/Thesaurus.js';
-import { toApiError } from '#shared/apiClient/index.js';
 import type { ApiResponse } from '#V2/api/ApiResponse.js';
 import type { ThesaurusService } from '../contracts/ThesaurusService.js';
 import type { ServiceRequestOptions } from '../contracts/ServiceRequestOptions.js';
 import { notImplemented } from './notImplemented.js';
-import type { ServerServiceContext } from './types.js';
+import { toServiceError } from './toServiceError.js';
 
-/** Mongo ObjectIds → strings, matching HTTP JSON serialization. */
-const serializeThesauriRows = (rows: unknown[]): Thesaurus[] => JSON.parse(JSON.stringify(rows));
-
-const createServerThesaurusService = (_ctx: ServerServiceContext): ThesaurusService => ({
+const createServerThesaurusService = (api: ServerApiClient): ThesaurusService => ({
   getAll: async (_options?: ServiceRequestOptions): Promise<ApiResponse<Thesaurus[]>> => {
     try {
-      const rows = await ThesauriDAOFactory.default().get();
-      return [serializeThesauriRows(rows), undefined];
+      const { rows } = await api.thesauri.getAll();
+      return [rows, undefined];
     } catch (e) {
-      return [undefined as never, toApiError(e)];
+      return [undefined as never, toServiceError(e)];
     }
   },
 
@@ -25,11 +21,10 @@ const createServerThesaurusService = (_ctx: ServerServiceContext): ThesaurusServ
     _options?: ServiceRequestOptions
   ): Promise<ApiResponse<Thesaurus | undefined>> => {
     try {
-      const rows = await ThesauriDAOFactory.default().get([id]);
-      const [serialized] = serializeThesauriRows(rows);
-      return [serialized, undefined];
+      const { rows } = await api.thesauri.getAll({ _id: id });
+      return [rows[0], undefined];
     } catch (e) {
-      return [undefined, toApiError(e)];
+      return [undefined, toServiceError(e)];
     }
   },
 

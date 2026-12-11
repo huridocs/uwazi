@@ -1,4 +1,7 @@
 import { TemplatesDataSource } from '#api/core/application/contracts/TemplatesDataSource.js';
+import { ThesauriDataSource } from '#api/core/application/contracts/ThesauriDataSource.js';
+import { Template } from '#api/core/domain/template/Template.js';
+import { SelectProperty } from '#api/core/domain/template/select/SelectProperty.js';
 import { SettingsDataSource } from '#api/core/application/contracts/SettingsDataSource.js';
 import { LanguageISO6391 } from '#shared/types/commonTypes.js';
 import { NonRetryableJobError } from '#api/core/libs/queue/infrastructure/errors.js';
@@ -13,8 +16,27 @@ type Deps = {
   csvImportsDS: CsvImportsDataSource;
   rowsDS: CsvImportRowsDataSource;
   templatesDS: TemplatesDataSource;
+  thesauriDS: ThesauriDataSource;
   settingsDS: SettingsDataSource;
   mapper: CsvEntitiesImportMapper;
+};
+
+const loadThesaurusNames = async (thesauriDS: ThesauriDataSource, template: Template) => {
+  const thesaurusIds = new Set(
+    template.allProperties
+      .filter(
+        (property): property is SelectProperty =>
+          property.type === 'select' || property.type === 'multiselect'
+      )
+      .map(property => property.content)
+  );
+  const entries = await Promise.all(
+    [...thesaurusIds].map(async (id): Promise<[string, string]> => {
+      const thesaurus = await thesauriDS.getById(id);
+      return [id, thesaurus.isError() ? id : thesaurus.getData().name];
+    })
+  );
+  return new Map(entries);
 };
 
 const loadCsvImportEntitiesContext = async (
@@ -31,6 +53,7 @@ const loadCsvImportEntitiesContext = async (
     firstStagedRows,
     thesaurusIndex,
     relationshipIndex,
+    thesaurusNames,
   ] = await Promise.all([
     deps.settingsDS.getLanguageKeys(),
     deps.settingsDS.getDefaultLanguageKey(),
@@ -39,6 +62,7 @@ const loadCsvImportEntitiesContext = async (
     deps.rowsDS.getByImport(importId, 0, 1),
     deps.mapper.buildAppliedValuesIndex(importId),
     deps.mapper.buildRelationshipValuesIndex(importId),
+    loadThesaurusNames(deps.thesauriDS, template),
   ]);
   if (!totalRows || !firstStagedRows.length) {
     throw new NonRetryableJobError(new Error(`No staged rows found for import ${importId}`));
@@ -68,6 +92,7 @@ const loadCsvImportEntitiesContext = async (
     dateFormat: settings?.dateFormat,
     totalRows,
     thesaurusIndex,
+    thesaurusNames,
     relationshipIndex,
     sanitizedHeaders: CsvEntitiesImportMapper.sanitizeHeaders(firstStagedRow.headers),
     headerAnalysis,

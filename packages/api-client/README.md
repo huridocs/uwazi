@@ -72,6 +72,7 @@ const settings = await serverApiClient.settings.get();
 |                       | `getExtractorStatuses(query)`      | `GET /api/paragraphExtraction/extractorStatuses` | admins, editors; flag on     |
 |                       | `getEntityParagraphs(query)`       | `GET /api/paragraphExtraction/entityParagraphs`  | admins, editors; flag on     |
 | `activityLog`         | `list(query?)`                     | `GET /api/activitylog`                           | admins                       |
+| `languages`           | `getAll()`                         | `GET /api/languages`                             | anyone                       |
 
 Queries take **typed** values (numbers, booleans, arrays, nested objects). Do not JSON-encode them
 the way the browser client does for `/api/entities` and `/api/activitylog`: there is no query
@@ -130,7 +131,6 @@ Only read endpoints built on `AbstractController` are covered. These are not in 
   legacy relationships routes
 - `/api/v2/search` and `/api/search`
 - files and uploads
-- `/api/languages`
 - information extraction (IX)
 - stats
 - every mutating endpoint (POST, PUT, DELETE)

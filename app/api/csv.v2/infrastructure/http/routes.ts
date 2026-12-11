@@ -11,7 +11,7 @@ import { DownloadCsvImportFailedRowsCsvController } from './DownloadCsvImportFai
 const csvImportRoutes = (app: Application) => {
   app.post(
     '/api/csvImportEntities',
-    needsAuthorization(['admin']),
+    needsAuthorization(['admin', 'editor']),
     async (req, res, next) => {
       await new UploadMiddleware(LoggerFactory.default()).singleUpload()(req, res, next);
     },
@@ -20,25 +20,25 @@ const csvImportRoutes = (app: Application) => {
 
   app.get(
     '/api/csvImportEntities/imports',
-    needsAuthorization(['admin']),
+    needsAuthorization(['admin', 'editor']),
     ListCsvImportEntitiesImportsController.createHandler()
   );
 
   app.get(
     '/api/csvImportEntities/imports/:id',
-    needsAuthorization(['admin']),
+    needsAuthorization(['admin', 'editor']),
     GetCsvImportEntitiesImportController.createHandler()
   );
 
   app.post(
     '/api/csvImportEntities/imports/:id/cancel',
-    needsAuthorization(['admin']),
+    needsAuthorization(['admin', 'editor']),
     CancelCsvImportEntitiesImportController.createHandler()
   );
 
   app.get(
     '/api/csvImportEntities/imports/:id/failed-rows-csv',
-    needsAuthorization(['admin']),
+    needsAuthorization(['admin', 'editor']),
     DownloadCsvImportFailedRowsCsvController.createHandler()
   );
 };

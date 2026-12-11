@@ -119,6 +119,7 @@ class CsvImportEntitiesJobFactory {
       rowErrorsDS: dataSources.rowErrorsDS,
       thesauriValuesDS: dataSources.thesauriValuesDS,
       templatesDS: services.templatesDS,
+      thesauriDS: ThesauriDataSourceFactory.default(),
       settingsDS: services.settingsDS,
       entitiesService: services.entitiesService,
       entitiesDS: services.entitiesDS,
@@ -140,6 +141,7 @@ class CsvImportEntitiesJobFactory {
       rowsDS: dataSources.rowsDS,
       rowErrorsDS: dataSources.rowErrorsDS,
       relationshipValuesDS: dataSources.relationshipValuesDS,
+      thesauriValuesDS: dataSources.thesauriValuesDS,
       entitiesDS: services.entitiesDS,
     };
   }
