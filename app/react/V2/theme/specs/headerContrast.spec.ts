@@ -25,6 +25,17 @@ describe('headerContrastChecks', () => {
     expect(checks.every(check => check.result.passesAA)).toBe(true);
   });
 
+  it('resolves the default chip hover alias before checking contrast', () => {
+    const checks = headerContrastChecks({
+      '--color-theme-chrome-app-bar-fg-hover': '#1A1A1A',
+      '--header-chip-hover': 'var(--color-theme-surface-parchment, var(--color-theme-bg-primary))',
+      '--color-theme-bg-primary': '#F5F0E8',
+    });
+    const chip = checks.find(check => check.id === 'header-chip-hover');
+    expect(chip?.result.passesAA).toBe(true);
+    expect(chip?.result.ratio).toBeGreaterThan(4.5);
+  });
+
   it('checks resting chip text and accent against the rest fill', () => {
     const companions = headerCompanionsFromBar('#4A5568');
     const checks = headerContrastChecks({
