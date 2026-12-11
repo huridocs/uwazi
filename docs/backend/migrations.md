@@ -2,31 +2,22 @@
 
 **Read this when:** you are adding or changing a migration.
 
-## Three kinds
+## Two kinds
 
-**Postgres schema migrations** change the structure of the PostgreSQL database — tables, columns,
+**Postgres schema migrations** change the structure of the PostgreSQL database: tables, columns,
 indexes, constraints. They are plain SQL.
 
 **Postgres data migrations** change rows. They are TypeScript, live in the same numbered sequence as
 the schema migrations, and declare a **scope**: `'tenant'` runs once per tenant, `'global'` runs once
 for the whole database.
 
-**Mongo data migrations** change MongoDB documents and run once per tenant. They are being phased out
-with MongoDB. Write one only when the fix must also reach tenants that have not moved to Postgres
-yet. Each declares `requiresSchema`, the lowest Postgres schema version it needs: the runner stops at
-the first Mongo migration whose requirement is not deployed, and everything behind it waits — set it
-to what the migration actually needs, not to the newest version on offer.
-
-A fix that has to land in both databases is **two migrations**, one of each kind. They do not share
-code.
-
 **Always scaffold with `yarn add-migration`.** The generator picks the next number by reading the
 directory, so hand-written numbers collide, and it puts every file where the runner expects it.
 
 **The generated spec fails on purpose** — it asserts something false. That is the red you start
 from: replace it with a real assertion about the data before you write the migration. A generated
-Mongo migration also rejects; a generated Postgres data migration does nothing instead, because every
-test database runs the whole Postgres sequence and a rejecting one would break every Postgres spec.
+Postgres data migration does nothing instead, because every test database runs the whole Postgres
+sequence and a rejecting one would break every Postgres spec.
 Its run-twice and empty-table checks fail until you list the tables the migration touches; after
 that they are real.
 
@@ -127,7 +118,7 @@ A migration writes straight to tables. Nothing the application does around a wri
 Elasticsearch is not updated, sync update logs are not written so remote instances never see the
 change, denormalized copies of the value elsewhere are not refreshed, and nothing reaches the
 activity log. Decide which of these matter for the change, and either handle them in the migration
-or request a reindex. This applies to Mongo migrations too.
+or request a reindex.
 
 ## Backward compatibility
 
@@ -155,7 +146,7 @@ migration.
 
 ## Do not import production code
 
-A migration works with **raw tables and collections and its own types**, declared alongside it.
+A migration works with **raw tables and its own types**, declared alongside it.
 
 > Never import a domain model, DataSource, DAO, service, table helper or shared schema into a
 > migration.
@@ -175,8 +166,8 @@ migration and the model must be able to drift apart.
 Migrations are tested, and the generated spec already has the shape — fill it in rather than
 inventing one.
 
-Set fixtures up in the _old_ shape, run the migration, assert on the raw table or collection in the
-new shape. Cover the cases the migration must survive:
+Set fixtures up in the _old_ shape, run the migration, assert on the raw table in the new shape.
+Cover the cases the migration must survive:
 
 - rows already in the new shape, rows missing the field entirely, and an empty table;
 - **at least two tenants** for a Postgres migration, asserting each ends up right and neither
@@ -193,11 +184,10 @@ guess.
 
 ## Running
 
-- `yarn migrate --new` — run pending migrations of all three kinds, through the migration job, which
-  reindexes the tenants that need it. Add `--async` to queue the job instead of running it inline.
-- `yarn migrate` — the legacy runner: Mongo data migrations only, never Postgres ones.
-- `yarn migrate --status` — list what is pending in both databases; applies nothing.
-- `yarn migrate-and-reindex` — the legacy runner, then a full reindex.
+- `yarn migrate --new` — run pending Postgres schema and data migrations, through the migration job,
+  which reindexes the tenants that need it. Add `--async` to queue the job instead of running it
+  inline.
+- `yarn migrate --status` — list what is pending; applies nothing.
 - `yarn reindex` — Elasticsearch only.
 
 Long migrations run through the asynchronous migration job, not inline in a deploy.

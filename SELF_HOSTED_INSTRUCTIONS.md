@@ -60,6 +60,26 @@ mv prod latest && rm uwazi.tgz
 
 `NODE_ENV=production DATABASE_NAME=my_db_name INDEX_NAME=my_db_name FILES_ROOT_PATH=/xxxx/yyyy/uwazi/ yarn migrate-and-reindex`
 
+## Migrate from MongoDB to PostgreSQL
+
+This release still runs on MongoDB and ships the command that moves your data to PostgreSQL. Run it
+before upgrading to the next release, which removes MongoDB support.
+
+1. Stop the Uwazi backend and all its queue workers, so nothing writes to MongoDB while the data
+   is copied.
+2. From within `uwazi/latest`, run:
+
+   `NODE_ENV=production DATABASE_NAME=my_db_name INDEX_NAME=my_db_name FILES_ROOT_PATH=/xxxx/yyyy/uwazi/ yarn uwazi cutover-to-postgres --settle-seconds 0`
+
+   The command copies every tenant's collections, the queue jobs, the sessions and the tenant
+   registry into PostgreSQL. With the backend and workers stopped nothing writes to Mongo, so
+   `--settle-seconds 0` skips the quiet wait. The command reports which tenants moved and which
+   failed; see `apps/cli/docs/migration.md` for the flags and output.
+3. Start the Uwazi backend and its queue workers again.
+
+Once it succeeds, stop MongoDB but keep its data volume for one release as a safety net. There is
+no downgrade path after the cutover. The next release removes MongoDB support entirely.
+
 ## Run Uwazi
 
 You should now be able to run an Uwazi instance in production mode:
