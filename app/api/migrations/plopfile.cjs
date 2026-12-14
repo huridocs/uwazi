@@ -58,7 +58,7 @@ module.exports = (plop) => {
         name: 'kind',
         message: 'what kind of migration do you want to create?',
         choices: ['data', 'schema', 'pg-data'],
-        default: 'data',
+        default: 'pg-data',
       },
       {
         type: 'input',

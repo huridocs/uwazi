@@ -6,6 +6,7 @@ import { TenantNotFound } from '../errors.js';
 import { TenantVersionConflict } from '../TenantVersionConflict.js';
 
 const names = ['op-tenant-a', 'op-tenant-missing'];
+const previousTenantsBackend = config.tenantsBackend;
 
 const healthCheck = {
   name: 'disk',
@@ -32,11 +33,13 @@ describe('tenant operational use cases', () => {
   let db: Db;
 
   beforeAll(async () => {
+    config.tenantsBackend = 'mongo';
     await testingDB.connect();
     db = testingDB.db(config.SHARED_DB);
   });
 
   afterAll(async () => {
+    config.tenantsBackend = previousTenantsBackend;
     await db.collection('tenants').deleteMany({ name: { $in: names } });
     await testingDB.tearDown();
   });
