@@ -10,7 +10,11 @@ import { FileStorage } from '#api/core/application/contracts/FileStorage.js';
 import { tenants } from '#api/tenants/tenantContext.js';
 import { testingEnvironment } from '#api/utils/testingEnvironment.js';
 import { getFixturesFactory } from '#api/utils/fixturesFactory.js';
-import { CsvImportDomain, CsvImportStatus } from '../../../domain/CsvImport.js';
+import {
+  CsvImportDomain,
+  CsvImportStatus,
+  ThesauriValuesCreation,
+} from '../../../domain/CsvImport.js';
 import { CsvCleanupImportFilesJobFactory } from '../../../infrastructure/factories/CsvCleanupImportFilesJobFactory.js';
 import {
   applyCsvJobBackendFlags,
@@ -105,6 +109,7 @@ describe('CsvCleanupImportFilesJob (integration)', () => {
                 templateId: 't1',
                 file: { originalName: 'upload.zip', mimeType: 'application/zip', size: 10 },
                 createdBy: f.idString('cleanup-user'),
+                thesauriValuesCreation: ThesauriValuesCreation.Allowed,
               }),
               CsvImportStatus.ImportEntitiesDone
             ),
@@ -182,6 +187,7 @@ describe('CsvCleanupImportFilesJob (integration)', () => {
             templateId: 't1',
             file: { originalName: 'upload.csv', mimeType: 'text/csv', size: 10 },
             createdBy: f.idString('cleanup-user-2'),
+            thesauriValuesCreation: ThesauriValuesCreation.Allowed,
           }),
           CsvImportStatus.ExtractingFiles
         ),
@@ -219,6 +225,7 @@ describe('CsvCleanupImportFilesJob (integration)', () => {
               templateId: 't1',
               file: { originalName: 'upload.zip', mimeType: 'application/zip', size: 10 },
               createdBy: f.idString('cleanup-user-3'),
+              thesauriValuesCreation: ThesauriValuesCreation.Allowed,
             }),
             CsvImportStatus.Cancelled
           ),

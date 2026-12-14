@@ -12,11 +12,19 @@ import {
   toSchema,
 } from './PendingThesauriThesaurusGateway.js';
 import { collectAppliedValuesFromPending } from './PendingThesauriAppliedValuesCollector.js';
+import { ThesauriValuesCreation } from '../../domain/CsvImport.js';
 
 type Deps = {
   thesauriDS: ThesauriDataSource;
   thesauriService: ThesauriService;
 };
+
+const withoutCreations = (diff: ThesauriDiffResult): ThesauriDiffResult => ({
+  ...diff,
+  valuesToAppend: [],
+  translations: {},
+  createdDescriptors: [],
+});
 
 type ApplyResult = {
   diff: ThesauriDiffResult;
@@ -32,12 +40,19 @@ class PendingThesauriValuesApplier {
   constructor(private deps: Deps) {}
 
   // eslint-disable-next-line max-statements
-  async apply(pendingDoc: CsvImportThesauriValues): Promise<ApplyResult> {
+  async apply(
+    pendingDoc: CsvImportThesauriValues,
+    thesauriValuesCreation: ThesauriValuesCreation
+  ): Promise<ApplyResult> {
     const existingThesaurus = await getThesaurusSchemaById(
       this.deps.thesauriDS,
       pendingDoc.thesaurusId
     );
-    const diff = CsvThesauriValuesDiff.diff(pendingDoc, existingThesaurus);
+    const fullDiff = CsvThesauriValuesDiff.diff(pendingDoc, existingThesaurus);
+    const diff =
+      thesauriValuesCreation === ThesauriValuesCreation.Allowed
+        ? fullDiff
+        : withoutCreations(fullDiff);
 
     let appliedValues: CsvImportThesauriAppliedValue[] = [];
     let updatedThesaurus = existingThesaurus;

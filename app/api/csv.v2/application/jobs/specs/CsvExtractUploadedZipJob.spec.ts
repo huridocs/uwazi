@@ -7,7 +7,11 @@ import { tenants } from '#api/tenants/tenantContext.js';
 import { testingEnvironment } from '#api/utils/testingEnvironment.js';
 import { FileSystemStorage } from '#api/core/infrastructure/files/FileSystemStorage.js';
 import { PathManager } from '#api/core/infrastructure/files/PathManager.js';
-import { CsvImportDomain, CsvImportStatus } from '#api/csv.v2/domain/CsvImport.js';
+import {
+  CsvImportDomain,
+  CsvImportStatus,
+  ThesauriValuesCreation,
+} from '#api/csv.v2/domain/CsvImport.js';
 import { NonRetryableJobError } from '#api/core/libs/queue/infrastructure/errors.js';
 import { createTestingZip } from '#api/csv.v2/specs/helpers/createTestingZip.js';
 import { getFixturesFactory } from '#api/utils/fixturesFactory.js';
@@ -118,6 +122,7 @@ describe('CsvExtractUploadedZipJob (integration)', () => {
             templateId: 't1',
             file: { originalName: 'orig', mimeType: 'text/csv', size: 10 },
             createdBy: userId,
+            thesauriValuesCreation: ThesauriValuesCreation.Allowed,
           }),
           `${destination}/${originalFilename}`
         );
@@ -176,6 +181,7 @@ describe('CsvExtractUploadedZipJob (integration)', () => {
           templateId: 't1',
           file: { originalName: 'orig', mimeType: 'text/csv', size: 10 },
           createdBy: userId,
+          thesauriValuesCreation: ThesauriValuesCreation.Allowed,
         }),
         `${destination}/${originalFilename}`
       );
@@ -212,6 +218,7 @@ describe('CsvExtractUploadedZipJob (integration)', () => {
           templateId: 't1',
           file: { originalName: 'orig', mimeType: 'text/csv', size: 10 },
           createdBy: userId,
+          thesauriValuesCreation: ThesauriValuesCreation.Allowed,
         }),
         `${destination}/${originalFilename}`
       );
@@ -274,6 +281,7 @@ describe('CsvExtractUploadedZipJob (integration)', () => {
             templateId: 't1',
             file: { originalName: 'upload.zip', mimeType: 'application/zip', size: 10 },
             createdBy: userId,
+            thesauriValuesCreation: ThesauriValuesCreation.Allowed,
           }),
           `${destination}/${zipFilename}`
         );
@@ -332,6 +340,7 @@ describe('CsvExtractUploadedZipJob (integration)', () => {
         templateId: 't1',
         file: { originalName: 'orig', mimeType: 'text/csv', size: 10 },
         createdBy: 'u1',
+        thesauriValuesCreation: ThesauriValuesCreation.Allowed,
       });
       await csvImportsDS.insert(importDoc);
       await expect(useCase.execute(buildInput(id))).rejects.toBeInstanceOf(NonRetryableJobError);
@@ -367,6 +376,7 @@ describe('CsvExtractUploadedZipJob (integration)', () => {
           templateId: 't1',
           file: { originalName: 'broken.csv', mimeType: 'text/csv', size: 10 },
           createdBy: userId,
+          thesauriValuesCreation: ThesauriValuesCreation.Allowed,
         }),
         `${destination}/${originalFilename}`
       );
@@ -432,6 +442,7 @@ describe('CsvExtractUploadedZipJob (integration)', () => {
           templateId: 't1',
           file: { originalName: 'upload.zip', mimeType: 'application/zip', size: 10 },
           createdBy: userId,
+          thesauriValuesCreation: ThesauriValuesCreation.Allowed,
         }),
         `${destination}/${zipFilename}`
       );

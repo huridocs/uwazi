@@ -63,7 +63,7 @@ export class CsvCreateRelationshipEntitiesJobHandler extends UwaziJobHandler<Par
         userId: params.userId,
         callbacks: {
           onStart: ({ importId }) => {
-            this.deps.sockets.emitToTenantAdmins(
+            this.deps.sockets.emitToTenantAdminsAndEditors(
               tenantName,
               'csvImport:preflight:relationships:create:start',
               { importId }
@@ -72,7 +72,7 @@ export class CsvCreateRelationshipEntitiesJobHandler extends UwaziJobHandler<Par
           onProgress: (info: RelationshipsProgress) => {
             // eslint-disable-next-line @typescript-eslint/no-floating-promises
             heartbeat();
-            this.deps.sockets.emitToTenantAdmins(
+            this.deps.sockets.emitToTenantAdminsAndEditors(
               tenantName,
               'csvImport:preflight:relationships:create:progress',
               {
@@ -84,14 +84,14 @@ export class CsvCreateRelationshipEntitiesJobHandler extends UwaziJobHandler<Par
             );
           },
           onSuccess: ({ importId }) => {
-            this.deps.sockets.emitToTenantAdmins(
+            this.deps.sockets.emitToTenantAdminsAndEditors(
               tenantName,
               'csvImport:preflight:relationships:create:success',
               { importId }
             );
           },
           onError: ({ importId, error }: { importId: string; error: Error }) => {
-            this.deps.sockets.emitToTenantAdmins(
+            this.deps.sockets.emitToTenantAdminsAndEditors(
               tenantName,
               'csvImport:preflight:relationships:create:error',
               { importId, message: error.message }

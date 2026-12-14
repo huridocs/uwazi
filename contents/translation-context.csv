@@ -1855,3 +1855,4 @@ Header bar active link,Field label,Settings > Theme,Colour of the current page l
 "Logo at the start, the collection's menu centred in the bar, utilities at the end.",Tooltip,Settings > Theme,Description for the Menu centred header layout card.,false
 "Logo at the start; the collection's menu, then the utilities, at the end.",Tooltip,Settings > Theme,Description for the Menu at end header layout card.,false
 "A shorter bar: the collection's menu after the logo at a smaller size, utilities at the end.",Tooltip,Settings > Theme,Description for the Compact header layout card.,false
+"You can only manage the CSV imports you started. Import ""{importId}"" is not yours.",Error message,Settings > Import CSV,"Shown when an editor tries to cancel, or download the failed rows of, a CSV import another user started. {importId} is the import's id; keep it as is.",false

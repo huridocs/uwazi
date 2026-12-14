@@ -4,6 +4,7 @@ import { TransactionManagerFactory } from '#api/core/infrastructure/factories/Tr
 import { ThesauriDataSourceFactory } from '#api/core/infrastructure/factories/ThesauriDataSourceFactory.js';
 import { TranslationsDataSourceFactory } from '#api/core/infrastructure/factories/TranslationsDataSourceFactory.js';
 import { Thesaurus } from '#api/core/domain/thesaurus/Thesaurus.js';
+import { ThesauriValuesCreation } from '#api/csv.v2/domain/CsvImport.js';
 import { ThesauriService } from '#api/core/application/ThesauriService.js';
 import { ThesaurusTranslationService } from '#api/core/application/thesaurusTranslationService/ThesaurusTranslationService.js';
 import { DispatcherAdapter } from '#api/core/infrastructure/jobs/DispatcherAdapter.js';
@@ -105,7 +106,9 @@ describe('PendingThesauriValuesApplier', () => {
   ) => {
     const { applier, transactionManager } = applierBundle;
     return testingEnvironment.runWithContext(async () => {
-      const result = await transactionManager.run(async () => applier.apply(pendingDoc));
+      const result = await transactionManager.run(async () =>
+        applier.apply(pendingDoc, ThesauriValuesCreation.Allowed)
+      );
       if (result.diff.valuesToAppend.length && Object.keys(result.diff.translations).length) {
         await UpdateEntriesByContextUseCaseFactory.default().execute({
           contextId: pendingDoc.thesaurusId,

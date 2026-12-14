@@ -21,6 +21,7 @@ const importDoc = (id: ObjectId) => ({
   extraction: { sourceType: 'csv', originalUploadSizeBytes: 12, extractedFilesCount: 1, files: [] },
   failure: { message: 'boom', retryable: false, at: 1700000002, stage: 'import:entities' },
   rowErrors: { count: 1 },
+  thesauriValuesCreation: 'rejected',
 });
 
 describe('CsvImportsMigrationConfig', () => {
@@ -50,6 +51,7 @@ describe('CsvImportsMigrationConfig', () => {
       },
       failure: { message: 'boom', retryable: false, at: 1700000002, stage: 'import:entities' },
       row_errors: { count: 1 },
+      thesauri_values_creation: 'rejected',
     });
   });
 
@@ -79,6 +81,7 @@ describe('CsvImportsMigrationConfig', () => {
       extraction: null,
       failure: null,
       row_errors: null,
+      thesauri_values_creation: 'allowed',
     });
   });
 });
@@ -126,6 +129,7 @@ describe('CsvImportsMigrationConfig copy', () => {
       file: { originalName: 'people.csv', mimeType: 'text/csv', size: 12 },
       storage: { path: 'csv-imports/a/original.csv', provider: 'local' },
       stats: { rowsProcessed: 3 },
+      thesauri_values_creation: 'rejected',
     });
   });
 

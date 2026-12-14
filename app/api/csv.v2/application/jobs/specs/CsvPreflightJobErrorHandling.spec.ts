@@ -2,7 +2,11 @@
 import { EntityNotFoundError } from '#api/core/domain/entity/errors.js';
 import { Result } from '#api/core/libs/Result.js';
 import { CsvPreflightJobFactory } from '../../../infrastructure/factories/CsvPreflightJobFactory.js';
-import { CsvImportDomain, CsvImportStatus } from '../../../domain/CsvImport.js';
+import {
+  CsvImportDomain,
+  CsvImportStatus,
+  ThesauriValuesCreation,
+} from '../../../domain/CsvImport.js';
 
 jest.mock('api/core/infrastructure/jobs/TemplatePostProcessEntitiesJob', () => ({
   TemplatePostProcessEntitiesJob: class {},
@@ -37,6 +41,7 @@ describe('CsvPreflightJob error handling', () => {
           size: 10,
         },
         createdBy: 'user',
+        thesauriValuesCreation: ThesauriValuesCreation.Allowed,
       }),
       'csv-imports/import/orig.csv'
     );

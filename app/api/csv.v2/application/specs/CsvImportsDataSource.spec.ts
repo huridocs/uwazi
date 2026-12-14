@@ -3,7 +3,11 @@ import { TransactionManagerFactory } from '#api/core/infrastructure/factories/Tr
 import { testingEnvironment } from '#api/utils/testingEnvironment.js';
 import { testingPG } from '#api/utils/testing_pg.js';
 import { CsvImportDoesNotExistError } from '../../domain/csvImporErrors.js';
-import { CsvImportDomain, CsvImportStatus } from '../../domain/CsvImport.js';
+import {
+  CsvImportDomain,
+  CsvImportStatus,
+  ThesauriValuesCreation,
+} from '../../domain/CsvImport.js';
 import { CSVImportEntitiesFactories } from '../../infrastructure/factories/CSVImportEntitiesFactories.js';
 import { applyCsvBackendFlags, csvBackendConfigs } from '../../specs/csvBackendTest.js';
 
@@ -20,6 +24,41 @@ const anImport = (id: string, createdAt: number) =>
     createdAt,
     updatedAt: createdAt,
   });
+
+const storedThesauriValuesCreation = async (id: string, postgresCore: boolean) => {
+  if (postgresCore) {
+    const { rows } = await testingPG.pool!.query(
+      `SELECT "thesauri_values_creation" FROM csv_imports WHERE "_id" = $1`,
+      [id]
+    );
+    return rows[0]?.thesauri_values_creation;
+  }
+  const doc = await testingEnvironment.db.getCollection('csv_imports')!.findOne({
+    _id: new ObjectId(id),
+  });
+  return doc?.thesauriValuesCreation;
+};
+
+const insertLegacyImport = async (id: string, postgresCore: boolean) => {
+  if (postgresCore) {
+    await testingPG.pool!.query(
+      `INSERT INTO csv_imports
+         ("_id", "tenant_id", "template_id", "status", "created_by", "created_at", "updated_at", "file")
+       VALUES ($1, $2, 'template', 'queued', 'user', 1, 1, '{"originalName": "a.csv", "mimeType": "text/csv", "size": 1}')`,
+      [id, testingPG.currentTenantId()]
+    );
+    return;
+  }
+  await testingEnvironment.db.getCollection('csv_imports')!.insertOne({
+    _id: new ObjectId(id),
+    templateId: 'template',
+    status: 'queued',
+    createdBy: 'user',
+    createdAt: 1,
+    updatedAt: 1,
+    file: { originalName: 'a.csv', mimeType: 'text/csv', size: 1 },
+  });
+};
 
 const storedStatus = async (id: string, postgresCore: boolean) => {
   if (postgresCore) {
@@ -68,6 +107,32 @@ describe('CsvImportsDataSource', () => {
       expect((await ds.getById(IMPORT_A)).getDataOrThrow().id).toBe(IMPORT_A);
       expect((await ds.getById('507f1f77bcf86cd799439099')).getError()).toBeInstanceOf(
         CsvImportDoesNotExistError
+      );
+    });
+
+    it('should store whether the import may create thesauri values', async () => {
+      const ds = sut();
+      await ds.insert(
+        CsvImportDomain.create({
+          id: IMPORT_A,
+          templateId: 'template',
+          file: { originalName: 'a.csv', mimeType: 'text/csv', size: 1 },
+          createdBy: 'user',
+          thesauriValuesCreation: ThesauriValuesCreation.Rejected,
+        })
+      );
+
+      expect(await storedThesauriValuesCreation(IMPORT_A, postgresCore)).toBe('rejected');
+      expect((await ds.getById(IMPORT_A)).getDataOrThrow().thesauriValuesCreation).toBe(
+        ThesauriValuesCreation.Rejected
+      );
+    });
+
+    it('should read imports stored before the rule existed as allowing thesauri values', async () => {
+      await insertLegacyImport(IMPORT_A, postgresCore);
+
+      expect((await sut().getById(IMPORT_A)).getDataOrThrow().thesauriValuesCreation).toBe(
+        ThesauriValuesCreation.Allowed
       );
     });
 
