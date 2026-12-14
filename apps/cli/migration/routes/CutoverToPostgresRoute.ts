@@ -22,7 +22,8 @@ const cutoverOptions = (y: Argv): Argv =>
     })
     .option('settle-seconds', {
       type: 'number',
-      describe: 'Seconds without a Mongo write before copying a tenant (0 skips the wait)',
+      default: 0,
+      describe: 'Seconds without a Mongo write before copying a tenant',
     })
     .option('settle-timeout', {
       type: 'number',

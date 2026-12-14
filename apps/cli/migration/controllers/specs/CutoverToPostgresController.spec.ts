@@ -45,10 +45,12 @@ jest.mock('#api/tenants/infrastructure/TenantsDataSourceFactory.js', () => ({
   },
 }));
 
+const mockWaitUntilQuiet = jest.fn();
+
 jest.mock('#api/core/infrastructure/postgresql/migrations/TenantWriteFence.js', () => ({
   TenantWriteFence: jest.fn().mockImplementation(() => ({
     start: jest.fn(),
-    waitUntilQuiet: jest.fn(),
+    waitUntilQuiet: mockWaitUntilQuiet,
     assertNoWrites: jest.fn(),
     stop: jest.fn(),
   })),
@@ -212,5 +214,12 @@ describe('CutoverToPostgresController', () => {
       { name: 'tenantA', featureFlags: { postgresCore: true } },
       { name: 'tenantB', featureFlags: { postgresCore: true } },
     ]);
+  });
+
+  it('defaults settle-seconds to 0', async () => {
+    await CutoverToPostgresController.handle({});
+
+    expect(mockWaitUntilQuiet).toHaveBeenCalledTimes(2);
+    expect(mockWaitUntilQuiet).toHaveBeenCalledWith({ quietMs: 0, timeoutMs: 300000 });
   });
 });

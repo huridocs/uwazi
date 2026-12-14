@@ -28,7 +28,7 @@ No request. In one run it copies:
 
 On a self-hosted instance, stop the Uwazi backend and all queue workers first so nothing writes to
 Mongo while it copies, run the command, then restart them. With everything stopped the write fence
-is quiet immediately, so pass `--settle-seconds 0` to skip the wait.
+is quiet immediately and `--settle-seconds` defaults to 0, so the quiet wait is skipped.
 
 On success it prints:
 
@@ -57,7 +57,7 @@ On success it prints:
 | Flag               | Meaning                                                                   |
 | ------------------ | ------------------------------------------------------------------------- |
 | `--force`          | Copy collections even when the Postgres table already has data            |
-| `--settle-seconds` | Seconds without a Mongo write before copying a tenant                     |
+| `--settle-seconds` | Seconds without a Mongo write before copying a tenant (default 0)       |
 | `--settle-timeout` | Seconds to wait for a tenant to become quiet before failing (default 300) |
 
 ### Failure

@@ -69,12 +69,12 @@ before upgrading to the next release, which removes MongoDB support.
    is copied.
 2. From within `uwazi/latest`, run:
 
-   `NODE_ENV=production DATABASE_NAME=my_db_name INDEX_NAME=my_db_name FILES_ROOT_PATH=/xxxx/yyyy/uwazi/ yarn uwazi cutover-to-postgres --settle-seconds 0`
+   `NODE_ENV=production DATABASE_NAME=my_db_name INDEX_NAME=my_db_name FILES_ROOT_PATH=/xxxx/yyyy/uwazi/ yarn uwazi cutover-to-postgres`
 
    The command copies every tenant's collections, the queue jobs, the sessions and the tenant
-   registry into PostgreSQL. With the backend and workers stopped nothing writes to Mongo, so
-   `--settle-seconds 0` skips the quiet wait. The command reports which tenants moved and which
-   failed; see `apps/cli/docs/migration.md` for the flags and output.
+   registry into PostgreSQL. With the backend and workers stopped nothing writes to Mongo, and
+   `--settle-seconds` defaults to 0, so the quiet wait is skipped. The command reports which
+   tenants moved and which failed; see `apps/cli/docs/migration.md` for the flags and output.
 3. Start the Uwazi backend and its queue workers again.
 
 Once it succeeds, stop MongoDB but keep its data volume for one release as a safety net. There is

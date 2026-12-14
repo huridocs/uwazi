@@ -20,8 +20,7 @@ import { CutoverIncomplete } from '../errors/CutoverIncomplete.js';
 
 const QUIET_TIMEOUT_SECONDS = 300;
 
-const settleSeconds = (input: CutoverToPostgresInput): number =>
-  input.settleSeconds ?? config.tenantsPollIntervalSeconds * 2 + 10;
+const settleSeconds = (input: CutoverToPostgresInput): number => input.settleSeconds ?? 0;
 
 /** Copies the postgresCore collections in order, counting those that actually migrated. */
 async function copyCollections(
