@@ -41,7 +41,10 @@ import { copyHttpSessions } from '#api/core/infrastructure/postgresql/migrations
 import { copyTenants } from '#api/core/infrastructure/postgresql/migrations/copyTenants.js';
 import { copyArchivedTenants } from '#api/core/infrastructure/postgresql/migrations/copyArchivedTenants.js';
 import { TenantWriteFence } from '#api/core/infrastructure/postgresql/migrations/TenantWriteFence.js';
-import { COLLECTIONS, FLAG_GROUPS } from './migrateToPostgresCollections.js';
+import {
+  COLLECTIONS,
+  FLAG_GROUPS,
+} from '#api/core/infrastructure/postgresql/migrations/collections.js';
 
 function log(message: string) {
   process.stdout.write(`${message}\n`);
