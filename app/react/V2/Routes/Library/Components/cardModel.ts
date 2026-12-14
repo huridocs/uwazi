@@ -199,7 +199,7 @@ const metadataFieldsForCard = (
   const fields: EntityCardField[] = [];
 
   properties.forEach(property => {
-    if (fields.length >= 3 || !property.showInCard || property.name === options?.excludeProperty) {
+    if (!property.showInCard || property.name === options?.excludeProperty) {
       return;
     }
     const formatted = libraryTableCellValue(property.type, entity.metadata?.[property.name], {
