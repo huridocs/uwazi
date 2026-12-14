@@ -116,11 +116,12 @@ const keywordFacetView = (input: {
     showAll: input.showAll,
     optionsCap: input.optionsCap,
   });
-  const totalKnown = input.lookupTotal ?? groups.length;
+  const unfilteredCount = source.filter(bucket => bucket.id !== 'any').length;
+  const totalKnown = input.lookupTotal ?? unfilteredCount;
   const showSearch =
     input.alwaysSearch ||
     Boolean(input.lookup) ||
-    groups.length > input.optionsCap ||
+    Boolean(input.search.trim()) ||
     totalKnown > input.optionsCap;
   return { ...capped, groups, showSearch, query };
 };
