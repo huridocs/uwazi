@@ -2,6 +2,14 @@
 
 [[ -f ".env" ]] && source ".env"
 
+# Phase 3 defaults the app to Postgres; this script restores a Mongo dump, so
+# force the Mongo backends for the migrate/reindex steps below.
+export FEATURE_FLAG_POSTGRES_CORE=false
+export SESSIONS_BACKEND=mongo
+export TENANTS_BACKEND=mongo
+export QUEUE_BACKEND=mongo
+export SYSTEM_JOBS_BACKEND=mongo
+
 OLDWD=$( cd "$(dirname "${BASH_SOURCE[0]}")"/.. ; pwd -P )
 cd /tmp
 
@@ -22,5 +30,7 @@ cp $DB/uploaded_documents/* $OLDWD/uploaded_documents
 echo "Restored $DB.tar.gz."
 
 cd $OLDWD
-INDEX_NAME=$DB DATABASE_NAME=$DB yarn migrate
+# `yarn migrate` defaults to the Postgres runner now; this script restores a
+# Mongo dump, so opt back into the legacy Mongo runner explicitly.
+INDEX_NAME=$DB DATABASE_NAME=$DB yarn migrate --mongo
 INDEX_NAME=$DB DATABASE_NAME=$DB yarn reindex
