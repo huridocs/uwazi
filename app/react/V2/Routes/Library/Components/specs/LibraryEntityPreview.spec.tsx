@@ -192,22 +192,38 @@ describe('LibraryEntityPreview', () => {
     mediaMock = setupMatchMediaMock();
   });
 
-  it('opens the document tab when the entity has a main document', async () => {
+  it('keeps the last selected tab when it is still available', async () => {
     renderPreview(entityWithDocument.sharedId, {
       initialEntries: ['/?q=court&m=metadata#s=file'],
       seedTab: MAIN_TAB.RELATIONSHIPS,
     });
-    expect(await screen.findByRole('tab', { name: 'Document' })).toHaveAttribute(
+    expect(await screen.findByRole('tab', { name: /^Relationships/ })).toHaveAttribute(
       'aria-selected',
       'true'
     );
   });
 
-  it('opens the metadata tab when the entity has no main document', async () => {
+  it('keeps Files when opening an entity without a document', async () => {
     renderPreview(entityWithoutDocument.sharedId, {
       initialEntries: ['/?m=document'],
       seedTab: MAIN_TAB.FILES,
     });
+    expect(await screen.findByRole('tab', { name: /Files/ })).toHaveAttribute(
+      'aria-selected',
+      'true'
+    );
+  });
+
+  it('falls back to Metadata when the last tab needs a document', async () => {
+    renderPreview(entityWithoutDocument.sharedId, { seedTab: MAIN_TAB.DOCUMENT });
+    expect(await screen.findByRole('tab', { name: 'Metadata' })).toHaveAttribute(
+      'aria-selected',
+      'true'
+    );
+  });
+
+  it('keeps Metadata when selecting another entity that has a document', async () => {
+    renderPreview(entityWithDocument.sharedId, { seedTab: MAIN_TAB.METADATA });
     expect(await screen.findByRole('tab', { name: 'Metadata' })).toHaveAttribute(
       'aria-selected',
       'true'
