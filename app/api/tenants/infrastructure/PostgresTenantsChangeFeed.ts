@@ -3,6 +3,8 @@ import type { TenantsChangeFeed } from '../application/contracts/TenantsChangeFe
 
 type Callbacks = { onChange: () => void; onError: (error: Error) => void };
 
+const UNDEFINED_TABLE = '42P01';
+
 /**
  * Notices registry changes by polling the `tenants_version` counter, which a trigger moves
  * whenever a field a running process uses changes.
@@ -57,8 +59,17 @@ class PostgresTenantsChangeFeed implements TenantsChangeFeed {
   }
 
   private async readVersion(): Promise<number> {
-    const row = await this.knex()('tenants_version').first('version');
-    return Number(row?.version);
+    try {
+      const row = await this.knex()('tenants_version').first('version');
+      return Number(row?.version ?? 0);
+    } catch (error) {
+      // Before the schema migration that creates `tenants_version` runs, the registry has no
+      // version to report: a fresh database counts as version 0.
+      if ((error as { code?: string }).code === UNDEFINED_TABLE) {
+        return 0;
+      }
+      throw error;
+    }
   }
 }
 

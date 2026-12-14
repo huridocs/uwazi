@@ -196,8 +196,7 @@ yarn uwazi db blank-state restore --tenant acme --force
 ```
 
 Reads the committed dump file and loads it into the tenant, rewriting every row's `tenant_id` to
-it and reindexing it afterwards. This is the PostgreSQL side of provisioning — the Mongo blank
-state is handled separately by `database/blank_state_base.sh`, which is Mongo-only:
+it and reindexing it afterwards. `yarn blank-state` runs this after the schema migrations:
 
 - **An empty tenant** gets the dump as-is.
 - **A tenant that already has data** fails with `tenant_backup.tenant_has_data` (exit 4), so a

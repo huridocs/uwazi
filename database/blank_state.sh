@@ -1,11 +1,13 @@
 #!/bin/bash
 set -e
 
-parent_path=$(
-  cd "$(dirname "${BASH_SOURCE[0]}")" || exit
-  pwd -P
-)
-cd "$parent_path" || exit
+FORCE_FLAG=""
+for arg in "$@"; do
+  if [ "$arg" == "--force" ]; then
+    FORCE_FLAG="--force"
+  fi
+done
 
-# Source the base script
-source ./blank_state_base.sh
+# Postgres blank state: create the schema, then load the committed dump (which reindexes).
+yarn migrate
+yarn uwazi db blank-state restore --tenant default $FORCE_FLAG

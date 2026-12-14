@@ -10,13 +10,16 @@ const names = ['uc-tenant-a', 'uc-tenant-b', 'uc-tenant-custom', 'uc-tenant-new'
 
 describe('tenant registry use cases', () => {
   let db: Db;
+  const previousTenantsBackend = config.tenantsBackend;
 
   beforeAll(async () => {
+    config.tenantsBackend = 'mongo';
     await testingDB.connect();
     db = testingDB.db(config.SHARED_DB);
   });
 
   afterAll(async () => {
+    config.tenantsBackend = previousTenantsBackend;
     await db.collection('tenants').deleteMany({ name: { $in: names } });
     await testingDB.tearDown();
   });

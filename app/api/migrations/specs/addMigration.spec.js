@@ -47,12 +47,12 @@ describe('add-migration generator', () => {
     expect(plop.generators.migration).toBeDefined();
   });
 
-  it('should prompt for migration kind, defaulting to data', () => {
+  it('should prompt for migration kind, defaulting to pg-data', () => {
     const kindPrompt = plop.generators.migration.prompts.find(prompt => prompt.name === 'kind');
     expect(kindPrompt).toMatchObject({
       type: 'list',
       choices: ['data', 'schema', 'pg-data'],
-      default: 'data',
+      default: 'pg-data',
     });
   });
 

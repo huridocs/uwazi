@@ -28,19 +28,19 @@ const PostgresEnvSchema = z
 
 const pgEnv = PostgresEnvSchema.parse(process.env);
 
-const QueueBackendSchema = z.enum(['mongo', 'postgres']).default('mongo');
+const QueueBackendSchema = z.enum(['mongo', 'postgres']).default('postgres');
 
 /** Which job store this process's queue worker polls. Run one worker per backend. */
 const queueBackend = QueueBackendSchema.parse(process.env.QUEUE_BACKEND || undefined);
 
-const SystemJobsBackendSchema = z.enum(['mongo', 'postgres']).default('mongo');
+const SystemJobsBackendSchema = z.enum(['mongo', 'postgres']).default('postgres');
 
 /** Which store `system`-namespace jobs are dispatched to. Independent of QUEUE_BACKEND. */
 const systemJobsBackend = SystemJobsBackendSchema.parse(
   process.env.SYSTEM_JOBS_BACKEND || undefined
 );
 
-const SessionsBackendSchema = z.enum(['mongo', 'postgres']).default('mongo');
+const SessionsBackendSchema = z.enum(['mongo', 'postgres']).default('postgres');
 
 /** Which Express session store this process uses. One backend for every tenant. */
 const resolveSessionsBackend = (value: string | undefined) => {
@@ -53,7 +53,7 @@ const resolveSessionsBackend = (value: string | undefined) => {
 
 const sessionsBackend = resolveSessionsBackend(process.env.SESSIONS_BACKEND || undefined);
 
-const TenantsBackendSchema = z.enum(['mongo', 'postgres']).default('mongo');
+const TenantsBackendSchema = z.enum(['mongo', 'postgres']).default('postgres');
 
 type TenantsBackend = z.infer<typeof TenantsBackendSchema>;
 
@@ -213,7 +213,7 @@ export const config = {
       paragraphExtraction: FEATURE_FLAG_PARAGRAPH_EXTRACTION === 'true' || false,
       fileCacheHeaders: FEATURE_FLAG_FILE_CACHE_HEADERS === 'true' || false,
       testing: DEV_FLAG_TESTING === 'true' || false,
-      postgresCore: FEATURE_FLAG_POSTGRES_CORE === 'true' || false,
+      postgresCore: FEATURE_FLAG_POSTGRES_CORE !== 'false',
       newHeader: NEW_HEADER !== 'false',
       frontendv1: FEATURE_FLAG_FRONTEND_V1 === 'true' || false,
       experimentalFeatures: FEATURE_FLAG_EXPERIMENTAL_FEATURES === 'true' || false,

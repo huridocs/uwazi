@@ -1,7 +1,7 @@
 {
   "packageManager": "yarn@4.13.0",
   "name": "uwazi",
-  "version": "1.300.2",
+  "version": "1.300.3",
   "type": "module",
   "description": "Uwazi is a free, open-source solution for organising, analysing and publishing your documents.",
   "keywords": [
@@ -82,7 +82,6 @@
     "elastic-set-tenant-settings": "node ./scripts/runner.js ./database/elastic_set_tenant_settings.js",
     "import-csv": "node ./scripts/runner.js ./database/import_csv.js",
     "blank-state": "node scripts/bash.js ./database/blank_state.sh",
-    "blank-state-shared-db": "node scripts/bash.js ./database/blank_state_shared_db.sh",
     "admin-user": "node scripts/bash.js ./database/admin_user.sh",
     "ix-config": "node scripts/bash.js ./database/ix_config.sh",
     "dump-db": "node scripts/bash.js ./database/dump_db.sh",
@@ -92,7 +91,6 @@
     "add-migration": "./node_modules/.bin/plop --plopfile ./app/api/migrations/plopfile.cjs migration",
     "migrate": "node ./scripts/runner.js ./scripts/migrate.js",
     "uwazi": "node ./scripts/runner.js ./apps/cli/bin/uwazi.js",
-    "migrate-and-reindex": "node ./scripts/runner.js ./scripts/migrate_and_reindex.js",
     "test-debug": "node --inspect ./node_modules/.bin/jest --watch --no-cache -i",
     "test": "node scripts/test.mjs",
     "e2e-puppeteer-all": "echo 'MAKE SURE UWAZI IS RUNNING WITH uwazi_e2e DATABASE AND INDEX';DATABASE_NAME=uwazi_e2e INDEX_NAME=uwazi_e2e jest --projects e2e/jest.e2e.config.ts -i --verbose true",

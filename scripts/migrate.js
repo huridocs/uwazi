@@ -5,7 +5,9 @@ import { runNewMigration, migrationStatus } from '#api/migrations/MigrationServi
 const MIGRATION_RESULT_PREFIX = '__UWAZI_MIGRATE_RESULT__=';
 
 const isStatus = process.argv.includes('--status');
-const isNewFlow = process.argv.includes('--new');
+// Postgres is the default. `--mongo` opts into the legacy Mongo migration runner, removed
+// with the Mongo code. `--new` is still accepted but is now the default (a no-op).
+const isMongoFlow = process.argv.includes('--mongo');
 const isAsync = process.argv.includes('--async');
 const structuredLogs = process.argv.includes('--structured-logs');
 
@@ -32,13 +34,13 @@ const printStatus = async () => {
 };
 
 const migrate = async () => {
-  const run = isNewFlow
-    ? async () => runNewMigration({ async: isAsync, structuredLogs })
-    : runMigration;
+  const run = isMongoFlow
+    ? runMigration
+    : async () => runNewMigration({ async: isAsync, structuredLogs });
 
   return run()
     .then(result => {
-      if (!isNewFlow) {
+      if (isMongoFlow) {
         process.stdout.write(`${MIGRATION_RESULT_PREFIX}${JSON.stringify(result)}\n`);
       }
 
@@ -57,7 +59,7 @@ const migrate = async () => {
       }
     })
     .catch(async e => {
-      if (!isNewFlow) {
+      if (isMongoFlow) {
         process.stderr.write(`${MIGRATION_RESULT_PREFIX}${JSON.stringify({ error: e.message })}\n`);
       }
       await DB.disconnect();

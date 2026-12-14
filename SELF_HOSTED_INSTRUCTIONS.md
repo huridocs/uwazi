@@ -58,7 +58,8 @@ mv prod latest && rm uwazi.tgz
 
 - From within `uwazi/latest` run any migrations needed since your previous version and reindex the Elastic Search index:
 
-`NODE_ENV=production DATABASE_NAME=my_db_name INDEX_NAME=my_db_name FILES_ROOT_PATH=/xxxx/yyyy/uwazi/ yarn migrate-and-reindex`
+`NODE_ENV=production DATABASE_NAME=my_db_name INDEX_NAME=my_db_name FILES_ROOT_PATH=/xxxx/yyyy/uwazi/ yarn migrate`
+`NODE_ENV=production DATABASE_NAME=my_db_name INDEX_NAME=my_db_name FILES_ROOT_PATH=/xxxx/yyyy/uwazi/ yarn reindex`
 
 ## Migrate from MongoDB to PostgreSQL
 

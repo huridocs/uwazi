@@ -34,8 +34,8 @@ const finish = async <T>(
   });
 
 describe('resolveSessionsBackend', () => {
-  it('should default to mongo', () => {
-    expect(resolveSessionsBackend(undefined)).toBe('mongo');
+  it('should default to postgres', () => {
+    expect(resolveSessionsBackend(undefined)).toBe('postgres');
   });
 
   it.each(['mongo', 'postgres'] as const)('should accept %s', backend => {

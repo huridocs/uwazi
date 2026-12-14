@@ -30,8 +30,10 @@ describe('tenantsContext', () => {
 
   describe('updateTenants', () => {
     let db: Db;
+    const previousTenantsBackend = config.tenantsBackend;
 
     beforeAll(async () => {
+      config.tenantsBackend = 'mongo';
       await testingDB.connect();
       testingEnvironment.setRequestId();
       db = testingDB.db(config.SHARED_DB);
@@ -52,6 +54,7 @@ describe('tenantsContext', () => {
     });
 
     afterAll(async () => {
+      config.tenantsBackend = previousTenantsBackend;
       // await for the debounce to finish
       await new Promise(resolve => {
         setTimeout(resolve, 1000);

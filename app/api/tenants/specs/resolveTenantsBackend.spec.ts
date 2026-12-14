@@ -1,8 +1,8 @@
 import { resolveTenantsBackend } from '#api/config.js';
 
 describe('resolveTenantsBackend', () => {
-  it('should default to mongo', () => {
-    expect(resolveTenantsBackend(undefined)).toBe('mongo');
+  it('should default to postgres', () => {
+    expect(resolveTenantsBackend(undefined)).toBe('postgres');
   });
 
   it.each(['mongo', 'postgres'] as const)('should accept %s', backend => {
