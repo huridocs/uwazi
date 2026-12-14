@@ -13,6 +13,8 @@ import type { TenantRow } from './tenantsTable.js';
 const isEmptyFlags = (value: unknown) =>
   typeof value === 'object' && value !== null && Object.keys(value).length === 0;
 
+const UNDEFINED_TABLE = '42P01';
+
 class PostgresTenantsDataSource implements TenantsDataSource {
   /**
    * The registry sits above every tenant, so it is read through the plain connection and not
@@ -21,8 +23,17 @@ class PostgresTenantsDataSource implements TenantsDataSource {
   constructor(private readonly knex: () => Knex) {}
 
   async all(): Promise<TenantRecord[]> {
-    const rows = await PostgresTenantsDataSource.table(this.knex()).orderBy('name');
-    return rows.map(row => PostgresTenantsDataSource.toRecord(row));
+    try {
+      const rows = await PostgresTenantsDataSource.table(this.knex()).orderBy('name');
+      return rows.map(row => PostgresTenantsDataSource.toRecord(row));
+    } catch (error) {
+      // Before the schema migration that creates the registry table runs, there is nothing to
+      // list: a fresh database has no tenants.
+      if ((error as { code?: string }).code === UNDEFINED_TABLE) {
+        return [];
+      }
+      throw error;
+    }
   }
 
   async getByName(name: string): Promise<TenantRecord | undefined> {

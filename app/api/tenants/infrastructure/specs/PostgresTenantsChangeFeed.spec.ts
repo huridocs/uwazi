@@ -149,11 +149,14 @@ describe('PostgresTenantsChangeFeed', () => {
     });
   });
 
-  it('should fail to start when the registry has no version counter', async () => {
+  it('should start against a fresh database with no version counter yet', async () => {
     const pool = testingEnvironment.pg.pool!;
     await pool.query('ALTER TABLE tenants_version RENAME TO tenants_version_off');
     try {
-      await expect(feed.start(onChange, onError)).rejects.toThrow();
+      // Before the schema migration that creates it, the counter reads as version 0.
+      await expect(feed.start(onChange, onError)).resolves.toBeUndefined();
+      await wait(QUIET_MS);
+      expect(onChange).not.toHaveBeenCalled();
     } finally {
       await pool.query('ALTER TABLE tenants_version_off RENAME TO tenants_version');
     }
