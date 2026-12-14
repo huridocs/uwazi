@@ -265,12 +265,12 @@ describe('metadataFieldsForCard', () => {
       session: [{ value: '141' }],
     },
   });
-
-  it('lists showInCard fields, skips the thumbnail property, and caps at three', () => {
+  it('lists all showInCard fields and skips the thumbnail property', () => {
     expect(metadataFieldsForCard(hearing, tmpl, { excludeProperty: 'cover', context })).toEqual([
       { id: 'recording', label: 'Recording', value: 'hearing.mp4', interactive: true },
       { id: 'country', label: 'Country', value: 'Argentina', interactive: false },
       { id: 'year', label: 'Year', value: '2021', interactive: false },
+      { id: 'session', label: 'Session', value: '141', interactive: false },
     ]);
   });
 
