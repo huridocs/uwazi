@@ -180,6 +180,13 @@ jobs:
           EXTERNAL_SERVICES: true
           FEATURE_FLAG_PARAGRAPH_EXTRACTION: true
           SKIP_MIGRATION_CHECK: true
+          # Phase 3 defaults the app to Postgres; the e2e suite stays on Mongo
+          # until the removal release provisions e2e on Postgres.
+          SESSIONS_BACKEND: mongo
+          TENANTS_BACKEND: mongo
+          QUEUE_BACKEND: mongo
+          SYSTEM_JOBS_BACKEND: mongo
+          FEATURE_FLAG_POSTGRES_CORE: 'false'
         run: |
           # Built by Dockerized CI (build_runtime_images); guaranteed present by
           # the `needs` dependency before this job starts.
@@ -206,6 +213,11 @@ jobs:
             -e EXTERNAL_SERVICES="$EXTERNAL_SERVICES" \
             -e FEATURE_FLAG_PARAGRAPH_EXTRACTION="$FEATURE_FLAG_PARAGRAPH_EXTRACTION" \
             -e SKIP_MIGRATION_CHECK="$SKIP_MIGRATION_CHECK" \
+            -e SESSIONS_BACKEND="$SESSIONS_BACKEND" \
+            -e TENANTS_BACKEND="$TENANTS_BACKEND" \
+            -e QUEUE_BACKEND="$QUEUE_BACKEND" \
+            -e SYSTEM_JOBS_BACKEND="$SYSTEM_JOBS_BACKEND" \
+            -e FEATURE_FLAG_POSTGRES_CORE="$FEATURE_FLAG_POSTGRES_CORE" \
             "$BACKEND_IMAGE"
 
           for i in {1..60}; do

@@ -11,8 +11,10 @@ const testingTenants = {
     // Tests are Mongo-first and opt into Postgres via `{ postgres: true }` plus an
     // explicit `featureFlags.postgresCore: true`. The app default flipped to Postgres,
     // so inheriting it here would silently route every spec without a flag to Postgres.
-    mockedTenant.featureFlags =
-      mockedTenant.featureFlags || { ...config.defaultTenant.featureFlags, postgresCore: false };
+    mockedTenant.featureFlags = mockedTenant.featureFlags || {
+      ...config.defaultTenant.featureFlags,
+      postgresCore: false,
+    };
     tenants.current = () => <Tenant>mockedTenant;
   },
 

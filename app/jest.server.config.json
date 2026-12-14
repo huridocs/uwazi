@@ -1,6 +1,7 @@
 {
   "workerIdleMemoryLimit": 0.2,
   "displayName": "Server",
+  "setupFiles": ["<rootDir>/setUpJestEnv.cjs"],
   "roots": [
     "<rootDir>",
     "<rootDir>/../apps",

@@ -388,6 +388,11 @@ jobs:
             -e DATABASE_NAME=uwazi_testing \
             -e INDEX_NAME=uwazi_testing \
             -e SKIP_MIGRATION_CHECK=true \
+            -e SESSIONS_BACKEND=mongo \
+            -e TENANTS_BACKEND=mongo \
+            -e QUEUE_BACKEND=mongo \
+            -e SYSTEM_JOBS_BACKEND=mongo \
+            -e FEATURE_FLAG_POSTGRES_CORE=false \
             "$BACKEND_IMAGE_REF"
 
       - name: Start queue-worker
@@ -404,6 +409,11 @@ jobs:
             -e POSTGRES_APP_USER=app_user \
             -e POSTGRES_APP_PASSWORD=app_user \
             -e QUEUE_NAME=uwazi_jobs \
+            -e SESSIONS_BACKEND=mongo \
+            -e TENANTS_BACKEND=mongo \
+            -e QUEUE_BACKEND=mongo \
+            -e SYSTEM_JOBS_BACKEND=mongo \
+            -e FEATURE_FLAG_POSTGRES_CORE=false \
             "$BACKEND_IMAGE_REF" \
             queue-worker
 
