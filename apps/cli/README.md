@@ -19,6 +19,7 @@ in the module's own page:
 | [usage](docs/usage.md)               | `report`                                                                                                                       |
 | [sessions](docs/sessions.md)         | `last`                                                                                                                         |
 | [activity](docs/activity.md)         | `list`                                                                                                                         |
+| [migration](docs/migration.md)       | `cutover-to-postgres`                                                                                                          |
 
 ## Running it
 

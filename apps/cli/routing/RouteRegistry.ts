@@ -1,5 +1,6 @@
 import { ActivityRoutes } from '../activity/ActivityRoutes.js';
 import { DbRoutes } from '../db/DbRoutes.js';
+import { MigrationRoutes } from '../migration/MigrationRoutes.js';
 import { SegmentationRoutes } from '../segmentation/SegmentationRoutes.js';
 import { SessionsRoutes } from '../sessions/SessionsRoutes.js';
 import { SettingsRoutes } from '../settings/SettingsRoutes.js';
@@ -20,6 +21,7 @@ class RouteRegistry {
       ...SessionsRoutes.all(),
       ...ActivityRoutes.all(),
       ...DbRoutes.all(),
+      ...MigrationRoutes.all(),
     ];
   }
 }

@@ -1,4 +1,4 @@
-name: Create pre-release
+name: Create release
 
 on:
   push:
@@ -8,6 +8,7 @@ on:
 permissions:
   contents: read
   packages: write
+  pull-requests: read
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -32,6 +33,17 @@ jobs:
       - name: Read package version
         id: version
         run: echo "version=$(jq -r .version package.json)" >> "$GITHUB_OUTPUT"
+
+      - name: Detect release PR
+        id: detect_release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          pr_json="$(gh api "repos/${{ github.repository }}/commits/${{ github.sha }}/pulls" -H "Accept: application/vnd.github+json" 2>/dev/null || echo '[]')"
+          is_release="$(jq -r '[.[] | .labels[]?.name] | contains(["release"])' <<< "$pr_json")"
+          echo "is_release=$is_release" >> "$GITHUB_OUTPUT"
+          jq -r '.[0].body // ""' <<< "$pr_json" > release_summary.txt
 
       - name: Log in to GHCR
         uses: docker/login-action@v3
@@ -74,7 +86,12 @@ jobs:
             "$source"
 
       - name: Pre release
+        if: steps.detect_release.outputs.is_release == 'false'
         run: ./scripts/pre-release-production.sh ${{ secrets.DEPLOY_SERVER }} ${{ secrets.DEPLOY_USER }} ${{ secrets.GH_TOKEN }}
+
+      - name: Create release
+        if: steps.detect_release.outputs.is_release == 'true'
+        run: ./scripts/release-production.sh ${{ secrets.GH_TOKEN }}
 
       - name: Create Sentry release
         uses: getsentry/action-release@v1
