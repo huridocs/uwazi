@@ -13,7 +13,7 @@ class UsageReportRoute implements Route<NoInput, UsageReportOutput> {
 
   readonly tenancy = 'single-or-all';
 
-  readonly needs = { redis: false, sessions: true };
+  readonly needs = { redis: false, sessions: true, database: 'replica' } as const;
 
   /** Takes no input of its own: --tenant / --all-tenants come from its tenancy. */
   readonly request = NoInput;
