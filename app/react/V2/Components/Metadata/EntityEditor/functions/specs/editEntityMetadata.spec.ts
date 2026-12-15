@@ -11,6 +11,7 @@ import {
 import { EMPTY_ICON } from '../../Components/IconField.js';
 
 describe('formatMetadataForEntity', () => {
+  const marks = ['ai_generated', 'sync_off'];
   const rel = (id: string, name: string, label: string): FormMetadataProperty => ({
     _id: id,
     type: 'relationship',
@@ -29,17 +30,16 @@ describe('formatMetadataForEntity', () => {
   it('should sync grouped relationship values before mapping to entity metadata', () => {
     const result = formatMetadataForEntity(
       {
-        simple_text: [{ value: 'hello' }],
+        simple_text: [{ value: 'hello', attributes: marks }],
         related_people: [{ value: 'shared-1', label: 'One' }],
         related_residents: [{ value: 'stale' }],
         location: [{ value: { lat: 1, lon: 2 } }],
       },
       properties
     );
-
     const shared = [{ value: 'shared-1', label: 'One' }, { value: 'stale' }];
     expect([result?.related_people, result?.related_residents]).toEqual([shared, shared]);
-    expect(result?.simple_text).toEqual([{ value: 'hello' }]);
+    expect(result?.simple_text).toEqual([{ value: 'hello', attributes: marks }]);
   });
 
   it('should drop null geolocation values', () => {
