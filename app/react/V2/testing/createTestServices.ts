@@ -4,6 +4,7 @@ import type { LanguagesService } from '#V2/services/contracts/LanguagesService.j
 import type { RelationshipTypesService } from '#V2/services/contracts/RelationshipTypesService.js';
 import type { RelationshipsQueryService } from '#V2/services/contracts/RelationshipsQueryService.js';
 import type { SearchService } from '#V2/services/contracts/SearchService.js';
+import type { SettingsService } from '#V2/services/contracts/SettingsService.js';
 import type { TemplatesService } from '#V2/services/contracts/TemplatesService.js';
 import type { ThesaurusService } from '#V2/services/contracts/ThesaurusService.js';
 import type { UserGroupsService } from '#V2/services/contracts/UserGroupsService.js';
@@ -20,6 +21,7 @@ type TestServiceOverrides = {
   relationshipsQuery?: Partial<RelationshipsQueryService>;
   search?: Partial<SearchService>;
   languages?: Partial<LanguagesService>;
+  settings?: Partial<SettingsService>;
 };
 
 const createTestServices = (overrides?: TestServiceOverrides): V2Services => {
@@ -39,6 +41,7 @@ const createTestServices = (overrides?: TestServiceOverrides): V2Services => {
     relationshipsQuery: { ...defaults.relationshipsQuery, ...overrides.relationshipsQuery },
     search: { ...defaults.search, ...overrides.search },
     languages: { ...defaults.languages, ...overrides.languages },
+    settings: { ...defaults.settings, ...overrides.settings },
   };
 };
 

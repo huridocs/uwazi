@@ -52,6 +52,11 @@ export interface PreserveConfig {
 export interface Settings {
   _id?: ObjectIdSchema;
   __v?: number;
+  /**
+   * Optimistic concurrency token. Returned on read; send it back on save so the server can refuse
+   * a stale write (`settings.version_conflict`). Absent or 0 means no version was stored yet.
+   */
+  version?: number;
   project?: string;
   site_name?: string;
   seo?: {

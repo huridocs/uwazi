@@ -20,6 +20,7 @@ A dependent service is unavailable,A dependent service is unavailable
 A friendly hand for serious work — I'll act in the context shown above.,အရေးကြီးသော အလုပ်များအတွက် မိတ်ဆွေတစ်ဦးလို ကူညီပေးမည့်သူ — အထက်တွင် ပြထားသည့် အကြောင်းအရာအရ ကျွန်ုပ် လုပ်ဆောင်ပါမည်။
 A generated ID will be the default title.,ထုတ်ပေးသည့် ID သည် ပုံသေမူလ ခေါင်းစဉ် ဖြစ်ပါမည်။
 A label like this already exists in this template,A label like this already exists in this template
+"A shorter bar: the collection's menu after the logo at a smaller size, utilities at the end.",ပိုတိုသော ဘား- လိုဂိုနောက်တွင် ပိုသေးသော စုစည်းမှု မီနူး၊ အဆုံးတွင် အသုံးအဆောင်များ။
 A source template must,အရင်းအမြစ်ပုံစံသည်
 A target template needs to have the following properties,ပစ်မှတ်ပုံစံတစ်ခုတွင် အောက်ပါ အင်္ဂါရပ်များ ပါရှိရမည်။
 "A thesaurus with name ""{name}"" already exists","A thesaurus with name ""{name}"" already exists"
@@ -607,6 +608,7 @@ Exporting entities to CSV,ဖြည့်သွင်းချက်များ
 Extension Token,တိုးချဲ့တိုကင်
 External embed,ပြင်ပထည့်သွင်းခြင်း
 External iframe code,ပြင်ပ iframe ကုဒ်
+Extra tall,အလွန်မြင့်
 Extract new paragraphs,အပိုဒ်အသစ်များကို ထုတ်ယူပါ။
 Extract paragraphs,အပိုဒ်များကို ထုတ်ယူပါ
 Extracting files,ဖိုင်များ ထုတ်ယူခြင်း
@@ -703,6 +705,7 @@ Groups,အုပ်စုများ
 Header and button preview,ခေါင်းစီးနှင့် ခလုတ် ကြိုကြည့်
 Header bar,ခေါင်းစီးဘား
 Header bar active background,ခေါင်းစီးဘား လှုပ်ရှားနေသော နောက်ခံ
+Header bar active link,ခေါင်းစီး လင့်ခ် အသက်ဝင်
 Header bar background,ခေါင်းစီးဘား နောက်ခံ
 Header bar divider,ခေါင်းစီးဘား ခွဲခြားတံ
 Header bar hover background,ခေါင်းစီးဘား hover နောက်ခံ
@@ -780,6 +783,7 @@ Install the browser extension.,ဘရောက်ဇာ အက်ဆင်ရှ
 Installing languages,ဘာသာစကားများ တပ်ဆင်ခြင်း
 "Instructions on how to achieve this will vary according to the app used, please refer to the app's documentation.",ဤအရာကို မည်သို့ ပြုလုပ်ရမည်ဆိုသည်မှာ အသုံးပြုသော အက်ပ်အပေါ် မူတည်၍ ကွဲပြားပါမည်၊ အက်ပ်၏ လက်စွဲစာတမ်းကို ကိုးကားပါ။
 Instructions to reset password,ပေးထားသော အီးမေးလ်လိပ်စာ မှန်ကန်ပါက၊ စကားဝှက် ပြန်လည်သတ်မှတ်ရန် ညွှန်ကြားချက်များကို ပို့ပေးပါမည်။
+Instructions to reset the password were sent to,စကားဝှက် ပြန်လည်သတ်မှတ်ရန် ညွှန်ကြားချက်များကို ပို့လိုက်ပါပြီ၊ လက်ခံသူ
 Instructions to reset the password were sent to the user,စကားဝှက် ပြန်လည်သတ်မှတ်ရန် ညွှန်ကြားချက်များကို အသုံးပြုသူထံ ပို့လိုက်ပါပြီ။
 Insufficient permissions to change the published status of this entity,Insufficient permissions to change the published status of this entity
 Invalid captcha,ကက်ပ်ချာ မှားနေသည်
@@ -867,6 +871,9 @@ Login,လော့ဂ်အင်ဝင်ရန်
 Login button,လော့ဂ်အင်ဝင်ရန် ခလုတ်
 Login failed,လော့ဂ်အင်ဝင်၍ မရပါ
 Login failed. Check your username and password.,လော့ဂ်အင် မအောင်မြင်ပါ။ အသုံးပြုသူ အမည်နှင့် စကားဝှက်ကို စစ်ဆေးပါ။
+"Logo and the collection menu at the start, utilities at the end. The default arrangement.",အစတွင် လိုဂိုနှင့် စုစည်းမှု မီနူး၊ အဆုံးတွင် အသုံးအဆောင်များ။ ပုံမှန် စီစဉ်မှု။
+"Logo at the start, the collection's menu centred in the bar, utilities at the end.",အစတွင် လိုဂို၊ ဘားအလယ်တွင် စုစည်းမှု မီနူး၊ အဆုံးတွင် အသုံးအဆောင်များ။
+"Logo at the start; the collection's menu, then the utilities, at the end.",အစတွင် လိုဂို၊ အဆုံးတွင် စုစည်းမှု မီနူးနှင့် အသုံးအဆောင်များ။
 Logout,ထွက်ရန်
 Longitude,လောင်ဂျီကျု
 Longitude must be between -180 and 180,လောင်ဂျီတွဒ်သည် -180 နှင့် 180 ကြားတွင် ဖြစ်ရမည်။
@@ -922,6 +929,8 @@ Max number of slices,အများဆုံး အပိုင်းအရေ�
 Media,မီဒီယာ
 Members,အဖွဲ့ဝင်များ
 Menu,မီနူး
+Menu at end,မီနူး အဆုံး
+Menu centred,မီနူး အလယ်
 Message,မက်ဆေ့ချ်
 Message sent,မက်ဆေ့ခ်ျ ပို့ပြီးပါပြီ။
 Meta description,မက်တာ ဖော်ပြချက်
@@ -1483,6 +1492,7 @@ Set default template,မူလပုံစံကို သတ်မှတ်ပ�
 Set the default starting point for your geolocation properties.,သင်၏ ပထဝီတည်နေရာထူးခြားချက်များအတွက် ပုံသေမူလ စမှတ်ကို သတ်မှတ်ပါ။
 Settings,ဆက်တင်များ
 settings,ဆက်တင်များ
+Settings changed since you opened this page. Reload and try again.,ဤစာမျက်နှာကို ဖွင့်ပြီးနောက် ဆက်တင်များ ပြောင်းသွားပါသည်။ ပြန်လည်ဖွင့်ပြီး ထပ်မံကြိုးစားပါ။
 Settings navigation,ဆက်တင်များ လမ်းညွှန်
 Settings navigation active background,ဆက်တင်များ မီနူး လှုပ်ရှားနေသော နောက်ခံ
 Settings sidebar,ဆက်တင်ဘေးဘား
@@ -1546,6 +1556,7 @@ Source Template,အရင်းအမြစ် ပုံစံ
 Source template with id {id} was not found,Source template with id {id} was not found
 Source's role in the relationship Source-Target.,Source-Target ဆက်နွယ်မှုတွင် Source ၏ အခန်းကဏ္ဍ။
 Stage,အဆင့်
+Standard,စံ
 stat*,ဥပဒေ*
 State,ပြည်နယ်
 Statistics,စာရင်းအင်း
@@ -1587,6 +1598,7 @@ Table of Contents,မာတိကာ
 Table of contents,မာတိကာ
 Table of contents saved successfully,အကြောင်းအရာဇယားကို အောင်မြင်စွာ သိမ်းဆည်းပြီးပါပြီ။
 Table view,ဇယားမြင်ကွင်း
+Tall,မြင့်
 Target and Source template cannot be the same,Target and Source template cannot be the same
 Target entity,ပစ်မှတ်အဖွဲ့အစည်း
 Target entity type,ပစ်မှတ်အဖွဲ့အစည်းအမျိုးအစား
@@ -1962,13 +1974,3 @@ Zoom in,ချုံ့သည်
 Zoom in library view,စာကြည့်တိုက် မြင်ကွင်းကို ချုံ့သည်
 Zoom out,ချဲ့သည်
 Zoom out library view,စာကြည့်တိုက် မြင်ကွင်းကို ချဲ့သည်
-Standard,စံ
-Menu centred,မီနူး အလယ်
-Menu at end,မီနူး အဆုံး
-Tall,မြင့်
-Extra tall,အလွန်မြင့်
-Header bar active link,ခေါင်းစီး လင့်ခ် အသက်ဝင်
-"Logo and the collection menu at the start, utilities at the end. The default arrangement.",အစတွင် လိုဂိုနှင့် စုစည်းမှု မီနူး၊ အဆုံးတွင် အသုံးအဆောင်များ။ ပုံမှန် စီစဉ်မှု။
-"Logo at the start, the collection's menu centred in the bar, utilities at the end.",အစတွင် လိုဂို၊ ဘားအလယ်တွင် စုစည်းမှု မီနူး၊ အဆုံးတွင် အသုံးအဆောင်များ။
-"Logo at the start; the collection's menu, then the utilities, at the end.",အစတွင် လိုဂို၊ အဆုံးတွင် စုစည်းမှု မီနူးနှင့် အသုံးအဆောင်များ။
-"A shorter bar: the collection's menu after the logo at a smaller size, utilities at the end.",ပိုတိုသော ဘား- လိုဂိုနောက်တွင် ပိုသေးသော စုစည်းမှု မီနူး၊ အဆုံးတွင် အသုံးအဆောင်များ။

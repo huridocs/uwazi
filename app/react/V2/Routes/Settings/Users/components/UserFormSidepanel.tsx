@@ -6,7 +6,13 @@ import { useForm } from 'react-hook-form';
 import { useRevalidator } from 'react-router';
 import { t, Translate } from '#app/I18N/index.js';
 import { InputField, Select, MultiSelect } from '#V2/Components/Forms/index.js';
-import { Button, Card, ConfirmationModal, Sidepanel } from '#V2/Components/UI/index.js';
+import {
+  AlertBanner,
+  Button,
+  Card,
+  ConfirmationModal,
+  Sidepanel,
+} from '#V2/Components/UI/index.js';
 import { validEmailFormat } from '#V2/shared/formatHelpers.js';
 import { UserRole } from '#shared/types/userSchema.js';
 import { QuestionMarkCircleIcon } from '@heroicons/react/20/solid';
@@ -104,6 +110,7 @@ const UserFormSidepanel = ({
   const { notify } = useRequestStatus();
   const [showModal, setShowModal] = useState(false);
   const [showConfirmationModal, setShowConfirmationModal] = useState(false);
+  const [resetSentEmail, setResetSentEmail] = useState<string | null>(null);
   const password = useRef<string>(undefined);
   const actionType = useRef<SubmitType>(undefined);
 
@@ -133,6 +140,7 @@ const UserFormSidepanel = ({
 
   const closeSidepanel = () => {
     reset(defaultValues);
+    setResetSentEmail(null);
     setSelected(undefined);
     setShowSidepanel(false);
   };
@@ -173,6 +181,7 @@ const UserFormSidepanel = ({
       case 'reset-password':
         [, error] = await usersService.requestPasswordReset(selectedUser);
         if (!error) {
+          setResetSentEmail(selectedUser.email);
           notify(
             'success',
             t('System', 'Instructions to reset the password were sent to the user', null, false)
@@ -341,6 +350,13 @@ const UserFormSidepanel = ({
                       </Button>
                     )}
                   </div>
+                  {resetSentEmail ? (
+                    <div className="mt-3">
+                      <AlertBanner variant="success" onDismiss={() => setResetSentEmail(null)}>
+                        {`${t('System', 'Instructions to reset the password were sent to', null, false)} ${resetSentEmail}.`}
+                      </AlertBanner>
+                    </div>
+                  ) : null}
                 </Card>
 
                 <div className="rounded-md border shadow-md border-[color-mix(in_srgb,var(--color-theme-border-default)_45%,transparent)] bg-(--color-theme-surface-raised)">

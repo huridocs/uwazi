@@ -471,10 +471,26 @@ describe('translations', () => {
 
         const frTranslation = allTranslations.find(t => t.locale === 'fr');
         const defaultTranslation = allTranslations.find(t => t.locale === 'en') || { contexts: [] };
+        // getLegacy builds contexts via Object.values — order is not stable across locales.
+        const contextsById = (contexts: { id?: string; values?: Record<string, string> }[] = []) =>
+          Object.fromEntries((contexts || []).map(context => [String(context.id), context.values]));
 
-        expect(frTranslation?.contexts?.[0].values).toEqual(
-          defaultTranslation.contexts?.[0].values
-        );
+        const frById = contextsById(frTranslation?.contexts);
+        const enById = contextsById(defaultTranslation.contexts);
+
+        expect(Object.keys(frById).sort()).toEqual(Object.keys(enById).sort());
+
+        // Non-System contexts keep the cloned English values.
+        // System then gets predefined CSV defaults for the new locale (see AddLanguageUseCase).
+        Object.keys(enById).forEach(contextId => {
+          if (contextId === 'System') {
+            expect(Object.keys(frById[contextId] || {}).sort()).toEqual(
+              Object.keys(enById[contextId] || {}).sort()
+            );
+            return;
+          }
+          expect(frById[contextId]).toEqual(enById[contextId]);
+        });
       });
 
       describe('when the language already exists', () => {

@@ -20,6 +20,7 @@ A dependent service is unavailable,A dependent service is unavailable
 A friendly hand for serious work — I'll act in the context shown above.,มือที่อบอุ่นสำหรับงานที่จริงจัง — ฉันจะดำเนินการตามบริบทที่แสดงไว้ข้างต้น
 A generated ID will be the default title.,ID ที่สร้างขึ้นจะเป็นชื่อเริ่มต้น
 A label like this already exists in this template,A label like this already exists in this template
+"A shorter bar: the collection's menu after the logo at a smaller size, utilities at the end.",แถบสั้นลง: เมนูคอลเลกชันหลังโลโก้ขนาดเล็กลง ยูทิลิตี้ด้านท้าย
 A source template must,แม่แบบต้นแบบต้อง
 A target template needs to have the following properties,แม่แบบเป้าหมายต้องมีคุณสมบัติต่อไปนี้
 "A thesaurus with name ""{name}"" already exists","A thesaurus with name ""{name}"" already exists"
@@ -614,6 +615,7 @@ Exporting entities to CSV,โหลดรายการเป็น CSV
 Extension Token,โทเคนส่วนขยาย
 External embed,การฝังจากแหล่งภายนอก
 External iframe code,โค้ด iframe ภายนอก
+Extra tall,สูงพิเศษ
 Extract new paragraphs,แยกเป็นย่อหน้าใหม่
 Extract paragraphs,คัดลอกย่อหน้า
 Extracting files,การดึงไฟล์
@@ -710,6 +712,7 @@ Groups,กลุ่ม
 Header and button preview,ตัวอย่างส่วนหัวและปุ่ม
 Header bar,แถบส่วนหัว
 Header bar active background,พื้นหลังของแถบหัวเรื่องที่ใช้งานอยู่
+Header bar active link,ลิงก์ที่ใช้งานบนส่วนหัว
 Header bar background,พื้นหลังของแถบหัวเรื่อง
 Header bar divider,เส้นแบ่งแถบหัวเรื่อง
 Header bar hover background,พื้นหลังเมื่อนำเมาส์ไปวางบนแถบหัวเรื่อง
@@ -788,6 +791,7 @@ Install the browser extension.,ติดตั้งส่วนขยายข�
 Installing languages,การติดตั้งภาษา
 "Instructions on how to achieve this will vary according to the app used, please refer to the app's documentation.",วิธีการดำเนินการจะแตกต่างกันไปตามแอปที่ใช้ โปรดอ้างอิงจากคู่มือของแอปนั้น
 Instructions to reset password,หากที่อยู่อีเมลที่ให้มาถูกต้อง เราจะส่งคำแนะนำเพื่อตั้งรหัสผ่านใหม่
+Instructions to reset the password were sent to,คำแนะนำสำหรับการตั้งรหัสผ่านใหม่ได้ส่งไปยัง
 Instructions to reset the password were sent to the user,คำแนะนำสำหรับการตั้งรหัสผ่านใหม่ได้ส่งไปยังผู้ใช้แล้ว
 Insufficient permissions to change the published status of this entity,Insufficient permissions to change the published status of this entity
 Invalid captcha,captcha ไม่ถูกต้อง
@@ -875,6 +879,9 @@ Login,เข้าสู่ระบบ
 Login button,กดเพื่อเข้าสู่ระบบ
 Login failed,การเข้าสู่ระบบล้มเหลว
 Login failed. Check your username and password.,เข้าสู่ระบบไม่สำเร็จ ตรวจสอบชื่อผู้ใช้และรหัสผ่าน
+"Logo and the collection menu at the start, utilities at the end. The default arrangement.",โลโก้และเมนูคอลเลกชันด้านต้น ยูทิลิตี้ด้านท้าย การจัดเรียงเริ่มต้น
+"Logo at the start, the collection's menu centred in the bar, utilities at the end.",โลโก้ด้านต้น เมนูคอลเลกชันตรงกลางแถบ ยูทิลิตี้ด้านท้าย
+"Logo at the start; the collection's menu, then the utilities, at the end.",โลโก้ด้านต้น; เมนูคอลเลกชันแล้วตามด้วยยูทิลิตี้ด้านท้าย
 Logout,ออกจากระบบ
 Longitude,พิกัดลองจิจูด
 Longitude must be between -180 and 180,เส้นลองจิจูดต้องอยู่ระหว่าง -180 ถึง 180
@@ -931,6 +938,8 @@ Max number of slices,จำนวนชิ้นสูงสุด
 Media,สื่อ
 Members,สมาชิก
 Menu,เมนู
+Menu at end,เมนูท้าย
+Menu centred,เมนูตรงกลาง
 Message,ข้อความ
 Message sent,ส่งข้อความแล้ว
 Meta description,คำอธิบายเมตา
@@ -1501,6 +1510,7 @@ Set default template,ตั้งแม่แบบเริ่มต้น
 Set the default starting point for your geolocation properties.,ตั้งค่าจุดเริ่มต้นอัตโนมัติสำหรับคุณสมบัติทางภูมิศาสตร์ของคุณ
 Settings,การตั้งค่า
 settings,การตั้งค่า
+Settings changed since you opened this page. Reload and try again.,การตั้งค่ามีการเปลี่ยนแปลงตั้งแต่คุณเปิดหน้านี้ โปรดโหลดใหม่แล้วลองอีกครั้ง
 Settings navigation,การนำทางการตั้งค่า
 Settings navigation active background,พื้นหลังที่ใช้งานอยู่ในการนำทางเมนูการตั้งค่า
 Settings sidebar,แถบข้างการตั้งค่า
@@ -1564,6 +1574,7 @@ Source Template,แม่แบบต้นฉบับ
 Source template with id {id} was not found,Source template with id {id} was not found
 Source's role in the relationship Source-Target.,บทบาทของ Source ในความสัมพันธ์ระหว่าง Source และ Target
 Stage,ขั้นตอน
+Standard,มาตรฐาน
 stat*,นิติ*
 State,รัฐ
 Statistics,สถิติ
@@ -1605,6 +1616,7 @@ Table of Contents,สารบัญ
 Table of contents,สารบัญ
 Table of contents saved successfully,สารบัญได้รับการบันทึกสำเร็จแล้ว
 Table view,มุมมองตาราง
+Tall,สูง
 Target and Source template cannot be the same,Target and Source template cannot be the same
 Target entity,เอนทิตีเป้าหมาย
 Target entity type,ประเภทเอนทิตีเป้าหมาย
@@ -1991,13 +2003,3 @@ Zoom in,ขยายเข้า
 Zoom in library view,ขยายเข้าไปยังมุมมองไลบรารี
 Zoom out,ขยายออก
 Zoom out library view,ขยายออกไปยังมุมมองไลบรารี
-Standard,มาตรฐาน
-Menu centred,เมนูตรงกลาง
-Menu at end,เมนูท้าย
-Tall,สูง
-Extra tall,สูงพิเศษ
-Header bar active link,ลิงก์ที่ใช้งานบนส่วนหัว
-"Logo and the collection menu at the start, utilities at the end. The default arrangement.",โลโก้และเมนูคอลเลกชันด้านต้น ยูทิลิตี้ด้านท้าย การจัดเรียงเริ่มต้น
-"Logo at the start, the collection's menu centred in the bar, utilities at the end.",โลโก้ด้านต้น เมนูคอลเลกชันตรงกลางแถบ ยูทิลิตี้ด้านท้าย
-"Logo at the start; the collection's menu, then the utilities, at the end.",โลโก้ด้านต้น; เมนูคอลเลกชันแล้วตามด้วยยูทิลิตี้ด้านท้าย
-"A shorter bar: the collection's menu after the logo at a smaller size, utilities at the end.",แถบสั้นลง: เมนูคอลเลกชันหลังโลโก้ขนาดเล็กลง ยูทิลิตี้ด้านท้าย

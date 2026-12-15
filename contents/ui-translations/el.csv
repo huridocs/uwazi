@@ -20,6 +20,7 @@ A dependent service is unavailable,A dependent service is unavailable
 A friendly hand for serious work — I'll act in the context shown above.,Ένα φιλικό χέρι για σοβαρή δουλειά — Θα ενεργήσω σύμφωνα με το πλαίσιο που παρουσιάζεται παραπάνω.
 A generated ID will be the default title.,Ως προεπιλεγμένος τίτλος θα χρησιμοποιηθεί ένα αυτόματα παραγόμενο αναγνωριστικό.
 A label like this already exists in this template,A label like this already exists in this template
+"A shorter bar: the collection's menu after the logo at a smaller size, utilities at the end.","Πιο κοντή μπάρα: το μενού συλλογής μετά το λογότυπο σε μικρότερο μέγεθος, βοηθητικά στο τέλος."
 A source template must,Ένα πρότυπο προέλευσης πρέπει
 A target template needs to have the following properties,Ένα πρότυπο προορισμού πρέπει να έχει τις ακόλουθες ιδιότητες
 "A thesaurus with name ""{name}"" already exists","A thesaurus with name ""{name}"" already exists"
@@ -613,6 +614,7 @@ Exporting entities to CSV,Εξαγωγή οντοτήτων σε CSV
 Extension Token,Token επέκτασης
 External embed,Εξωτερική ενσωμάτωση
 External iframe code,Εξωτερικός κώδικας iframe
+Extra tall,Πολύ ψηλή
 Extract new paragraphs,Εξαγωγή νέων παραγράφων
 Extract paragraphs,Εξαγωγή παραγράφων
 Extracting files,Εξαγωγή αρχείων
@@ -709,6 +711,7 @@ Groups,Ομάδες
 Header and button preview,Προεπισκόπηση επικεφαλίδας και κουμπιού
 Header bar,Μπάρα κεφαλίδας
 Header bar active background,Ενεργό φόντο της γραμμής κεφαλίδας
+Header bar active link,Ενεργός σύνδεσμος κεφαλίδας
 Header bar background,Φόντο της γραμμής κεφαλίδας
 Header bar divider,Διαχωριστικό γραμμής κεφαλίδας
 Header bar hover background,Φόντο της γραμμής κεφαλίδας κατά την τοποθέτηση του ποντικιού πάνω της
@@ -787,6 +790,7 @@ Install the browser extension.,Εγκαταστήστε την επέκταση 
 Installing languages,Εγκατάσταση γλωσσών
 "Instructions on how to achieve this will vary according to the app used, please refer to the app's documentation.","Οι οδηγίες για το πώς να το πετύχετε αυτό διαφέρουν ανάλογα με την εφαρμογή που χρησιμοποιείται, ανατρέξτε στην τεκμηρίωση της εφαρμογής."
 Instructions to reset password,"Εάν η παρεχόμενη διεύθυνση email είναι σωστή, θα στείλουμε οδηγίες για την επαναφορά του κωδικού πρόσβασης."
+Instructions to reset the password were sent to,Οι οδηγίες επαναφοράς κωδικού πρόσβασης στάλθηκαν σε
 Instructions to reset the password were sent to the user,Οι οδηγίες επαναφοράς κωδικού πρόσβασης στάλθηκαν στον χρήστη
 Insufficient permissions to change the published status of this entity,Insufficient permissions to change the published status of this entity
 Invalid captcha,Μη έγκυρο CAPTCHA
@@ -874,6 +878,9 @@ Login,Σύνδεση
 Login button,Σύνδεση
 Login failed,Η σύνδεση απέτυχε
 Login failed. Check your username and password.,Η σύνδεση απέτυχε. Ελέγξτε το όνομα χρήστη και τον κωδικό πρόσβασης.
+"Logo and the collection menu at the start, utilities at the end. The default arrangement.","Λογότυπο και μενού συλλογής στην αρχή, βοηθητικά στο τέλος. Η προεπιλεγμένη διάταξη."
+"Logo at the start, the collection's menu centred in the bar, utilities at the end.","Λογότυπο στην αρχή, μενού συλλογής στο κέντρο της μπάρας, βοηθητικά στο τέλος."
+"Logo at the start; the collection's menu, then the utilities, at the end.",Λογότυπο στην αρχή· το μενού συλλογής και μετά τα βοηθητικά στο τέλος.
 Logout,Αποσύνδεση
 Longitude,Γεωγραφικό μήκος
 Longitude must be between -180 and 180,Το γεωγραφικό μήκος πρέπει να κυμαίνεται μεταξύ -180 και 180
@@ -930,6 +937,8 @@ Max number of slices,Μέγιστος αριθμός τμημάτων
 Media,Πολυμέσα
 Members,Μέλη
 Menu,Μενού
+Menu at end,Μενού στο τέλος
+Menu centred,Μενού στο κέντρο
 Message,Μήνυμα
 Message sent,Το μήνυμα στάλθηκε
 Meta description,Meta περιγραφή
@@ -1500,6 +1509,7 @@ Set default template,Ορισμός προεπιλεγμένου προτύπο�
 Set the default starting point for your geolocation properties.,Ορίστε το προεπιλεγμένο σημείο εκκίνησης για τις ιδιότητες γεωγραφικής θέσης.
 Settings,Ρυθμίσεις
 settings,ρυθμίσεις
+Settings changed since you opened this page. Reload and try again.,Οι ρυθμίσεις άλλαξαν από τότε που ανοίξατε αυτή τη σελίδα. Επαναφορτώστε και δοκιμάστε ξανά.
 Settings navigation,Πλοήγηση ρυθμίσεων
 Settings navigation active background,Πλοήγηση στις ρυθμίσεις – ενεργό φόντο
 Settings sidebar,Πλευρική στήλη ρυθμίσεων
@@ -1563,6 +1573,7 @@ Source Template,Πρότυπο πηγής
 Source template with id {id} was not found,Source template with id {id} was not found
 Source's role in the relationship Source-Target.,Ο ρόλος της πηγής στη σχέση πηγή-στόχος.
 Stage,Στάδιο
+Standard,Τυπική
 stat*,δικαιο*
 State,Πολιτεία
 Statistics,Στατιστικά στοιχεία
@@ -1604,6 +1615,7 @@ Table of Contents,Πίνακας περιεχομένων
 Table of contents,Πίνακας περιεχομένων
 Table of contents saved successfully,Ο πίνακας περιεχομένων αποθηκεύτηκε με επιτυχία
 Table view,Προβολή πίνακα
+Tall,Ψηλή
 Target and Source template cannot be the same,Target and Source template cannot be the same
 Target entity,Οντότητα-στόχος
 Target entity type,Τύπος οντότητας-στόχου
@@ -1990,13 +2002,3 @@ Zoom in,Μεγέθυνση
 Zoom in library view,Μεγέθυνση προβολής βιβλιοθήκης
 Zoom out,Σμίκρυνση
 Zoom out library view,Σμίκρυνση προβολής βιβλιοθήκης
-Standard,Τυπική
-Menu centred,Μενού στο κέντρο
-Menu at end,Μενού στο τέλος
-Tall,Ψηλή
-Extra tall,Πολύ ψηλή
-Header bar active link,Ενεργός σύνδεσμος κεφαλίδας
-"Logo and the collection menu at the start, utilities at the end. The default arrangement.","Λογότυπο και μενού συλλογής στην αρχή, βοηθητικά στο τέλος. Η προεπιλεγμένη διάταξη."
-"Logo at the start, the collection's menu centred in the bar, utilities at the end.","Λογότυπο στην αρχή, μενού συλλογής στο κέντρο της μπάρας, βοηθητικά στο τέλος."
-"Logo at the start; the collection's menu, then the utilities, at the end.",Λογότυπο στην αρχή· το μενού συλλογής και μετά τα βοηθητικά στο τέλος.
-"A shorter bar: the collection's menu after the logo at a smaller size, utilities at the end.","Πιο κοντή μπάρα: το μενού συλλογής μετά το λογότυπο σε μικρότερο μέγεθος, βοηθητικά στο τέλος."

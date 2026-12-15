@@ -20,6 +20,7 @@ A dependent service is unavailable,A dependent service is unavailable
 A friendly hand for serious work — I'll act in the context shown above.,Una mano amiga para un trabajo serio: actuaré según el contexto que se muestra más arriba.
 A generated ID will be the default title.,El ID autogenerado será el título por defecto
 A label like this already exists in this template,A label like this already exists in this template
+"A shorter bar: the collection's menu after the logo at a smaller size, utilities at the end.","Una barra más baja: el menú de la colección tras el logo a menor tamaño, utilidades al final."
 A source template must,Una plantilla de origen debe
 A target template needs to have the following properties,Una plantilla de destino debe tener las siguientes propiedades
 "A thesaurus with name ""{name}"" already exists","A thesaurus with name ""{name}"" already exists"
@@ -612,6 +613,7 @@ Exporting entities to CSV,Exportando entidades a CSV
 Extension Token,Token extensión
 External embed,Incrustación externa
 External iframe code,Código iframe externo
+Extra tall,Extra alta
 Extract new paragraphs,Extraer nuevos párrafos
 Extract paragraphs,Extraer párrafos
 Extracting files,Extrayendo archivos
@@ -708,6 +710,7 @@ Groups,Grupos
 Header and button preview,Vista previa del encabezado y del botón
 Header bar,Barra de encabezado
 Header bar active background,Fondo activo de la barra de encabezado
+Header bar active link,Enlace activo de la barra
 Header bar background,Fondo de la barra de encabezado
 Header bar divider,Separador de la barra de encabezado
 Header bar hover background,Fondo de la barra de encabezado al pasar el cursor por encima
@@ -786,6 +789,7 @@ Install the browser extension.,Instalar la extensión del navegador.
 Installing languages,Instalando idiomas
 "Instructions on how to achieve this will vary according to the app used, please refer to the app's documentation.",Las instrucciones para hacerlo variarán en función de la aplicación que se utilice; consulta la documentación de la aplicación.
 Instructions to reset password,"Se han enviado las instrucciones para restablecer tu contraseña, por favor revisa tu correo electrónico."
+Instructions to reset the password were sent to,Se han enviado las instrucciones para restablecer la contraseña a
 Instructions to reset the password were sent to the user,Se han enviado al usuario las instrucciones para restablecer la contraseña.
 Insufficient permissions to change the published status of this entity,Insufficient permissions to change the published status of this entity
 Invalid captcha,Captcha no válido
@@ -873,6 +877,9 @@ Login,Acceder
 Login button,Inicio de Sesión
 Login failed,Error de inicio de sesión
 Login failed. Check your username and password.,No se pudo acceder. Revisa tu nombre de usuario y tu contraseña.
+"Logo and the collection menu at the start, utilities at the end. The default arrangement.","Logo y el menú de la colección al inicio, utilidades al final. La disposición predeterminada."
+"Logo at the start, the collection's menu centred in the bar, utilities at the end.","Logo al inicio, el menú de la colección centrado en la barra, utilidades al final."
+"Logo at the start; the collection's menu, then the utilities, at the end.",Logo al inicio; el menú de la colección y luego las utilidades al final.
 Logout,Cerrar Sesión
 Longitude,Longitud
 Longitude must be between -180 and 180,Longitud debe estar entre -180 y 180
@@ -929,6 +936,8 @@ Max number of slices,Número máximo de sectores
 Media,Medios
 Members,Miembros
 Menu,Menú
+Menu at end,Menú al final
+Menu centred,Menú centrado
 Message,Mensaje
 Message sent,Mensaje enviado
 Meta description,Meta descripción
@@ -1497,6 +1506,7 @@ Set default template,Establecer plantilla predeterminada
 Set the default starting point for your geolocation properties.,Configurar el punto de inicio para la geolocalización
 Settings,Configuración
 settings,Configuración
+Settings changed since you opened this page. Reload and try again.,La configuración cambió desde que abrió esta página. Recargue e inténtelo de nuevo.
 Settings navigation,Navegación de ajustes
 Settings navigation active background,Fondo activo de la navegación por los ajustes
 Settings sidebar,Barra lateral de configuración
@@ -1560,6 +1570,7 @@ Source Template,Plantilla de origen
 Source template with id {id} was not found,Source template with id {id} was not found
 Source's role in the relationship Source-Target.,"El papel de la fuente en la relación ""fuente-destino""."
 Stage,Etapa
+Standard,Estándar
 stat*,juris*
 State,Estado
 Statistics,Estadísticas
@@ -1601,6 +1612,7 @@ Table of Contents,Tabla de Contenidos
 Table of contents,Tabla de Contenidos
 Table of contents saved successfully,El índice se ha guardado correctamente
 Table view,Vista de Tabla
+Tall,Alta
 Target and Source template cannot be the same,Target and Source template cannot be the same
 Target entity,Entidad de destino
 Target entity type,Tipo de entidad de destino
@@ -1985,13 +1997,3 @@ Zoom in,Aumentar zoom
 Zoom in library view,Aumentar zoom en la colección
 Zoom out,Reducir zoom
 Zoom out library view,Reducir zoom en la colección
-Standard,Estándar
-Menu centred,Menú centrado
-Menu at end,Menú al final
-Tall,Alta
-Extra tall,Extra alta
-Header bar active link,Enlace activo de la barra
-"Logo and the collection menu at the start, utilities at the end. The default arrangement.","Logo y el menú de la colección al inicio, utilidades al final. La disposición predeterminada."
-"Logo at the start, the collection's menu centred in the bar, utilities at the end.","Logo al inicio, el menú de la colección centrado en la barra, utilidades al final."
-"Logo at the start; the collection's menu, then the utilities, at the end.",Logo al inicio; el menú de la colección y luego las utilidades al final.
-"A shorter bar: the collection's menu after the logo at a smaller size, utilities at the end.","Una barra más baja: el menú de la colección tras el logo a menor tamaño, utilidades al final."

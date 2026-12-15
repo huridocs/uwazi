@@ -4,6 +4,7 @@ import { httpLanguagesService } from './HttpLanguagesService.js';
 import { httpRelationshipTypesService } from './HttpRelationshipTypesService.js';
 import { httpRelationshipsQueryService } from './HttpRelationshipsQueryService.js';
 import { httpSearchService } from './HttpSearchService.js';
+import { httpSettingsService } from './HttpSettingsService.js';
 import { httpTemplatesService } from './HttpTemplatesService.js';
 import { httpThesaurusService } from './HttpThesaurusService.js';
 import { httpUserGroupsService } from './HttpUserGroupsService.js';
@@ -19,6 +20,7 @@ const httpServices: V2Services = {
   relationshipsQuery: httpRelationshipsQueryService,
   search: httpSearchService,
   languages: httpLanguagesService,
+  settings: httpSettingsService,
 };
 
 export {
@@ -30,5 +32,6 @@ export {
   httpRelationshipsQueryService,
   httpSearchService,
   httpLanguagesService,
+  httpSettingsService,
   httpServices,
 };
