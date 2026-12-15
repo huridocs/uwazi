@@ -471,9 +471,18 @@ describe('translations', () => {
 
         const frTranslation = allTranslations.find(t => t.locale === 'fr');
         const defaultTranslation = allTranslations.find(t => t.locale === 'en') || { contexts: [] };
+        // getLegacy builds contexts via Object.values — order is not stable across locales.
+        const valuesByContextId = (
+          contexts: { id?: string; values?: Record<string, string> }[] = []
+        ) =>
+          Object.fromEntries(
+            [...contexts]
+              .sort((a, b) => String(a.id).localeCompare(String(b.id)))
+              .map(context => [context.id, context.values])
+          );
 
-        expect(frTranslation?.contexts?.[0].values).toEqual(
-          defaultTranslation.contexts?.[0].values
+        expect(valuesByContextId(frTranslation?.contexts)).toEqual(
+          valuesByContextId(defaultTranslation.contexts)
         );
       });
 
