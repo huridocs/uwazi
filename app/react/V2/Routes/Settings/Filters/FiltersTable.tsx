@@ -5,7 +5,6 @@ import { IncomingHttpHeaders } from 'http';
 import { useSetAtom } from 'jotai';
 import { RowSelectionState } from '@tanstack/react-table';
 import { CheckCircleIcon } from '@heroicons/react/24/outline';
-import { FetchResponseError } from '#shared/JSONRequest.js';
 import { t, Translate } from '#app/I18N/index.js';
 import { mergeClientSettings } from '#V2/atoms/mergeClientSettings.js';
 import { settingsAtom } from '#V2/atoms/index.js';
@@ -125,7 +124,7 @@ const FiltersTable = () => {
         'error',
         t('System', 'An error occurred', null, false),
         undefined,
-        (error as FetchResponseError | undefined)?.message || undefined
+        error.detail ?? error.message
       );
       return;
     }

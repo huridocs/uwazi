@@ -6,6 +6,7 @@ import type { V2Services } from '../types.js';
 import { createServerLanguagesService } from './ServerLanguagesService.js';
 import { createServerRelationshipTypesService } from './ServerRelationshipTypesService.js';
 import { createServerSearchService } from './ServerSearchService.js';
+import { createServerSettingsService } from './ServerSettingsService.js';
 import { createServerTemplatesService } from './ServerTemplatesService.js';
 import { createServerThesaurusService } from './ServerThesaurusService.js';
 import { createServerUserGroupsService } from './ServerUserGroupsService.js';
@@ -32,6 +33,7 @@ const createServerServices = (req: ExpressRequest): V2Services => {
     relationshipTypes: createServerRelationshipTypesService(serverApiClient),
     search: createServerSearchService(ctx),
     languages: createServerLanguagesService(serverApiClient),
+    settings: createServerSettingsService(serverApiClient),
   };
 };
 

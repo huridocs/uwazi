@@ -3,6 +3,7 @@ import type { LanguagesService } from './contracts/LanguagesService.js';
 import type { RelationshipTypesService } from './contracts/RelationshipTypesService.js';
 import type { RelationshipsQueryService } from './contracts/RelationshipsQueryService.js';
 import type { SearchService } from './contracts/SearchService.js';
+import type { SettingsService } from './contracts/SettingsService.js';
 import type { TemplatesService } from './contracts/TemplatesService.js';
 import type { ThesaurusService } from './contracts/ThesaurusService.js';
 import type { UserGroupsService } from './contracts/UserGroupsService.js';
@@ -18,6 +19,7 @@ interface V2Services {
   relationshipsQuery: RelationshipsQueryService;
   search: SearchService;
   languages: LanguagesService;
+  settings: SettingsService;
 }
 
 export type { V2Services };

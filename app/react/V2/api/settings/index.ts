@@ -1,72 +1,86 @@
-import { IncomingHttpHeaders } from 'http';
-import { SettingsAPI } from '#app/Settings/index.js';
-import { RequestParams } from '#app/utils/RequestParams.js';
-import { ClientSettings, ClientSettingsLinkSchema } from '#app/apiResponseTypes.js';
-import { FetchResponseError } from '#shared/JSONRequest.js';
-import { api } from '#app/utils/api.js';
-import { ApiResponse } from '../ApiResponse';
-import { CollectionStats } from './types';
+import type { IncomingHttpHeaders } from 'http';
+import type { ClientSettings, ClientSettingsLinkSchema } from '#app/apiResponseTypes.js';
+import type { ApiResponse } from '#V2/api/ApiResponse.js';
+import { apiClient } from '#V2/api/client.js';
+import { requestHeaders } from '#V2/api/requestHeaders.js';
+import type { CollectionStats } from './types.js';
 
 const get = async (
   headers?: IncomingHttpHeaders
-): Promise<ApiResponse<ClientSettings | undefined, FetchResponseError>> => {
-  try {
-    const requestParams = new RequestParams({}, headers);
-    const response = await SettingsAPI.get(requestParams);
-    return [response, undefined];
-  } catch (e) {
-    return [undefined, e];
+): Promise<ApiResponse<ClientSettings | undefined>> => {
+  const [data, error] = await apiClient.getJson<ClientSettings>(
+    'settings',
+    {},
+    { headers: requestHeaders(headers) }
+  );
+
+  if (error) {
+    return [undefined, error];
   }
+
+  return [data];
 };
 
 const save = async (
   settings: ClientSettings,
   headers?: IncomingHttpHeaders
-): Promise<ApiResponse<ClientSettings | undefined, FetchResponseError>> => {
-  try {
-    const requestParams = new RequestParams(settings, headers);
-    const response = await SettingsAPI.save(requestParams);
-    return [response, undefined];
-  } catch (e) {
-    return [undefined, e];
+): Promise<ApiResponse<ClientSettings | undefined>> => {
+  const [data, error] = await apiClient.postJson<ClientSettings>('settings', settings, {
+    headers: requestHeaders(headers),
+  });
+
+  if (error) {
+    return [undefined, error];
   }
+
+  return [data];
 };
 
 const getLinks = async (
   headers?: IncomingHttpHeaders
-): Promise<ApiResponse<ClientSettingsLinkSchema[] | undefined, FetchResponseError>> => {
-  try {
-    const requestParams = new RequestParams({}, headers);
-    const response = await api.get('settings/links', requestParams);
-    return [response.json, undefined];
-  } catch (e) {
-    return [undefined, e];
+): Promise<ApiResponse<ClientSettingsLinkSchema[] | undefined>> => {
+  const [data, error] = await apiClient.getJson<ClientSettingsLinkSchema[] | undefined>(
+    'settings/links',
+    {},
+    { headers: requestHeaders(headers) }
+  );
+
+  if (error) {
+    return [undefined, error];
   }
+
+  return [data];
 };
 
 const saveLinks = async (
   links: ClientSettingsLinkSchema[],
   headers?: IncomingHttpHeaders
-): Promise<ApiResponse<ClientSettings | undefined, FetchResponseError>> => {
-  try {
-    const requestParams = new RequestParams(links, headers);
-    const response = await api.post('settings/links', requestParams);
-    return [response.json, undefined];
-  } catch (e) {
-    return [undefined, e];
+): Promise<ApiResponse<ClientSettings | undefined>> => {
+  const [data, error] = await apiClient.postJson<ClientSettings>('settings/links', links, {
+    headers: requestHeaders(headers),
+  });
+
+  if (error) {
+    return [undefined, error];
   }
+
+  return [data];
 };
 
 const getStats = async (
   headers?: IncomingHttpHeaders
-): Promise<ApiResponse<CollectionStats | undefined, FetchResponseError>> => {
-  try {
-    const requestParams = new RequestParams({}, headers);
-    const response = await api.get('stats', requestParams);
-    return [response.json, undefined];
-  } catch (e) {
-    return [undefined, e];
+): Promise<ApiResponse<CollectionStats | undefined>> => {
+  const [data, error] = await apiClient.getJson<CollectionStats>(
+    'stats',
+    {},
+    { headers: requestHeaders(headers) }
+  );
+
+  if (error) {
+    return [undefined, error];
   }
+
+  return [data];
 };
 
 export { get, save, getLinks, saveLinks, getStats };
