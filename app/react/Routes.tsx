@@ -11,7 +11,8 @@ import { Preserve } from '#V2/Routes/Settings/Preserve/Preserve.js';
 import { Settings } from '#V2/Routes/Settings/Settings.js';
 import { Login, SetPassword, UnlockAccount } from '#V2/Routes/Auth/index.js';
 import { Users, createUsersLoader } from '#V2/Routes/Settings/Users/index.js';
-import { Collection, collectionLoader } from '#V2/Routes/Settings/Collection/Collection.js';
+import { Collection } from '#V2/Routes/Settings/Collection/Collection.js';
+import { createCollectionLoader } from '#V2/Routes/Settings/Collection/createCollectionLoader.js';
 import { Theming, themingLoader } from '#V2/Routes/Settings/Theming/Theming.js';
 import { ViewerRoute } from './Viewer/ViewerRoute.js';
 import { ClientSettings } from '#app/apiResponseTypes.js';
@@ -354,7 +355,7 @@ const getRoutesLayout = ({
       <Route
         path="collection"
         element={adminsOnlyRoute(<Collection />)}
-        loader={collectionLoader(headers)}
+        loader={createCollectionLoader(services)(headers)}
       />
       <Route
         path="theming"

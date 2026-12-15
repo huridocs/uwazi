@@ -23,9 +23,10 @@ import { SettingsContent } from '#V2/Components/Layouts/SettingsContent.js';
 import { Button, ToggleButton, ConfirmNavigationModal } from '#V2/Components/UI/index.js';
 import { resolveDefaultExport } from '#shared/resolveDefaultExport.js';
 import * as translationsAPI from '#V2/api/translations/index.js';
-import * as settingsAPI from '#V2/api/settings/index.js';
+import { settingsAtom } from '#V2/atoms/settingsAtom.js';
 import { useRequestStatus } from '#V2/atoms/requestStatusAtom.js';
 import { availableLanguages } from '#shared/language/index.js';
+import { getStore } from '#shared/atomStore/index.js';
 import { Settings } from '#shared/types/settingsType.js';
 import { FetchResponseError } from '#shared/JSONRequest.js';
 import { LanguagePill } from './components/LanguagePill.js';
@@ -44,7 +45,7 @@ const editTranslationsLoader =
   (headers?: IncomingHttpHeaders): LoaderFunction =>
   async ({ params }: { params: Params }) => {
     const translations = await translationsAPI.get(headers, params);
-    const [settings] = await settingsAPI.get(headers);
+    const settings = getStore().get(settingsAtom);
     const sortedTranslations = translations.map(language => {
       const sortedContexts = language.contexts.map(context => {
         const sortedContextKeys = advancedSort(Object.keys(context.values)) as string[];
