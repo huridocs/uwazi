@@ -4,8 +4,8 @@ import * as extractorsAPI from '#V2/api/paragraphExtractor/extractors.js';
 import * as pxParagraphApi from '#V2/api/paragraphExtractor/paragraphs.js';
 import * as pxEntitiesApi from '#V2/api/paragraphExtractor/entities.js';
 import * as entitiesApi from '#V2/api/entities/index.js';
-import * as settingsApi from '#V2/api/settings/index.js';
 import * as templatesApi from '#V2/api/templates/index.js';
+import { settingsAtom } from '#V2/atoms/settingsAtom.js';
 import {
   PXEntityLoaderResponse,
   PXEntityQuery,
@@ -16,6 +16,7 @@ import {
 import { searchParamsFromSearchParams } from '#app/utils/routeHelpers.js';
 import { ClientEntitySchema } from '#app/istore.js';
 import { apiErrorToRequestError } from '#V2/shared/errorUtils.js';
+import { getStore } from '#shared/atomStore/index.js';
 
 const PAGE_SIZE = 30;
 
@@ -103,8 +104,9 @@ const PXParagraphLoader =
       totalRows: 0,
     };
 
-    const [settings] = await settingsApi.get(headers);
-    const defaultLanguage = settings?.languages?.find(lang => lang.default);
+    const defaultLanguage = getStore()
+      .get(settingsAtom)
+      ?.languages?.find(lang => lang.default);
 
     const extractors = await extractorsAPI.get(headers);
     const extractor = extractors.find(ext => ext._id === extractorId);
