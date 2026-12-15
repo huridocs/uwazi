@@ -20,6 +20,7 @@ A dependent service is unavailable,A dependent service is unavailable
 A friendly hand for serious work — I'll act in the context shown above.,Une main amicale pour un travail sérieux — Je vais agir dans le contexte présenté ci-dessus.
 A generated ID will be the default title.,Un identifiant généré sera le titre par défaut.
 A label like this already exists in this template,A label like this already exists in this template
+"A shorter bar: the collection's menu after the logo at a smaller size, utilities at the end.","Une barre plus basse : le menu de la collection après le logo en plus petit, utilitaires à la fin."
 A source template must,Un modèle source doit
 A target template needs to have the following properties,Un modèle cible doit posséder les propriétés suivantes
 "A thesaurus with name ""{name}"" already exists","A thesaurus with name ""{name}"" already exists"
@@ -614,6 +615,7 @@ Exporting entities to CSV,Exporter des entités vers CSV
 Extension Token,Jeton d'extension
 External embed,Intégration externe
 External iframe code,Code iframe externe
+Extra tall,Très grande
 Extract new paragraphs,Extraire de nouveaux paragraphes
 Extract paragraphs,Extraire des paragraphes
 Extracting files,Extraction de fichiers
@@ -710,6 +712,7 @@ Groups,Groupes
 Header and button preview,Aperçu de l'en-tête et du bouton
 Header bar,Barre d'en-tête
 Header bar active background,Arrière-plan actif de la barre d'en-tête
+Header bar active link,Lien actif de la barre d'en-tête
 Header bar background,Arrière-plan de la barre d'en-tête
 Header bar divider,Séparateur de barre d'en-tête
 Header bar hover background,Arrière-plan de la barre d'en-tête au survol
@@ -788,6 +791,7 @@ Install the browser extension.,Installez l'extension de navigateur.
 Installing languages,Installation des langues
 "Instructions on how to achieve this will vary according to the app used, please refer to the app's documentation.",La procédure à suivre pour y parvenir varie en fonction de l'application utilisée ; veuillez vous reporter à la documentation de celle-ci.
 Instructions to reset password,"Si l'adresse e-mail fournie est correcte, nous vous enverrons les instructions pour réinitialiser le mot de passe."
+Instructions to reset the password were sent to,Les instructions permettant de réinitialiser le mot de passe ont été envoyées à
 Instructions to reset the password were sent to the user,Les instructions permettant de réinitialiser le mot de passe ont été envoyées à l'utilisateur
 Insufficient permissions to change the published status of this entity,Insufficient permissions to change the published status of this entity
 Invalid captcha,Captcha invalide
@@ -875,6 +879,9 @@ Login,Connexion
 Login button,Bouton de Connexion
 Login failed,Échec de la connexion
 Login failed. Check your username and password.,La connexion a échoué. Vérifiez votre nom d'utilisateur et votre mot de passe.
+"Logo and the collection menu at the start, utilities at the end. The default arrangement.","Logo et menu de la collection au début, utilitaires à la fin. Disposition par défaut."
+"Logo at the start, the collection's menu centred in the bar, utilities at the end.","Logo au début, menu de la collection centré dans la barre, utilitaires à la fin."
+"Logo at the start; the collection's menu, then the utilities, at the end.","Logo au début ; le menu de la collection, puis les utilitaires, à la fin."
 Logout,Se déconnecter
 Longitude,Longitude
 Longitude must be between -180 and 180,La longitude doit être comprise entre -180 et 180
@@ -931,6 +938,8 @@ Max number of slices,Nombre maximal de parts
 Media,Médias
 Members,Membres
 Menu,Menu
+Menu at end,Menu à la fin
+Menu centred,Menu centré
 Message,Message
 Message sent,Message envoyé
 Meta description,Méta-description
@@ -1563,6 +1572,7 @@ Source Template,Modèle source
 Source template with id {id} was not found,Source template with id {id} was not found
 Source's role in the relationship Source-Target.,Le rôle de la source dans la relation source-cible.
 Stage,Étape
+Standard,Standard
 stat*,stat*
 State,État
 Statistics,Statistiques
@@ -1604,6 +1614,7 @@ Table of Contents,Table des matières
 Table of contents,Table des matières
 Table of contents saved successfully,La table des matières a été enregistrée avec succès
 Table view,Vue tabulaire
+Tall,Grande
 Target and Source template cannot be the same,Target and Source template cannot be the same
 Target entity,Entité cible
 Target entity type,Type d'entité cible
@@ -1990,13 +2001,3 @@ Zoom in,Zoom avant
 Zoom in library view,Zoom avant sur la vue de la bibliothèque
 Zoom out,Zoom arrière
 Zoom out library view,Zoom arrière sur la vue de la bibliothèque
-Standard,Standard
-Menu centred,Menu centré
-Menu at end,Menu à la fin
-Tall,Grande
-Extra tall,Très grande
-Header bar active link,Lien actif de la barre d'en-tête
-"Logo and the collection menu at the start, utilities at the end. The default arrangement.","Logo et menu de la collection au début, utilitaires à la fin. Disposition par défaut."
-"Logo at the start, the collection's menu centred in the bar, utilities at the end.","Logo au début, menu de la collection centré dans la barre, utilitaires à la fin."
-"Logo at the start; the collection's menu, then the utilities, at the end.","Logo au début ; le menu de la collection, puis les utilitaires, à la fin."
-"A shorter bar: the collection's menu after the logo at a smaller size, utilities at the end.","Une barre plus basse : le menu de la collection après le logo en plus petit, utilitaires à la fin."
