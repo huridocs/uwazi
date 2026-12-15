@@ -105,7 +105,7 @@ const MultiDateRangeField = <TFormValues extends FieldValues = FieldValues>({
                   <FieldClearButton
                     onClick={() => {
                       rowKeysRef.current = [uniqueID()];
-                      onChange([{ value: { from: null, to: null } }]);
+                      onChange([{ ...entries[0], value: { from: null, to: null } }]);
                     }}
                   />
                 ) : null}
@@ -130,6 +130,7 @@ const MultiDateRangeField = <TFormValues extends FieldValues = FieldValues>({
                             const next = entriesRef.current.map((current, currentIndex) =>
                               currentIndex === index
                                 ? {
+                                    ...current,
                                     value: {
                                       from: fromPickerMs(timestamp, false),
                                       to: current.value.to,
@@ -144,6 +145,7 @@ const MultiDateRangeField = <TFormValues extends FieldValues = FieldValues>({
                             const next = entriesRef.current.map((current, currentIndex) =>
                               currentIndex === index
                                 ? {
+                                    ...current,
                                     value: {
                                       from: current.value.from,
                                       to: fromPickerMs(timestamp, true),
@@ -160,6 +162,7 @@ const MultiDateRangeField = <TFormValues extends FieldValues = FieldValues>({
                                 return current;
                               }
                               return {
+                                ...current,
                                 value:
                                   bound === 'from'
                                     ? { from: null, to: current.value.to }
@@ -177,7 +180,7 @@ const MultiDateRangeField = <TFormValues extends FieldValues = FieldValues>({
                         onClick={() => {
                           if (entries.length === 1) {
                             rowKeysRef.current = [uniqueID()];
-                            onChange([{ value: { from: null, to: null } }]);
+                            onChange([{ ...entry, value: { from: null, to: null } }]);
                             return;
                           }
                           rowKeysRef.current = rowKeys.filter(
