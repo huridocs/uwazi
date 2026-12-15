@@ -20,6 +20,7 @@ A dependent service is unavailable,A dependent service is unavailable
 A friendly hand for serious work — I'll act in the context shown above.,진지한 작업을 위한 친절한 도움 — 위에서 제시된 맥락에 따라 행동하겠습니다.
 A generated ID will be the default title.,생성된 아이디가 기본값으로 설정됩니다.
 A label like this already exists in this template,A label like this already exists in this template
+"A shorter bar: the collection's menu after the logo at a smaller size, utilities at the end.","더 짧은 바: 로고 뒤에 더 작은 컬렉션 메뉴, 끝에 유틸리티."
 A source template must,소스 템플릿은 반드시
 A target template needs to have the following properties,대상 템플릿에는 다음 속성이 있어야 합니다.
 "A thesaurus with name ""{name}"" already exists","A thesaurus with name ""{name}"" already exists"
@@ -611,6 +612,7 @@ Exporting entities to CSV,엔티티를 CSV 로 추출
 Extension Token,확장 토큰
 External embed,외부 삽입
 External iframe code,외부 iframe 코드
+Extra tall,매우 높음
 Extract new paragraphs,새 단락 추출
 Extract paragraphs,단락 추출
 Extracting files,파일 추출
@@ -707,6 +709,7 @@ Groups,그룹
 Header and button preview,헤더 및 버튼 미리보기
 Header bar,헤더 막대
 Header bar active background,헤더 바 활성화 배경
+Header bar active link,헤더 활성 링크
 Header bar background,헤더 바 배경
 Header bar divider,헤더 바 구분선
 Header bar hover background,헤더 바 마우스 오버 시 배경색
@@ -785,6 +788,7 @@ Install the browser extension.,브라우저 확장 프로그램을 설치하세�
 Installing languages,언어 설치
 "Instructions on how to achieve this will vary according to the app used, please refer to the app's documentation.","이를 수행하는 방법은 사용하는 앱에 따라 다를 수 있으므로, 해당 앱의 설명서를 참고하시기 바랍니다."
 Instructions to reset password,"입력하신 이메일 주소가 정확하다면, 비밀번호 재설정 방법을 안내해 드리겠습니다."
+Instructions to reset the password were sent to,비밀번호 재설정 안내가 다음으로 전송되었습니다:
 Instructions to reset the password were sent to the user,사용자에게 비밀번호 재설정 안내가 전송되었습니다.
 Insufficient permissions to change the published status of this entity,Insufficient permissions to change the published status of this entity
 Invalid captcha,잘못된 보안문자
@@ -872,6 +876,9 @@ Login,로그인
 Login button,로그인 버튼
 Login failed,로그인 실패
 Login failed. Check your username and password.,로그인에 실패했습니다. 사용자 이름과 비밀번호를 확인하세요.
+"Logo and the collection menu at the start, utilities at the end. The default arrangement.","시작에 로고와 컬렉션 메뉴, 끝에 유틸리티. 기본 배치입니다."
+"Logo at the start, the collection's menu centred in the bar, utilities at the end.","시작에 로고, 바 가운데에 컬렉션 메뉴, 끝에 유틸리티."
+"Logo at the start; the collection's menu, then the utilities, at the end.",시작에 로고; 끝에 컬렉션 메뉴와 유틸리티.
 Logout,로그아웃
 Longitude,경도
 Longitude must be between -180 and 180,경도는 -180과 180 사이여야 합니다.
@@ -923,6 +930,8 @@ Max number of slices,최대 조각 수
 Media,미디어
 Members,멤버
 Menu,메뉴
+Menu at end,메뉴 끝
+Menu centred,메뉴 가운데
 Message,메세지
 Message sent,메시지가 전송되었습니다
 Meta description,메타 설명
@@ -1556,6 +1565,7 @@ Source Template,원본 템플릿
 Source template with id {id} was not found,Source template with id {id} was not found
 Source's role in the relationship Source-Target.,'원본-대상' 관계에서 원본이 수행하는 역할.
 Stage,단계
+Standard,표준
 stat*,법*
 State,주
 Statistics,통계
@@ -1597,6 +1607,7 @@ Table of Contents,목차
 Table of contents,목차
 Table of contents saved successfully,목차가 성공적으로 저장되었습니다.
 Table view,테이블 뷰
+Tall,높음
 Target and Source template cannot be the same,Target and Source template cannot be the same
 Target entity,대상 엔티티
 Target entity type,대상 엔티티 유형
@@ -1983,13 +1994,3 @@ Zoom in,확대
 Zoom in library view,라이브러리 뷰 확대
 Zoom out,축소
 Zoom out library view,라이브러리 뷰 축소
-Standard,표준
-Menu centred,메뉴 가운데
-Menu at end,메뉴 끝
-Tall,높음
-Extra tall,매우 높음
-Header bar active link,헤더 활성 링크
-"Logo and the collection menu at the start, utilities at the end. The default arrangement.","시작에 로고와 컬렉션 메뉴, 끝에 유틸리티. 기본 배치입니다."
-"Logo at the start, the collection's menu centred in the bar, utilities at the end.","시작에 로고, 바 가운데에 컬렉션 메뉴, 끝에 유틸리티."
-"Logo at the start; the collection's menu, then the utilities, at the end.",시작에 로고; 끝에 컬렉션 메뉴와 유틸리티.
-"A shorter bar: the collection's menu after the logo at a smaller size, utilities at the end.","더 짧은 바: 로고 뒤에 더 작은 컬렉션 메뉴, 끝에 유틸리티."

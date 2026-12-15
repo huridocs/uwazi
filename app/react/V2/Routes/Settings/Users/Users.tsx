@@ -2,7 +2,7 @@
 import React, { useRef, useState } from 'react';
 import { useLoaderData, useRevalidator } from 'react-router';
 import { t, Translate } from '#app/I18N/index.js';
-import { Button, ConfirmationModal, Table, Tabs } from '#V2/Components/UI/index.js';
+import { AlertBanner, Button, ConfirmationModal, Table, Tabs } from '#V2/Components/UI/index.js';
 import { SettingsContent } from '#V2/Components/Layouts/SettingsContent.js';
 import { useRequestStatus } from '#V2/atoms/requestStatusAtom.js';
 import { useServices } from '#V2/services/index.js';
@@ -37,6 +37,7 @@ const Users = () => {
   const [sidepanelData, setSidepanelData] = useState<User | Group | undefined>();
   const [showSidepanel, setShowSidepanel] = useState(false);
   const [showConfirmationModal, setShowConfirmationModal] = useState(false);
+  const [resetSentCount, setResetSentCount] = useState<number | null>(null);
   const [confirmationModalProps, setConfirmationModalProps] = useState({
     header: 'Delete',
     body: 'Do you want to delete?',
@@ -64,49 +65,69 @@ const Users = () => {
     );
   };
 
-  const handleBulkAction = async () => {
-    const intent = bulkActionIntent.current;
-    const confirmation = password.current || '';
-    let error;
+  const afterBulkSuccess = async (message: string, revalidate = true) => {
+    notify('success', message);
+    if (revalidate) await revalidator.revalidate();
+  };
 
-    switch (intent) {
-      case 'delete-users':
-        [, error] = await usersService.delete(selectedUsers, confirmation);
-        if (!error) {
-          notify('success', t('System', 'Deleted user', null, false));
-        }
-        break;
-      case 'delete-groups':
-        [, error] = await userGroupsService.delete(selectedGroups);
-        if (!error) {
-          notify('success', t('System', 'Deleted user group', null, false));
-        }
-        break;
-      case 'bulk-reset-password':
-        [, error] = await usersService.requestPasswordReset(selectedUsers);
-        if (!error) {
-          notify(
-            'success',
-            t('System', 'Instructions to reset the password were sent to the user', null, false)
-          );
-        }
-        break;
-      case 'bulk-reset-2fa':
-        [, error] = await usersService.reset2FA(selectedUsers, confirmation);
-        if (!error) {
-          notify('success', t('System', 'Disabled 2FA', null, false));
-        }
-        break;
-      default:
-        return;
-    }
-
+  const bulkResetPassword = async () => {
+    const count = selectedUsers.length;
+    const [, error] = await usersService.requestPasswordReset(selectedUsers);
     if (error) {
       notifyMutationError(error);
       return;
     }
+    setResetSentCount(count);
+    await afterBulkSuccess(
+      t('System', 'Instructions to reset the password were sent to the user', null, false),
+      false
+    );
+  };
 
-    await revalidator.revalidate();
+  const bulkDeleteUsers = async () => {
+    const [, error] = await usersService.delete(selectedUsers, password.current || '');
+    if (error) {
+      notifyMutationError(error);
+      return;
+    }
+    await afterBulkSuccess(t('System', 'Deleted user', null, false));
+  };
+
+  const bulkDeleteGroups = async () => {
+    const [, error] = await userGroupsService.delete(selectedGroups);
+    if (error) {
+      notifyMutationError(error);
+      return;
+    }
+    await afterBulkSuccess(t('System', 'Deleted user group', null, false));
+  };
+
+  const bulkReset2FA = async () => {
+    const [, error] = await usersService.reset2FA(selectedUsers, password.current || '');
+    if (error) {
+      notifyMutationError(error);
+      return;
+    }
+    await afterBulkSuccess(t('System', 'Disabled 2FA', null, false));
+  };
+
+  const handleBulkAction = async () => {
+    switch (bulkActionIntent.current) {
+      case 'delete-users':
+        await bulkDeleteUsers();
+        break;
+      case 'delete-groups':
+        await bulkDeleteGroups();
+        break;
+      case 'bulk-reset-password':
+        await bulkResetPassword();
+        break;
+      case 'bulk-reset-2fa':
+        await bulkReset2FA();
+        break;
+      default:
+        break;
+    }
   };
 
   return (
@@ -124,9 +145,21 @@ const Users = () => {
               setSelectedUsers([]);
               setSelectedGroups([]);
               setSidepanelData(undefined);
+              setResetSentCount(null);
             }}
           >
             <Tabs.Tab id="Users" label={<Translate>Users</Translate>}>
+              {resetSentCount !== null ? (
+                <div className="mb-3">
+                  <AlertBanner variant="success" onDismiss={() => setResetSentCount(null)}>
+                    {`${t('System', 'Instructions to reset the password were sent to', null, false)} ${resetSentCount} ${
+                      resetSentCount === 1
+                        ? t('System', 'User', null, false)
+                        : t('System', 'Users', null, false)
+                    }.`}
+                  </AlertBanner>
+                </div>
+              ) : null}
               <Table
                 data={users}
                 columns={usersTableColumns}

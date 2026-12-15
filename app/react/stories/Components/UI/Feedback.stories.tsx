@@ -15,6 +15,9 @@ const FeedbackSheet = () => (
         3 rows were truncated to 255 characters during import.
       </AlertBanner>
       <AlertBanner variant="error">The import failed — the template no longer exists.</AlertBanner>
+      <AlertBanner variant="success" onDismiss={() => {}}>
+        Instructions to reset the password were sent to 3 users.
+      </AlertBanner>
     </div>
     <div className="flex flex-wrap gap-2">
       <StatusBadge label="Completed" tone="success" />

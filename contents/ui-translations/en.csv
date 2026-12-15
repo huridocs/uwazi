@@ -20,6 +20,7 @@ A dependent service is unavailable,A dependent service is unavailable
 A friendly hand for serious work — I'll act in the context shown above.,A friendly hand for serious work — I'll act in the context shown above.
 A generated ID will be the default title.,A generated ID will be the default title.
 A label like this already exists in this template,A label like this already exists in this template
+"A shorter bar: the collection's menu after the logo at a smaller size, utilities at the end.","A shorter bar: the collection's menu after the logo at a smaller size, utilities at the end."
 A source template must,A source template must
 A target template needs to have the following properties,A target template needs to have the following properties
 "A thesaurus with name ""{name}"" already exists","A thesaurus with name ""{name}"" already exists"
@@ -614,6 +615,7 @@ Exporting entities to CSV,Exporting entities to CSV
 Extension Token,Extension Token
 External embed,External embed
 External iframe code,External iframe code
+Extra tall,Extra tall
 Extract new paragraphs,Extract new paragraphs
 Extract paragraphs,Extract paragraphs
 Extracting files,Extracting files
@@ -710,6 +712,7 @@ Groups,Groups
 Header and button preview,Header and button preview
 Header bar,Header bar
 Header bar active background,Header bar active background
+Header bar active link,Header bar active link
 Header bar background,Header bar background
 Header bar divider,Header bar divider
 Header bar hover background,Header bar hover background
@@ -788,6 +791,7 @@ Install the browser extension.,Install the browser extension.
 Installing languages,Installing languages
 "Instructions on how to achieve this will vary according to the app used, please refer to the app's documentation.","Instructions on how to achieve this will vary according to the app used, please refer to the app's documentation."
 Instructions to reset password,"If the email address supplied is correct, we will send instructions to reset the password."
+Instructions to reset the password were sent to,Instructions to reset the password were sent to
 Instructions to reset the password were sent to the user,Instructions to reset the password were sent to the user
 Insufficient permissions to change the published status of this entity,Insufficient permissions to change the published status of this entity
 Invalid captcha,Invalid captcha
@@ -875,6 +879,9 @@ Login,Login
 Login button,Login
 Login failed,Login failed
 Login failed. Check your username and password.,Login failed. Check your username and password.
+"Logo and the collection menu at the start, utilities at the end. The default arrangement.","Logo and the collection menu at the start, utilities at the end. The default arrangement."
+"Logo at the start, the collection's menu centred in the bar, utilities at the end.","Logo at the start, the collection's menu centred in the bar, utilities at the end."
+"Logo at the start; the collection's menu, then the utilities, at the end.","Logo at the start; the collection's menu, then the utilities, at the end."
 Logout,Logout
 Longitude,Longitude
 Longitude must be between -180 and 180,Longitude must be between -180 and 180
@@ -931,6 +938,8 @@ Max number of slices,Max number of slices
 Media,Media
 Members,Members
 Menu,Menu
+Menu at end,Menu at end
+Menu centred,Menu centred
 Message,Message
 Message sent,Message sent
 Meta description,Meta description
@@ -1564,6 +1573,7 @@ Source Template,Source Template
 Source template with id {id} was not found,Source template with id {id} was not found
 Source's role in the relationship Source-Target.,Source's role in the relationship Source-Target.
 Stage,Stage
+Standard,Standard
 stat*,stat*
 State,State
 Statistics,Statistics
@@ -1605,6 +1615,7 @@ Table of Contents,Table of Contents
 Table of contents,Table of contents
 Table of contents saved successfully,Table of contents saved successfully
 Table view,Table view
+Tall,Tall
 Target and Source template cannot be the same,Target and Source template cannot be the same
 Target entity,Target entity
 Target entity type,Target entity type
@@ -1991,13 +2002,3 @@ Zoom in,Zoom in
 Zoom in library view,Zoom in library view
 Zoom out,Zoom out
 Zoom out library view,Zoom out library view
-Standard,Standard
-Menu centred,Menu centred
-Menu at end,Menu at end
-Tall,Tall
-Extra tall,Extra tall
-Header bar active link,Header bar active link
-"Logo and the collection menu at the start, utilities at the end. The default arrangement.","Logo and the collection menu at the start, utilities at the end. The default arrangement."
-"Logo at the start, the collection's menu centred in the bar, utilities at the end.","Logo at the start, the collection's menu centred in the bar, utilities at the end."
-"Logo at the start; the collection's menu, then the utilities, at the end.","Logo at the start; the collection's menu, then the utilities, at the end."
-"A shorter bar: the collection's menu after the logo at a smaller size, utilities at the end.","A shorter bar: the collection's menu after the logo at a smaller size, utilities at the end."

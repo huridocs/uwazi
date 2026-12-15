@@ -20,6 +20,7 @@ A dependent service is unavailable,A dependent service is unavailable
 A friendly hand for serious work — I'll act in the context shown above.,Допомога у серйозній роботі — я діятиму відповідно до наведеного вище контексту.
 A generated ID will be the default title.,Згенерований ідентифікатор буде призначено заголовком за замовчуванням
 A label like this already exists in this template,A label like this already exists in this template
+"A shorter bar: the collection's menu after the logo at a smaller size, utilities at the end.","Нижча панель: меню колекції після меншого логотипа, службові елементи в кінці."
 A source template must,Вихідний шаблон повинен
 A target template needs to have the following properties,Цільовий шаблон повинен мати такі властивості
 "A thesaurus with name ""{name}"" already exists","A thesaurus with name ""{name}"" already exists"
@@ -614,6 +615,7 @@ Exporting entities to CSV,Експортувати об'єкти до CSV
 Extension Token,Токен розширення
 External embed,Зовнішнє вбудовування
 External iframe code,Зовнішній код iframe
+Extra tall,Дуже висока
 Extract new paragraphs,Витягніть нові абзаци
 Extract paragraphs,Витягнути абзаци
 Extracting files,Витягнення файлів
@@ -710,6 +712,7 @@ Groups,Групи
 Header and button preview,Попередній перегляд заголовка та кнопки
 Header bar,Смуга заголовка
 Header bar active background,Активний фон верхньої панелі
+Header bar active link,Активне посилання заголовка
 Header bar background,Фон верхньої панелі
 Header bar divider,Розділювач верхньої панелі
 Header bar hover background,Фон верхньої панелі при наведенні курсору
@@ -788,6 +791,7 @@ Install the browser extension.,Встановіть розширення для 
 Installing languages,Встановлення мов
 "Instructions on how to achieve this will vary according to the app used, please refer to the app's documentation.","Інструкції про те, як цього досягти, залежать від програми, яку ви використовуєте, будь ласка, зверніться до документації програми."
 Instructions to reset password,"Якщо вказана адреса електронної пошти правильна, ми надішлемо інструкції щодо зміни пароля."
+Instructions to reset the password were sent to,Інструкцію зі скидання пароля надіслано на
 Instructions to reset the password were sent to the user,Користувачеві надіслано інструкцію зі скидання пароля
 Insufficient permissions to change the published status of this entity,Insufficient permissions to change the published status of this entity
 Invalid captcha,Невірна captcha
@@ -875,6 +879,9 @@ Login,Увійти
 Login button,Кнопка входу
 Login failed,Помилка авторизації
 Login failed. Check your username and password.,Не вдалося увійти. Перевірте ім’я користувача і пароль.
+"Logo and the collection menu at the start, utilities at the end. The default arrangement.","Логотип і меню колекції на початку, службові елементи в кінці. Типове розташування."
+"Logo at the start, the collection's menu centred in the bar, utilities at the end.","Логотип на початку, меню колекції по центру панелі, службові елементи в кінці."
+"Logo at the start; the collection's menu, then the utilities, at the end.","Логотип на початку; меню колекції, потім службові елементи — в кінці."
 Logout,Вийти
 Longitude,Довгота
 Longitude must be between -180 and 180,Довгота повинна бути в межах від -180 до 180
@@ -931,6 +938,8 @@ Max number of slices,Макс. кількість часток
 Media,Медіа
 Members,Учасники
 Menu,Меню
+Menu at end,Меню в кінці
+Menu centred,Меню по центру
 Message,Повідомлення
 Message sent,Повідомлення надіслано
 Meta description,Метаопис
@@ -1564,6 +1573,7 @@ Source Template,Вихідний шаблон
 Source template with id {id} was not found,Source template with id {id} was not found
 Source's role in the relationship Source-Target.,Роль джерела у відносинах Джерело-Ціль.
 Stage,Етап
+Standard,Стандарт
 stat*,юрис*
 State,Держава
 Statistics,Статистика
@@ -1605,6 +1615,7 @@ Table of Contents,Зміст
 Table of contents,Зміст
 Table of contents saved successfully,Зміст збережено успішно
 Table view,Табличний вигляд
+Tall,Висока
 Target and Source template cannot be the same,Target and Source template cannot be the same
 Target entity,Цільовий об’єкт
 Target entity type,Тип цільового об’єкта
@@ -1991,13 +2002,3 @@ Zoom in,Збільшити масштаб
 Zoom in library view,Збільшити масштаб перегляду бібліотеки
 Zoom out,Зменшити масштаб
 Zoom out library view,Зменшити масштаб перегляду бібліотеки
-Standard,Стандарт
-Menu centred,Меню по центру
-Menu at end,Меню в кінці
-Tall,Висока
-Extra tall,Дуже висока
-Header bar active link,Активне посилання заголовка
-"Logo and the collection menu at the start, utilities at the end. The default arrangement.","Логотип і меню колекції на початку, службові елементи в кінці. Типове розташування."
-"Logo at the start, the collection's menu centred in the bar, utilities at the end.","Логотип на початку, меню колекції по центру панелі, службові елементи в кінці."
-"Logo at the start; the collection's menu, then the utilities, at the end.","Логотип на початку; меню колекції, потім службові елементи — в кінці."
-"A shorter bar: the collection's menu after the logo at a smaller size, utilities at the end.","Нижча панель: меню колекції після меншого логотипа, службові елементи в кінці."
