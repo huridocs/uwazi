@@ -165,7 +165,10 @@ class DownloadThumbnailController extends AbstractController {
     try {
       await pipeline(contents.read(), this.response);
     } catch (e) {
-      if (e.code === 'ERR_STREAM_PREMATURE_CLOSE' && this.request.aborted) {
+      if (
+        (e.code === 'ERR_STREAM_PREMATURE_CLOSE' || e.code === 'ECONNRESET') &&
+        this.request.aborted
+      ) {
         throw new ClientAbortedRequestError('Client aborted file download', { cause: e });
       }
       throw e;
