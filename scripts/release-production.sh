@@ -37,6 +37,11 @@ summary="$(cat release_summary.txt 2>/dev/null || true)"
   printf "\n## Docker image\n\n- \`ghcr.io/%s:%s\`\n" "$repo" "$release_version"
 } > release_notes.txt
 
+if gh release view "$release_version" --repo "$repo" >/dev/null 2>&1; then
+  echo "Release $release_version already exists; skipping creation."
+  exit 0
+fi
+
 gh release create "$release_version" \
   --title "$release_version" \
   --notes-file release_notes.txt \
