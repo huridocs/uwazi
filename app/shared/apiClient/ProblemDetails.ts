@@ -7,11 +7,9 @@ type ProblemFieldError = {
   pointer: string;
   /** Stable identifier of the failure; the translation key. */
   type: string;
-  /** English text with `{placeholders}`. */
-  template: string;
-  params?: ProblemParams;
-  /** `template` with `params` filled in; the fallback when there is no translation. */
+  /** English text with `{placeholders}`, the fallback when there is no translation. */
   message: string;
+  params?: ProblemParams;
   /** @deprecated `pointer` as a JSON Pointer (`/body/date`), kept while API clients migrate. */
   instancePath?: string;
   /** @deprecated legacy name of `type`, kept while API clients migrate. */
@@ -23,16 +21,15 @@ type ProblemFieldError = {
  * the client reads it, so both import this one definition.
  *
  * - `type` is a stable identifier to branch on, and the translation key.
- * - `params` fill the translation's placeholders; `template` is the English text they fill, and
- *   `detail` the English fallback with the values filled in.
+ * - `params` fill the translation's placeholders, or those of `message`, the English text that is
+ *   the fallback when there is no translation.
  */
 type ProblemDetails = {
   type: string;
   title?: string;
   status?: number;
-  detail?: string;
   instance?: string;
-  template?: string;
+  message?: string;
   params?: ProblemParams;
   errors?: ProblemFieldError[];
   requestId?: string;
