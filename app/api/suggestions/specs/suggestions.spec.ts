@@ -309,7 +309,9 @@ describe('suggestions', () => {
         const expectAcceptanceError = async (promise: Promise<unknown>, message: string) => {
           await expect(promise).rejects.toThrow(SuggestionAcceptanceError);
           await expect(promise).rejects.toThrow(message);
-          await expect(promise).rejects.toMatchObject({ code: 'SUGGESTION_NOT_ACCEPTED' });
+          await expect(promise).rejects.toMatchObject({
+            code: expect.stringMatching(/^suggestion\.not_accepted\./),
+          });
         };
 
         it('should require all suggestions to come from the same extractor', async () => {

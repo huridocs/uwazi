@@ -1,8 +1,4 @@
 Key,Greek
-"""{label}"" links to a different template than the property with the same name in ""{existingTemplateName}"". Properties with the same name must use the same relationship type and related template. Rename this property to save the template.","""{label}"" links to a different template than the property with the same name in ""{existingTemplateName}"". Properties with the same name must use the same relationship type and related template. Rename this property to save the template."
-"""{label}"" links to a different template than the property with the same name in another template. Properties with the same name must use the same relationship type and related template. Rename this property to save the template.","""{label}"" links to a different template than the property with the same name in another template. Properties with the same name must use the same relationship type and related template. Rename this property to save the template."
-"""{label}"" uses a different relationship type than the property with the same name in ""{existingTemplateName}"". Properties with the same name must use the same relationship type and related template. Rename this property to save the template.","""{label}"" uses a different relationship type than the property with the same name in ""{existingTemplateName}"". Properties with the same name must use the same relationship type and related template. Rename this property to save the template."
-"""{label}"" uses a different relationship type than the property with the same name in another template. Properties with the same name must use the same relationship type and related template. Rename this property to save the template.","""{label}"" uses a different relationship type than the property with the same name in another template. Properties with the same name must use the same relationship type and related template. Rename this property to save the template."
 """Costa Rica""","""Κόστα Ρίκα"""
 """the status""~5","""η κατάσταση""~5"
 *land,*λανδία
@@ -13,24 +9,19 @@ Key,Greek
 2FA,2FA
 2FA Enabled,Το 2FA ενεργοποιήθηκε
 A → Z,Α → Ω
-"A dataviz named ""{name}"" already exists","A dataviz named ""{name}"" already exists"
 A default template cannot be deleted.,Ένα προεπιλεγμένο πρότυπο δεν μπορεί να διαγραφεί.
-"A default template is required, but none is configured in the system.","A default template is required, but none is configured in the system."
-A dependent service is unavailable,A dependent service is unavailable
 A friendly hand for serious work — I'll act in the context shown above.,Ένα φιλικό χέρι για σοβαρή δουλειά — Θα ενεργήσω σύμφωνα με το πλαίσιο που παρουσιάζεται παραπάνω.
 A generated ID will be the default title.,Ως προεπιλεγμένος τίτλος θα χρησιμοποιηθεί ένα αυτόματα παραγόμενο αναγνωριστικό.
 A label like this already exists in this template,A label like this already exists in this template
 "A shorter bar: the collection's menu after the logo at a smaller size, utilities at the end.","Πιο κοντή μπάρα: το μενού συλλογής μετά το λογότυπο σε μικρότερο μέγεθος, βοηθητικά στο τέλος."
 A source template must,Ένα πρότυπο προέλευσης πρέπει
 A target template needs to have the following properties,Ένα πρότυπο προορισμού πρέπει να έχει τις ακόλουθες ιδιότητες
-"A thesaurus with name ""{name}"" already exists","A thesaurus with name ""{name}"" already exists"
 A valid email is required,Απαιτείται έγκυρη διεύθυνση email
 About Uwazi,Σχετικά με το Uwazi
 Accept,Αποδοχή
 Accept all,Αποδοχή όλων
 Accepted suggestion on entity,Η πρόταση για την οντότητα έγινε αποδεκτή
 Accepting suggestions,Αποδοχή προτάσεων
-Access grants must be unique per refId,Access grants must be unique per refId
 Accessibility checks need attention,Οι έλεγχοι προσβασιμότητας απαιτούν προσοχή
 Account,Λογαριασμός
 Account locked,Λογαριασμός κλειδωμένος
@@ -110,6 +101,8 @@ Advanced,Για προχωρημένους
 Advanced colors,Προηγμένα χρώματα
 Advanced ECharts overrides,Προηγμένες παραμετροποιήσεις του ECharts
 Aggregation,Συνάθροιση
+ai_assistant.session_not_found,Session not found
+ai_assistant.username_not_found,User username not found
 Alias,Ψευδώνυμο
 ALL,ΟΛΑ
 All,Όλα
@@ -118,7 +111,6 @@ All data,Όλα τα δεδομένα
 All editing options will be disabled.,Όλες οι επιλογές επεξεργασίας θα απενεργοποιηθούν.
 All of the paragraphs will be deleted,Όλες οι παράγραφοι θα διαγραφούν
 All of the previously created paragraphs will be deleted and recreated after the process.,Όλες οι παράγραφοι που έχουν δημιουργηθεί προηγουμένως θα διαγραφούν και θα δημιουργηθούν εκ νέου μετά τη διαδικασία.
-All suggestions must come from the same extractor,All suggestions must come from the same extractor
 Allow captcha bypass,Παράκαμψη CAPTCHA
 Allow public embedding without login,Να επιτρέπεται η δημόσια ενσωμάτωση χωρίς σύνδεση
 Already exists,Υπάρχει ήδη
@@ -134,8 +126,6 @@ An error has occurred during data export,Παρουσιάστηκε σφάλμα
 An error has occurred while installing languages:,Παρουσιάστηκε σφάλμα κατά την εγκατάσταση των γλωσσών:
 An error has occurred while uninstalling a language:,Παρουσιάστηκε σφάλμα κατά την απεγκατάσταση μιας γλώσσας:
 An error occurred,Παρουσιάστηκε σφάλμα
-an extractor must target at least one template,an extractor must target at least one template
-an extractor source must be either a pdf or a property,an extractor source must be either a pdf or a property
 Analytics,Αναλυτικά στοιχεία
 Analytics description,"Αν θέλετε να παρακολουθείτε αναλυτικά στοιχεία σχετικά με τις επισκέψεις στη συλλογή σας, το Uwazi υποστηρίζει τόσο το Google Analytics όσο και το Matomo."
 AND OR NOT,AND OR NOT
@@ -145,6 +135,8 @@ Any type,Οποιοσδήποτε τύπος
 Anyone can see this entity,Οποιοσδήποτε μπορεί να δει αυτή την οντότητα
 Anyone can view a published entity,Οποιοσδήποτε μπορεί να δει μια δημοσιευμένη οντότητα
 Appearance,Εμφάνιση
+application.property_assignment_creator.thesaurus_value_not_found_error,"The value ""{value}"" does not exist in the referenced Thesaurus ""{thesaurusName}"""
+application.property_creator.incorrect_property_type_error,The following type is incorrect for {serviceName}. Type = {actualType}
 Apply,Εφαρμογή
 Are you sure you want to continue?,Θέλετε σίγουρα να συνεχίσετε;
 Are you sure you want to delete,Είστε σίγουροι ότι θέλετε να διαγράψετε
@@ -161,11 +153,8 @@ Are you sure you want to delete this visualization? This action cannot be undone
 Are you sure?,Θέλετε σίγουρα να συνεχίσετε;
 Ask Bert,Ρωτήστε τον Bert
 "Ask Bert anything, or describe a task…",Ρωτήστε οτιδήποτε τον Bert ή περιγράψτε μια εργασία…
-At least one data source is required,At least one data source is required
-At least one dimension is required for this measure,At least one dimension is required for this measure
 At least one measure is required,At least one measure is required
 Attachment,Το συνημμένο
-Attachment at index '{index}' was not found. {available},Attachment at index '{index}' was not found. {available}
 Attachment deleted,Το συνημμένο αρχείο διαγράφηκε
 Attachment renamed,Το συνημμένο μετονομάστηκε
 Attachment uploaded,Το συνημμένο αρχείο μεταφορτώθηκε
@@ -198,43 +187,22 @@ Browse files to upload,Αναζήτηση αρχείων για μεταφόρτ
 "by ids, methods, keywords, etc.","με αναγνωριστικά, μεθόδους, λέξεις-κλειδιά, κ.λπ."
 By logging in you accept the essential session cookie required to stay signed in.,Με τη σύνδεσή σας αποδέχεστε το απαραίτητο cookie περιόδου λειτουργίας που απαιτείται για να παραμείνετε συνδεδεμένοι.
 Can edit,Μπορεί να επεξεργαστεί
-Can only compare with another {expectedType},Can only compare with another {expectedType}
 Can see,Μπορεί να δει
 Can view,Μπορεί να δει
-Can't change property types.,Can't change property types.
 Cancel,Ακύρωση
 cancel csv import,Ακύρωση της διαδικασίας εισαγωγής. Αυτό θα διακόψει τη δημιουργία νέων οντοτήτων. Οι οντότητες που έχουν ήδη δημιουργηθεί δεν θα επηρεαστούν
 Canceling,Ακύρωση
 Canceling...,Ακύρωση σε εξέλιξη...
 Cancelled,Ακυρώθηκε
-Cannot change own role,Cannot change own role
-Cannot change status to '{status}' of a EntityStatus that does not exist. entityStatusId: {entityStatusId},Cannot change status to '{status}' of a EntityStatus that does not exist. entityStatusId: {entityStatusId}
-Cannot change the type of property {propertyName} from {currentType} to {newType},Cannot change the type of property {propertyName} from {currentType} to {newType}
 Cannot connect to server,Δεν είναι δυνατή η σύνδεση με τον διακομιστή
-Cannot create an Extractor with a Source relationship type that does not exist,Cannot create an Extractor with a Source relationship type that does not exist
-Cannot create an Extractor with a source template that already has an Extractor. sourceTemplateId: {sourceTemplateId},Cannot create an Extractor with a source template that already has an Extractor. sourceTemplateId: {sourceTemplateId}
-Cannot create an Extractor with a Target relationship type that does not exist,Cannot create an Extractor with a Target relationship type that does not exist
-Cannot create an Extractor with the same source and target relationship type: {id},Cannot create an Extractor with the same source and target relationship type: {id}
-Cannot create entity from non-PDF file.,Cannot create entity from non-PDF file.
-Cannot delete a template that has existing entities. Please remove the related entities first.,Cannot delete a template that has existing entities. Please remove the related entities first.
-Cannot delete an Extractor that does not exist. Id: {id},Cannot delete an Extractor that does not exist. Id: {id}
-Cannot delete last remaining user,Cannot delete last remaining user
-Cannot delete system users,Cannot delete system users
-Cannot delete the default language.,Cannot delete the default language.
-Cannot delete thesaurus with {templateCount} associated templates. Please remove the related templates first.,Cannot delete thesaurus with {templateCount} associated templates. Please remove the related templates first.
-Cannot delete type being used in relationship queries,Cannot delete type being used in relationship queries
-Cannot delete type being used in relationships,Cannot delete type being used in relationships
-Cannot delete type being used in templates: {templates},Cannot delete type being used in templates: {templates}
 Cannot find extractor,Δεν βρέθηκε ο εξαγωγέας
-Cannot modify system user,Cannot modify system user
-Cannot remove the last locale from a page,Cannot remove the last locale from a page
-Cannot remove the last remaining admin,Cannot remove the last remaining admin
-Cannot update denormalized property of a relationship property. The following properties try to do so: {properties},Cannot update denormalized property of a relationship property. The following properties try to do so: {properties}
+CANNOT_DELETE_EXTRACTOR_THAT_DOES_NOT_EXIST,Cannot delete an Extractor that does not exist. Id: {id}
 Captcha,CAPTCHA
-"Captcha ""{id}"" not found","Captcha ""{id}"" not found"
 Captcha bypass,"Ενεργοποιώντας αυτήν την επιλογή μπορείτε να επιτρέψετε στους χρήστες να υποβάλλουν στα εγκεκριμένα σας πρότυπα χωρίς να χρειάζεται να συμπληρώσουν CAPTCHA.
 Η φόρμα θα εξακολουθεί να εμφανίζει το CAPTCHA στους τελικούς χρήστες, αλλά το API endpoint θα επιτρέπει υποβολές χωρίς επικύρωση CAPTCHA εάν συμπεριληφθεί η
 κεφαλίδα ""Bypass-Captcha: true"". Αυτή η επιλογή είναι ανασφαλής και μπορεί να χρησιμοποιηθεί για να κατακλύσει την εγκατάστασή σας με ανεπιθύμητο ή επιβλαβές περιεχόμενο."
+captcha.invalid,Μη έγκυρο CAPTCHA
+captcha.not_found,"Captcha ""{id}"" not found"
 Cards,Κάρτες
 Cards and panels,Κάρτες και πάνελ
 Cards view,Προβολή καρτών
@@ -399,6 +367,9 @@ CSV import cancelled,Η εισαγωγή CSV ακυρώθηκε
 CSV import completed,Η εισαγωγή CSV ολοκληρώθηκε
 CSV import failed,Η εισαγωγή CSV απέτυχε
 CSV or ZIP,CSV ή ZIP
+csv.import.csv_import_does_not_exist_error,"The CSV Import with Id ""{importId}"" was not found."
+csv.import.csv_import_failed_rows_csv_does_not_exist_error,"The CSV Import with Id ""{importId}"" does not have a failed rows CSV report."
+csv.import.csv_import_not_manageable_error,"You can only manage the CSV imports you started. Import ""{importId}"" is not yours."
 Ctrl K,Ctrl K
 Current link and header button hover,Τρέχων σύνδεσμος και αιώρηση κουμπιών κεφαλίδας
 Current Value/Suggestion,Τρέχουσα αξία/πρόταση
@@ -429,10 +400,20 @@ Data visualizations,Απεικονίσεις δεδομένων
 Data was updated recently. You can refresh again in a few seconds.,Τα δεδομένα ενημερώθηκαν πρόσφατα. Μπορείτε να ανανεώσετε ξανά σε λίγα δευτερόλεπτα.
 Dataviz editor,Επεξεργαστής οπτικοποίησης
 Dataviz name is required,Dataviz name is required
-Dataviz not found: {datavizId},Dataviz not found: {datavizId}
 Dataviz preview,Προεπισκόπηση οπτικοποίησης
-Dataviz query timed out,Dataviz query timed out
-Dataviz snapshot is being refreshed: {datavizId},Dataviz snapshot is being refreshed: {datavizId}
+DATAVIZ_DUPLICATE_NAME,"A dataviz named ""{name}"" already exists"
+DATAVIZ_LIVE_NOT_ALLOWED,Live refresh is not allowed for this configuration
+DATAVIZ_NOT_FOUND,Dataviz not found: {datavizId}
+DATAVIZ_PROCESSING,Dataviz snapshot is being refreshed: {datavizId}
+DATAVIZ_QUERY_TIMEOUT,Dataviz query timed out
+DATAVIZ_SNAPSHOT_UNAVAILABLE,No snapshot available for public embed: {datavizId}
+DATAVIZ_UNAUTHORIZED,Μη εξουσιοδοτημένο
+dataviz.invalid_query.dimension_required,At least one dimension is required for this measure
+dataviz.invalid_query.manual_cannot_be_refreshed,Manual data visualizations cannot be refreshed
+dataviz.invalid_query.measure_required,At least one measure is required
+dataviz.invalid_query.name_required,Dataviz name is required
+dataviz.invalid_query.relationship_join_not_supported,Relationship joins are not supported yet
+dataviz.invalid_query.source_required,At least one data source is required
 Date,Ημερομηνία
 Date added,Ημερομηνία προσθήκης
 Date interval,Διάστημα ημερομηνιών
@@ -455,7 +436,6 @@ Default file,Προεπιλεγμένο αρχείο
 Default filter,Προεπιλεγμένο φίλτρο
 Default language,Προεπιλεγμένη γλώσσα
 Default language change success,Επιτυχία αλλαγής προεπιλεγμένης γλώσσας
-Default language needs to be defined.,Default language needs to be defined.
 Default template,Προεπιλεγμένο πρότυπο
 Default template set successfully.,Το προεπιλεγμένο πρότυπο ορίστηκε με επιτυχία.
 Default View,Προεπιλεγμένη προβολή
@@ -504,10 +484,11 @@ Do you want to delete the following items?,Θέλετε να διαγράψετ�
 Document,Έγγραφο
 Document contents,Περιεχόμενο εγγράφου
 Document deleted,Το έγγραφο διαγράφηκε
-document does not exists,document does not exists
 Document OCR trigger,OCR εγγράφου
 Document Title,Τίτλος εγγράφου
 Document updated,Το έγγραφο ενημερώθηκε
+document.not_found,document does not exists
+document.page_not_found,page does not exists
 Documentation,Τεκμηρίωση
 documents,έγγραφα
 Documents,Έγγραφα
@@ -526,7 +507,6 @@ Draft restored from release.,Το προσχέδιο αποκαταστάθηκ�
 Drag and drop file in this window to upload,Σύρετε και αποθέστε αρχείο σε αυτό το παράθυρο για μεταφόρτωση
 Drag row,Σύρετε γραμμή
 Drop your files here to upload or,Αποθέστε τα αρχεία σας εδώ για μεταφόρτωση ή
-Duplicate member ids: {memberIds},Duplicate member ids: {memberIds}
 Duplicate values not allowed.,Δεν επιτρέπονται διπλότυπες τιμές.
 Duplicated email,Διπλότυπο email
 Duplicated name,Διπλότυπο όνομα
@@ -581,7 +561,6 @@ entities,συνολικά
 entities · generated,οντότητες · δημιουργημένες
 Entities across all languages,Οντότητες σε όλες τις γλώσσες
 Entities created,Δημιουργημένες οντότητες
-Entities reference non-existent templates: {templateIds},Entities reference non-existent templates: {templateIds}
 Entities updated,Ενημερωμένες οντότητες
 Entity,Οντότητα
 Entity creation stage completed.,Ολοκληρώθηκε το στάδιο δημιουργίας της οντότητας.
@@ -595,9 +574,22 @@ Entity type (template),Τύπος οντότητας (πρότυπο)
 Entity types,Τύποι οντοτήτων
 Entity updated,Η οντότητα ενημερώθηκε
 Entity view,Προβολή οντότητας
-Entity with shared ID '{sharedId}' does not exist.,Entity with shared ID '{sharedId}' does not exist.
-EntityAccessPolicy for sharedId '{sharedId}' does not exist.,EntityAccessPolicy for sharedId '{sharedId}' does not exist.
-entitySharedId and language are required,entitySharedId and language are required
+entity_access_policy.duplicate_grant_error,Access grants must be unique per refId
+entity_access_policy.insufficient_permissions_to_publish,Insufficient permissions to change the published status of this entity
+entity_access_policy.not_found_error,EntityAccessPolicy for sharedId '{sharedId}' does not exist.
+ENTITY_STATUS_NOT_FOUND,Cannot change status to '{status}' of a EntityStatus that does not exist. entityStatusId: {entityStatusId}
+entity.entity.attachment_not_found_error,Attachment at index '{index}' was not found. {available}
+entity.entity.cannot_create_entity_from_non_pdf_error,Cannot create entity from non-PDF file.
+entity.entity.does_not_exist_error,Entity with shared ID '{sharedId}' does not exist.
+entity.entity.property_does_not_exist_error,Property {propertyName} does not exist in entity metadata
+entity.entity.property_type_mismatch_on_set_error,Cannot change the type of property {propertyName} from {currentType} to {newType}
+entity.entity.relationship_property_does_not_exist_error,"Relationship property ""{propertyName}"" references non-existent entities: {missing}"
+entity.entity.relationship_template_mismatch_error,"Relationship property ""{propertyName}"" expects template {expectedContent}, got: {wrongTemplate}"
+entity.entity.template_does_not_exist_error,Entities reference non-existent templates: {templateIds}
+entity.entity.translation_does_not_exist_error,Translation for language '{language}' does not exist. {availableLanguages}
+entityViewPageExists,The selected page does not exist
+entityViewPageIsEnabled,The selected page is not enabled for entity view
+enum,"order must be ""asc"" or ""desc"""
 Error,Σφάλμα
 Error adding thesauri.,Σφάλμα προσθήκης θησαυρών.
 Error loading your image,Σφάλμα φόρτωσης της εικόνας σας
@@ -622,6 +614,7 @@ Extracting files from uploaded package.,Εξαγωγή αρχείων από τ�
 Extraction configuration,Διαμόρφωση εξαγωγής
 Extractor Name,Όνομα εξαγωγέα
 Extractor name,Όνομα εξαγωγέα
+EXTRACTOR_ALREADY_EXISTS,Cannot create an Extractor with a source template that already has an Extractor. sourceTemplateId: {sourceTemplateId}
 Extractor/s deleted,Εξαγωγέας/εις διαγράφηκε/καν
 Extractors,Εξαγωγείς
 Failed,Αποτυχία
@@ -646,8 +639,12 @@ file not found,file not found
 File preview unavailable,Η προεπισκόπηση του αρχείου δεν είναι διαθέσιμη
 File updated,Το αρχείο ενημερώθηκε
 File usage,File usage
-file with id: {id} not found,file with id: {id} not found
-file: {filename} not found,file: {filename} not found
+file.file_type_not_supported,The file type is not supported for creation
+file.not_found,file not found
+file.not_found.in_storage,"The content of the file ""{filename}"" is not in storage"
+file.not_found.named,file: {filename} not found
+file.not_found.with_id,file with id: {id} not found
+file.not_found.without_toc,no document without toc found
 Files,Αρχεία
 files,αρχεία
 Files and database usage,Χρήση αρχείων και βάσης δεδομένων
@@ -744,9 +741,7 @@ Hybrid,Υβριδικό
 Icon,Εικονίδιο
 Icons,Εικονίδια
 ID,Αναγνωριστικό
-Id is invalid: {id} ({thesaurus}).,Id is invalid: {id} ({thesaurus}).
 ID:,Αναγνωριστικό:
-Ids are invalid: {ids} ({thesaurus}).,Ids are invalid: {ids} ({thesaurus}).
 "If an account exists with the email you provide, you will receive an email with your username and a link to reset your password.","Αν υπάρχει λογαριασμός με το email που δίνετε, θα λάβετε email με το όνομα χρήστη και έναν σύνδεσμο για την επαναφορά του κωδικού πρόσβασης."
 "If an account exists with the email you provided, you will receive an email
                         with instructions to reset your password.","Εάν υπάρχει λογαριασμός με τη διεύθυνση email που δώσατε, θα λάβετε ένα email
@@ -792,16 +787,9 @@ Installing languages,Εγκατάσταση γλωσσών
 Instructions to reset password,"Εάν η παρεχόμενη διεύθυνση email είναι σωστή, θα στείλουμε οδηγίες για την επαναφορά του κωδικού πρόσβασης."
 Instructions to reset the password were sent to,Οι οδηγίες επαναφοράς κωδικού πρόσβασης στάλθηκαν σε
 Instructions to reset the password were sent to the user,Οι οδηγίες επαναφοράς κωδικού πρόσβασης στάλθηκαν στον χρήστη
-Insufficient permissions to change the published status of this entity,Insufficient permissions to change the published status of this entity
 Invalid captcha,Μη έγκυρο CAPTCHA
-Invalid csv: all the values for a row must be either nested or non-nested,Μη έγκυρο CSV: όλες οι τιμές μιας γραμμής πρέπει να είναι είτε εμφωλευμένες είτε μη εμφωλευμένες
-Invalid csv: nested value need to be under a non-nested value,Μη έγκυρο CSV: οι εμφωλευμένες τιμές πρέπει να βρίσκονται κάτω από μη εμφωλευμένη τιμή
 Invalid form,Μια καταχώριση είναι υποχρεωτική ή έχει μη έγκυρη τιμή. Διορθώστε και δοκιμάστε ξανά.
-Invalid Query,Invalid Query
-Invalid search query,Invalid search query
 Invalid URL,Μη έγκυρη διεύθυνση URL
-Invalid username or password,Invalid username or password
-Invalid username or unlock code,Invalid username or unlock code
 It could also very easily break the app. Only write code here if you know exactly what you are doing.,Μπορεί επίσης να προκαλέσει πολύ εύκολα δυσλειτουργία της εφαρμογής. Γράψτε κώδικα εδώ μόνο εάν γνωρίζετε ακριβώς τι κάνετε.
 it has been logged with request id #,έχει καταγραφεί με αναγνωριστικό αιτήματος #
 Item,Στοιχείο
@@ -828,7 +816,6 @@ Language,Γλώσσα
 "Language ""{language}"" is not installed.","Language ""{language}"" is not installed."
 Language Code,Κωδικός γλώσσας
 Language deleted,Η γλώσσα διαγράφηκε
-Language not found: {key},Language not found: {key}
 Language reset success,Επιτυχία επαναφοράς γλώσσας
 Language uninstalled successfully,Η γλώσσα απεγκαταστάθηκε με επιτυχία
 Language:,Γλώσσα:
@@ -863,7 +850,6 @@ List,Λίστα
 List renders as a table. Use the options below to filter empty or zero values.,Η λίστα εμφανίζεται ως πίνακας. Χρησιμοποιήστε τις παρακάτω επιλογές για να φιλτράρετε τις κενές τιμές ή τις τιμές μηδέν.
 Live (always up to date),Ζωντανά (πάντα ενημερωμένο)
 Live preview,Ζωντανή προεπισκόπηση
-Live refresh is not allowed for this configuration,Live refresh is not allowed for this configuration
 Live translate,Ζωντανή μετάφραση
 Live translate is on.,Η ζωντανή μετάφραση είναι ενεργή.
 Load,Φόρτωση
@@ -871,7 +857,6 @@ Load example,Φόρτωση παραδείγματος
 Load more,Φόρτωση περισσότερων
 Loading,Φόρτωση
 Local time,Τοπική ώρα
-"Locale ""{language}"" was not found on this page","Locale ""{language}"" was not found on this page"
 Log in,Σύνδεση
 Logging in…,Σύνδεση…
 Login,Σύνδεση
@@ -894,7 +879,6 @@ Manage site settings and configuration,Διαχείριση ρυθμίσεων �
 Manage types,Διαχείριση τύπων
 Manual,Χειροκίνητα
 Manual data,Δεδομένα χειροκίνητης εισαγωγής
-Manual data visualizations cannot be refreshed,Manual data visualizations cannot be refreshed
 Manually set a color,Χειροκίνητη ρύθμιση χρώματος
 Map,Χάρτης
 Map api key,Κλειδί API χάρτη
@@ -905,7 +889,6 @@ Map layers description,Περιγραφή επιπέδων χάρτη
 Map Provider,Πάροχος χάρτη
 Map view,Προβολή χάρτη
 Mapbox,Mapbox
-mapping conflict,mapping conflict
 Mapping conflict error,"Είναι απαραίτητη η επαναευρετηριοποίηση της συλλογής σας. Ο λόγος μπορεί να ποικίλλει
          -- από συγκεκριμένες αλλαγές που έγιναν σε ιδιότητα προτύπου μέχρι νέα πεδία
          που πρέπει να συμπληρωθούν σε όλες τις οντότητες.
@@ -954,10 +937,12 @@ Minutes,Λεπτά
 Mismatch,Αναντιστοιχία
 mismatched passwords,Οι κωδικοί δεν ταιριάζουν
 mismatching,αναντιστοίχιση
-Missing extractor.,Missing extractor.
+MissingExtractorError,Missing extractor.
+missingTranslatedProperty,"Translation ""{language}"" is missing the translatable property ""{property}""."
+missingTranslationLanguage,"Translations are missing the installed language ""{language}""."
 Mixed access,Μικτή πρόσβαση
 ML TOC,Πίνακας περιεχομένων ML
-Model for extractor with ID {extractorId} is not ready.,Model for extractor with ID {extractorId} is not ready.
+MODEL_NOT_READY,Model for extractor with ID {extractorId} is not ready.
 Modified,Τροποποιημένο
 Month,Μήνας
 Monthly,Μηνιαία
@@ -1020,7 +1005,6 @@ No context,Δεν υπάρχει πλαίσιο
 No CSVs yet,Δεν υπάρχουν ακόμη αρχεία CSV
 No data,Δεν υπάρχουν δεδομένα
 NO DATA AVAILABLE,ΔΕΝ ΥΠΑΡΧΟΥΝ ΔΙΑΘΕΣΙΜΑ ΔΕΔΟΜΕΝΑ
-no document without toc found,no document without toc found
 No entities found,Δεν βρέθηκαν οντότητες
 NO EXTRACTORS,ΔΕΝ ΥΠΑΡΧΟΥΝ ΕΞΑΓΩΓΕΙΣ
 No files available,Δεν υπάρχουν διαθέσιμα αρχεία
@@ -1054,7 +1038,6 @@ No relationships to graph,Δεν υπάρχουν σχέσεις προς απε
 No releases yet,Δεν υπάρχουν ακόμη εκδόσεις
 No results for the selected match types.,Δεν υπάρχουν αποτελέσματα για τους επιλεγμένους τύπους αντιστοίχισης.
 No results found,Δεν βρέθηκαν αποτελέσματα
-No snapshot available for public embed: {datavizId},No snapshot available for public embed: {datavizId}
 No supporting files yet. Add a file to get started.,Δεν υπάρχουν ακόμη υποστηρικτικά αρχεία. Προσθέστε ένα αρχείο για να ξεκινήσετε.
 No table of contents,Δεν υπάρχει πίνακας περιεχομένων
 No Table of contents,Δεν υπάρχει πίνακας περιεχομένων
@@ -1074,6 +1057,7 @@ No visualization data available.,Δεν υπάρχουν διαθέσιμα δε
 no-toc-description,"Μπορείτε να ξεκινήσετε επιλέγοντας κείμενο στο έγγραφο και κάνοντας κλικ στο κουμπί
               «Προσθήκη στον πίνακα περιεχομένων»."
 "No, cancel","Όχι, ακύρωση"
+noDeleteInheritedProperty,Properties can not be deleted because are being inherited: [properties={properties}]
 Non processed,Μη επεξεργασμένο
 Non-labeled,Χωρίς ετικέτα
 Non-latin characters support,Υποστήριξη μη λατινικών χαρακτήρων
@@ -1095,8 +1079,13 @@ OCR description tip 1,"Αυτό θα ενεργοποιήσει τη λειτο�
 OCR description tip 2,"Όταν ενεργοποιηθεί, αυτό θα επιτρέψει στους διαχειριστές και επιμελητές να στέλνουν έγγραφα PDF στην υπηρεσία OCR."
 OCR error,Σφάλμα OCR
 OCR error tip,Η υπηρεσία OCR δεν μπόρεσε να διαβάσει το έγγραφο λόγω εσφαλμένης μορφής. Τελευταία ενημέρωση:
-OCR is not enabled,OCR is not enabled
 OCR PDF,OCR PDF
+ocr.already_active,"The file ""{filename}"" already has an OCR task"
+ocr.file_is_not_a_document,"The file ""{filename}"" is not a document"
+ocr.language_not_supported,"The OCR service does not support the language ""{language}"""
+ocr.not_enabled,OCR is not enabled
+ocr.service_not_configured,The OCR feature has no service url configured
+ocr.service_unavailable,The OCR service is unavailable
 of,από
 og:description,og:description
 og:image,og:image
@@ -1135,7 +1124,6 @@ or drag and drop PDF files here,ή σύρετε αρχεία PDF εδώ
 or drop your files here.,ή αποθέστε τα αρχεία σας εδώ.
 Or paste a URL,Ή επικολλήστε μια διεύθυνση URL
 Order,Παραγγελία
-"order must be ""asc"" or ""desc""","order must be ""asc"" or ""desc"""
 Other,Άλλα
 other,άλλα
 Other users will be affected by this action!,Αυτή η ενέργεια θα επηρεάσει και άλλους χρήστες.
@@ -1145,14 +1133,20 @@ Outgoing,Εξερχόμενο
 Overview,Επισκόπηση
 p.,σ.
 Page,Σελίδα
-page does not exists,page does not exists
 Page embed code,Κώδικας ενσωμάτωσης σελίδας
 Page language,Γλώσσα σελίδας
-Page must have a sharedId to publish,Page must have a sharedId to publish
 Page not found,Η σελίδα δεν βρέθηκε
 Page published successfully.,Η σελίδα δημοσιεύθηκε με επιτυχία.
 Page title,Τίτλος σελίδας
-"Page with sharedId ""{sharedId}"" was not found","Page with sharedId ""{sharedId}"" was not found"
+page.cannot_remove_last_locale,Cannot remove the last locale from a page
+page.in_use_by_templates,This page is in use by the following templates: {templateNames}. Remove the page from the templates before trying again.
+page.invalid_release.without_message,Release message is required
+page.invalid_release.without_shared_id,Page must have a sharedId to publish
+page.locale_not_found,"Locale ""{language}"" was not found on this page"
+page.page_not_found,"Page with sharedId ""{sharedId}"" was not found"
+page.release_not_found,"Release version {version} for page ""{pageId}"" was not found"
+page.unauthorized,Μη εξουσιοδοτημένο
+page.unknown_language_keys,Unknown language keys: {keys}
 Pages,Σελίδες
 Pagination,Σελιδοποίηση
 Paragrap number extraction property (numeric),Ιδιότητα εξαγωγής αριθμού παραγράφου (αριθμός)
@@ -1161,9 +1155,12 @@ Paragraph Extraction,Εξαγωγή παραγράφων
 Paragraph Extractor added,Προστέθηκε εξαγωγέας παραγράφων
 Paragraph extractor wizard,Οδηγός εξαγωγής παραγράφων
 Paragraph text extraction property (rich text),Ιδιότητα εξαγωγής κειμένου παραγράφου (εμπλουτισμένο κείμενο)
+PARAGRAPH_NUMBER_PROPERTY_DOES_NOT_EXIST,Target Template does not have a Property with the id {id}
+PARAGRAPH_NUMBER_PROPERTY_IS_NOT_A_NUMBER,Property type which store Paragraph number is not of the number type
+PARAGRAPH_PROPERTY_DOES_NOT_EXIST,Target Template does not have a Property with the id {id}
+PARAGRAPH_PROPERTY_IS_NOT_OF_RICH_TEXT,Property type which store Paragraph is not of the rich text type
 Paragraphs,Παράγραφοι
 Paragraphs deleted,Οι παράγραφοι διαγράφηκαν
-Partial acceptance is only allowed for multiselects or relationships.,Partial acceptance is only allowed for multiselects or relationships.
 parties,μέρη
 Passages,Αποσπάσματα
 Password,Κωδικός πρόσβασης
@@ -1197,14 +1194,13 @@ Please type in,Πληκτρολογήστε
 Please type in letters and numbers from the image to start the export.,Πληκτρολογήστε γράμματα και αριθμούς από την εικόνα για να ξεκινήσει η εξαγωγή.
 Portrait,Κατακόρυφο
 Pre-filled from your selection. Edit as needed.,Έχει συμπληρωθεί εκ των προτέρων με βάση την επιλογή σας. Επεξεργαστείτε το όπως κρίνετε απαραίτητο.
-Predefined translation for locale {locale} is not available,Predefined translation for locale {locale} is not available
 Preflight scan completed.,Ολοκληρώθηκε ο προκαταρκτικός έλεγχος.
 Preparing required relationships.,Προετοιμασία των απαιτούμενων σχέσεων.
 Preparing required thesauri values.,Προετοιμασία των απαιτούμενων τιμών του θησαυρού όρων.
 Preserve,Preserve
-Preserve configuration not found,Preserve configuration not found
 Preserve Extension,Preserve επέκταση
 Preserve Setup Description,"Εάν γνωρίζετε το URL και το TOKEN του Uwazi σας, κάντε κλικ στον παρακάτω σύνδεσμο και συμπληρώστε τις απαιτούμενες πληροφορίες."
+preserve.not_configured,Preserve configuration not found
 Press enter to add,Πατήστε Enter για προσθήκη
 Preview,Προεπισκόπηση
 Preview mode,Λειτουργία προεπισκόπησης
@@ -1231,17 +1227,11 @@ Processed rows,Επεξεργασμένες σειρές
 Processing,Επεξεργασία σε εξέλιξη
 Progress,Πρόοδος
 Properties,Ιδιότητες
-Properties can not be deleted because are being inherited: [properties={properties}],Properties can not be deleted because are being inherited: [properties={properties}]
-Properties cannot swap names,Properties cannot swap names
 Properties from other templates in the collection using the same label,Ιδιότητες από άλλα πρότυπα της συλλογής που χρησιμοποιούν την ίδια ετικέτα
 Properties from other templates in the collection using the same label.,Ιδιότητες από άλλα πρότυπα της συλλογής που χρησιμοποιούν την ίδια ετικέτα.
 "Properties marked as priority sorting will be used as default sorting criteria. If more than one property is marked as priority sorting the system will try to pick-up the best fit. When listing mixed template types, the system will pick-up the best combined priority sorting.","Οι ιδιότητες που έχουν επισημανθεί ως ταξινόμηση προτεραιότητας θα χρησιμοποιούνται ως προεπιλεγμένα κριτήρια ταξινόμησης. Εάν περισσότερες από μία ιδιότητες έχουν επισημανθεί ως ταξινόμηση προτεραιότητας, το σύστημα θα προσπαθήσει να επιλέξει την καταλληλότερη. Κατά την εμφάνιση μεικτών τύπων προτύπων, το σύστημα θα επιλέξει τον καλύτερο συνδυασμό ταξινόμησης προτεραιότητας."
+propertiesSwapNames,Properties cannot swap names
 Property,Ιδιότητα
-"property ""{property}"" does not exist in template ""{templateId}""","property ""{property}"" does not exist in template ""{templateId}"""
-"Property ""{property}"" is not translatable; send it with the target language values, not under ""{language}"".","Property ""{property}"" is not translatable; send it with the target language values, not under ""{language}""."
-"Property ""{property}"" is required and cannot be empty in translation ""{language}"".","Property ""{property}"" is required and cannot be empty in translation ""{language}""."
-Property {property} not found,Property {property} not found
-Property {propertyName} does not exist in entity metadata,Property {propertyName} does not exist in entity metadata
 Property as filter description,"Αυτή η ιδιότητα θα χρησιμοποιηθεί για το φιλτράρισμα των αποτελεσμάτων της βιβλιοθήκης. Όταν οι ιδιότητες ταιριάζουν σε ό,τι αφορά το όνομα και τον τύπο πεδίου με άλλους τύπους οντοτήτων, θα συνδυαστούν για το φιλτράρισμα."
 property date,Ημερομηνία
 property daterange,Εύρος ημερομηνιών
@@ -1260,15 +1250,9 @@ property relationship,Σχέση
 property select,Επιλογή
 property text,Κείμενο
 Property type,Τύπος ιδιότητας
-"property type ""{type}"" is not allowed","property type ""{type}"" is not allowed"
-Property type which store Paragraph is not of the rich text type,Property type which store Paragraph is not of the rich text type
-Property type which store Paragraph number is not of the number type,Property type which store Paragraph number is not of the number type
-Property with name {propertyName} not found in template {templateInfo},Property with name {propertyName} not found in template {templateInfo}
-"Property with the name ""{existingName}"" has a thesaurus mismatch. It must be linked to {existingContent} thesaurus, but a link to {attemptedContent} thesaurus was provided.","Property with the name ""{existingName}"" has a thesaurus mismatch. It must be linked to {existingContent} thesaurus, but a link to {attemptedContent} thesaurus was provided."
-"Property with the name ""{existingName}"" must have type ""{existingType}"", but type ""{attemptedType}"" was provided.","Property with the name ""{existingName}"" must have type ""{existingType}"", but type ""{attemptedType}"" was provided."
-"Property with the name ""{name}"" has an inheritance mismatch. It must inherit the property ""{existingType}"", but a configuration to inherit the property ""{attemptedType}"" was provided.","Property with the name ""{name}"" has an inheritance mismatch. It must inherit the property ""{existingType}"", but a configuration to inherit the property ""{attemptedType}"" was provided."
-"Property with the name ""{name}"" has an inheritance mismatch. It must inherit the property ""{existingType}"", but a configuration to not inherit any property was provided.","Property with the name ""{name}"" has an inheritance mismatch. It must inherit the property ""{existingType}"", but a configuration to not inherit any property was provided."
-"Property with the name ""{name}"" has an inheritance mismatch. It must not inherit any property, but a configuration to inherit the property ""{attemptedType}"" was provided.","Property with the name ""{name}"" has an inheritance mismatch. It must not inherit any property, but a configuration to inherit the property ""{attemptedType}"" was provided."
+PROPERTY_MISSING,"property ""{property}"" does not exist in template ""{templateId}"""
+PROPERTY_TYPE_NOT_ALLOWED,"property type ""{type}"" is not allowed"
+propertyNotTranslatable,"Property ""{property}"" is not translatable; send it with the target language values, not under ""{language}""."
 Protection,Προστασία
 ProTip!,Συμβουλή:
 "Provide chart-ready data as JSON. Each series needs id, label, and a points array with
@@ -1280,6 +1264,9 @@ Public Form submit URL,URL δημόσιας φόρμας υποβολής
 Public form URL description,"Εάν έχετε διαμορφώσει μια δημόσια φόρμα και θέλετε μια διαφορετική συλλογή Uwazi να λάβει τις υποβολές, εισαγάγετε το URL της εδώ."
 Public form whitelist description,"Εάν επιθυμείτε να συμπεριλάβετε δημόσιες φόρμες στις σελίδες σας, πρέπει να προσθέσετε στη λίστα επιτρεπόμενων προτύπων τα αναγνωριστικά προτύπων για τα οποία αναμένεται η χρήση δημόσιων φορμών."
 Public instance,Δημόσια εγκατάσταση
+public_entity.id_not_allowed,Unauthorized _id property
+public_entity.template_not_allowed,Unauthorized public template
+public_form.destination_not_configured,Remote public form destination not configured
 Publish,Δημοσίευση
 Publish release,Δημοσίευση έκδοσης
 Published,Δημοσιευμένα
@@ -1300,7 +1287,6 @@ Ready,Έτοιμο
 Receiving email,Λήψη email
 Receiving email description,"Εάν διαθέτετε φόρμα επικοινωνίας, αυτή είναι η διεύθυνση email στην οποία θα λαμβάνονται οι υποβολές της φόρμας."
 Recommended,Συνιστάται
-Recovery key not found,Recovery key not found
 Reference,Αναφορά
 References,Αναφορές
 references,Αναφορές
@@ -1315,23 +1301,22 @@ Related entities created,Δημιουργία συνδεδεμένων οντο�
 Relation type,Τύπος σχέσης
 Relationship,Σχέση
 Relationship created,Δημιουργήθηκε σχέση
-Relationship joins are not supported yet,Relationship joins are not supported yet
-"Relationship property ""{propertyName}"" expects template {expectedContent}, got: {wrongTemplate}","Relationship property ""{propertyName}"" expects template {expectedContent}, got: {wrongTemplate}"
-"Relationship property ""{propertyName}"" references non-existent entities: {missing}","Relationship property ""{propertyName}"" references non-existent entities: {missing}"
 Relationship Type,Τύπος σχέσης
 Relationship type,Τύπος σχέσης
 Relationship type created successfully.,Ο τύπος σχέσης δημιουργήθηκε με επιτυχία.
 Relationship type name,Όνομα τύπου σχέσης
 Relationship type name already exists,Το όνομα τύπου σχέσης υπάρχει ήδη
 Relationship types,Τύποι σχέσεων
+relationship_type.in_use_by_templates,Cannot delete type being used in templates: {templates}
+relationship_type.in_use.by_relationship_queries,Cannot delete type being used in relationship queries
+relationship_type.in_use.by_relationships,Cannot delete type being used in relationships
 relationships,σχέσεις
 Relationships,Σχέσεις
 Relationships saved,Οι σχέσεις αποθηκεύτηκαν
 relationships? This action cannot be undone.,σχέσεις; Αυτή η ενέργεια δεν μπορεί να αναιρεθεί.
+relationships.search.required_parameters,entitySharedId and language are required
 RelationType saved,Ο τύπος σχέσης αποθηκεύτηκε
 Release message,Ανακοίνωση έκδοσης
-Release message is required,Release message is required
-"Release version {version} for page ""{pageId}"" was not found","Release version {version} for page ""{pageId}"" was not found"
 Relevance,Συνάφεια
 remaining,υπόλοιπο
 remaining files,υπόλοιπα αρχεία
@@ -1356,10 +1341,12 @@ Repeat password,Επανάληψη κωδικού πρόσβασης
 Request a new link,Αίτημα νέου συνδέσμου
 Request id #,Αίτηση id #
 Request token,Αίτηση token
+request.malformed_body,Το σώμα του αιτήματος δεν είναι έγκυρο JSON
 Required,Απαιτούμενο
 Required property,Απαιτούμενη ιδιότητα
 Required relationships were prepared.,Προετοιμάστηκαν οι απαιτούμενες σχέσεις.
 Required thesauri values were prepared.,Προετοιμάστηκαν οι απαιτούμενες τιμές του θησαυρού όρων.
+requiredTranslatedProperty,"Property ""{property}"" is required and cannot be empty in translation ""{language}""."
 Reset,Επαναφορά
 Reset 2FA,Επαναφορά 2FA
 Reset default translation,Επαναφορά προεπιλεγμένης μετάφρασης
@@ -1392,6 +1379,7 @@ Row density,Πυκνότητα σειρών
 Rows failed,Αποτυχία σειρών
 Rows processed,Επεξεργασμένες σειρές
 same property name,same property name
+SAME_SOURCE_TARGET_RELATIONTYPE,Cannot create an Extractor with the same source and target relationship type: {id}
 Sample,Δείγμα
 Satellite,Δορυφόρος
 Save,Αποθήκευση
@@ -1436,6 +1424,9 @@ Search Tips: quoted words,"Τα εισαγωγικά βρίσκουν τις λ�
 Search Tips: wildcard position,"Χρησιμοποιήστε * για τους χαρακτήρες που λείπουν σε αυτή τη θέση. π.χ. το δικαιο* ταιριάζει με λέξεις όπως δικαιοσύνη, δικαιώματα και δικαίωμα, και το *λανδία με λέξεις που τελειώνουν σε λανδία, όπως η Φινλανδία και η Ιρλανδία. Στο κείμενο του εγγράφου, το * συγκρίνεται με το θέμα και οι συνηθισμένες λέξεις χωρίς εισαγωγικά αφαιρούνται."
 Search title & metadata,Αναζήτηση τίτλου και μεταδεδομένων
 Search to see where terms match,Αναζητήστε για να δείτε πού ταιριάζουν οι όροι
+search.invalid_query,Invalid search query
+search.malformed_query,Invalid Query
+search.property_not_found,Property {property} not found
 Searching...,Αναζήτηση...
 Second dimension (series / stacks),Δεύτερη διάσταση (σειρές / στοίβες)
 Secondary button,Δευτερεύον κουμπί
@@ -1484,7 +1475,7 @@ selected of,επιλεγμένα από
 Selected or suggested,Επιλεγμένα ή προτεινόμενα
 Selected templates,Επιλεγμένα πρότυπα
 Selection,Επιλογή
-selectionRectangles should not be empty,selectionRectangles should not be empty
+SelectionRectanglesIsEmptyError,selectionRectangles should not be empty
 Send,Αποστολή
 Send message,Αποστολή μηνύματος
 Send recovery email,Αποστολή email ανάκτησης
@@ -1500,8 +1491,8 @@ SEO og title description,"Τίτλος που χρησιμοποιείται ό�
 SEO page title description,Ένας σαφής και περιγραφικός τίτλος για τον ιστότοπο. Χρησιμοποιείται ως προεπιλεγμένος τίτλος HTML στις καρτέλες του προγράμματος περιήγησης και στα αποτελέσματα αναζήτησης.
 Series,Σειρά
 Server disconnected,Ο διακομιστής αποσυνδέθηκε
+service_unavailable,A dependent service is unavailable
 Services,Υπηρεσίες
-Session not found,Session not found
 Set a new password,Ορισμός νέου κωδικού πρόσβασης
 Set as default,Ορισμός ως προεπιλογή
 Set default language,Ορισμός προεπιλεγμένης γλώσσας
@@ -1515,6 +1506,9 @@ Settings navigation active background,Πλοήγηση στις ρυθμίσει
 Settings sidebar,Πλευρική στήλη ρυθμίσεων
 Settings sidebar background,Φόντο της πλευρικής γραμμής ρυθμίσεων
 Settings updated,Οι ρυθμίσεις ενημερώθηκαν
+settings.cannot_delete_default_language,Cannot delete the default language.
+settings.default_language_missing,Default language needs to be defined.
+settings.language_not_found,Language not found: {key}
 Share,Κοινοποίηση
 Share edit access with other users,Κοινοποίηση πρόσβασης επεξεργασίας με άλλους χρήστες
 Share entities with the public,Κοινοποίηση οντοτήτων στο κοινό
@@ -1552,9 +1546,6 @@ Size,Μέγεθος
 Skip to main content,Μετάβαση στο κύριο περιεχόμενο
 Snapshot (manual),Στιγμιότυπο (χειροκίνητο)
 Snapshot (scheduled),Στιγμιότυπο (προγραμματισμένο)
-Some of the accepted values do not exist in the suggestion: {values}. Cannot accept values that are not suggested.,Some of the accepted values do not exist in the suggestion: {values}. Cannot accept values that are not suggested.
-Some of the removed values exist in the suggestion: {values}. Cannot remove values that are suggested.,Some of the removed values exist in the suggestion: {values}. Cannot remove values that are suggested.
-Some Suggestions have an error.,Some Suggestions have an error.
 Some tasks may take a while. Bert will reply when it's done.,Ορισμένες εργασίες μπορεί να διαρκέσουν λίγο. Ο Bert θα απαντήσει όταν ολοκληρωθούν.
 "Some translations are still pending, saving would stop the translation process.","Ορισμένες μεταφράσεις εκκρεμούν ακόμη, η αποθήκευση θα σταματούσε τη διαδικασία μετάφρασης."
 Something went wrong,Κάτι πήγε στραβά
@@ -1566,11 +1557,13 @@ sorted by,Ταξινόμηση κατά
 Source,Πηγή
 Source entity,Οντότητα-πηγή
 Source page,Σελίδα-πηγή
-"source property ""{property}"" does not exist in template ""{templateId}""","source property ""{property}"" does not exist in template ""{templateId}"""
 Source relationship type,Τύπος σχέσης πηγής
 Source template,Πρότυπο πηγής
 Source Template,Πρότυπο πηγής
-Source template with id {id} was not found,Source template with id {id} was not found
+SOURCE_PROPERTY_MISSING,"source property ""{property}"" does not exist in template ""{templateId}"""
+SOURCE_RELATIONSHIP_TYPE_NOT_FOUND,Cannot create an Extractor with a Source relationship type that does not exist
+SOURCE_REQUIRED,an extractor source must be either a pdf or a property
+SOURCE_TEMPLATE_NOT_FOUND,Source template with id {id} was not found
 Source's role in the relationship Source-Target.,Ο ρόλος της πηγής στη σχέση πηγή-στόχος.
 Stage,Στάδιο
 Standard,Τυπική
@@ -1593,7 +1586,16 @@ Success messages,Μηνύματα επιτυχίας
 "Success, Upload another?","Επιτυχία, μεταφόρτωση άλλου;"
 Suggestion,Πρόταση
 Suggestion:,Πρόταση:
-Suggestion(s) not found.,Suggestion(s) not found.
+suggestion.not_accepted.added_values_not_suggested,Some of the accepted values do not exist in the suggestion: {values}. Cannot accept values that are not suggested.
+suggestion.not_accepted.invalid_thesaurus_id,Id is invalid: {id} ({thesaurus}).
+suggestion.not_accepted.invalid_thesaurus_ids,Ids are invalid: {ids} ({thesaurus}).
+suggestion.not_accepted.mixed_extractors,All suggestions must come from the same extractor
+suggestion.not_accepted.not_found,Suggestion(s) not found.
+suggestion.not_accepted.partial_not_allowed,Partial acceptance is only allowed for multiselects or relationships.
+suggestion.not_accepted.removed_values_suggested,Some of the removed values exist in the suggestion: {values}. Cannot remove values that are suggested.
+suggestion.not_accepted.shared_ids_not_found,The following sharedIds do not exist in the database: {sharedIds}.
+suggestion.not_accepted.shared_ids_of_other_template,The following sharedIds do not match the content template in the relationship property: {sharedIds}.
+suggestion.not_accepted.with_error,Some Suggestions have an error.
 Suggestions,Προτάσεις
 suggestions,προτάσεις
 Suggestions sent,Οι προτάσεις στάλθηκαν
@@ -1616,20 +1618,19 @@ Table of contents,Πίνακας περιεχομένων
 Table of contents saved successfully,Ο πίνακας περιεχομένων αποθηκεύτηκε με επιτυχία
 Table view,Προβολή πίνακα
 Tall,Ψηλή
-Target and Source template cannot be the same,Target and Source template cannot be the same
 Target entity,Οντότητα-στόχος
 Target entity type,Τύπος οντότητας-στόχου
 Target relationship type,Τύπος σχέσης στόχου
 Target Template,Πρότυπο στόχου
 Target template,Πρότυπο στόχου
-Target Template does not have a Property with the id {id},Target Template does not have a Property with the id {id}
-Target template with id {id} was not found,Target template with id {id} was not found
+TARGET_RELATIONSHIP_TYPE_DOES_NOT_EXIST,Cannot create an Extractor with a Target relationship type that does not exist
+TARGET_SOURCE_TEMPLATE_EQUAL,Target and Source template cannot be the same
+TARGET_TEMPLATE_NOT_FOUND,Target template with id {id} was not found
 Target:,Στόχος:
 Target's role in the relationship Source-Target.,Ο ρόλος του στόχου στη σχέση πηγή-στόχος.
+targetLanguageInTranslations,"Translations cannot include ""{language}"": it is the target language of the request."
 Tasks,Εργασίες
 Template,Πρότυπο
-"template ""{id}"" does not exists","template ""{id}"" does not exists"
-Template (ID: {templateId}) is already the default.,Template (ID: {templateId}) is already the default.
 Template changes are being applied to all related entities.,Οι αλλαγές προτύπων εφαρμόζονται σε όλες τις σχετικές οντότητες.
 Template color,Χρώμα προτύπου
 Template colors,Χρώματα προτύπου
@@ -1637,69 +1638,70 @@ Template colors,Χρώματα προτύπου
               type. Otherwise the chart palette is used as fallback.","Τα χρώματα του προτύπου εφαρμόζονται κατά τη σύγκριση πηγών δεδομένων ή όταν η διάσταση είναι τύπου οντότητας.
 Σε κάθε άλλη περίπτωση, χρησιμοποιείται η παλέτα του γραφήματος ως εναλλακτική λύση."
 Template conflict,Σύγκρουση προτύπου
-Template contains duplicate property name: [name={name}].,Template contains duplicate property name: [name={name}].
-"Template contains duplicate property name: [name={name}]. Conflicts: ""{conflictingLabel}"" ({conflictingType}) and ""{label}"" ({type}).","Template contains duplicate property name: [name={name}]. Conflicts: ""{conflictingLabel}"" ({conflictingType}) and ""{label}"" ({type})."
-Template has the missing Property. Type = {type},Template has the missing Property. Type = {type}
-template is being processed you can not update it yet,template is being processed you can not update it yet
 Template name,Όνομα προτύπου
 Template name already exists,Το όνομα του προτύπου υπάρχει ήδη
 Template processing completed.,Η επεξεργασία του προτύπου ολοκληρώθηκε.
 Template saved successfully.,Το πρότυπο αποθηκεύτηκε με επιτυχία.
 Template with a long number of entities,"Το πρότυπο άλλαξε και οι συσχετισμένες οντότητες θα επαναευρετηριαστούν.
                                         Αυτή η διαδικασία μπορεί να διαρκέσει αρκετά λεπτά. Θέλετε να συνεχίσετε;"
+TEMPLATE_MISSING,"template ""{id}"" does not exists"
+template.cannot_delete_default,The default template cannot be deleted. Please set a different template as the default before deleting this one.
+template.default_not_found,"A default template is required, but none is configured in the system."
+template.default_template_conflict.already_the_default,Template (ID: {templateId}) is already the default.
+template.default_template_conflict.not_the_default,The provided template (ID: {templateId}) is not the current default.
+template.denormalized_property_update,Cannot update denormalized property of a relationship property. The following properties try to do so: {properties}
+template.duplicated_property_name,Template contains duplicate property name: [name={name}].
+template.duplicated_property_name.conflict,"Template contains duplicate property name: [name={name}]. Conflicts: ""{conflictingLabel}"" ({conflictingType}) and ""{label}"" ({type})."
+template.field_is_required_error,The following field is required. Field = {fieldName}
+template.in_use,Cannot delete a template that has existing entities. Please remove the related entities first.
+template.mapping_conflict,mapping conflict
+template.property.common_property_have_invalid_property_error,You have tried to create a CommonProperty with wrong properties. isCommonProperty = false
+template.property.creation_date_property_have_invalid_name_error,The following PropertyName is not valid for CreationDateProperty. PropertyName = {name}
+template.property.creation_date_property_have_invalid_type_error,The following type is not valid for CreationDateProperty. Type = {type}
+template.property.inherited_type_mismatch_error,"Property with the name ""{name}"" has an inheritance mismatch. It must inherit the property ""{existingType}"", but a configuration to inherit the property ""{attemptedType}"" was provided."
+template.property.inherited_type_mismatch_error.expected_inheritance,"Property with the name ""{name}"" has an inheritance mismatch. It must inherit the property ""{existingType}"", but a configuration to not inherit any property was provided."
+template.property.inherited_type_mismatch_error.unexpected_inheritance,"Property with the name ""{name}"" has an inheritance mismatch. It must not inherit any property, but a configuration to inherit the property ""{attemptedType}"" was provided."
+template.property.invalid_property_comparison_type_error,Can only compare with another {expectedType}
+template.property.invalid_style_type_error,The following style type is not valid for Image Property. Type = {type}
+template.property.modified_date_property_have_invalid_name_error,The following PropertyName is not valid for CreationDateProperty. PropertyName = {name}
+template.property.modified_date_property_have_invalid_type_error,The following type is not valid for ModifiedDateProperty. Type = {type}
+template.property.nested_property_type_not_available_error,The nested Property type is not available for your organization {props}
+template.property.property_comparison_error,Trying to compare different properties.
+template.property.property_not_unique_on_the_system_error,The following Template has a used Name on the system. Name = {templateName}
+template.property.property_type_change_error,Can't change property types.
+template.property.property_type_mismatch_error,"Property with the name ""{existingName}"" must have type ""{existingType}"", but type ""{attemptedType}"" was provided."
+template.property.related_template_mismatch_error,"""{label}"" links to a different template than the property with the same name in ""{existingTemplateName}"". Properties with the same name must use the same relationship type and related template. Rename this property to save the template."
+template.property.related_template_mismatch_error.another_template,"""{label}"" links to a different template than the property with the same name in another template. Properties with the same name must use the same relationship type and related template. Rename this property to save the template."
+template.property.relation_type_mismatch_error,"""{label}"" uses a different relationship type than the property with the same name in ""{existingTemplateName}"". Properties with the same name must use the same relationship type and related template. Rename this property to save the template."
+template.property.relation_type_mismatch_error.another_template,"""{label}"" uses a different relationship type than the property with the same name in another template. Properties with the same name must use the same relationship type and related template. Rename this property to save the template."
+template.property.relationship_target_property_not_found_error,"The provided Target Property with id ""{propertyId}"" was not found on Template with id ""{templateId}"""
+template.property.relationship_target_type_mismatch_error,"The provided Target Property type ""{providedType}"" does not match with the Target Template type ""{existingType}"""
+template.property.relationship_type_does_not_exist_error,"The Relationship Type with Id ""{relationType}"" was not found."
+template.property.select_property_with_invalid_thesaurus_error,The following Thesaurus does not exist. Thesaurus Id = {thesaurusId}
+template.property.thesaurus_mismatch_error,"Property with the name ""{existingName}"" has a thesaurus mismatch. It must be linked to {existingContent} thesaurus, but a link to {attemptedContent} thesaurus was provided."
+template.property.title_property_have_invalid_name_error,The following PropertyName is not valid for TitleProperty. PropertyName = {name}
+template.property.title_property_have_invalid_type_error,The following type is not valid for {propertyName}. Type = {type}
+template.property.title_property_not_found_error,The following Property was not found. PropertyName = {propertyName}
+template.template.property_not_found_in_template_error,Property with name {propertyName} not found in template {templateInfo}
+template.template.template_does_not_exist_error,"The Template with Id ""{templateId}"" was not found."
+template.template.template_with_missing_common_property_error,Template has the missing Property. Type = {type}
+template.template.unhandled_property_type_error,The following type was not handled. Type = {type}
 Template(s),Πρότυπο(α)
 Template(s) deleted successfully.,Πρότυπο(α) διαγράφηκαν επιτυχώς.
+templateBeingProcessed,template is being processed you can not update it yet
 Templates,Πρότυπα
+TEMPLATES_REQUIRED,an extractor must target at least one template
 Templates:,Πρότυπα:
 Tertiary text,Τριτεύον κείμενο
 Text,Κείμενο
 Text references limit warning,Οι αναφορές κειμένου περιορίζονται προσωρινά σε μέγιστο 300. Εργαζόμαστε αυτή τη στιγμή για την επίλυση του ζητήματος.
-"The content of the file ""{filename}"" is not in storage","The content of the file ""{filename}"" is not in storage"
-"The CSV Import with Id ""{importId}"" does not have a failed rows CSV report.","The CSV Import with Id ""{importId}"" does not have a failed rows CSV report."
-"The CSV Import with Id ""{importId}"" was not found.","The CSV Import with Id ""{importId}"" was not found."
-The default template cannot be deleted. Please set a different template as the default before deleting this one.,The default template cannot be deleted. Please set a different template as the default before deleting this one.
-"The email ""{email}"" already exists","The email ""{email}"" already exists"
-"The file ""{filename}"" already has an OCR task","The file ""{filename}"" already has an OCR task"
-"The file ""{filename}"" is not a document","The file ""{filename}"" is not a document"
-The file type is not supported for creation,The file type is not supported for creation
-The following field is required. Field = {fieldName},The following field is required. Field = {fieldName}
-The following Property was not found. PropertyName = {propertyName},The following Property was not found. PropertyName = {propertyName}
-The following PropertyName is not valid for CreationDateProperty. PropertyName = {name},The following PropertyName is not valid for CreationDateProperty. PropertyName = {name}
-The following PropertyName is not valid for TitleProperty. PropertyName = {name},The following PropertyName is not valid for TitleProperty. PropertyName = {name}
-The following sharedIds do not exist in the database: {sharedIds}.,The following sharedIds do not exist in the database: {sharedIds}.
-The following sharedIds do not match the content template in the relationship property: {sharedIds}.,The following sharedIds do not match the content template in the relationship property: {sharedIds}.
-The following style type is not valid for Image Property. Type = {type},The following style type is not valid for Image Property. Type = {type}
-The following Template has a used Name on the system. Name = {templateName},The following Template has a used Name on the system. Name = {templateName}
-The following Thesaurus does not exist. Thesaurus Id = {thesaurusId},The following Thesaurus does not exist. Thesaurus Id = {thesaurusId}
-The following type is incorrect for {serviceName}. Type = {actualType},The following type is incorrect for {serviceName}. Type = {actualType}
-The following type is not valid for {propertyName}. Type = {type},The following type is not valid for {propertyName}. Type = {type}
-The following type is not valid for CreationDateProperty. Type = {type},The following type is not valid for CreationDateProperty. Type = {type}
-The following type is not valid for ModifiedDateProperty. Type = {type},The following type is not valid for ModifiedDateProperty. Type = {type}
-The following type was not handled. Type = {type},The following type was not handled. Type = {type}
-"The group name ""{name}"" already exists","The group name ""{name}"" already exists"
-The nested Property type is not available for your organization {props},The nested Property type is not available for your organization {props}
-The OCR feature has no service url configured,The OCR feature has no service url configured
-"The OCR service does not support the language ""{language}""","The OCR service does not support the language ""{language}"""
-The OCR service is unavailable,The OCR service is unavailable
 "The process of extracting the paragraphs has successfully started. Check the Status
               column for updates on the process.","Η διαδικασία εξαγωγής των παραγράφων ξεκίνησε επιτυχώς. Ελέγξτε τη στήλη
               Κατάσταση για ενημερώσεις σχετικά με τη διαδικασία."
-"The provided Target Property type ""{providedType}"" does not match with the Target Template type ""{existingType}""","The provided Target Property type ""{providedType}"" does not match with the Target Template type ""{existingType}"""
-"The provided Target Property with id ""{propertyId}"" was not found on Template with id ""{templateId}""","The provided Target Property with id ""{propertyId}"" was not found on Template with id ""{templateId}"""
-The provided template (ID: {templateId}) is not the current default.,The provided template (ID: {templateId}) is not the current default.
-"The Relationship Type with Id ""{relationType}"" was not found.","The Relationship Type with Id ""{relationType}"" was not found."
-The request body is not valid JSON,Το σώμα του αιτήματος δεν είναι έγκυρο JSON
 The request could not be processed.,Το αίτημα δεν μπόρεσε να επεξεργαστεί.
-The selected page does not exist,The selected page does not exist
-The selected page is not enabled for entity view,The selected page is not enabled for entity view
 The source of this template is a sync.,Η πηγή αυτού του προτύπου είναι συγχρονισμός.
-"The Template with Id ""{templateId}"" was not found.","The Template with Id ""{templateId}"" was not found."
-"The Thesaurus with Id ""{thesaurusId}"" was not found","The Thesaurus with Id ""{thesaurusId}"" was not found"
 The token does not validate against the secret key,Το token δεν επικυρώνεται με το μυστικό κλειδί
 The token does not validate against the secret key!,Το token δεν επικυρώνεται με το μυστικό κλειδί!
-The translation service is unavailable,The translation service is unavailable
-"The username ""{username}"" already exists","The username ""{username}"" already exists"
-"The value ""{value}"" does not exist in the referenced Thesaurus ""{thesaurusName}""","The value ""{value}"" does not exist in the referenced Thesaurus ""{thesaurusName}"""
 the words within 5 of each other,οι λέξεις που απέχουν μεταξύ τους έως 5
 Theme and branding,Θέμα και εταιρική ταυτότητα
 Theme colors,Χρώματα θέματος
@@ -1726,6 +1728,11 @@ Thesaurus created successfully.,Ο θησαυρός δημιουργήθηκε �
 Thesaurus name,Όνομα θησαυρού
 Thesaurus name already exists,Το όνομα του θησαυρού υπάρχει ήδη
 Thesaurus saved,Ο Θησαυρός αποθηκεύτηκε.
+thesaurus.csv_mixed_nesting_in_row,Μη έγκυρο CSV: όλες οι τιμές μιας γραμμής πρέπει να είναι είτε εμφωλευμένες είτε μη εμφωλευμένες
+thesaurus.csv_nested_value_without_parent,Μη έγκυρο CSV: οι εμφωλευμένες τιμές πρέπει να βρίσκονται κάτω από μη εμφωλευμένη τιμή
+thesaurus.in_use,Cannot delete thesaurus with {templateCount} associated templates. Please remove the related templates first.
+thesaurus.thesaurus_not_found_error,"The Thesaurus with Id ""{thesaurusId}"" was not found"
+thesaurus.thesaurus_with_name_duplicated_error,"A thesaurus with name ""{name}"" already exists"
 This action may take some time while we add the extra language to the entire collection.,Αυτή η ενέργεια μπορεί να πάρει κάποιο χρόνο καθώς προσθέτουμε την επιπλέον γλώσσα σε ολόκληρη τη συλλογή.
 This area allows you to append custom Javascript to the page. This opens up a new universe of possibilities.,Αυτή η περιοχή σας επιτρέπει να προσθέσετε προσαρμοσμένο Javascript στη σελίδα. Αυτό ανοίγει ένα νέο σύμπαν δυνατοτήτων.
 This chart type cannot display the current data.,Αυτός ο τύπος γραφήματος δεν μπορεί να εμφανίσει τα τρέχοντα δεδομένα.
@@ -1755,7 +1762,6 @@ This import is waiting in queue.,Αυτή η εισαγωγή βρίσκεται
 This label already exists in this template,Αυτή η ετικέτα υπάρχει ήδη σε αυτό το πρότυπο
 This link no longer works,Αυτός ο σύνδεσμος δεν λειτουργεί πλέον
 This page does not need Markdown,Αυτή η σελίδα δεν απαιτεί χρήση Markdown
-This page is in use by the following templates: {templateNames}. Remove the page from the templates before trying again.,This page is in use by the following templates: {templateNames}. Remove the page from the templates before trying again.
 "This page uses HTML only (Markdown is not processed). You can embed maps, charts, entity
           lists, and other components.","Αυτή η σελίδα χρησιμοποιεί αποκλειστικά HTML (το Markdown δεν υποβάλλεται σε επεξεργασία). Μπορείτε να ενσωματώσετε χάρτες, γραφήματα,
  λίστες οντοτήτων και άλλα στοιχεία."
@@ -1811,22 +1817,19 @@ Training sample,Δείγμα εκπαίδευσης
 Translate,Μετάφραση
 Translating,Translating
 Translation,Μετάφραση
-"Translation ""{language}"" is missing the translatable property ""{property}"".","Translation ""{language}"" is missing the translatable property ""{property}""."
-Translation for language '{language}' does not exist. {availableLanguages},Translation for language '{language}' does not exist. {availableLanguages}
-"Translation language ""{language}"" is not installed.","Translation language ""{language}"" is not installed."
-Translation service did not return translated_text,Translation service did not return translated_text
 Translation service is unavailable,Translation service is unavailable
-Translation service request failed,Translation service request failed
+translation.language_not_installed,"Language ""{language}"" is not installed."
+translation.predefined_not_available,Predefined translation for locale {locale} is not available
 Translations,Μεταφράσεις
-"Translations are missing the installed language ""{language}"".","Translations are missing the installed language ""{language}""."
 Translations are still pending,Οι μεταφράσεις εκκρεμούν ακόμη
-"Translations cannot include ""{language}"": it is the target language of the request.","Translations cannot include ""{language}"": it is the target language of the request."
 Translations imported.,Οι μεταφράσεις εισήχθησαν.
 Translations reset successfully,Οι μεταφράσεις επαναφέρθηκαν επιτυχώς
 Translations saved,Οι μεταφράσεις αποθηκεύτηκαν
+translationService.invalid_response,Translation service did not return translated_text
+translationService.request_failed,Translation service request failed
+translationService.service_unavailable,The translation service is unavailable
 Tree,Δέντρο
 Try a different search or clear filters.,Δοκιμάστε μια διαφορετική αναζήτηση ή καταργήστε τα φίλτρα.
-Trying to compare different properties.,Trying to compare different properties.
 Turn off inline translation,Απενεργοποίηση ενσωματωμένης μετάφρασης
 Turn off live translate,Απενεργοποίηση ζωντανής μετάφρασης
 "Two categorical dimensions enable stacked bar charts (e.g. country with sex
@@ -1834,27 +1837,23 @@ Turn off live translate,Απενεργοποίηση ζωντανής μετάφ
 ανάλυση ανά φύλο)."
 Two-Factor Authentication,Πιστοποίηση δύο παραγόντων
 Two-factor authentication enabled,Η πιστοποίηση δύο παραγόντων ενεργοποιήθηκε
-Two-factor authentication failed.,Η πιστοποίηση δύο παραγόντων απέτυχε.
-Two-factor authentication is already enabled,Two-factor authentication is already enabled
 Two-factor authentication secret,Μυστικό πιστοποίησης δύο παραγόντων
 Two-factor verification failed,Η επαλήθευση δύο παραγόντων απέτυχε
 Two-factor verification failed. Check the code and try again.,Η επαλήθευση δύο βημάτων απέτυχε. Ελέγξτε τον κωδικό και δοκιμάστε ξανά.
 Two-step verification,Επαλήθευση δύο βημάτων
-Two-step verification token required,Απαιτείται token επαλήθευσης δύο βημάτων
 Type,Τύπος
 Type to filter…,Πληκτρολογήστε για φιλτράρισμα…
 U,U
 "Unable to save, failed response","Αδυναμία αποθήκευσης, αποτυχημένη απάντηση"
 Unauthorized,Μη εξουσιοδοτημένο
-Unauthorized _id property,Unauthorized _id property
-Unauthorized public template,Unauthorized public template
 Unexpected error,Μη αναμενόμενο σφάλμα
 Uninstall,Απεγκατάσταση
 Uninstall language,Απεγκατάσταση γλώσσας
 Uninstalling language,Απεγκατάσταση γλώσσας
 Unknown entity,Άγνωστη οντότητα
-Unknown language keys: {keys},Unknown language keys: {keys}
 Unknown template,Άγνωστο πρότυπο
+unknownTargetLanguage,"Language ""{language}"" is not installed."
+unknownTranslationLanguage,"Translation language ""{language}"" is not installed."
 Unlink,Αποσύνδεση
 Unlock account,Ξεκλείδωμα λογαριασμού
 Unsaved changes,Μη αποθηκευμένες αλλαγές
@@ -1903,12 +1902,27 @@ Used in {n} refs — cannot delete,Χρησιμοποιείται σε {n} αν�
 Used in templates — cannot delete,Χρησιμοποιείται σε πρότυπα — δεν είναι δυνατή η διαγραφή
 Used in templates and {n} refs — cannot delete,Χρησιμοποιείται σε πρότυπα και {n} αναφορές — δεν είναι δυνατή η διαγραφή
 User,Χρήστης
-User {id} not found,User {id} not found
 User Action,Ενέργεια χρήστη
-"User group ""{id}"" not found","User group ""{id}"" not found"
 User Role,Ρόλος χρήστη
 User updated,Ο χρήστης ενημερώθηκε
-User username not found,User username not found
+user.delete_self,Users cannot delete themselves
+user.delete_system_user,Cannot delete system users
+user.duplicated_email,"The email ""{email}"" already exists"
+user.duplicated_user,"The username ""{username}"" already exists"
+user.invalid_credentials,Invalid username or password
+user.invalid_unlock_code,Invalid username or unlock code
+user.last_admin,Cannot remove the last remaining admin
+user.last_user,Cannot delete last remaining user
+user.not_found,User {id} not found
+user.recovery_key_not_found,Recovery key not found
+user.two_factor_already_enabled,Two-factor authentication is already enabled
+user.two_factor_token_invalid,Η πιστοποίηση δύο παραγόντων απέτυχε.
+user.two_factor_token_required,Απαιτείται token επαλήθευσης δύο βημάτων
+user.update.own_role,Cannot change own role
+user.update.system_user,Cannot modify system user
+usergroup.duplicate_member_ids,Duplicate member ids: {memberIds}
+usergroup.duplicated_name,"The group name ""{name}"" already exists"
+usergroup.not_found,"User group ""{id}"" not found"
 Username,Όνομα χρήστη
 Username is required,Απαιτείται όνομα χρήστη
 Username is too long,Το όνομα χρήστη είναι πολύ μεγάλο
@@ -1917,7 +1931,6 @@ Username is too short,Το όνομα χρήστη είναι πολύ μικρ�
 Usernames cannot have spaces,Τα ονόματα χρηστών δεν μπορούν να έχουν κενά
 Users,Χρήστες
 Users & Groups,Χρήστες & Ομάδες
-Users cannot delete themselves,Users cannot delete themselves
 Using Authenticator,Χρήση της εφαρμογής πιστοποίησης ταυτότητας
 Using URLs,Χρήση URLs
 Uwazi,Uwazi
@@ -1984,9 +1997,7 @@ You can also enter this secret key into your Authenticator app.,Μπορείτε
 You can create metadata templates in,Μπορείτε να δημιουργήσετε πρότυπα μεταδεδομένων στο
 "You can delete at most 10,000 entities at once.",Μπορείτε να διαγράψετε έως 10.000 οντότητες κάθε φορά.
 "You can embed advanced components like maps, charts and entity lists in your page.","Μπορείτε να ενσωματώσετε στη σελίδα σας προηγμένα στοιχεία, όπως χάρτες, γραφήματα και λίστες οντοτήτων."
-"You can only manage the CSV imports you started. Import ""{importId}"" is not yours.","You can only manage the CSV imports you started. Import ""{importId}"" is not yours."
 You do not have write permission on all entities,Δεν έχετε δικαιώματα εγγραφής σε όλες τις οντότητες
-You have tried to create a CommonProperty with wrong properties. isCommonProperty = false,You have tried to create a CommonProperty with wrong properties. isCommonProperty = false
 You have unsaved changes. Discard them? This action cannot be undone.,Έχετε αλλαγές που δεν έχουν αποθηκευτεί. Θέλετε να τις απορρίψετε; Αυτή η ενέργεια δεν μπορεί να αναιρεθεί.
 You have unsaved changes. Do you want to continue?,Έχετε μη αποθηκευμένες αλλαγές. Θέλετε να συνεχίσετε;
 You should activate this feature for enhanced account security,Θα πρέπει να ενεργοποιήσετε αυτή τη λειτουργία για αυξημένη ασφάλεια λογαριασμού

@@ -6,6 +6,7 @@ import { getStore } from '#shared/atomStore/index.js';
 import { startLoading, endLoading, requestStatusAtom } from '#V2/atoms/requestStatusAtom.js';
 import type { NotificationType } from '#V2/atoms/requestStatusTypes.js';
 import { createUuid } from '#V2/utils/uuid.js';
+import { translateErrorMessage } from '#V2/shared/translateErrorMessage.js';
 
 type Policy = { dispose: () => void };
 
@@ -41,6 +42,9 @@ const createLoadingPolicy = (
 };
 
 const notificationForError = (error: ApiError) => {
+  const translated = translateErrorMessage(error.extensions ?? {}, (key, text) =>
+    t('System', key, text, false)
+  );
   if (error.kind === 'network' || error.kind === 'timeout') {
     return {
       type: 'error' as NotificationType,
@@ -50,14 +54,14 @@ const notificationForError = (error: ApiError) => {
   if (error.status === 409) {
     return {
       type: 'warning' as NotificationType,
-      title: t('System', error.code ?? error.message, null, false),
+      title: translated ?? t('System', error.code ?? error.message, null, false),
       details: error.detail,
     };
   }
   return {
     type: 'error' as NotificationType,
     title: t('System', 'An error occurred', null, false),
-    details: error.detail ?? error.message,
+    details: translated ?? error.detail ?? error.message,
   };
 };
 
