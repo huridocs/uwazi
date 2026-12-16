@@ -119,7 +119,8 @@ class ThingMissing extends ApplicationError {
     expect(errors).toContainEqual(
       expect.objectContaining({
         kind: 'missing-key',
-        key: 'Thing not found',
+        key: 'thing.missing',
+        text: 'Thing not found',
         file: 'packages/ThingMissing.ts',
       })
     );

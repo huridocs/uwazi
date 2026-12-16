@@ -8,6 +8,7 @@ const USAGE_TO_FINDING: Record<
   't-call': undefined,
   'translate-jsx': undefined,
   'error-template': undefined,
+  'error-template-without-code': { kind: 'error-without-code', severity: 'error' },
   'jsx-text': { kind: 'unwrapped-jsx-text', severity: 'error' },
   attribute: { kind: 'untranslated-attribute', severity: 'warning' },
   'component-prop': { kind: 'untranslated-label', severity: 'warning' },
@@ -16,14 +17,17 @@ const USAGE_TO_FINDING: Record<
   composed: { kind: 'composed-string', severity: 'warning' },
 };
 
-const translationKeys = (translations: TranslationEntry[]): Set<string> =>
-  new Set(translations.map(entry => normalizeKey(entry.key)));
+const englishByKey = (translations: TranslationEntry[]): Map<string, string> =>
+  new Map(translations.map(entry => [normalizeKey(entry.key), normalizeKey(entry.value)]));
 
+/** An error is looked up by its code only: the row keyed by its English text is not its row. */
 const usedKeysFrom = (usages: ExtractedUsage[]): Set<string> => {
   const used = new Set<string>();
   usages.forEach(item => {
     used.add(normalizeKey(item.key));
-    used.add(normalizeKey(item.text));
+    if (item.kind !== 'error-template') {
+      used.add(normalizeKey(item.text));
+    }
   });
   return used;
 };
@@ -51,22 +55,67 @@ const unusedFindings = (usages: ExtractedUsage[], translations: TranslationEntry
   });
 };
 
-const classifyTranslated = (item: ExtractedUsage, csvKeys: Set<string>): Finding[] => {
-  if (csvKeys.has(normalizeKey(item.key))) {
-    return [];
+const findingAt = (item: ExtractedUsage) => ({
+  file: item.file,
+  text: item.text,
+  key: item.key,
+  loc: item.loc,
+});
+
+const errorTextMismatch = (item: ExtractedUsage, english: string): Finding[] =>
+  item.kind === 'error-template' && english !== normalizeKey(item.text)
+    ? [
+        {
+          ...findingAt(item),
+          kind: 'error-text-mismatch',
+          severity: 'error',
+          fixable: false,
+          reason: `The English text of this code in the CSV is "${english}", not its template`,
+        },
+      ]
+    : [];
+
+const classifyTranslated = (item: ExtractedUsage, csvEnglish: Map<string, string>): Finding[] => {
+  const english = csvEnglish.get(normalizeKey(item.key));
+  if (english !== undefined) {
+    return errorTextMismatch(item, english);
   }
   return [
     {
+      ...findingAt(item),
       kind: 'missing-key',
       severity: 'error',
-      file: item.file,
-      text: item.text,
-      key: item.key,
-      loc: item.loc,
       fixable: true,
-      reason: 'Looked up via t()/Translate, or the text of an error, but missing from locale CSV',
+      reason: 'Looked up via t()/Translate, or the code of an error, but missing from locale CSV',
+      ...(item.kind === 'error-template' ? { english: item.text } : {}),
     },
   ];
+};
+
+/** A code is one text: the first template seen for it wins, any other one is reported. */
+const codeConflicts = (usages: ExtractedUsage[]): Finding[] => {
+  const firstText = new Map<string, string>();
+  return usages
+    .filter(item => item.kind === 'error-template')
+    .flatMap(item => {
+      const text = normalizeKey(item.text);
+      const first = firstText.get(item.key);
+      if (first === undefined) {
+        firstText.set(item.key, text);
+        return [];
+      }
+      return first === text
+        ? []
+        : [
+            {
+              ...findingAt(item),
+              kind: 'error-code-conflict' as const,
+              severity: 'error' as const,
+              fixable: false,
+              reason: `The code is already the key of "${first}"; give this text its own code`,
+            },
+          ];
+    });
 };
 
 const classifyUntranslated = (item: ExtractedUsage, seen: Set<string>): Finding[] => {
@@ -98,13 +147,16 @@ const classifyUsages = (
   translations: TranslationEntry[],
   options: { includeUnused?: boolean } = {}
 ): Finding[] => {
-  const csvKeys = translationKeys(translations);
+  const csvEnglish = englishByKey(translations);
   const seenUntranslated = new Set<string>();
-  const findings = usages.flatMap(item =>
-    item.translated
-      ? classifyTranslated(item, csvKeys)
-      : classifyUntranslated(item, seenUntranslated)
-  );
+  const findings = [
+    ...usages.flatMap(item =>
+      item.translated
+        ? classifyTranslated(item, csvEnglish)
+        : classifyUntranslated(item, seenUntranslated)
+    ),
+    ...codeConflicts(usages),
+  ];
   if (options.includeUnused) {
     return [...findings, ...unusedFindings(usages, translations)];
   }

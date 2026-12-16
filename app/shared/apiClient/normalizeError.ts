@@ -1,3 +1,4 @@
+import { Template } from '#errors';
 import { ApiError } from './ApiError.js';
 import type { ApiErrorInit } from './ApiError.js';
 import type { ProblemDetails } from './ProblemDetails.js';
@@ -5,17 +6,9 @@ import { parseRetryAfterMs } from './retryPolicy.js';
 
 const PROBLEM_JSON = 'application/problem+json';
 const RETRYABLE_STATUSES = new Set([408, 429, 502, 503, 504]);
-const LEGACY_KEYS = ['error', 'prettyMessage', 'message', 'requestId', 'validations', 'retryable'];
-const PROBLEM_KEYS = [
-  'type',
-  'title',
-  'status',
-  'detail',
-  'instance',
-  'requestId',
-  'retryable',
-  'validations',
-];
+/** Kept out of `extensions`. The contract's `type`, `message` and `params` stay in, to translate. */
+const LEGACY_KEYS = ['error', 'prettyMessage', 'requestId', 'validations', 'retryable'];
+const PROBLEM_KEYS = ['title', 'status', 'instance', 'requestId', 'retryable', 'validations'];
 
 type ErrorJson = {
   error?: string;
@@ -98,7 +91,7 @@ const normalizeProblemDetails = (
     status: httpStatus,
     code: body.type,
     title: body.title ?? statusText,
-    detail: body.detail ?? statusText,
+    detail: body.message ? Template.interpolate(body.message, body.params) : statusText,
     instance: body.instance,
     requestId: body.requestId,
     retryable: inferRetryable(httpStatus, body.retryable),

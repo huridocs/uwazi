@@ -6,7 +6,7 @@ import { LibraryError } from '#api/core/infrastructure/express/errors/LibraryErr
 
 /** An unexpected error says nothing about itself, so its problem details are always the same. */
 const internalErrorProblem = (status, { prettyMessage }) =>
-  status === 500 ? { type: 'internal_error', status, detail: prettyMessage } : {};
+  status === 500 ? { type: 'internal_error', status, message: prettyMessage } : {};
 
 // eslint-disable-next-line import/no-default-export, consistent-return
 export default (error, req, res, next) => {

@@ -136,4 +136,99 @@ describe('classifyUsages', () => {
 
     expect(findings.filter(finding => finding.kind !== 'unused-key')).toEqual([]);
   });
+
+  describe('error templates', () => {
+    const errorUsage = (key: string, text: string, file = 'errors.ts') =>
+      usage({ kind: 'error-template', key, text, file, translated: true, fixable: false });
+
+    const csv: TranslationEntry[] = [
+      { key: 'thing.missing', value: 'Thing not found', locale: 'en' },
+      { key: 'Thing not found', value: 'Thing not found', locale: 'en' },
+    ];
+
+    it('reports a code missing from the CSV with its template as the English text', () => {
+      const findings = classifyUsages([errorUsage('thing.broken', 'The thing is broken')], csv);
+
+      expect(findings).toEqual([
+        expect.objectContaining({
+          kind: 'missing-key',
+          severity: 'error',
+          key: 'thing.broken',
+          english: 'The thing is broken',
+        }),
+      ]);
+    });
+
+    it('accepts a code whose English text is the template', () => {
+      expect(classifyUsages([errorUsage('thing.missing', 'Thing not found')], csv)).toEqual([]);
+    });
+
+    it('reports a code whose English text in the CSV is not the template', () => {
+      const findings = classifyUsages([errorUsage('thing.missing', 'Thing is gone')], csv);
+
+      expect(findings).toEqual([
+        expect.objectContaining({
+          kind: 'error-text-mismatch',
+          severity: 'error',
+          key: 'thing.missing',
+          text: 'Thing is gone',
+        }),
+      ]);
+    });
+
+    it('reports a code used with two different templates', () => {
+      const findings = classifyUsages(
+        [
+          errorUsage('thing.missing', 'Thing not found', 'a.ts'),
+          errorUsage('thing.missing', 'Thing is gone', 'b.ts'),
+        ],
+        csv
+      );
+
+      expect(findings.filter(finding => finding.kind === 'error-code-conflict')).toEqual([
+        expect.objectContaining({ severity: 'error', key: 'thing.missing', file: 'b.ts' }),
+      ]);
+    });
+
+    it('accepts the same pair defined in two places', () => {
+      expect(
+        classifyUsages(
+          [
+            errorUsage('thing.missing', 'Thing not found', 'a.ts'),
+            errorUsage('thing.missing', 'Thing not found', 'b.ts'),
+          ],
+          csv
+        )
+      ).toEqual([]);
+    });
+
+    it('reports a template that has no literal code', () => {
+      const findings = classifyUsages(
+        [
+          usage({
+            kind: 'error-template-without-code',
+            key: 'No code here',
+            text: 'No code here',
+            translated: false,
+            fixable: false,
+          }),
+        ],
+        csv
+      );
+
+      expect(findings).toEqual([
+        expect.objectContaining({ kind: 'error-without-code', severity: 'error' }),
+      ]);
+    });
+
+    it('counts only the code as used, so the row keyed by the old English text is unused', () => {
+      const findings = classifyUsages([errorUsage('thing.missing', 'Thing not found')], csv, {
+        includeUnused: true,
+      });
+
+      expect(findings.map(finding => [finding.kind, finding.key])).toEqual([
+        ['unused-key', 'Thing not found'],
+      ]);
+    });
+  });
 });
