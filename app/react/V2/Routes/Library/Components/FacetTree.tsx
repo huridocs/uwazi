@@ -9,6 +9,7 @@ import { useNestedGroupExpansion } from './useNestedGroupExpansion.js';
 
 type FacetTreeProps = {
   buckets: LibraryFacetBucket[];
+  catalog?: LibraryFacetBucket[];
   selected: string[];
   onToggle: (id: string) => void;
   valueContext?: string;
@@ -19,8 +20,14 @@ type FacetTreeProps = {
 const bucketIcon = (bucket: LibraryFacetBucket) =>
   bucket.icon ? <EntityIcon data={bucket.icon} className="shrink-0" /> : undefined;
 
+const selectedGroupIds = (source: LibraryFacetBucket[], selected: string[]) =>
+  source
+    .filter(bucket => bucket.values?.some(child => selected.includes(child.id)))
+    .map(bucket => bucket.id);
+
 const FacetTree = ({
   buckets,
+  catalog,
   selected,
   onToggle,
   valueContext,
@@ -32,9 +39,7 @@ const FacetTree = ({
   );
   const rows = reserveGutter ? buckets : buckets.filter(bucket => bucket.id !== 'any');
   const expandableIds = rows.filter(bucket => bucket.values?.length).map(bucket => bucket.id);
-  const revealIds = rows
-    .filter(bucket => bucket.values?.some(child => selected.includes(child.id)))
-    .map(bucket => bucket.id);
+  const revealIds = selectedGroupIds(catalog?.length ? catalog : rows, selected);
   const { expanded, toggleExpanded } = useNestedGroupExpansion(
     expandableIds,
     defaultExpanded ? expandableIds : [],
@@ -71,7 +76,7 @@ const FacetTree = ({
               expandable={hasChildren}
               expanded={isExpanded}
               reserveGutter={reserveGutter}
-              onExpand={() => toggleExpanded(bucket.id)}
+              onExpand={forceExpanded ? undefined : () => toggleExpanded(bucket.id)}
             />
             {hasChildren && isExpanded && (
               <TreeChildren>

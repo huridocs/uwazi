@@ -10,6 +10,7 @@ import type { FacetLookup } from '../lookupAggregation.js';
 import { AndOrToggle } from './AndOrToggle.js';
 import { FacetCard, FacetTree, type FacetMode } from './FacetCard.js';
 import { capFacetBuckets, sortFacetBuckets } from './facetBucketOrder.js';
+import { useRememberedBuckets, withSelectedBuckets } from './rememberedFacetBuckets.js';
 
 const OPTIONS_CAP = 10;
 
@@ -83,6 +84,8 @@ const useFacetLookup = (lookup: FacetLookup | undefined, search: string) => {
   return { lookupBuckets, lookupTotal, lookupError };
 };
 
+const listExpanded = (showAll: boolean, count: number, cap: number) => showAll && count > cap;
+
 const searchedBuckets = (source: LibraryFacetBucket[], query: string, search: FacetSearch) => {
   const filtered = query ? source.filter(bucket => matchesQuery(bucket, query, search)) : source;
   const groups = filtered.filter(bucket => bucket.id !== 'any');
@@ -102,34 +105,39 @@ const keywordFacetView = (input: {
   selected: string[];
   sort: boolean;
   labelOf: BucketLabel;
+  remembered: LibraryFacetBucket[];
 }) => {
-  const source = input.lookup ? (input.lookupBuckets ?? input.buckets) : input.buckets;
+  const source = withSelectedBuckets(
+    input.lookup ? (input.lookupBuckets ?? input.buckets) : input.buckets,
+    input.lookup && !input.search.trim() ? input.remembered : [],
+    input.selected
+  );
   const query = input.lookup ? '' : input.search.trim().toLowerCase();
   const { groups, anyBucket } = searchedBuckets(source, query, {
     missingLabel: input.missingLabel,
     labelOf: input.labelOf,
   });
   const pinnedAny = anyBucket && input.selected.includes(anyBucket.id) ? anyBucket : undefined;
+  const expanded = listExpanded(input.showAll, groups.length, input.optionsCap);
   const ordered = sortFacetBuckets({
     buckets: pinnedAny ? [...groups, pinnedAny] : groups,
     selected: input.selected,
-    showAll: input.showAll,
+    showAll: expanded,
     sort: input.sort,
     labelOf: input.labelOf,
   });
   const capped = capFacetBuckets(ordered, pinnedAny ? undefined : anyBucket, {
-    showAll: input.showAll,
+    showAll: expanded,
     optionsCap: input.optionsCap,
     selected: input.selected,
   });
-  const unfilteredCount = source.filter(bucket => bucket.id !== 'any').length;
-  const totalKnown = input.lookupTotal ?? unfilteredCount;
+  const totalKnown = input.lookupTotal ?? source.filter(bucket => bucket.id !== 'any').length;
   const showSearch =
     input.alwaysSearch ||
     Boolean(input.lookup) ||
     Boolean(input.search.trim()) ||
     totalKnown > input.optionsCap;
-  return { ...capped, groups, showSearch, query };
+  return { ...capped, showSearch, query, expanded };
 };
 
 const useFacetLabel = (valueContext?: string) => {
@@ -174,6 +182,7 @@ const KeywordFacet = ({
   const [search, setSearch] = useState('');
   const [showAll, setShowAll] = useState(false);
   const lookupState = useFacetLookup(lookup, search);
+  const remembered = useRememberedBuckets(buckets, lookupState.lookupBuckets, selected);
   const view = keywordFacetView({
     buckets,
     lookup,
@@ -185,10 +194,11 @@ const KeywordFacet = ({
     selected,
     sort,
     labelOf,
+    remembered,
     ...lookupState,
   });
   const { lookupError } = lookupState;
-  const { visible, hidden, groups, showSearch, query } = view;
+  const { visible, hidden, showSearch, query, expanded } = view;
 
   const headerAction = onModeChange ? (
     <AndOrToggle value={mode} onChange={onModeChange} />
@@ -238,6 +248,7 @@ const KeywordFacet = ({
         ) : (
           <FacetTree
             buckets={visible}
+            catalog={buckets}
             selected={selected}
             onToggle={onToggle}
             valueContext={valueContext}
@@ -255,7 +266,7 @@ const KeywordFacet = ({
             {` (${hidden})`}
           </button>
         )}
-        {showAll && groups.length > optionsCap && (
+        {expanded && (
           <button
             type="button"
             onClick={() => setShowAll(false)}

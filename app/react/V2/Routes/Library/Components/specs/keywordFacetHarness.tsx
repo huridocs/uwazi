@@ -11,7 +11,7 @@ import { KeywordFacet } from '../KeywordFacet.js';
 const rowLabels = () =>
   screen.getAllByRole('checkbox').map(box => box.closest('label')?.textContent ?? '');
 
-const renderFacet = (props: {
+type FacetHarnessProps = {
   buckets: LibraryFacetBucket[];
   selected?: string[];
   lookup?: FacetLookup;
@@ -21,26 +21,32 @@ const renderFacet = (props: {
   valueContext?: string;
   locale?: string;
   localeTranslations?: ClientTranslationSchema[];
-}) =>
-  render(
-    <TestAtomStoreProvider
-      initialValues={[
-        [localeAtom, props.locale ?? 'en'],
-        [translationsAtom, props.localeTranslations ?? translations],
-      ]}
-    >
-      <KeywordFacet
-        title="Descriptores"
-        buckets={props.buckets}
-        selected={props.selected ?? []}
-        onToggle={() => undefined}
-        lookup={props.lookup}
-        optionsCap={props.optionsCap}
-        sort={props.sort}
-        defaultExpanded={props.defaultExpanded}
-        valueContext={props.valueContext}
-      />
-    </TestAtomStoreProvider>
-  );
+};
+
+const facetElement = (props: FacetHarnessProps) => (
+  <TestAtomStoreProvider
+    initialValues={[
+      [localeAtom, props.locale ?? 'en'],
+      [translationsAtom, props.localeTranslations ?? translations],
+    ]}
+  >
+    <KeywordFacet
+      title="Descriptores"
+      buckets={props.buckets}
+      selected={props.selected ?? []}
+      onToggle={() => undefined}
+      lookup={props.lookup}
+      optionsCap={props.optionsCap}
+      sort={props.sort}
+      defaultExpanded={props.defaultExpanded}
+      valueContext={props.valueContext}
+    />
+  </TestAtomStoreProvider>
+);
+
+const renderFacet = (props: FacetHarnessProps) => {
+  const view = render(facetElement(props));
+  return { ...view, rerender: (next: FacetHarnessProps) => view.rerender(facetElement(next)) };
+};
 
 export { renderFacet, rowLabels };
