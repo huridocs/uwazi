@@ -27,10 +27,11 @@ const FacetTree = ({
   defaultExpanded = false,
   forceExpanded = false,
 }: FacetTreeProps) => {
-  const groups = buckets.filter(bucket => bucket.id !== 'any');
-  const reserveGutter = groups.some(bucket => Boolean(bucket.values?.length));
-  const anyBucket = reserveGutter ? buckets.find(bucket => bucket.id === 'any') : undefined;
-  const expandableIds = groups.filter(bucket => bucket.values?.length).map(bucket => bucket.id);
+  const reserveGutter = buckets.some(
+    bucket => bucket.id !== 'any' && Boolean(bucket.values?.length)
+  );
+  const rows = reserveGutter ? buckets : buckets.filter(bucket => bucket.id !== 'any');
+  const expandableIds = rows.filter(bucket => bucket.values?.length).map(bucket => bucket.id);
   const { expanded, toggleExpanded } = useNestedGroupExpansion(
     expandableIds,
     defaultExpanded ? expandableIds : []
@@ -38,7 +39,20 @@ const FacetTree = ({
 
   return (
     <>
-      {groups.map(bucket => {
+      {rows.map(bucket => {
+        if (bucket.id === 'any') {
+          return (
+            <FacetRow
+              key={bucket.id}
+              checked={selected.includes(bucket.id)}
+              onToggle={() => onToggle(bucket.id)}
+              label={<Translate>Any</Translate>}
+              count={bucket.count}
+              bold
+              reserveGutter={reserveGutter}
+            />
+          );
+        }
         const hasChildren = Boolean(bucket.values?.length);
         const isExpanded = forceExpanded || Boolean(expanded[bucket.id]);
         return (
@@ -73,16 +87,6 @@ const FacetTree = ({
           </React.Fragment>
         );
       })}
-      {anyBucket && (
-        <FacetRow
-          checked={selected.includes(anyBucket.id)}
-          onToggle={() => onToggle(anyBucket.id)}
-          label={<Translate>Any</Translate>}
-          count={anyBucket.count}
-          bold
-          reserveGutter={reserveGutter}
-        />
-      )}
     </>
   );
 };

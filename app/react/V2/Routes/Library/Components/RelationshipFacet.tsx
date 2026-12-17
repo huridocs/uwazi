@@ -14,10 +14,34 @@ type RelationshipFacetProps = {
   mode?: FacetMode;
   onModeChange?: (mode: FacetMode) => void;
   onClear?: () => void;
+  sort?: boolean;
 };
 
-const RelationshipFacet = ({ lookup, ...props }: RelationshipFacetProps) => (
-  <KeywordFacet {...props} lookup={lookup} alwaysSearch />
+const RelationshipFacet = ({
+  title,
+  buckets,
+  selected,
+  onToggle,
+  lookup,
+  open,
+  mode,
+  onModeChange,
+  onClear,
+  sort = false,
+}: RelationshipFacetProps) => (
+  <KeywordFacet
+    title={title}
+    buckets={buckets}
+    selected={selected}
+    onToggle={onToggle}
+    lookup={lookup}
+    open={open}
+    mode={mode}
+    onModeChange={onModeChange}
+    onClear={onClear}
+    alwaysSearch
+    sort={sort}
+  />
 );
 
 export type { RelationshipFacetProps };
