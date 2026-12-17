@@ -184,6 +184,11 @@ const relationshipLookupQuery = (shared: PropertyFacetShared) => {
   });
 };
 
+const andOrChange = (shared: PropertyFacetShared) =>
+  shared.property.type === 'multiselect' || shared.property.type === 'relationship'
+    ? shared.onModeChange
+    : undefined;
+
 const relationshipPropertyFacet = (shared: PropertyFacetShared) => (
   <RelationshipFacet
     title={shared.title}
@@ -194,7 +199,8 @@ const relationshipPropertyFacet = (shared: PropertyFacetShared) => (
       lookupAggregation(shared.property.name, searchTerm, relationshipLookupQuery(shared))
     }
     mode={shared.mode}
-    onModeChange={shared.onModeChange}
+    sort={shared.property.type === 'relationship'}
+    onModeChange={andOrChange(shared)}
     onClear={() => shared.setFilter(shared.property.name, [])}
   />
 );
@@ -206,7 +212,7 @@ const keywordPropertyFacet = (shared: PropertyFacetShared, type: string) => (
     selected={shared.selected}
     onToggle={id => shared.setFilter(shared.property.name, toggleValue(shared.selected, id))}
     mode={shared.mode}
-    onModeChange={type === 'multiselect' ? shared.onModeChange : undefined}
+    onModeChange={andOrChange(shared)}
     valueContext={type === 'select' || type === 'multiselect' ? shared.property.content : undefined}
     onClear={() => shared.setFilter(shared.property.name, [])}
   />
