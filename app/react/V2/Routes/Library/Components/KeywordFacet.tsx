@@ -9,7 +9,7 @@ import { MISSING_FACET_ID, NO_LABEL_KEY, SYSTEM_CONTEXT } from '../missingFacetL
 import type { FacetLookup } from '../lookupAggregation.js';
 import { AndOrToggle } from './AndOrToggle.js';
 import { FacetCard, FacetTree, type FacetMode } from './FacetCard.js';
-import { isFacetGroupChosen, sortFacetBuckets } from './facetBucketOrder.js';
+import { capFacetBuckets, sortFacetBuckets } from './facetBucketOrder.js';
 
 const OPTIONS_CAP = 10;
 
@@ -30,20 +30,22 @@ type KeywordFacetProps = {
   sort?: boolean;
 };
 
-const bucketSearchText = (bucket: LibraryFacetBucket, missingLabel: string) => {
-  const systemLabel = bucket.id === MISSING_FACET_ID ? missingLabel : '';
-  return `${systemLabel} ${bucket.label || ''} ${bucket.id}`.toLowerCase();
+type BucketLabel = (bucket: LibraryFacetBucket) => string;
+
+type FacetSearch = {
+  missingLabel: string;
+  labelOf: BucketLabel;
 };
 
-const matchesQuery = (bucket: LibraryFacetBucket, query: string, missingLabel: string): boolean => {
-  if (!query) {
-    return true;
-  }
-  if (bucketSearchText(bucket, missingLabel).includes(query)) {
-    return true;
-  }
-  return Boolean(bucket.values?.some(child => matchesQuery(child, query, missingLabel)));
+const bucketSearchText = (bucket: LibraryFacetBucket, search: FacetSearch) => {
+  const systemLabel = bucket.id === MISSING_FACET_ID ? search.missingLabel : '';
+  return `${systemLabel} ${search.labelOf(bucket)} ${bucket.label || ''} ${bucket.id}`.toLowerCase();
 };
+
+const matchesQuery = (bucket: LibraryFacetBucket, query: string, search: FacetSearch): boolean =>
+  !query ||
+  bucketSearchText(bucket, search).includes(query) ||
+  Boolean(bucket.values?.some(child => matchesQuery(child, query, search)));
 
 const useFacetLookup = (lookup: FacetLookup | undefined, search: string) => {
   const [lookupBuckets, setLookupBuckets] = useState<LibraryFacetBucket[] | null>(null);
@@ -81,25 +83,10 @@ const useFacetLookup = (lookup: FacetLookup | undefined, search: string) => {
   return { lookupBuckets, lookupTotal, lookupError };
 };
 
-const searchedBuckets = (source: LibraryFacetBucket[], query: string, missingLabel: string) => {
-  const filtered = query
-    ? source.filter(bucket => matchesQuery(bucket, query, missingLabel))
-    : source;
+const searchedBuckets = (source: LibraryFacetBucket[], query: string, search: FacetSearch) => {
+  const filtered = query ? source.filter(bucket => matchesQuery(bucket, query, search)) : source;
   const groups = filtered.filter(bucket => bucket.id !== 'any');
-  return { groups, anyBucket: source.find(bucket => bucket.id === 'any') };
-};
-
-const cappedBuckets = (
-  groups: LibraryFacetBucket[],
-  anyBucket: LibraryFacetBucket | undefined,
-  cap: { showAll: boolean; optionsCap: number; selected: string[] }
-) => {
-  const chosen = groups.filter(group => isFacetGroupChosen(group, cap.selected)).length;
-  const limit = Math.max(cap.optionsCap, chosen);
-  const visibleGroups = cap.showAll ? groups : groups.slice(0, limit);
-  const hidden = Math.max(0, groups.length - visibleGroups.length);
-  const visible = anyBucket ? [...visibleGroups, anyBucket] : visibleGroups;
-  return { visible, hidden };
+  return { groups, anyBucket: filtered.find(bucket => bucket.id === 'any') };
 };
 
 const keywordFacetView = (input: {
@@ -114,11 +101,14 @@ const keywordFacetView = (input: {
   missingLabel: string;
   selected: string[];
   sort: boolean;
-  labelOf: (bucket: LibraryFacetBucket) => string;
+  labelOf: BucketLabel;
 }) => {
   const source = input.lookup ? (input.lookupBuckets ?? input.buckets) : input.buckets;
   const query = input.lookup ? '' : input.search.trim().toLowerCase();
-  const { groups, anyBucket } = searchedBuckets(source, query, input.missingLabel);
+  const { groups, anyBucket } = searchedBuckets(source, query, {
+    missingLabel: input.missingLabel,
+    labelOf: input.labelOf,
+  });
   const pinnedAny = anyBucket && input.selected.includes(anyBucket.id) ? anyBucket : undefined;
   const ordered = sortFacetBuckets({
     buckets: pinnedAny ? [...groups, pinnedAny] : groups,
@@ -127,7 +117,7 @@ const keywordFacetView = (input: {
     sort: input.sort,
     labelOf: input.labelOf,
   });
-  const capped = cappedBuckets(ordered, pinnedAny ? undefined : anyBucket, {
+  const capped = capFacetBuckets(ordered, pinnedAny ? undefined : anyBucket, {
     showAll: input.showAll,
     optionsCap: input.optionsCap,
     selected: input.selected,

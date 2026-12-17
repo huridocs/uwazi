@@ -32,9 +32,13 @@ const FacetTree = ({
   );
   const rows = reserveGutter ? buckets : buckets.filter(bucket => bucket.id !== 'any');
   const expandableIds = rows.filter(bucket => bucket.values?.length).map(bucket => bucket.id);
+  const revealIds = rows
+    .filter(bucket => bucket.values?.some(child => selected.includes(child.id)))
+    .map(bucket => bucket.id);
   const { expanded, toggleExpanded } = useNestedGroupExpansion(
     expandableIds,
-    defaultExpanded ? expandableIds : []
+    defaultExpanded ? expandableIds : [],
+    revealIds
   );
 
   return (

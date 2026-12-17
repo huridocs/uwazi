@@ -71,4 +71,34 @@ const sortFacetBuckets = ({
   return ordered.map(bucket => withSortedValues(bucket, selected, compare));
 };
 
-export { isFacetGroupChosen, sortFacetBuckets };
+const takeFacetWindow = (groups: LibraryFacetBucket[], limit: number) => {
+  const visible: LibraryFacetBucket[] = [];
+  let counted = 0;
+  groups.forEach(group => {
+    if (group.id === 'any') {
+      visible.push(group);
+      return;
+    }
+    if (counted < limit) {
+      visible.push(group);
+      counted += 1;
+    }
+  });
+  return visible;
+};
+
+const capFacetBuckets = (
+  groups: LibraryFacetBucket[],
+  anyBucket: LibraryFacetBucket | undefined,
+  cap: { showAll: boolean; optionsCap: number; selected: string[] }
+) => {
+  const countable = groups.filter(group => group.id !== 'any');
+  const chosen = countable.filter(group => isFacetGroupChosen(group, cap.selected)).length;
+  const limit = Math.max(cap.optionsCap, chosen);
+  const visibleGroups = cap.showAll ? groups : takeFacetWindow(groups, limit);
+  const visible = anyBucket ? [...visibleGroups, anyBucket] : visibleGroups;
+  const hidden = cap.showAll ? 0 : Math.max(0, countable.length - limit);
+  return { visible, hidden };
+};
+
+export { sortFacetBuckets, capFacetBuckets };

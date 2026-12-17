@@ -6,6 +6,24 @@ import userEvent from '@testing-library/user-event';
 import type { ClientTranslationSchema } from '#app/istore.js';
 import { renderFacet, rowLabels } from './keywordFacetHarness.js';
 
+const topicTranslations: ClientTranslationSchema[] = [
+  {
+    locale: 'es',
+    contexts: [
+      {
+        id: 'topics',
+        label: 'Topics',
+        values: { Alpha: 'Zulu', Beta: 'Amber' },
+      },
+    ],
+  },
+];
+
+const topicBuckets = [
+  { id: 'a', label: 'Alpha', count: 2 },
+  { id: 'b', label: 'Beta', count: 2 },
+];
+
 describe('KeywordFacet sort', () => {
   it('sorts options by count, higher to lower, then label', () => {
     renderFacet({
@@ -166,7 +184,7 @@ describe('KeywordFacet selected and translated order', () => {
       ],
     });
 
-    expect(rowLabels()[0]).toBe('Group1');
+    expect(rowLabels()).toEqual(['Group1', 'Child1']);
   });
 
   it('keeps every selected option visible past the cap', () => {
@@ -204,29 +222,28 @@ describe('KeywordFacet selected and translated order', () => {
   });
 
   it('orders equal counts by the translated label', () => {
-    const localeTranslations: ClientTranslationSchema[] = [
-      {
-        locale: 'es',
-        contexts: [
-          {
-            id: 'topics',
-            label: 'Topics',
-            values: { Alpha: 'Zulu', Beta: 'Amber' },
-          },
-        ],
-      },
-    ];
     renderFacet({
       locale: 'es',
-      localeTranslations,
+      localeTranslations: topicTranslations,
       valueContext: 'topics',
-      buckets: [
-        { id: 'a', label: 'Alpha', count: 2 },
-        { id: 'b', label: 'Beta', count: 2 },
-      ],
+      buckets: topicBuckets,
     });
 
     expect(rowLabels()).toEqual(['Amber2', 'Zulu2']);
+  });
+
+  it('finds an option by its translated label', async () => {
+    const user = userEvent.setup();
+    renderFacet({
+      locale: 'es',
+      localeTranslations: topicTranslations,
+      valueContext: 'topics',
+      optionsCap: 1,
+      buckets: topicBuckets,
+    });
+
+    await user.type(screen.getByRole('searchbox'), 'zulu');
+    expect(rowLabels()).toEqual(['Zulu2']);
   });
 
   it('keeps a selected Any option with the other selected rows', () => {
