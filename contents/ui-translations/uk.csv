@@ -2014,3 +2014,9 @@ Zoom in,Збільшити масштаб
 Zoom in library view,Збільшити масштаб перегляду бібліотеки
 Zoom out,Зменшити масштаб
 Zoom out library view,Зменшити масштаб перегляду бібліотеки
+validation_error.invalid_date,must be a date ({format})
+validation_error.required,must have required property '{property}'
+validation_error.taken,The name {name} is taken
+validation_error.invalid_type,"Invalid input: expected {expected}, received {received}"
+validation_error.too_small,Too small: expected {origin} to have >= {minimum}
+validation_error.additionalProperties,must NOT have additional properties: {property}
