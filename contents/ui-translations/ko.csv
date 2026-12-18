@@ -2,6 +2,12 @@ Key,Korean
 """Costa Rica""","""인권 침해"""
 """the status""~5","""법적 상태""~5"
 {{empty}} of {{total}} other languages empty,{{empty}} of {{total}} other languages empty
+{{selected}} of {{total}},{{selected}} of {{total}}
+**{{current}}** of **{{total}}** hubs,**{{current}}** of **{{total}}** hubs
+"**{{relationships}}** relationships, **{{entities}}** entities","**{{relationships}}** relationships, **{{entities}}** entities"
+**{{selected}}** selected of **{{shown}}** shown of **{{total}}** entities,**{{selected}}** selected of **{{shown}}** shown of **{{total}}** entities
+**{{shown}}** shown of **{{total}}** entities,**{{shown}}** shown of **{{total}}** entities
+**{{start}}-{{end}}** of **{{total}}**,**{{start}}-{{end}}** of **{{total}}**
 *land,*랜드
 *please keep this key secret and don't share it.,*이 키는 비밀로 유지하시고 다른 사람과 공유하지 마십시오.
 + Add data source,+ 데이터 소스 추가
@@ -142,6 +148,9 @@ application.property_creator.incorrect_property_type_error,The following type is
 Apply,적용
 Are you sure you want to continue?,정말 계속하시겠습니까?
 Are you sure you want to delete,정말 삭제하시겠습니까?
+"Are you sure you want to delete ""{{name}}""?","Are you sure you want to delete ""{{name}}""?"
+Are you sure you want to delete {{count}} files?,Are you sure you want to delete {{count}} files?
+Are you sure you want to delete {{count}} relationships? This action cannot be undone.,Are you sure you want to delete {{count}} relationships? This action cannot be undone.
 "Are you sure you want to delete the selected visualizations? This action cannot be
               undone.","선택한 시각화 항목을 정말 삭제하시겠습니까? 이 작업은
 되돌릴 수 없습니다."
@@ -312,6 +321,8 @@ Cookie preferences,쿠키 설정
 Copied,복사됨
 Copied to clipboard,클립보드에 복사됨
 Copy,복사
+Copy {{count}} field,Copy {{count}} field
+Copy {{count}} fields,Copy {{count}} fields
 Copy From,외부 복사
 Copy from,다음에서 복사
 Copy from this entity,이 엔티티에서 복사
@@ -441,7 +452,10 @@ Default template set successfully.,기본 템플릿이 성공적으로 설정되
 Default View,기본 보기
 Delete,삭제
 DELETE,삭제
+Delete {{count}} entities?,Delete {{count}} entities?
+Delete {{count}} entity?,Delete {{count}} entity?
 Delete {{count}} files,Delete {{count}} files
+Delete {{count}} files?,Delete {{count}} files?
 Delete entities and documents,엔티티 및 문서 삭제
 Delete entry,항목 삭제
 Delete file,파일 삭제
@@ -1287,6 +1301,8 @@ RAW,RAW
                         or editing entities—not when changing chart settings (save handles that).","현재 컬렉션을 대상으로 쿼리를 다시 실행합니다. 엔티티를 가져오거나
 편집한 후에 이 기능을 사용하세요. 차트 설정을 변경할 때는 사용하지 마세요(차트 설정 변경 시 자동으로 처리됩니다)."
 Re-translate {{language}} {{label}},Re-translate {{language}} {{label}}
+Re-translate {{language}} from {{source}},Re-translate {{language}} from {{source}}
+Re-translate {{language}} from {{source}} — replaces what is there,Re-translate {{language}} from {{source}} — replaces what is there
 Re-uploaded document,다시 업로드된 문서
 Ready,준비됨
 Receiving email,수신 이메일 주소
@@ -1443,6 +1459,8 @@ Seconds,초
 Secret keys,비밀 키
 Security,보안
 Select,선택
+"Select {{name}}, {{type}}, {{size}}","Select {{name}}, {{type}}, {{size}}"
+"Select {{name}}, {{type}}, {{size}}, {{duration}}","Select {{name}}, {{type}}, {{size}}, {{duration}}"
 Select & Search,선택 및 검색
 "Select a dimension to see supported chart types, or use Metric for a total count.","지원되는 차트 유형을 확인하려면 차원을 선택하거나, 총 개수를 확인하려면 ‘지표’를 사용하세요."
 Select a document to connect to a specific paragraph,특정 단락에 연결할 문서를 선택하세요
@@ -1476,6 +1494,8 @@ Select...,선택
 Select…,선택…
 Selected,선택됨
 selected,선택 완료
+Selected {{selected}} of {{total}},Selected {{selected}} of {{total}}
+Selected **{{selected}}** of **{{total}}**,Selected **{{selected}}** of **{{total}}**
 Selected entities,선택한 엔티티
 selected of,~ 중 선택됨
 Selected or suggested,선택된 또는 추천된
@@ -1523,6 +1543,7 @@ Shared as editor,편집자로 공유
 Shared as viewer,뷰어로 공유
 Show actions,작업 표시
 Show all,모두 보기
+Show all {{count}} files,Show all {{count}} files
 Show cookie policy,쿠키 정책 보기
 Show details,자세히 보기
 Show filters,필터 보기
@@ -1530,13 +1551,16 @@ Show in cards,카드에 표시하기
 Show information,정보 보기
 Show less,더 적게 보기
 Show more,자세히 보기
+Show more — {{count}} remaining,Show more — {{count}} remaining
 Show password,비밀번호 표시
 Show remaining in panel,패널에 남은 항목 표시
 Show the matches in,일치 항목 표시:
 Show the selected records,선택한 레코드 보기
 Show toolbar,도구 모음 표시
 Showing,표시 중
+Showing **{{from}}-{{to}}** of **{{total}}**,Showing **{{from}}-{{to}}** of **{{total}}**
 Showing the top,상위 결과 표시
+Showing the top {{cap}} of {{total}} relationships,Showing the top {{cap}} of {{total}} relationships
 Shown in the header at,헤더에 표시되는 크기
 shown of,/
 Side panel tabs,사이드 패널 탭
@@ -1826,6 +1850,7 @@ Translating,Translating
 Translation,번역
 Translation service is unavailable,Translation service is unavailable
 translation.language_not_installed,"Language ""{language}"" is not installed."
+translation.predefined_key_not_found,"Predefined translation key ""{key}"" is not available for locale ""{language}""."
 translation.predefined_not_available,Predefined translation for locale {locale} is not available
 Translations,번역
 Translations are still pending,번역이 아직 진행 중입니다
@@ -1880,6 +1905,7 @@ Updated settings,업데이트된 설정
 Updated translations,업데이트된 번역본
 Updated user,업데이트된 사용자
 Updating template properties across,전체에서 템플릿 속성 업데이트
+Updating template properties across {{count}} entities ...,Updating template properties across {{count}} entities ...
 Updating…,업데이트 중…
 Upload,업로드
 Upload and select file,업로드 및 파일 선택
@@ -1894,6 +1920,7 @@ Uploaded document,업로드된 문서
 Uploaded file,업로드된 파일
 Uploading,업로드 중
 Uploading ...,업로드 중
+Uploading {{filename}} {{progress}}%,Uploading {{filename}} {{progress}}%
 Uploads,업로드
 URL,URL
 Use,사용
@@ -1951,6 +1978,12 @@ Uwazi UI,Uwazi UI
 uwazi.io,uwazi.io
 Validating,검증
 Validating file structure and headers.,파일 구조 및 헤더를 검증 중입니다.
+validation_error.additionalProperties,must NOT have additional properties: {property}
+validation_error.invalid_date,must be a date ({format})
+validation_error.invalid_type,"Invalid input: expected {expected}, received {received}"
+validation_error.required,must have required property '{property}'
+validation_error.taken,The name {name} is taken
+validation_error.too_small,Too small: expected {origin} to have >= {minimum}
 Value,값
 Value and percentage,값과 백분율
 Value cannot be transformed to the correct type,값을 올바른 형식으로 변환할 수 없습니다.
@@ -2023,35 +2056,3 @@ Zoom in,확대
 Zoom in library view,라이브러리 뷰 확대
 Zoom out,축소
 Zoom out library view,라이브러리 뷰 축소
-"Selected {{selected}} of {{total}}","Selected {{selected}} of {{total}}"
-"{{selected}} of {{total}}","{{selected}} of {{total}}"
-"Selected **{{selected}}** of **{{total}}**","Selected **{{selected}}** of **{{total}}**"
-"Show all {{count}} files","Show all {{count}} files"
-"Copy {{count}} field","Copy {{count}} field"
-"Copy {{count}} fields","Copy {{count}} fields"
-"Delete {{count}} files?","Delete {{count}} files?"
-"Are you sure you want to delete {{count}} files?","Are you sure you want to delete {{count}} files?"
-"Are you sure you want to delete ""{{name}}""?","Are you sure you want to delete ""{{name}}""?"
-"Are you sure you want to delete {{count}} relationships? This action cannot be undone.","Are you sure you want to delete {{count}} relationships? This action cannot be undone."
-"Showing the top {{cap}} of {{total}} relationships","Showing the top {{cap}} of {{total}} relationships"
-"Showing **{{from}}-{{to}}** of **{{total}}**","Showing **{{from}}-{{to}}** of **{{total}}**"
-"**{{start}}-{{end}}** of **{{total}}**","**{{start}}-{{end}}** of **{{total}}**"
-"**{{current}}** of **{{total}}** hubs","**{{current}}** of **{{total}}** hubs"
-"**{{selected}}** selected of **{{shown}}** shown of **{{total}}** entities","**{{selected}}** selected of **{{shown}}** shown of **{{total}}** entities"
-"**{{shown}}** shown of **{{total}}** entities","**{{shown}}** shown of **{{total}}** entities"
-"**{{relationships}}** relationships, **{{entities}}** entities","**{{relationships}}** relationships, **{{entities}}** entities"
-"Show more — {{count}} remaining","Show more — {{count}} remaining"
-"Delete {{count}} entity?","Delete {{count}} entity?"
-"Delete {{count}} entities?","Delete {{count}} entities?"
-"Uploading {{filename}} {{progress}}%","Uploading {{filename}} {{progress}}%"
-"Updating template properties across {{count}} entities ...","Updating template properties across {{count}} entities ..."
-"Re-translate {{language}} from {{source}}","Re-translate {{language}} from {{source}}"
-"Re-translate {{language}} from {{source}} — replaces what is there","Re-translate {{language}} from {{source}} — replaces what is there"
-"Select {{name}}, {{type}}, {{size}}","Select {{name}}, {{type}}, {{size}}"
-"Select {{name}}, {{type}}, {{size}}, {{duration}}","Select {{name}}, {{type}}, {{size}}, {{duration}}"
-validation_error.invalid_date,must be a date ({format})
-validation_error.required,must have required property '{property}'
-validation_error.taken,The name {name} is taken
-validation_error.invalid_type,"Invalid input: expected {expected}, received {received}"
-validation_error.too_small,Too small: expected {origin} to have >= {minimum}
-validation_error.additionalProperties,must NOT have additional properties: {property}

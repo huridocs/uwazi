@@ -2,6 +2,12 @@ Key,Thai
 """Costa Rica""","""คอสตาริกา"""
 """the status""~5","""สถานภาพ ทางกฎหมาย""~5"
 {{empty}} of {{total}} other languages empty,{{empty}} of {{total}} other languages empty
+{{selected}} of {{total}},{{selected}} of {{total}}
+**{{current}}** of **{{total}}** hubs,**{{current}}** of **{{total}}** hubs
+"**{{relationships}}** relationships, **{{entities}}** entities","**{{relationships}}** relationships, **{{entities}}** entities"
+**{{selected}}** selected of **{{shown}}** shown of **{{total}}** entities,**{{selected}}** selected of **{{shown}}** shown of **{{total}}** entities
+**{{shown}}** shown of **{{total}}** entities,**{{shown}}** shown of **{{total}}** entities
+**{{start}}-{{end}}** of **{{total}}**,**{{start}}-{{end}}** of **{{total}}**
 *land,*แลนด์
 *please keep this key secret and don't share it.,*โปรดเก็บรหัสนี้ไว้เป็นความลับและอย่าเปิดเผยให้ใครทราบ
 + Add data source,+ เพิ่มแหล่งข้อมูล
@@ -142,6 +148,9 @@ application.property_creator.incorrect_property_type_error,The following type is
 Apply,นำไปใช้
 Are you sure you want to continue?,คุณแน่ใจหรือไม่ว่าต้องการดำเนินการต่อ?
 Are you sure you want to delete,คุณแน่ใจหรือไม่ว่าต้องการลบ
+"Are you sure you want to delete ""{{name}}""?","Are you sure you want to delete ""{{name}}""?"
+Are you sure you want to delete {{count}} files?,Are you sure you want to delete {{count}} files?
+Are you sure you want to delete {{count}} relationships? This action cannot be undone.,Are you sure you want to delete {{count}} relationships? This action cannot be undone.
 "Are you sure you want to delete the selected visualizations? This action cannot be
               undone.","คุณแน่ใจหรือไม่ว่าต้องการลบการแสดงข้อมูลที่เลือกไว้? การดำเนินการนี้ไม่สามารถ
 ยกเลิกได้"
@@ -315,6 +324,8 @@ Cookie preferences,การตั้งค่าคุกกี้
 Copied,คัดลอกแล้ว
 Copied to clipboard,คัดลอกไปยังคลิปบอร์ดแล้ว
 Copy,คัดลอก
+Copy {{count}} field,Copy {{count}} field
+Copy {{count}} fields,Copy {{count}} fields
 Copy From,คัดลอกจาก
 Copy from,คัดลอกจาก
 Copy from this entity,คัดลอกจากเอนทิตีนี้
@@ -444,7 +455,10 @@ Default template set successfully.,ตั้งค่าแม่แบบเร
 Default View,มุมมองเริ่มต้น
 Delete,ลบ
 DELETE,ลบ
+Delete {{count}} entities?,Delete {{count}} entities?
+Delete {{count}} entity?,Delete {{count}} entity?
 Delete {{count}} files,Delete {{count}} files
+Delete {{count}} files?,Delete {{count}} files?
 Delete entities and documents,ลบเอนทิตีและเอกสาร
 Delete entry,ลบรายการ
 Delete file,ลบไฟล์
@@ -1295,6 +1309,8 @@ RAW,RAW
                         or editing entities—not when changing chart settings (save handles that).","เรียกใช้คำสั่งนี้อีกครั้งกับคอลเลกชันปัจจุบันของคุณ ใช้คำสั่งนี้หลังจากนำเข้า
 หรือแก้ไขเอนทิตี — ไม่ใช่เมื่อปรับเปลี่ยนการตั้งค่าแผนภูมิ (ระบบจะจัดการส่วนนั้นให้แล้ว)"
 Re-translate {{language}} {{label}},Re-translate {{language}} {{label}}
+Re-translate {{language}} from {{source}},Re-translate {{language}} from {{source}}
+Re-translate {{language}} from {{source}} — replaces what is there,Re-translate {{language}} from {{source}} — replaces what is there
 Re-uploaded document,เอกสารที่อัปโหลดใหม่
 Ready,พร้อมแล้ว
 Receiving email,รับอีเมล
@@ -1451,6 +1467,8 @@ Seconds,วินาที
 Secret keys,กุญแจลับ
 Security,ความปลอดภัย
 Select,เลือก
+"Select {{name}}, {{type}}, {{size}}","Select {{name}}, {{type}}, {{size}}"
+"Select {{name}}, {{type}}, {{size}}, {{duration}}","Select {{name}}, {{type}}, {{size}}, {{duration}}"
 Select & Search,เลือกและค้นหา
 "Select a dimension to see supported chart types, or use Metric for a total count.",เลือกมิติข้อมูลเพื่อดูประเภทกราฟที่รองรับ หรือใช้ Metric เพื่อดูจำนวนรวม
 Select a document to connect to a specific paragraph,เลือกเอกสารเพื่อเชื่อมโยงไปยังย่อหน้าเฉพาะ
@@ -1484,6 +1502,8 @@ Select...,เลือก...
 Select…,เลือก…
 Selected,ที่เลือกไว้
 selected,เลือกแล้ว
+Selected {{selected}} of {{total}},Selected {{selected}} of {{total}}
+Selected **{{selected}}** of **{{total}}**,Selected **{{selected}}** of **{{total}}**
 Selected entities,เอนทิตีที่เลือก
 selected of,ถูกเลือกโดย
 Selected or suggested,ที่เลือกหรือที่แนะนำ
@@ -1531,6 +1551,7 @@ Shared as editor,แบ่งปันสิทธิ์การแก้ไข
 Shared as viewer,แบ่งปันสิทธิ์การมอง
 Show actions,แสดงการดำเนินการ
 Show all,แสดงทั้งหมด
+Show all {{count}} files,Show all {{count}} files
 Show cookie policy,แสดงนโยบายคุกกี้
 Show details,แสดงรายละเอียด
 Show filters,แสดงตัวกรอง
@@ -1538,13 +1559,16 @@ Show in cards,แสดงในรูปแบบบัตร
 Show information,แสดงข้อมูล
 Show less,แสดงน้อยลง
 Show more,แสดงมากขึ้น
+Show more — {{count}} remaining,Show more — {{count}} remaining
 Show password,แสดงรหัสผ่าน
 Show remaining in panel,แสดงจำนวนที่เหลือในแผง
 Show the matches in,แสดงรายการที่ตรงกันใน
 Show the selected records,แสดงระเบียนที่เลือก
 Show toolbar,แสดงแถบเครื่องมือ
 Showing,กำลังแสดง
+Showing **{{from}}-{{to}}** of **{{total}}**,Showing **{{from}}-{{to}}** of **{{total}}**
 Showing the top,แสดงส่วนบน
+Showing the top {{cap}} of {{total}} relationships,Showing the top {{cap}} of {{total}} relationships
 Shown in the header at,แสดงในส่วนหัวที่
 shown of,แสดงโดย
 Side panel tabs,แท็บแผงด้านข้าง
@@ -1834,6 +1858,7 @@ Translating,Translating
 Translation,การแปล
 Translation service is unavailable,Translation service is unavailable
 translation.language_not_installed,"Language ""{language}"" is not installed."
+translation.predefined_key_not_found,"Predefined translation key ""{key}"" is not available for locale ""{language}""."
 translation.predefined_not_available,Predefined translation for locale {locale} is not available
 Translations,การแปล
 Translations are still pending,การแปลยังไม่เสร็จ
@@ -1888,6 +1913,7 @@ Updated settings,การตั้งค่าที่อัปเดตแล
 Updated translations,การแปลที่อัปเดตแล้ว
 Updated user,ผู้ใช้ที่อัปเดตแล้ว
 Updating template properties across,อัปเดตคุณสมบัติของเทมเพลตในทุกส่วน
+Updating template properties across {{count}} entities ...,Updating template properties across {{count}} entities ...
 Updating…,กำลังอัปเดต…
 Upload,อัปโหลด
 Upload and select file,นำเข้าและเลือกไฟล์
@@ -1902,6 +1928,7 @@ Uploaded document,เอกสารที่อัปโหลดแล้ว
 Uploaded file,ไฟล์ที่อัปโหลดแล้ว
 Uploading,การอัพโหลด
 Uploading ...,นำเข้า...
+Uploading {{filename}} {{progress}}%,Uploading {{filename}} {{progress}}%
 Uploads,อัปโหลด
 URL,url
 Use,ใช้
@@ -1959,6 +1986,12 @@ Uwazi UI,uwazi ui
 uwazi.io,uwazi.io
 Validating,การตรวจสอบความถูกต้อง
 Validating file structure and headers.,ตรวจสอบโครงสร้างไฟล์และส่วนหัว
+validation_error.additionalProperties,must NOT have additional properties: {property}
+validation_error.invalid_date,must be a date ({format})
+validation_error.invalid_type,"Invalid input: expected {expected}, received {received}"
+validation_error.required,must have required property '{property}'
+validation_error.taken,The name {name} is taken
+validation_error.too_small,Too small: expected {origin} to have >= {minimum}
 Value,ค่า
 Value and percentage,ค่าและเปอร์เซ็นต์
 Value cannot be transformed to the correct type,ไม่สามารถแปลงค่าให้เป็นประเภทที่ถูกต้องได้
@@ -2031,35 +2064,3 @@ Zoom in,ขยายเข้า
 Zoom in library view,ขยายเข้าไปยังมุมมองไลบรารี
 Zoom out,ขยายออก
 Zoom out library view,ขยายออกไปยังมุมมองไลบรารี
-"Selected {{selected}} of {{total}}","Selected {{selected}} of {{total}}"
-"{{selected}} of {{total}}","{{selected}} of {{total}}"
-"Selected **{{selected}}** of **{{total}}**","Selected **{{selected}}** of **{{total}}**"
-"Show all {{count}} files","Show all {{count}} files"
-"Copy {{count}} field","Copy {{count}} field"
-"Copy {{count}} fields","Copy {{count}} fields"
-"Delete {{count}} files?","Delete {{count}} files?"
-"Are you sure you want to delete {{count}} files?","Are you sure you want to delete {{count}} files?"
-"Are you sure you want to delete ""{{name}}""?","Are you sure you want to delete ""{{name}}""?"
-"Are you sure you want to delete {{count}} relationships? This action cannot be undone.","Are you sure you want to delete {{count}} relationships? This action cannot be undone."
-"Showing the top {{cap}} of {{total}} relationships","Showing the top {{cap}} of {{total}} relationships"
-"Showing **{{from}}-{{to}}** of **{{total}}**","Showing **{{from}}-{{to}}** of **{{total}}**"
-"**{{start}}-{{end}}** of **{{total}}**","**{{start}}-{{end}}** of **{{total}}**"
-"**{{current}}** of **{{total}}** hubs","**{{current}}** of **{{total}}** hubs"
-"**{{selected}}** selected of **{{shown}}** shown of **{{total}}** entities","**{{selected}}** selected of **{{shown}}** shown of **{{total}}** entities"
-"**{{shown}}** shown of **{{total}}** entities","**{{shown}}** shown of **{{total}}** entities"
-"**{{relationships}}** relationships, **{{entities}}** entities","**{{relationships}}** relationships, **{{entities}}** entities"
-"Show more — {{count}} remaining","Show more — {{count}} remaining"
-"Delete {{count}} entity?","Delete {{count}} entity?"
-"Delete {{count}} entities?","Delete {{count}} entities?"
-"Uploading {{filename}} {{progress}}%","Uploading {{filename}} {{progress}}%"
-"Updating template properties across {{count}} entities ...","Updating template properties across {{count}} entities ..."
-"Re-translate {{language}} from {{source}}","Re-translate {{language}} from {{source}}"
-"Re-translate {{language}} from {{source}} — replaces what is there","Re-translate {{language}} from {{source}} — replaces what is there"
-"Select {{name}}, {{type}}, {{size}}","Select {{name}}, {{type}}, {{size}}"
-"Select {{name}}, {{type}}, {{size}}, {{duration}}","Select {{name}}, {{type}}, {{size}}, {{duration}}"
-validation_error.invalid_date,must be a date ({format})
-validation_error.required,must have required property '{property}'
-validation_error.taken,The name {name} is taken
-validation_error.invalid_type,"Invalid input: expected {expected}, received {received}"
-validation_error.too_small,Too small: expected {origin} to have >= {minimum}
-validation_error.additionalProperties,must NOT have additional properties: {property}

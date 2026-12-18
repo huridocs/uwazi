@@ -1,6 +1,6 @@
 import React, { useLayoutEffect, useRef, useState, type FormEvent } from 'react';
 import { createPortal } from 'react-dom';
-import { Translate } from '#app/I18N/index.js';
+import { t, Translate } from '#app/I18N/index.js';
 import { InputField, Select } from '#V2/Components/Forms/index.js';
 import { Button, Modal } from '#V2/Components/UI/index.js';
 import { foldLabel } from '../functions/addThesaurusValue.js';
@@ -65,7 +65,7 @@ const AddThesaurusValueModal = ({
   };
 
   const dialog = (
-    <Modal size="sm" ariaLabel="Add thesaurus value">
+    <Modal size="sm" ariaLabel={t('System', 'Add thesaurus value', null, false)}>
       <form onSubmit={submit}>
         <Modal.Header>
           <h1 className="text-xl font-medium text-ink">

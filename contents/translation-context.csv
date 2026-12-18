@@ -1888,3 +1888,4 @@ validation_error.taken,Toast notification,Shared,Field failed validation: the na
 validation_error.invalid_type,Toast notification,Shared,Field failed validation: expected type {expected} but received {received}.,false
 validation_error.too_small,Toast notification,Shared,Field failed validation: {origin} is below the minimum {minimum}.,false
 validation_error.additionalProperties,Toast notification,Shared,Field failed validation: unexpected property {property} is not allowed.,false
+translation.predefined_key_not_found,Toast notification,Settings > Translations,"Resetting a System UI key failed: {key} is not a shipped CSV key for locale {language}.",false

@@ -2,6 +2,12 @@ Key,Turkish
 """Costa Rica""","""Kosta Rika"""
 """the status""~5","""hukuki durum""~5"
 {{empty}} of {{total}} other languages empty,{{empty}} of {{total}} other languages empty
+{{selected}} of {{total}},{{selected}} of {{total}}
+**{{current}}** of **{{total}}** hubs,**{{current}}** of **{{total}}** hubs
+"**{{relationships}}** relationships, **{{entities}}** entities","**{{relationships}}** relationships, **{{entities}}** entities"
+**{{selected}}** selected of **{{shown}}** shown of **{{total}}** entities,**{{selected}}** selected of **{{shown}}** shown of **{{total}}** entities
+**{{shown}}** shown of **{{total}}** entities,**{{shown}}** shown of **{{total}}** entities
+**{{start}}-{{end}}** of **{{total}}**,**{{start}}-{{end}}** of **{{total}}**
 *land,*istan
 *please keep this key secret and don't share it.,*Lütfen bu anahtarı gizli tutun ve kimseyle paylaşmayın.
 + Add data source,+ Veri kaynağı ekle
@@ -142,6 +148,9 @@ application.property_creator.incorrect_property_type_error,The following type is
 Apply,Uygula
 Are you sure you want to continue?,Devam etmek istediğinizden emin misiniz?
 Are you sure you want to delete,Silmek istediğinizden emin misiniz?
+"Are you sure you want to delete ""{{name}}""?","Are you sure you want to delete ""{{name}}""?"
+Are you sure you want to delete {{count}} files?,Are you sure you want to delete {{count}} files?
+Are you sure you want to delete {{count}} relationships? This action cannot be undone.,Are you sure you want to delete {{count}} relationships? This action cannot be undone.
 "Are you sure you want to delete the selected visualizations? This action cannot be
               undone.","Seçili görselleştirmeleri silmek istediğinizden emin misiniz? Bu işlem
 geri alınamaz."
@@ -315,6 +324,8 @@ Cookie preferences,Çerez tercihleri
 Copied,Kopyalandı
 Copied to clipboard,Panoya kopyalandı
 Copy,Kopyala
+Copy {{count}} field,Copy {{count}} field
+Copy {{count}} fields,Copy {{count}} fields
 Copy From,Şuradan kopyala
 Copy from,Şuradan kopyala
 Copy from this entity,Bu varlıktan kopyala
@@ -444,7 +455,10 @@ Default template set successfully.,Varsayılan şablon başarıyla ayarlandı.
 Default View,Varsayılan Görünüm
 Delete,Sil
 DELETE,Sil
+Delete {{count}} entities?,Delete {{count}} entities?
+Delete {{count}} entity?,Delete {{count}} entity?
 Delete {{count}} files,Delete {{count}} files
+Delete {{count}} files?,Delete {{count}} files?
 Delete entities and documents,Varlıkları ve belgeleri sil
 Delete entry,Girdiyi sil
 Delete file,Dosyayı sil
@@ -1294,6 +1308,8 @@ RAW,RAW
                         or editing entities—not when changing chart settings (save handles that).","Sorguyu mevcut koleksiyonunuzda yeniden çalıştırır. Bunu, varlıkları içe aktardıktan
 veya düzenledikten sonra kullanın; grafik ayarlarını değiştirirken değil (bu işlem kaydetme işlemiyle halledilir)."
 Re-translate {{language}} {{label}},Re-translate {{language}} {{label}}
+Re-translate {{language}} from {{source}},Re-translate {{language}} from {{source}}
+Re-translate {{language}} from {{source}} — replaces what is there,Re-translate {{language}} from {{source}} — replaces what is there
 Re-uploaded document,Yeniden yüklenen belge
 Ready,Hazır
 Receiving email,E-posta alma
@@ -1450,6 +1466,8 @@ Seconds,Saniye
 Secret keys,Gizli anahtarlar
 Security,Güvenlik
 Select,Seç
+"Select {{name}}, {{type}}, {{size}}","Select {{name}}, {{type}}, {{size}}"
+"Select {{name}}, {{type}}, {{size}}, {{duration}}","Select {{name}}, {{type}}, {{size}}, {{duration}}"
 Select & Search,Seç ve Ara
 "Select a dimension to see supported chart types, or use Metric for a total count.",Desteklenen grafik türlerini görmek için bir boyut seçin ya da toplam sayıyı görmek için “Metrik” seçeneğini kullanın.
 Select a document to connect to a specific paragraph,Belirli bir paragrafa bağlanmak için bir belge seçin
@@ -1483,6 +1501,8 @@ Select...,Seç...
 Select…,Seçin…
 Selected,Seçilen
 selected,seçilmiş
+Selected {{selected}} of {{total}},Selected {{selected}} of {{total}}
+Selected **{{selected}}** of **{{total}}**,Selected **{{selected}}** of **{{total}}**
 Selected entities,Seçili varlıklar
 selected of,arasından seçildi
 Selected or suggested,Seçilmiş veya önerilen
@@ -1530,6 +1550,7 @@ Shared as editor,Editör olarak paylaş
 Shared as viewer,Görüntüleyici olarak paylaş
 Show actions,İşlemleri göster
 Show all,Tümünü göster
+Show all {{count}} files,Show all {{count}} files
 Show cookie policy,Çerez politikasını göster
 Show details,Ayrıntıları göster
 Show filters,Filtreleri göster
@@ -1537,13 +1558,16 @@ Show in cards,Fişte göster
 Show information,Bilgileri göster
 Show less,Daha az göster
 Show more,Daha fazla göster
+Show more — {{count}} remaining,Show more — {{count}} remaining
 Show password,Parolayı göster
 Show remaining in panel,Panelde kalanları göster
 Show the matches in,Eşleşmeleri göster:
 Show the selected records,Seçili kayıtları göster
 Show toolbar,Araç çubuğunu göster
 Showing,Gösteriliyor
+Showing **{{from}}-{{to}}** of **{{total}}**,Showing **{{from}}-{{to}}** of **{{total}}**
 Showing the top,Gösterilen ilk
+Showing the top {{cap}} of {{total}} relationships,Showing the top {{cap}} of {{total}} relationships
 Shown in the header at,Üst bilgide gösterilen boyut
 shown of,gösterilen
 Side panel tabs,Yan panel sekmeleri
@@ -1833,6 +1857,7 @@ Translating,Translating
 Translation,Çeviri
 Translation service is unavailable,Translation service is unavailable
 translation.language_not_installed,"Language ""{language}"" is not installed."
+translation.predefined_key_not_found,"Predefined translation key ""{key}"" is not available for locale ""{language}""."
 translation.predefined_not_available,Predefined translation for locale {locale} is not available
 Translations,Çeviriler
 Translations are still pending,Çeviriler hâlâ sürüyor
@@ -1887,6 +1912,7 @@ Updated settings,Güncellenen ayarlar
 Updated translations,Güncellenen çeviriler
 Updated user,Güncellenen kullanıcı
 Updating template properties across,Şablon özellikleri güncelleniyor —
+Updating template properties across {{count}} entities ...,Updating template properties across {{count}} entities ...
 Updating…,Güncelleniyor…
 Upload,Yükle
 Upload and select file,Dosya yükle ve seç
@@ -1901,6 +1927,7 @@ Uploaded document,Yüklenen belge
 Uploaded file,Yüklenen dosya
 Uploading,Yükleniyor
 Uploading ...,Yükleniyor ...
+Uploading {{filename}} {{progress}}%,Uploading {{filename}} {{progress}}%
 Uploads,Yüklemeler
 URL,URL
 Use,Kullan
@@ -1958,6 +1985,12 @@ Uwazi UI,Uwazi Kullanıcı Arayüzü
 uwazi.io,uwazi.io
 Validating,Doğrulanıyor
 Validating file structure and headers.,Dosya yapısı ve başlıklar doğrulanıyor.
+validation_error.additionalProperties,must NOT have additional properties: {property}
+validation_error.invalid_date,must be a date ({format})
+validation_error.invalid_type,"Invalid input: expected {expected}, received {received}"
+validation_error.required,must have required property '{property}'
+validation_error.taken,The name {name} is taken
+validation_error.too_small,Too small: expected {origin} to have >= {minimum}
 Value,Değer
 Value and percentage,Değer ve yüzde
 Value cannot be transformed to the correct type,"Değer, doğru türe dönüştürülemiyor"
@@ -2030,35 +2063,3 @@ Zoom in,Yakınlaştır
 Zoom in library view,Kütüphane görünümünü yakınlaştır
 Zoom out,Uzaklaştır
 Zoom out library view,Kütüphane görünümünü uzaklaştır
-"Selected {{selected}} of {{total}}","Selected {{selected}} of {{total}}"
-"{{selected}} of {{total}}","{{selected}} of {{total}}"
-"Selected **{{selected}}** of **{{total}}**","Selected **{{selected}}** of **{{total}}**"
-"Show all {{count}} files","Show all {{count}} files"
-"Copy {{count}} field","Copy {{count}} field"
-"Copy {{count}} fields","Copy {{count}} fields"
-"Delete {{count}} files?","Delete {{count}} files?"
-"Are you sure you want to delete {{count}} files?","Are you sure you want to delete {{count}} files?"
-"Are you sure you want to delete ""{{name}}""?","Are you sure you want to delete ""{{name}}""?"
-"Are you sure you want to delete {{count}} relationships? This action cannot be undone.","Are you sure you want to delete {{count}} relationships? This action cannot be undone."
-"Showing the top {{cap}} of {{total}} relationships","Showing the top {{cap}} of {{total}} relationships"
-"Showing **{{from}}-{{to}}** of **{{total}}**","Showing **{{from}}-{{to}}** of **{{total}}**"
-"**{{start}}-{{end}}** of **{{total}}**","**{{start}}-{{end}}** of **{{total}}**"
-"**{{current}}** of **{{total}}** hubs","**{{current}}** of **{{total}}** hubs"
-"**{{selected}}** selected of **{{shown}}** shown of **{{total}}** entities","**{{selected}}** selected of **{{shown}}** shown of **{{total}}** entities"
-"**{{shown}}** shown of **{{total}}** entities","**{{shown}}** shown of **{{total}}** entities"
-"**{{relationships}}** relationships, **{{entities}}** entities","**{{relationships}}** relationships, **{{entities}}** entities"
-"Show more — {{count}} remaining","Show more — {{count}} remaining"
-"Delete {{count}} entity?","Delete {{count}} entity?"
-"Delete {{count}} entities?","Delete {{count}} entities?"
-"Uploading {{filename}} {{progress}}%","Uploading {{filename}} {{progress}}%"
-"Updating template properties across {{count}} entities ...","Updating template properties across {{count}} entities ..."
-"Re-translate {{language}} from {{source}}","Re-translate {{language}} from {{source}}"
-"Re-translate {{language}} from {{source}} — replaces what is there","Re-translate {{language}} from {{source}} — replaces what is there"
-"Select {{name}}, {{type}}, {{size}}","Select {{name}}, {{type}}, {{size}}"
-"Select {{name}}, {{type}}, {{size}}, {{duration}}","Select {{name}}, {{type}}, {{size}}, {{duration}}"
-validation_error.invalid_date,must be a date ({format})
-validation_error.required,must have required property '{property}'
-validation_error.taken,The name {name} is taken
-validation_error.invalid_type,"Invalid input: expected {expected}, received {received}"
-validation_error.too_small,Too small: expected {origin} to have >= {minimum}
-validation_error.additionalProperties,must NOT have additional properties: {property}

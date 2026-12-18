@@ -2,6 +2,12 @@ Key,Arabic
 """Costa Rica""","""كوستاريكا"""
 """the status""~5","""الوضع القانوني""~5"
 {{empty}} of {{total}} other languages empty,{{empty}} of {{total}} other languages empty
+{{selected}} of {{total}},{{selected}} of {{total}}
+**{{current}}** of **{{total}}** hubs,**{{current}}** of **{{total}}** hubs
+"**{{relationships}}** relationships, **{{entities}}** entities","**{{relationships}}** relationships, **{{entities}}** entities"
+**{{selected}}** selected of **{{shown}}** shown of **{{total}}** entities,**{{selected}}** selected of **{{shown}}** shown of **{{total}}** entities
+**{{shown}}** shown of **{{total}}** entities,**{{shown}}** shown of **{{total}}** entities
+**{{start}}-{{end}}** of **{{total}}**,**{{start}}-{{end}}** of **{{total}}**
 *land,*ستان
 *please keep this key secret and don't share it.,*يرجى الحفاظ على سرية هذا الرمز وعدم مشاركته مع أي شخص.
 + Add data source,+ إضافة مصدر بيانات
@@ -142,6 +148,9 @@ application.property_creator.incorrect_property_type_error,The following type is
 Apply,تطبيق
 Are you sure you want to continue?,هل أنت متأكد من أنك تريد المتابعة؟
 Are you sure you want to delete,هل أنت متأكد من أنك تريد حذف
+"Are you sure you want to delete ""{{name}}""?","Are you sure you want to delete ""{{name}}""?"
+Are you sure you want to delete {{count}} files?,Are you sure you want to delete {{count}} files?
+Are you sure you want to delete {{count}} relationships? This action cannot be undone.,Are you sure you want to delete {{count}} relationships? This action cannot be undone.
 "Are you sure you want to delete the selected visualizations? This action cannot be
               undone.","هل أنت متأكد من رغبتك في حذف العروض المرئية المحددة؟ لا يمكن
  التراجع عن هذا الإجراء."
@@ -314,6 +323,8 @@ Cookie preferences,تفضيلات ملفات تعريف الارتباط
 Copied,تم النسخ
 Copied to clipboard,تم نسخه إلى الحافظة
 Copy,نسخ
+Copy {{count}} field,Copy {{count}} field
+Copy {{count}} fields,Copy {{count}} fields
 Copy From,النسخ من
 Copy from,النسخ من
 Copy from this entity,النسخ من هذا الكيان
@@ -443,7 +454,10 @@ Default template set successfully.,تم تعيين القالب الافتراض
 Default View,العرض الافتراضي
 Delete,حذف
 DELETE,حذف
+Delete {{count}} entities?,Delete {{count}} entities?
+Delete {{count}} entity?,Delete {{count}} entity?
 Delete {{count}} files,Delete {{count}} files
+Delete {{count}} files?,Delete {{count}} files?
 Delete entities and documents,حذف الكيانات والمستندات
 Delete entry,حذف الإدخال
 Delete file,مسح الملف
@@ -1294,6 +1308,8 @@ RAW,RAW
                         or editing entities—not when changing chart settings (save handles that).","إعادة تشغيل الاستعلام على المجموعة الحالية. استخدم هذه الميزة بعد استيراد
  أو تعديل الكيانات — وليس عند تغيير إعدادات المخطط (فعمليّة الحفظ تتولى ذلك)."
 Re-translate {{language}} {{label}},Re-translate {{language}} {{label}}
+Re-translate {{language}} from {{source}},Re-translate {{language}} from {{source}}
+Re-translate {{language}} from {{source}} — replaces what is there,Re-translate {{language}} from {{source}} — replaces what is there
 Re-uploaded document,وثيقة أعيد تحميلها
 Ready,جاهز
 Receiving email,البريد الالكتروني المستقبل
@@ -1450,6 +1466,8 @@ Seconds,ثوانٍ
 Secret keys,المفاتيح السرية
 Security,الأمان
 Select,اختر
+"Select {{name}}, {{type}}, {{size}}","Select {{name}}, {{type}}, {{size}}"
+"Select {{name}}, {{type}}, {{size}}, {{duration}}","Select {{name}}, {{type}}, {{size}}, {{duration}}"
 Select & Search,اختر وابحث
 "Select a dimension to see supported chart types, or use Metric for a total count.",اختر بعدًا ما للاطلاع على أنواع المخططات المدعومة، أو استخدم «المقياس» للحصول على العدد الإجمالي.
 Select a document to connect to a specific paragraph,اختر مستندًا للربط بفقرة معينة
@@ -1483,6 +1501,8 @@ Select...,اختار...
 Select…,تحديد…
 Selected,مُختار
 selected,المحدد
+Selected {{selected}} of {{total}},Selected {{selected}} of {{total}}
+Selected **{{selected}}** of **{{total}}**,Selected **{{selected}}** of **{{total}}**
 Selected entities,الكيانات المحددة
 selected of,مختار من
 Selected or suggested,مختارة أو مقترحة
@@ -1530,6 +1550,7 @@ Shared as editor,المشاركة كمحرر
 Shared as viewer,المشاركة كمشاهد
 Show actions,إظهار الإجراءات
 Show all,إظهار الكل
+Show all {{count}} files,Show all {{count}} files
 Show cookie policy,عرض سياسة ملف تعريف الارتباط
 Show details,إظهار التفاصيل
 Show filters,إظهار عوامل التصفية
@@ -1537,13 +1558,16 @@ Show in cards,اظهر في البطاقات
 Show information,عرض المعلومات
 Show less,إظهار أقل
 Show more,أظهر المزيد
+Show more — {{count}} remaining,Show more — {{count}} remaining
 Show password,إظهار كلمة المرور
 Show remaining in panel,إظهار ما تبقى في اللوحة
 Show the matches in,إظهار المطابقات في
 Show the selected records,إظهار السجلات المحددة
 Show toolbar,إظهار شريط الأدوات
 Showing,عرض
+Showing **{{from}}-{{to}}** of **{{total}}**,Showing **{{from}}-{{to}}** of **{{total}}**
 Showing the top,عرض الجزء العلوي
+Showing the top {{cap}} of {{total}} relationships,Showing the top {{cap}} of {{total}} relationships
 Shown in the header at,يظهر في الترويسة بحجم
 shown of,مبين
 Side panel tabs,علامات تبويب اللوحة الجانبية
@@ -1833,6 +1857,7 @@ Translating,Translating
 Translation,الترجمة
 Translation service is unavailable,Translation service is unavailable
 translation.language_not_installed,"Language ""{language}"" is not installed."
+translation.predefined_key_not_found,"Predefined translation key ""{key}"" is not available for locale ""{language}""."
 translation.predefined_not_available,Predefined translation for locale {locale} is not available
 Translations,الترجمات
 Translations are still pending,الترجمات لا تزال قيد الانتظار
@@ -1887,6 +1912,7 @@ Updated settings,تم تحديث الإعدادات
 Updated translations,تم تحديث الترجمات
 Updated user,تم تحديث المستخدم
 Updating template properties across,تحديث خصائص القوالب في جميع أنحاء
+Updating template properties across {{count}} entities ...,Updating template properties across {{count}} entities ...
 Updating…,جاري التحديث…
 Upload,رفع
 Upload and select file,حمل الملف واختره
@@ -1901,6 +1927,7 @@ Uploaded document,المستند الذي تم تحميله
 Uploaded file,الملف الذي تم تحميله
 Uploading,جاري التحميل
 Uploading ...,تحميل...
+Uploading {{filename}} {{progress}}%,Uploading {{filename}} {{progress}}%
 Uploads,تحميلات
 URL,عنوان URL
 Use,استخدام
@@ -1958,6 +1985,12 @@ Uwazi UI,واجهة استخدام أوازي
 uwazi.io,uwazi.io
 Validating,التحقق من الصحة
 Validating file structure and headers.,التحقق من صحة بنية الملف ورؤوسه.
+validation_error.additionalProperties,must NOT have additional properties: {property}
+validation_error.invalid_date,must be a date ({format})
+validation_error.invalid_type,"Invalid input: expected {expected}, received {received}"
+validation_error.required,must have required property '{property}'
+validation_error.taken,The name {name} is taken
+validation_error.too_small,Too small: expected {origin} to have >= {minimum}
 Value,قيمة
 Value and percentage,القيمة والنسبة المئوية
 Value cannot be transformed to the correct type,لا يمكن تحويل القيمة إلى النوع الصحيح
@@ -2030,35 +2063,3 @@ Zoom in,تكبير
 Zoom in library view,تكبير في المعاينة المكتبية
 Zoom out,تصغير
 Zoom out library view,تصغير في المعاينة المكتبية
-"Selected {{selected}} of {{total}}","Selected {{selected}} of {{total}}"
-"{{selected}} of {{total}}","{{selected}} of {{total}}"
-"Selected **{{selected}}** of **{{total}}**","Selected **{{selected}}** of **{{total}}**"
-"Show all {{count}} files","Show all {{count}} files"
-"Copy {{count}} field","Copy {{count}} field"
-"Copy {{count}} fields","Copy {{count}} fields"
-"Delete {{count}} files?","Delete {{count}} files?"
-"Are you sure you want to delete {{count}} files?","Are you sure you want to delete {{count}} files?"
-"Are you sure you want to delete ""{{name}}""?","Are you sure you want to delete ""{{name}}""?"
-"Are you sure you want to delete {{count}} relationships? This action cannot be undone.","Are you sure you want to delete {{count}} relationships? This action cannot be undone."
-"Showing the top {{cap}} of {{total}} relationships","Showing the top {{cap}} of {{total}} relationships"
-"Showing **{{from}}-{{to}}** of **{{total}}**","Showing **{{from}}-{{to}}** of **{{total}}**"
-"**{{start}}-{{end}}** of **{{total}}**","**{{start}}-{{end}}** of **{{total}}**"
-"**{{current}}** of **{{total}}** hubs","**{{current}}** of **{{total}}** hubs"
-"**{{selected}}** selected of **{{shown}}** shown of **{{total}}** entities","**{{selected}}** selected of **{{shown}}** shown of **{{total}}** entities"
-"**{{shown}}** shown of **{{total}}** entities","**{{shown}}** shown of **{{total}}** entities"
-"**{{relationships}}** relationships, **{{entities}}** entities","**{{relationships}}** relationships, **{{entities}}** entities"
-"Show more — {{count}} remaining","Show more — {{count}} remaining"
-"Delete {{count}} entity?","Delete {{count}} entity?"
-"Delete {{count}} entities?","Delete {{count}} entities?"
-"Uploading {{filename}} {{progress}}%","Uploading {{filename}} {{progress}}%"
-"Updating template properties across {{count}} entities ...","Updating template properties across {{count}} entities ..."
-"Re-translate {{language}} from {{source}}","Re-translate {{language}} from {{source}}"
-"Re-translate {{language}} from {{source}} — replaces what is there","Re-translate {{language}} from {{source}} — replaces what is there"
-"Select {{name}}, {{type}}, {{size}}","Select {{name}}, {{type}}, {{size}}"
-"Select {{name}}, {{type}}, {{size}}, {{duration}}","Select {{name}}, {{type}}, {{size}}, {{duration}}"
-validation_error.invalid_date,must be a date ({format})
-validation_error.required,must have required property '{property}'
-validation_error.taken,The name {name} is taken
-validation_error.invalid_type,"Invalid input: expected {expected}, received {received}"
-validation_error.too_small,Too small: expected {origin} to have >= {minimum}
-validation_error.additionalProperties,must NOT have additional properties: {property}

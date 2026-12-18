@@ -13,7 +13,7 @@ export class RegisterCsvImportController extends AbstractController<RequestBody>
     const { template } = RequestSchema.parse(this.request.body || {});
     if (!this.request.inputFile) throw new Error('File is not available on request object');
 
-    const {user} = this;
+    const { user } = this;
     if (user.isAnonymous()) {
       this.response.status(401).json({ message: 'User not found in request context' });
       return;

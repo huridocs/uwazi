@@ -2,6 +2,12 @@ Key,Burmese
 """Costa Rica""","""ကိုစတာရီကာ"""
 """the status""~5","""ဥပဒေရေးရာ အခြေအနေ""~5"
 {{empty}} of {{total}} other languages empty,{{empty}} of {{total}} other languages empty
+{{selected}} of {{total}},{{selected}} of {{total}}
+**{{current}}** of **{{total}}** hubs,**{{current}}** of **{{total}}** hubs
+"**{{relationships}}** relationships, **{{entities}}** entities","**{{relationships}}** relationships, **{{entities}}** entities"
+**{{selected}}** selected of **{{shown}}** shown of **{{total}}** entities,**{{selected}}** selected of **{{shown}}** shown of **{{total}}** entities
+**{{shown}}** shown of **{{total}}** entities,**{{shown}}** shown of **{{total}}** entities
+**{{start}}-{{end}}** of **{{total}}**,**{{start}}-{{end}}** of **{{total}}**
 *land,*လန်
 *please keep this key secret and don't share it.,*ဒီသော့ကို လျှို့ဝှက်ထားပြီး မမျှဝေပါနှင့်။
 + Add data source,+ ဒေတာရင်းမြစ် ထည့်ပါ
@@ -142,6 +148,9 @@ application.property_creator.incorrect_property_type_error,The following type is
 Apply,အသုံးချပါ
 Are you sure you want to continue?,ဆက်လက်လုပ်ဆောင်ချင်ပါသလား?
 Are you sure you want to delete,ဖျက်ရန် သေချာပါသလား
+"Are you sure you want to delete ""{{name}}""?","Are you sure you want to delete ""{{name}}""?"
+Are you sure you want to delete {{count}} files?,Are you sure you want to delete {{count}} files?
+Are you sure you want to delete {{count}} relationships? This action cannot be undone.,Are you sure you want to delete {{count}} relationships? This action cannot be undone.
 "Are you sure you want to delete the selected visualizations? This action cannot be
               undone.",ရွေးထားသော မြင်ကွင်းများကို ဖျက်လိုပါသလား? ဤ လုပ်ဆောင်ချက်ကို ပြန်လည် မလုပ်နိုင်ပါ။
 Are you sure you want to delete this attachment?,ဤပူးတွဲဖိုင်ကို ဖျက်လိုပါသလား?
@@ -312,6 +321,8 @@ Cookie preferences,ကွတ်ကီး ရွေးချယ်မှုမျ
 Copied,ကူးယူပြီးပါပြီ
 Copied to clipboard,ကလစ်ဘုတ်သို့ မိတ္တူကူးထားသည်။
 Copy,ကူးယူ
+Copy {{count}} field,Copy {{count}} field
+Copy {{count}} fields,Copy {{count}} fields
 Copy From,ဤမှ ကူးပါ
 Copy from,ဤမှ ကူးပါ
 Copy from this entity,ဤအဖွဲ့အစည်းမှ ကူးယူပါ
@@ -437,7 +448,10 @@ Default template set successfully.,မူလပုံစံကို အော�
 Default View,မူလ ပြသမှု
 Delete,ဖျက်ရန်
 DELETE,ဖျက်ရန်
+Delete {{count}} entities?,Delete {{count}} entities?
+Delete {{count}} entity?,Delete {{count}} entity?
 Delete {{count}} files,Delete {{count}} files
+Delete {{count}} files?,Delete {{count}} files?
 Delete entities and documents,အဖွဲ့အစည်းများနှင့် စာရွက်စာတမ်းများကို ဖျက်ပစ်ပါ။
 Delete entry,မှတ်တမ်း ဖျက်ရန်
 Delete file,ဖိုင်ကို ဖျက်ပါ
@@ -1278,6 +1292,8 @@ RAW,မပြင်ဆင်ထားသော
 "Re-runs the query against your current collection. Use this after importing
                         or editing entities—not when changing chart settings (save handles that).",သင့်လက်ရှိ စုစည်းမှုပေါ်တွင် မေးခွန်းကို ထပ်မံ ပြေးသည်။ အဖွဲ့အစည်းများကို တင်သွင်းခြင်း သို့မဟုတ် တည်းဖြတ်ပြီးနောက်တွင်သာ အသုံးပြုပါ—ဂရပ်ဇယားဆက်တင်များကို ပြောင်းလဲသည့်အခါ မဟုတ်ပါ (ထိုဆက်တင်များကို သိမ်းဆည်းရန် လက်ကိုင်များကိုသာ သိမ်းဆည်းပါ)။
 Re-translate {{language}} {{label}},Re-translate {{language}} {{label}}
+Re-translate {{language}} from {{source}},Re-translate {{language}} from {{source}}
+Re-translate {{language}} from {{source}} — replaces what is there,Re-translate {{language}} from {{source}} — replaces what is there
 Re-uploaded document,ပြန်တင်ထားသောစာရွက်စာတမ်း
 Ready,ပြင်ဆင်ပြီး
 Receiving email,အီးမေးလ် လက်ခံခြင်း
@@ -1433,6 +1449,8 @@ Seconds,စက္ကန့်
 Secret keys,လျှို့ဝှက်သော့များ
 Security,လုံခြုံရေး
 Select,ရွေးချယ်ပါ
+"Select {{name}}, {{type}}, {{size}}","Select {{name}}, {{type}}, {{size}}"
+"Select {{name}}, {{type}}, {{size}}, {{duration}}","Select {{name}}, {{type}}, {{size}}, {{duration}}"
 Select & Search,ရွေးချယ်၍ ရှာဖွေခြင်း
 "Select a dimension to see supported chart types, or use Metric for a total count.",ထောက်ပံ့ထားသည့် ဂရပ်ဇယားအမျိုးအစားများကို ကြည့်ရန် အတိုင်းအတာတစ်ခုကို ရွေးပါ၊ သို့မဟုတ် စုစုပေါင်းအရေအတွက်အတွက် Metric ကို အသုံးပြုပါ။
 Select a document to connect to a specific paragraph,အထူးသတ်မှတ်ထားသော ပိုဒ်တစ်ခုနှင့် ချိတ်ဆက်ရန် စာရွက်စာတမ်းတစ်စောင်ကို ရွေးချယ်ပါ။
@@ -1466,6 +1484,8 @@ Select...,ရွေးချယ်ရန်...
 Select…,ရွေးရန်…
 Selected,ရွေးချယ်ထားသော
 selected,ရွေးချယ်ပြီး
+Selected {{selected}} of {{total}},Selected {{selected}} of {{total}}
+Selected **{{selected}}** of **{{total}}**,Selected **{{selected}}** of **{{total}}**
 Selected entities,ရွေးထားသော ဖြည့်သွင်းချက်များ
 selected of,ရွေးချယ်ထားသည်
 Selected or suggested,ရွေးချယ်ထားသော သို့မဟုတ် အကြံပြုထားသော
@@ -1513,6 +1533,7 @@ Shared as editor,အယ်ဒီတာအဖြစ် မျှဝေသည်
 Shared as viewer,ကြည့်ရှုသူအဖြစ် မျှဝေသည်
 Show actions,လုပ်ဆောင်ချက်များကို ပြပါ။
 Show all,အားလုံး ပြသရန်
+Show all {{count}} files,Show all {{count}} files
 Show cookie policy,ကွတ်ကီး မူဝါဒ ပြရန်
 Show details,အသေးစိတ်ပြသပါ
 Show filters,စစ်ထုတ်မှုများကို ပြရန်
@@ -1520,13 +1541,16 @@ Show in cards,ကဒ်များဖြင့် ပြသပါ
 Show information,အချက်အလက်ပြသပါ
 Show less,နည်းနည်းသာပြပါ
 Show more,ပိုမိုပြသရန်
+Show more — {{count}} remaining,Show more — {{count}} remaining
 Show password,စကားဝှက် ပြရန်
 Show remaining in panel,ပန်နယ်တွင် ကျန်ရှိနေသည့် ပြသရန်
 Show the matches in,ကိုက်ညီမှုများကို ပြရန်
 Show the selected records,ရွေးထားသော မှတ်တမ်းများကို ပြရန်
 Show toolbar,ကိရိယာတန်းပြရန်
 Showing,ပြသနေသည်
+Showing **{{from}}-{{to}}** of **{{total}}**,Showing **{{from}}-{{to}}** of **{{total}}**
 Showing the top,ထိပ်ဆုံးကို ပြနေသည်
+Showing the top {{cap}} of {{total}} relationships,Showing the top {{cap}} of {{total}} relationships
 Shown in the header at,ခေါင်းစီးတွင် ပြသသည့် အရွယ်အစား
 shown of,ပြသထားသည််
 Side panel tabs,ဘေးဘောင် တဘ်များ
@@ -1807,6 +1831,7 @@ Translating,Translating
 Translation,ဘာသာပြန်ဆိုခြင်း
 Translation service is unavailable,Translation service is unavailable
 translation.language_not_installed,"Language ""{language}"" is not installed."
+translation.predefined_key_not_found,"Predefined translation key ""{key}"" is not available for locale ""{language}""."
 translation.predefined_not_available,Predefined translation for locale {locale} is not available
 Translations,ဘာသာပြန်ဆိုချက်များ
 Translations are still pending,ဘာသာပြန်များ မပြီးသေးပါ
@@ -1860,6 +1885,7 @@ Updated settings,အပ်ဒိတ်လုပ်ထားသော ဆက်�
 Updated translations,အသစ်ပြင်ဆင်ထားသော ဘာသာပြန်ချက်များ
 Updated user,အသစ်ပြင်ဆင်ထားသော အသုံးပြုသူ
 Updating template properties across,ပုံစံ၏ ဂုဏ်သတ္တိများကို တစ်နေရာလုံးတွင် အပ်ဒိတ်လုပ်ခြင်း
+Updating template properties across {{count}} entities ...,Updating template properties across {{count}} entities ...
 Updating…,အပ်ဒိတ်လုပ်နေပါသည်…
 Upload,တင်ရန်
 Upload and select file,အပ်လုဒ်လုပ်ပြီး ဖိုင်ရွေးချယ်ရန်
@@ -1874,6 +1900,7 @@ Uploaded document,တင်ထားသောစာရွက်စာတမ်�
 Uploaded file,တင်ထားသော ဖိုင်
 Uploading,အပ်လုဒ်လုပ်နေသည်
 Uploading ...,အပ်လုဒ်လုပ်ဆဲ ...
+Uploading {{filename}} {{progress}}%,Uploading {{filename}} {{progress}}%
 Uploads,အပ်လုဒ်များ
 URL,URL
 Use,အသုံးပြုရန်
@@ -1930,6 +1957,12 @@ Uwazi UI,Uwazi UI
 uwazi.io,uwazi.io
 Validating,အတည်ပြုခြင်း
 Validating file structure and headers.,ဖိုင်ဖွဲ့စည်းပုံနှင့် ခေါင်းစီးများကို အတည်ပြုခြင်း။
+validation_error.additionalProperties,must NOT have additional properties: {property}
+validation_error.invalid_date,must be a date ({format})
+validation_error.invalid_type,"Invalid input: expected {expected}, received {received}"
+validation_error.required,must have required property '{property}'
+validation_error.taken,The name {name} is taken
+validation_error.too_small,Too small: expected {origin} to have >= {minimum}
 Value,တန်ဖိုး
 Value and percentage,တန်ဖိုးနှင့် ရာခိုင်နှုန်း
 Value cannot be transformed to the correct type,တန်ဖိုးကို မှန်ကန်သော အမျိုးအစားသို့ ပြောင်းလဲ၍ မရနိုင်ပါ။
@@ -2002,35 +2035,3 @@ Zoom in,ချုံ့သည်
 Zoom in library view,စာကြည့်တိုက် မြင်ကွင်းကို ချုံ့သည်
 Zoom out,ချဲ့သည်
 Zoom out library view,စာကြည့်တိုက် မြင်ကွင်းကို ချဲ့သည်
-"Selected {{selected}} of {{total}}","Selected {{selected}} of {{total}}"
-"{{selected}} of {{total}}","{{selected}} of {{total}}"
-"Selected **{{selected}}** of **{{total}}**","Selected **{{selected}}** of **{{total}}**"
-"Show all {{count}} files","Show all {{count}} files"
-"Copy {{count}} field","Copy {{count}} field"
-"Copy {{count}} fields","Copy {{count}} fields"
-"Delete {{count}} files?","Delete {{count}} files?"
-"Are you sure you want to delete {{count}} files?","Are you sure you want to delete {{count}} files?"
-"Are you sure you want to delete ""{{name}}""?","Are you sure you want to delete ""{{name}}""?"
-"Are you sure you want to delete {{count}} relationships? This action cannot be undone.","Are you sure you want to delete {{count}} relationships? This action cannot be undone."
-"Showing the top {{cap}} of {{total}} relationships","Showing the top {{cap}} of {{total}} relationships"
-"Showing **{{from}}-{{to}}** of **{{total}}**","Showing **{{from}}-{{to}}** of **{{total}}**"
-"**{{start}}-{{end}}** of **{{total}}**","**{{start}}-{{end}}** of **{{total}}**"
-"**{{current}}** of **{{total}}** hubs","**{{current}}** of **{{total}}** hubs"
-"**{{selected}}** selected of **{{shown}}** shown of **{{total}}** entities","**{{selected}}** selected of **{{shown}}** shown of **{{total}}** entities"
-"**{{shown}}** shown of **{{total}}** entities","**{{shown}}** shown of **{{total}}** entities"
-"**{{relationships}}** relationships, **{{entities}}** entities","**{{relationships}}** relationships, **{{entities}}** entities"
-"Show more — {{count}} remaining","Show more — {{count}} remaining"
-"Delete {{count}} entity?","Delete {{count}} entity?"
-"Delete {{count}} entities?","Delete {{count}} entities?"
-"Uploading {{filename}} {{progress}}%","Uploading {{filename}} {{progress}}%"
-"Updating template properties across {{count}} entities ...","Updating template properties across {{count}} entities ..."
-"Re-translate {{language}} from {{source}}","Re-translate {{language}} from {{source}}"
-"Re-translate {{language}} from {{source}} — replaces what is there","Re-translate {{language}} from {{source}} — replaces what is there"
-"Select {{name}}, {{type}}, {{size}}","Select {{name}}, {{type}}, {{size}}"
-"Select {{name}}, {{type}}, {{size}}, {{duration}}","Select {{name}}, {{type}}, {{size}}, {{duration}}"
-validation_error.invalid_date,must be a date ({format})
-validation_error.required,must have required property '{property}'
-validation_error.taken,The name {name} is taken
-validation_error.invalid_type,"Invalid input: expected {expected}, received {received}"
-validation_error.too_small,Too small: expected {origin} to have >= {minimum}
-validation_error.additionalProperties,must NOT have additional properties: {property}

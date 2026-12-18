@@ -2,6 +2,12 @@ Key,French
 """Costa Rica""","""Costa Rica"""
 """the status""~5","""le statut""~5"
 {{empty}} of {{total}} other languages empty,{{empty}} of {{total}} other languages empty
+{{selected}} of {{total}},{{selected}} of {{total}}
+**{{current}}** of **{{total}}** hubs,**{{current}}** of **{{total}}** hubs
+"**{{relationships}}** relationships, **{{entities}}** entities","**{{relationships}}** relationships, **{{entities}}** entities"
+**{{selected}}** selected of **{{shown}}** shown of **{{total}}** entities,**{{selected}}** selected of **{{shown}}** shown of **{{total}}** entities
+**{{shown}}** shown of **{{total}}** entities,**{{shown}}** shown of **{{total}}** entities
+**{{start}}-{{end}}** of **{{total}}**,**{{start}}-{{end}}** of **{{total}}**
 *land,*lande
 *please keep this key secret and don't share it.,*Veuillez garder cette clé secrète et ne la communiquez à personne.
 + Add data source,+ Ajouter une source de données
@@ -142,6 +148,9 @@ application.property_creator.incorrect_property_type_error,The following type is
 Apply,Appliquer
 Are you sure you want to continue?,Êtes-vous sûr de vouloir continuer ?
 Are you sure you want to delete,Êtes-vous sûr de vouloir supprimer
+"Are you sure you want to delete ""{{name}}""?","Are you sure you want to delete ""{{name}}""?"
+Are you sure you want to delete {{count}} files?,Are you sure you want to delete {{count}} files?
+Are you sure you want to delete {{count}} relationships? This action cannot be undone.,Are you sure you want to delete {{count}} relationships? This action cannot be undone.
 "Are you sure you want to delete the selected visualizations? This action cannot be
               undone.","Êtes-vous sûr de vouloir supprimer les visualisations sélectionnées ? Cette action ne peut pas être
 annulée."
@@ -315,6 +324,8 @@ Cookie preferences,Préférences en matière de cookies
 Copied,Copié
 Copied to clipboard,Copié dans le presse-papiers
 Copy,Copier
+Copy {{count}} field,Copy {{count}} field
+Copy {{count}} fields,Copy {{count}} fields
 Copy From,Copier de
 Copy from,Copier depuis
 Copy from this entity,Copier depuis cette entité
@@ -444,7 +455,10 @@ Default template set successfully.,Le modèle par défaut a été défini avec s
 Default View,Affichage par défaut
 Delete,Effacer
 DELETE,Effacer
+Delete {{count}} entities?,Delete {{count}} entities?
+Delete {{count}} entity?,Delete {{count}} entity?
 Delete {{count}} files,Delete {{count}} files
+Delete {{count}} files?,Delete {{count}} files?
 Delete entities and documents,Supprimer des entités et des documents
 Delete entry,Supprimer l’entrée
 Delete file,Supprimer le fichier
@@ -1295,6 +1309,8 @@ RAW,RAW
                         or editing entities—not when changing chart settings (save handles that).","Réexécute la requête sur votre collection actuelle. Utilisez cette fonction après avoir importé
 ou modifié des entités — et non lorsque vous modifiez les paramètres du graphique (la sauvegarde s'en charge)."
 Re-translate {{language}} {{label}},Re-translate {{language}} {{label}}
+Re-translate {{language}} from {{source}},Re-translate {{language}} from {{source}}
+Re-translate {{language}} from {{source}} — replaces what is there,Re-translate {{language}} from {{source}} — replaces what is there
 Re-uploaded document,Document remis en ligne
 Ready,Prêt
 Receiving email,Reception d'e-mail
@@ -1450,6 +1466,8 @@ Seconds,Secondes
 Secret keys,Clés secrètes
 Security,Sécurité
 Select,Sélectionner
+"Select {{name}}, {{type}}, {{size}}","Select {{name}}, {{type}}, {{size}}"
+"Select {{name}}, {{type}}, {{size}}, {{duration}}","Select {{name}}, {{type}}, {{size}}, {{duration}}"
 Select & Search,Sélectionner et rechercher
 "Select a dimension to see supported chart types, or use Metric for a total count.","Sélectionnez une dimension pour afficher les types de graphiques pris en charge, ou utilisez ""Métrique"" pour obtenir un décompte total."
 Select a document to connect to a specific paragraph,Sélectionnez un document pour accéder à un paragraphe spécifique
@@ -1483,6 +1501,8 @@ Select...,Sélectionner...
 Select…,Sélectionner…
 Selected,Sélectionné
 selected,Sélectionné
+Selected {{selected}} of {{total}},Selected {{selected}} of {{total}}
+Selected **{{selected}}** of **{{total}}**,Selected **{{selected}}** of **{{total}}**
 Selected entities,Entités sélectionnées
 selected of,sélectionné sur
 Selected or suggested,Sélectionnés ou suggérés
@@ -1530,6 +1550,7 @@ Shared as editor,Partagé en tant qu'éditeur
 Shared as viewer,Partagé en tant que visualisateur
 Show actions,Afficher les actions
 Show all,Afficher tout
+Show all {{count}} files,Show all {{count}} files
 Show cookie policy,Afficher la politique en matière de cookies
 Show details,Afficher les détails
 Show filters,Afficher les filtres
@@ -1537,13 +1558,16 @@ Show in cards,Afficher sur les cartes
 Show information,Afficher les informations
 Show less,Afficher moins
 Show more,Afficher plus
+Show more — {{count}} remaining,Show more — {{count}} remaining
 Show password,Afficher le mot de passe
 Show remaining in panel,Afficher le reste dans le panneau
 Show the matches in,Afficher les correspondances dans
 Show the selected records,Afficher les enregistrements sélectionnés
 Show toolbar,Afficher la barre d'outils
 Showing,Affichage
+Showing **{{from}}-{{to}}** of **{{total}}**,Showing **{{from}}-{{to}}** of **{{total}}**
 Showing the top,Affichage des
+Showing the top {{cap}} of {{total}} relationships,Showing the top {{cap}} of {{total}} relationships
 Shown in the header at,Affiché dans l'en-tête à
 shown of,Listé sur un total de
 Side panel tabs,Onglets du panneau latéral
@@ -1833,6 +1857,7 @@ Translating,Translating
 Translation,Traduction
 Translation service is unavailable,Translation service is unavailable
 translation.language_not_installed,"Language ""{language}"" is not installed."
+translation.predefined_key_not_found,"Predefined translation key ""{key}"" is not available for locale ""{language}""."
 translation.predefined_not_available,Predefined translation for locale {locale} is not available
 Translations,Traductions
 Translations are still pending,Des traductions sont encore en attente
@@ -1887,6 +1912,7 @@ Updated settings,Paramètres mis à jour
 Updated translations,Traductions mises à jour
 Updated user,Utilisateur mis à jour
 Updating template properties across,Mise à jour des propriétés des modèles dans l'ensemble de
+Updating template properties across {{count}} entities ...,Updating template properties across {{count}} entities ...
 Updating…,Mise à jour en cours…
 Upload,Téléverser
 Upload and select file,Télécharger et sélectionner le fichier
@@ -1901,6 +1927,7 @@ Uploaded document,Document téléchargé
 Uploaded file,Fichier téléchargé
 Uploading,Chargement
 Uploading ...,Transfert en cours ...
+Uploading {{filename}} {{progress}}%,Uploading {{filename}} {{progress}}%
 Uploads,Fichiers Mis en ligne
 URL,URL
 Use,Utilisez
@@ -1958,6 +1985,12 @@ Uwazi UI,Interface utilisateur d'Uwazi
 uwazi.io,uwazi.io
 Validating,Validation
 Validating file structure and headers.,Vérification de la structure du fichier et des en-têtes.
+validation_error.additionalProperties,must NOT have additional properties: {property}
+validation_error.invalid_date,must be a date ({format})
+validation_error.invalid_type,"Invalid input: expected {expected}, received {received}"
+validation_error.required,must have required property '{property}'
+validation_error.taken,The name {name} is taken
+validation_error.too_small,Too small: expected {origin} to have >= {minimum}
 Value,Valeur
 Value and percentage,Valeur et pourcentage
 Value cannot be transformed to the correct type,La valeur ne peut pas être convertie dans le type approprié
@@ -2030,35 +2063,3 @@ Zoom in,Zoom avant
 Zoom in library view,Zoom avant sur la vue de la bibliothèque
 Zoom out,Zoom arrière
 Zoom out library view,Zoom arrière sur la vue de la bibliothèque
-"Selected {{selected}} of {{total}}","Selected {{selected}} of {{total}}"
-"{{selected}} of {{total}}","{{selected}} of {{total}}"
-"Selected **{{selected}}** of **{{total}}**","Selected **{{selected}}** of **{{total}}**"
-"Show all {{count}} files","Show all {{count}} files"
-"Copy {{count}} field","Copy {{count}} field"
-"Copy {{count}} fields","Copy {{count}} fields"
-"Delete {{count}} files?","Delete {{count}} files?"
-"Are you sure you want to delete {{count}} files?","Are you sure you want to delete {{count}} files?"
-"Are you sure you want to delete ""{{name}}""?","Are you sure you want to delete ""{{name}}""?"
-"Are you sure you want to delete {{count}} relationships? This action cannot be undone.","Are you sure you want to delete {{count}} relationships? This action cannot be undone."
-"Showing the top {{cap}} of {{total}} relationships","Showing the top {{cap}} of {{total}} relationships"
-"Showing **{{from}}-{{to}}** of **{{total}}**","Showing **{{from}}-{{to}}** of **{{total}}**"
-"**{{start}}-{{end}}** of **{{total}}**","**{{start}}-{{end}}** of **{{total}}**"
-"**{{current}}** of **{{total}}** hubs","**{{current}}** of **{{total}}** hubs"
-"**{{selected}}** selected of **{{shown}}** shown of **{{total}}** entities","**{{selected}}** selected of **{{shown}}** shown of **{{total}}** entities"
-"**{{shown}}** shown of **{{total}}** entities","**{{shown}}** shown of **{{total}}** entities"
-"**{{relationships}}** relationships, **{{entities}}** entities","**{{relationships}}** relationships, **{{entities}}** entities"
-"Show more — {{count}} remaining","Show more — {{count}} remaining"
-"Delete {{count}} entity?","Delete {{count}} entity?"
-"Delete {{count}} entities?","Delete {{count}} entities?"
-"Uploading {{filename}} {{progress}}%","Uploading {{filename}} {{progress}}%"
-"Updating template properties across {{count}} entities ...","Updating template properties across {{count}} entities ..."
-"Re-translate {{language}} from {{source}}","Re-translate {{language}} from {{source}}"
-"Re-translate {{language}} from {{source}} — replaces what is there","Re-translate {{language}} from {{source}} — replaces what is there"
-"Select {{name}}, {{type}}, {{size}}","Select {{name}}, {{type}}, {{size}}"
-"Select {{name}}, {{type}}, {{size}}, {{duration}}","Select {{name}}, {{type}}, {{size}}, {{duration}}"
-validation_error.invalid_date,must be a date ({format})
-validation_error.required,must have required property '{property}'
-validation_error.taken,The name {name} is taken
-validation_error.invalid_type,"Invalid input: expected {expected}, received {received}"
-validation_error.too_small,Too small: expected {origin} to have >= {minimum}
-validation_error.additionalProperties,must NOT have additional properties: {property}

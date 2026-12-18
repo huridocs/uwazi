@@ -2,6 +2,12 @@ Key,Ukrainian
 """Costa Rica""","""Коста-Ріка"""
 """the status""~5","""правовий статус""~5"
 {{empty}} of {{total}} other languages empty,{{empty}} of {{total}} other languages empty
+{{selected}} of {{total}},{{selected}} of {{total}}
+**{{current}}** of **{{total}}** hubs,**{{current}}** of **{{total}}** hubs
+"**{{relationships}}** relationships, **{{entities}}** entities","**{{relationships}}** relationships, **{{entities}}** entities"
+**{{selected}}** selected of **{{shown}}** shown of **{{total}}** entities,**{{selected}}** selected of **{{shown}}** shown of **{{total}}** entities
+**{{shown}}** shown of **{{total}}** entities,**{{shown}}** shown of **{{total}}** entities
+**{{start}}-{{end}}** of **{{total}}**,**{{start}}-{{end}}** of **{{total}}**
 *land,*ландія
 *please keep this key secret and don't share it.,"*будь ласка, зберігайте цей ключ у таємниці та не передавайте його нікому."
 + Add data source,+ Додати джерело даних
@@ -142,6 +148,9 @@ application.property_creator.incorrect_property_type_error,The following type is
 Apply,Подати заявку
 Are you sure you want to continue?,"Ви впевнені, що хочете продовжувати?"
 Are you sure you want to delete,"Ви впевнені, що хочете видалити"
+"Are you sure you want to delete ""{{name}}""?","Are you sure you want to delete ""{{name}}""?"
+Are you sure you want to delete {{count}} files?,Are you sure you want to delete {{count}} files?
+Are you sure you want to delete {{count}} relationships? This action cannot be undone.,Are you sure you want to delete {{count}} relationships? This action cannot be undone.
 "Are you sure you want to delete the selected visualizations? This action cannot be
               undone.","Ви впевнені, що хочете видалити вибрані візуалізації? Цю дію неможливо
  скасувати."
@@ -315,6 +324,8 @@ Cookie preferences,Налаштування файлів cookie
 Copied,Скопійовано
 Copied to clipboard,Скопійовано в буфер обміну
 Copy,Копіювати
+Copy {{count}} field,Copy {{count}} field
+Copy {{count}} fields,Copy {{count}} fields
 Copy From,Копіювати з
 Copy from,Копіювати з
 Copy from this entity,Копіювати з цього об'єкта
@@ -444,7 +455,10 @@ Default template set successfully.,Шаблон за замовчуванням 
 Default View,Вигляд за замовчуванням
 Delete,Видалити
 DELETE,Видалити
+Delete {{count}} entities?,Delete {{count}} entities?
+Delete {{count}} entity?,Delete {{count}} entity?
 Delete {{count}} files,Delete {{count}} files
+Delete {{count}} files?,Delete {{count}} files?
 Delete entities and documents,Видалити документи та об'єкти
 Delete entry,Видалити запис
 Delete file,Видалити файл
@@ -1295,6 +1309,8 @@ RAW,RAW
                         or editing entities—not when changing chart settings (save handles that).","Повторно виконує запит щодо вашої поточної колекції. Використовуйте цю функцію після імпорту
 або редагування об’єктів — але не під час зміни налаштувань діаграми (це робить функція ""Зберегти"")."
 Re-translate {{language}} {{label}},Re-translate {{language}} {{label}}
+Re-translate {{language}} from {{source}},Re-translate {{language}} from {{source}}
+Re-translate {{language}} from {{source}} — replaces what is there,Re-translate {{language}} from {{source}} — replaces what is there
 Re-uploaded document,Перезавантажений документ
 Ready,Готово
 Receiving email,Електронна пошта одержувача
@@ -1451,6 +1467,8 @@ Seconds,Секунди
 Secret keys,Секретні ключі
 Security,Безпека
 Select,Виберіть
+"Select {{name}}, {{type}}, {{size}}","Select {{name}}, {{type}}, {{size}}"
+"Select {{name}}, {{type}}, {{size}}, {{duration}}","Select {{name}}, {{type}}, {{size}}, {{duration}}"
 Select & Search,Вибір та пошук
 "Select a dimension to see supported chart types, or use Metric for a total count.","Виберіть параметр, щоб переглянути типи діаграм, що підтримуються, або скористайтеся параметром ""Показник"", щоб отримати загальну кількість."
 Select a document to connect to a specific paragraph,"Виберіть документ, щоб перейти до конкретного абзацу"
@@ -1484,6 +1502,8 @@ Select...,Вибрати...
 Select…,Вибрати…
 Selected,Вибране
 selected,вибраний
+Selected {{selected}} of {{total}},Selected {{selected}} of {{total}}
+Selected **{{selected}}** of **{{total}}**,Selected **{{selected}}** of **{{total}}**
 Selected entities,Вибрані об'єкти
 selected of,вибраний із
 Selected or suggested,Вибрані або запропоновані
@@ -1531,6 +1551,7 @@ Shared as editor,Поширено для редагування
 Shared as viewer,Поширено для перегляду
 Show actions,Показати дії
 Show all,Показати все
+Show all {{count}} files,Show all {{count}} files
 Show cookie policy,Показати політику cookie
 Show details,Показати деталі
 Show filters,Показати фільтри
@@ -1538,13 +1559,16 @@ Show in cards,Показати в картках
 Show information,Показати інформацію
 Show less,Показати менше
 Show more,Показати більше
+Show more — {{count}} remaining,Show more — {{count}} remaining
 Show password,Показати пароль
 Show remaining in panel,Показати залишок у панелі
 Show the matches in,Показати збіги в
 Show the selected records,Показати вибрані записи
 Show toolbar,Показати панель інструментів
 Showing,Показати
+Showing **{{from}}-{{to}}** of **{{total}}**,Showing **{{from}}-{{to}}** of **{{total}}**
 Showing the top,Показано найпопулярніші
+Showing the top {{cap}} of {{total}} relationships,Showing the top {{cap}} of {{total}} relationships
 Shown in the header at,Показано в шапці у розмірі
 shown of,показано від
 Side panel tabs,Вкладки бічної панелі
@@ -1834,6 +1858,7 @@ Translating,Translating
 Translation,Переклад
 Translation service is unavailable,Translation service is unavailable
 translation.language_not_installed,"Language ""{language}"" is not installed."
+translation.predefined_key_not_found,"Predefined translation key ""{key}"" is not available for locale ""{language}""."
 translation.predefined_not_available,Predefined translation for locale {locale} is not available
 Translations,Переклади
 Translations are still pending,Переклади ще виконуються
@@ -1888,6 +1913,7 @@ Updated settings,Оновлені налаштування
 Updated translations,Оновлені переклади
 Updated user,Оновлений користувач
 Updating template properties across,Оновлення властивостей шаблону в усіх
+Updating template properties across {{count}} entities ...,Updating template properties across {{count}} entities ...
 Updating…,Оновлення…
 Upload,Вивантажити
 Upload and select file,Завантажити й вибрати файл
@@ -1902,6 +1928,7 @@ Uploaded document,Завантажений документ
 Uploaded file,Завантажений файл
 Uploading,Виконується завантаження
 Uploading ...,Завантаження...
+Uploading {{filename}} {{progress}}%,Uploading {{filename}} {{progress}}%
 Uploads,Завантаження
 URL,URL
 Use,Використати
@@ -1959,6 +1986,12 @@ Uwazi UI,Інтерфейс користувача Uwazi
 uwazi.io,uwazi.io
 Validating,Перевірка
 Validating file structure and headers.,Перевірка структури файлу та заголовків.
+validation_error.additionalProperties,must NOT have additional properties: {property}
+validation_error.invalid_date,must be a date ({format})
+validation_error.invalid_type,"Invalid input: expected {expected}, received {received}"
+validation_error.required,must have required property '{property}'
+validation_error.taken,The name {name} is taken
+validation_error.too_small,Too small: expected {origin} to have >= {minimum}
 Value,Значення
 Value and percentage,Значення і відсоток
 Value cannot be transformed to the correct type,Значення не може бути перетворено до правильного типу
@@ -2031,35 +2064,3 @@ Zoom in,Збільшити масштаб
 Zoom in library view,Збільшити масштаб перегляду бібліотеки
 Zoom out,Зменшити масштаб
 Zoom out library view,Зменшити масштаб перегляду бібліотеки
-"Selected {{selected}} of {{total}}","Selected {{selected}} of {{total}}"
-"{{selected}} of {{total}}","{{selected}} of {{total}}"
-"Selected **{{selected}}** of **{{total}}**","Selected **{{selected}}** of **{{total}}**"
-"Show all {{count}} files","Show all {{count}} files"
-"Copy {{count}} field","Copy {{count}} field"
-"Copy {{count}} fields","Copy {{count}} fields"
-"Delete {{count}} files?","Delete {{count}} files?"
-"Are you sure you want to delete {{count}} files?","Are you sure you want to delete {{count}} files?"
-"Are you sure you want to delete ""{{name}}""?","Are you sure you want to delete ""{{name}}""?"
-"Are you sure you want to delete {{count}} relationships? This action cannot be undone.","Are you sure you want to delete {{count}} relationships? This action cannot be undone."
-"Showing the top {{cap}} of {{total}} relationships","Showing the top {{cap}} of {{total}} relationships"
-"Showing **{{from}}-{{to}}** of **{{total}}**","Showing **{{from}}-{{to}}** of **{{total}}**"
-"**{{start}}-{{end}}** of **{{total}}**","**{{start}}-{{end}}** of **{{total}}**"
-"**{{current}}** of **{{total}}** hubs","**{{current}}** of **{{total}}** hubs"
-"**{{selected}}** selected of **{{shown}}** shown of **{{total}}** entities","**{{selected}}** selected of **{{shown}}** shown of **{{total}}** entities"
-"**{{shown}}** shown of **{{total}}** entities","**{{shown}}** shown of **{{total}}** entities"
-"**{{relationships}}** relationships, **{{entities}}** entities","**{{relationships}}** relationships, **{{entities}}** entities"
-"Show more — {{count}} remaining","Show more — {{count}} remaining"
-"Delete {{count}} entity?","Delete {{count}} entity?"
-"Delete {{count}} entities?","Delete {{count}} entities?"
-"Uploading {{filename}} {{progress}}%","Uploading {{filename}} {{progress}}%"
-"Updating template properties across {{count}} entities ...","Updating template properties across {{count}} entities ..."
-"Re-translate {{language}} from {{source}}","Re-translate {{language}} from {{source}}"
-"Re-translate {{language}} from {{source}} — replaces what is there","Re-translate {{language}} from {{source}} — replaces what is there"
-"Select {{name}}, {{type}}, {{size}}","Select {{name}}, {{type}}, {{size}}"
-"Select {{name}}, {{type}}, {{size}}, {{duration}}","Select {{name}}, {{type}}, {{size}}, {{duration}}"
-validation_error.invalid_date,must be a date ({format})
-validation_error.required,must have required property '{property}'
-validation_error.taken,The name {name} is taken
-validation_error.invalid_type,"Invalid input: expected {expected}, received {received}"
-validation_error.too_small,Too small: expected {origin} to have >= {minimum}
-validation_error.additionalProperties,must NOT have additional properties: {property}
