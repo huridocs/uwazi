@@ -1,11 +1,13 @@
 /**
  * @jest-environment jsdom
  */
+import { FetchResponseError } from '#shared/JSONRequest.js';
 import * as translationsApi from '#V2/api/translations/index.js';
 import { httpTranslationsService } from '../HttpTranslationsService.js';
 
 jest.mock('#V2/api/translations', () => ({
   get: jest.fn(),
+  post: jest.fn(),
 }));
 
 describe('HttpTranslationsService', () => {
@@ -33,5 +35,31 @@ describe('HttpTranslationsService', () => {
     await httpTranslationsService.getAll();
 
     expect(translationsApi.get).toHaveBeenCalledWith(undefined, undefined);
+  });
+
+  it('save posts through the V2 translations API (not api-client)', async () => {
+    const payload = [{ locale: 'en', contexts: [] }];
+    const saved = [{ locale: 'en', contexts: [{ id: 'System', values: {} }] }];
+    jest.mocked(translationsApi.post).mockResolvedValue(saved);
+
+    const [data, error] = await httpTranslationsService.save(payload, 'System');
+
+    expect(translationsApi.post).toHaveBeenCalledWith(payload, 'System');
+    expect(error).toBeUndefined();
+    expect(data).toEqual(saved);
+  });
+
+  it('save maps a FetchResponseError into an ApiResponse error', async () => {
+    const fetchError = new FetchResponseError('boom', {
+      status: 400,
+      json: { message: 'bad' },
+    });
+    jest.mocked(translationsApi.post).mockResolvedValue(fetchError);
+
+    const [data, error] = await httpTranslationsService.save([], 'System');
+
+    expect(data).toBeUndefined();
+    expect(error?.status).toBe(400);
+    expect(error?.message).toBe('boom');
   });
 });

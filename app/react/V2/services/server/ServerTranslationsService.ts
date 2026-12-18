@@ -6,9 +6,13 @@ import type {
   TranslationEntry,
 } from '../contracts/TranslationsService.js';
 import type { ServiceRequestOptions } from '../contracts/ServiceRequestOptions.js';
+import { notImplemented } from './notImplemented.js';
 import { toServiceError } from './toServiceError.js';
 
-/** SSR adapter — keeps api-client getLegacy/getEntries; V2 contract maps getAll via createServerServices. */
+/**
+ * SSR adapter: api-client covers reads only (getLegacy / getEntries).
+ * Writes are not performed during SSR — `save` is not implemented here.
+ */
 const createServerTranslationsService = (api: ServerApiClient) => ({
   getLegacy: async (
     query: LegacyTranslationsQuery = {},
@@ -32,6 +36,8 @@ const createServerTranslationsService = (api: ServerApiClient) => ({
       return [undefined as never, toServiceError(e)];
     }
   },
+
+  save: async () => notImplemented<ClientTranslationSchema[]>(),
 });
 
 export { createServerTranslationsService };

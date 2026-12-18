@@ -20,12 +20,18 @@ type LegacyTranslationsQuery = TranslationsQuery;
 /**
  * Translations domain service.
  *
- * Standard reads: `getAll` (language-row / legacy DTO via GET /api/translations).
- * Writes stay on HTTP via `#V2/api/translations` (post / import) — not on this contract.
+ * Standard reads: `getAll` (language-row DTO via GET /api/translations; SSR via api-client).
+ * Standard writes: `save` (HTTP only — api-client is SSR/read-only by design; import stays on
+ * `#V2/api/translations` until wired).
  */
 interface TranslationsService {
   getAll(
     query?: TranslationsQuery,
+    options?: ServiceRequestOptions
+  ): Promise<ApiResponse<ClientTranslationSchema[]>>;
+  save(
+    translations: ClientTranslationSchema[],
+    contextId: string,
     options?: ServiceRequestOptions
   ): Promise<ApiResponse<ClientTranslationSchema[]>>;
 }

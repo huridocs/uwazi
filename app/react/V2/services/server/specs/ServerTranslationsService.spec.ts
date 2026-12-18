@@ -55,4 +55,11 @@ describe('ServerTranslationsService', () => {
 
     await expect(service.getLegacy()).rejects.toThrow('boom');
   });
+
+  it('save returns not implemented (api-client is SSR/read-only)', async () => {
+    const [data, error] = await service.save([], 'System');
+
+    expect(data).toBeUndefined();
+    expect(error?.message).toContain('Not implemented');
+  });
 });
