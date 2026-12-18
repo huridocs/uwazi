@@ -10,22 +10,24 @@ type TranslationEntry = {
   context: { id: string; label: string; type: string };
 };
 
-type LegacyTranslationsQuery = {
+type TranslationsQuery = {
   context?: string;
 };
+
+/** @deprecated Use TranslationsQuery — kept for ServerTranslationsService. */
+type LegacyTranslationsQuery = TranslationsQuery;
 
 /**
  * Translations domain service.
  *
- * Standard reads: `getLegacy`, `getEntries` (SSR client covers both).
+ * Standard reads: `getAll` (language-row / legacy DTO via GET /api/translations).
  * Writes stay on HTTP via `#V2/api/translations` (post / import) — not on this contract.
  */
 interface TranslationsService {
-  getLegacy(
-    query?: LegacyTranslationsQuery,
+  getAll(
+    query?: TranslationsQuery,
     options?: ServiceRequestOptions
   ): Promise<ApiResponse<ClientTranslationSchema[]>>;
-  getEntries(options?: ServiceRequestOptions): Promise<ApiResponse<TranslationEntry[]>>;
 }
 
-export type { TranslationsService, TranslationEntry, LegacyTranslationsQuery };
+export type { TranslationsService, TranslationEntry, TranslationsQuery, LegacyTranslationsQuery };

@@ -4,19 +4,19 @@ import type { ApiResponse } from '#V2/api/ApiResponse.js';
 import type {
   LegacyTranslationsQuery,
   TranslationEntry,
-  TranslationsService,
 } from '../contracts/TranslationsService.js';
 import type { ServiceRequestOptions } from '../contracts/ServiceRequestOptions.js';
 import { toServiceError } from './toServiceError.js';
 
-const createServerTranslationsService = (api: ServerApiClient): TranslationsService => ({
+/** SSR adapter — keeps api-client getLegacy/getEntries; V2 contract maps getAll via createServerServices. */
+const createServerTranslationsService = (api: ServerApiClient) => ({
   getLegacy: async (
     query: LegacyTranslationsQuery = {},
     _options?: ServiceRequestOptions
   ): Promise<ApiResponse<ClientTranslationSchema[]>> => {
     try {
       const response = await api.translations.getLegacy(query);
-      return [(response.rows ?? []) as ClientTranslationSchema[]];
+      return [(response.rows ?? []) as unknown as ClientTranslationSchema[]];
     } catch (e) {
       return [undefined as never, toServiceError(e)];
     }

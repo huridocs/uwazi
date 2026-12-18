@@ -19,7 +19,7 @@ const createEditTranslationsLoader =
   async ({ params }: { params: Params }) => {
     const query =
       params.context && typeof params.context === 'string' ? { context: params.context } : {};
-    const [translations, error] = await services.translations.getLegacy(query, { headers });
+    const [translations, error] = await services.translations.getAll(query, { headers });
     if (error) throwApiError(error);
 
     const settings = getStore().get(settingsAtom);

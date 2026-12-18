@@ -13,7 +13,7 @@ const createTranslationsListLoader =
   (services: V2Services) =>
   (headers?: IncomingHttpHeaders): LoaderFunction =>
   async () => {
-    const [translations, error] = await services.translations.getLegacy({}, { headers });
+    const [translations, error] = await services.translations.getAll({}, { headers });
     if (error) throwApiError(error);
     return translations;
   };

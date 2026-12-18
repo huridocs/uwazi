@@ -1,6 +1,7 @@
 /**
  * @jest-environment node
  */
+import { ApiError } from '#shared/apiClient/index.js';
 import { apiClient } from '#V2/api/client.js';
 import { get, getV2 } from '../index.js';
 
@@ -40,7 +41,7 @@ describe('V2 translations API reads', () => {
   });
 
   it('get returns the apiClient error', async () => {
-    const apiError = { status: 500, message: 'fail' };
+    const apiError = new ApiError('fail', { kind: 'http', status: 500 });
     jest.mocked(apiClient.getJson).mockResolvedValue([undefined, apiError]);
 
     const [data, error] = await get();
@@ -68,7 +69,7 @@ describe('V2 translations API reads', () => {
   });
 
   it('getV2 returns the apiClient error', async () => {
-    const apiError = { status: 500, message: 'fail' };
+    const apiError = new ApiError('fail', { kind: 'http', status: 500 });
     jest.mocked(apiClient.getJson).mockResolvedValue([undefined, apiError]);
 
     const [data, error] = await getV2();

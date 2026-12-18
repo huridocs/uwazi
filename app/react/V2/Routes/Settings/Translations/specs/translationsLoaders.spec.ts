@@ -27,20 +27,20 @@ const translations: ClientTranslationSchema[] = [
 
 describe('Translations settings loaders', () => {
   describe('createTranslationsListLoader', () => {
-    it('returns legacy translations from the injected service', async () => {
-      const getLegacy = jest.fn().mockResolvedValue([translations, undefined]);
-      const services = createTestServices({ translations: { getLegacy } });
+    it('returns translations from the injected service', async () => {
+      const getAll = jest.fn().mockResolvedValue([translations, undefined]);
+      const services = createTestServices({ translations: { getAll } });
 
       const result = await createTranslationsListLoader(services)({})(loaderArgs());
 
-      expect(getLegacy).toHaveBeenCalledWith({}, { headers: {} });
+      expect(getAll).toHaveBeenCalledWith({}, { headers: {} });
       expect(result).toEqual(translations);
     });
 
     it('throws when the service returns an error', async () => {
       const error = { status: 500, message: 'fail', name: 'ApiError' };
-      const getLegacy = jest.fn().mockResolvedValue([undefined, error]);
-      const services = createTestServices({ translations: { getLegacy } });
+      const getAll = jest.fn().mockResolvedValue([undefined, error]);
+      const services = createTestServices({ translations: { getAll } });
 
       await expect(createTranslationsListLoader(services)({})(loaderArgs())).rejects.toMatchObject({
         init: { status: 500 },
@@ -50,8 +50,8 @@ describe('Translations settings loaders', () => {
 
   describe('createEditTranslationsLoader', () => {
     it('fetches by context and returns sorted translation keys with settings', async () => {
-      const getLegacy = jest.fn().mockResolvedValue([translations, undefined]);
-      const services = createTestServices({ translations: { getLegacy } });
+      const getAll = jest.fn().mockResolvedValue([translations, undefined]);
+      const services = createTestServices({ translations: { getAll } });
 
       const result = (await createEditTranslationsLoader(services)({})(
         loaderArgs({ context: 'System' })
@@ -60,15 +60,15 @@ describe('Translations settings loaders', () => {
         settings: unknown;
       };
 
-      expect(getLegacy).toHaveBeenCalledWith({ context: 'System' }, { headers: {} });
+      expect(getAll).toHaveBeenCalledWith({ context: 'System' }, { headers: {} });
       expect(Object.keys(result.translations[0].contexts[0].values)).toEqual(['Apple', 'Zebra']);
       expect(result).toHaveProperty('settings');
     });
 
     it('throws when the service returns an error', async () => {
       const error = { status: 404, message: 'missing', name: 'ApiError' };
-      const getLegacy = jest.fn().mockResolvedValue([undefined, error]);
-      const services = createTestServices({ translations: { getLegacy } });
+      const getAll = jest.fn().mockResolvedValue([undefined, error]);
+      const services = createTestServices({ translations: { getAll } });
 
       await expect(
         createEditTranslationsLoader(services)({})(loaderArgs({ context: 'System' }))

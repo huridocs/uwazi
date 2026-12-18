@@ -35,7 +35,16 @@ const createServerServices = (req: ExpressRequest): V2Services => {
     search: createServerSearchService(ctx),
     languages: createServerLanguagesService(serverApiClient),
     settings: createServerSettingsService(serverApiClient),
-    translations: createServerTranslationsService(serverApiClient),
+    // Server adapter still exposes getLegacy/getEntries; V2 contract uses getAll only.
+    translations: (() => {
+      const serverTranslations = createServerTranslationsService(serverApiClient);
+      return {
+        getAll: async (
+          query?: Parameters<(typeof serverTranslations)['getLegacy']>[0],
+          options?: Parameters<(typeof serverTranslations)['getLegacy']>[1]
+        ) => serverTranslations.getLegacy(query, options),
+      };
+    })(),
   };
 };
 

@@ -67,5 +67,6 @@ export type { SettingsService } from './contracts/SettingsService.js';
 export type {
   TranslationsService,
   TranslationEntry,
+  TranslationsQuery,
   LegacyTranslationsQuery,
 } from './contracts/TranslationsService.js';
