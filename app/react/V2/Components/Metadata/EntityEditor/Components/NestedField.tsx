@@ -9,7 +9,7 @@ import {
   metadataValuesFromMarkdown,
   nestedFieldHasValue,
 } from '../functions/nestedFieldUtils.js';
-import { getFieldErrorState } from '../functions/fieldErrorState.js';
+import { EntityFieldError, getFieldErrorState } from '../functions/fieldErrorState.js';
 import { EntityField } from './EntityField.js';
 
 type NestedFieldProps<TFormValues extends FieldValues = FieldValues> = {
@@ -51,36 +51,38 @@ const NestedField = <TFormValues extends FieldValues = FieldValues>({
           const markdownValue = markdownFromMetadataValues(entries);
 
           return (
-            <Textarea
-              id={field}
-              label={
-                <>
-                  <Translate context={context}>{label}</Translate>
-                  {registerOptions?.required && '*'}
-                </>
-              }
-              value={markdownValue}
-              onChange={event => {
-                fieldController.onChange(
-                  keepMetadataAttributes(
-                    fieldController.value,
-                    metadataValuesFromMarkdown(event.target.value)
-                  )
-                );
-              }}
-              onBlur={fieldController.onBlur}
-              name={fieldController.name}
-              ref={fieldController.ref}
-              disabled={disabled}
-              clearFieldAction={
-                !disabled && nestedFieldHasValue(entries)
-                  ? () => fieldController.onChange([])
-                  : undefined
-              }
-              hasErrors={showError}
-              errorMessage={message}
-              rows={8}
-            />
+            <>
+              <Textarea
+                id={field}
+                label={
+                  <>
+                    <Translate context={context}>{label}</Translate>
+                    {registerOptions?.required && '*'}
+                  </>
+                }
+                value={markdownValue}
+                onChange={event => {
+                  fieldController.onChange(
+                    keepMetadataAttributes(
+                      fieldController.value,
+                      metadataValuesFromMarkdown(event.target.value)
+                    )
+                  );
+                }}
+                onBlur={fieldController.onBlur}
+                name={fieldController.name}
+                ref={fieldController.ref}
+                disabled={disabled}
+                clearFieldAction={
+                  !disabled && nestedFieldHasValue(entries)
+                    ? () => fieldController.onChange([])
+                    : undefined
+                }
+                hasErrors={showError}
+                rows={8}
+              />
+              <EntityFieldError showError={showError} message={message} />
+            </>
           );
         }}
       />

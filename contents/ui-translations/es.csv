@@ -2008,3 +2008,9 @@ Zoom in,Aumentar zoom
 Zoom in library view,Aumentar zoom en la colección
 Zoom out,Reducir zoom
 Zoom out library view,Reducir zoom en la colección
+validation_error.invalid_date,debe ser una fecha ({format})
+validation_error.required,falta la propiedad obligatoria '{property}'
+validation_error.taken,El nombre {name} ya está en uso
+validation_error.invalid_type,"Entrada no válida: se esperaba {expected}, se recibió {received}"
+validation_error.too_small,Demasiado pequeño: se esperaba que {origin} tuviera >= {minimum}
+validation_error.additionalProperties,no debe tener propiedades adicionales: {property}

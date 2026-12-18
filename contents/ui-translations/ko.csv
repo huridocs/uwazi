@@ -2006,3 +2006,9 @@ Zoom in,확대
 Zoom in library view,라이브러리 뷰 확대
 Zoom out,축소
 Zoom out library view,라이브러리 뷰 축소
+validation_error.invalid_date,must be a date ({format})
+validation_error.required,must have required property '{property}'
+validation_error.taken,The name {name} is taken
+validation_error.invalid_type,"Invalid input: expected {expected}, received {received}"
+validation_error.too_small,Too small: expected {origin} to have >= {minimum}
+validation_error.additionalProperties,must NOT have additional properties: {property}

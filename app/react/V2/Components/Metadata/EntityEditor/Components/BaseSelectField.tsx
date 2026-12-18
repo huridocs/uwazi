@@ -5,7 +5,6 @@ import {
   MultiselectList,
   MultiselectListOption,
   SearchSelect,
-  type SearchSelectGroup,
   type SearchSelectOption,
 } from '#V2/Components/Forms/index.js';
 import { Label } from '#V2/Components/Forms/Label.js';
@@ -14,32 +13,20 @@ import { EntityFieldError, getFieldErrorState } from '../functions/fieldErrorSta
 import { EntityField } from './EntityField.js';
 import { FieldClearButton } from './FieldClearButton.js';
 
-const toSearchSelectOptions = (options: MultiselectListOption[]) => {
-  const searchOptions: SearchSelectOption[] = [];
-  const searchGroups: SearchSelectGroup[] = [];
-
-  options.forEach(option => {
-    if (option.items?.length) {
-      searchGroups.push({
-        label: typeof option.label === 'string' ? option.label : option.searchLabel,
-        options: option.items.map(child => ({
-          value: child.value,
-          searchLabel: child.searchLabel,
-          label: child.label,
-        })),
-      });
-      return;
+const toSearchSelectOptions = (options: MultiselectListOption[]): SearchSelectOption[] =>
+  options.flatMap(option => {
+    if (!option.items?.length) {
+      return [{ value: option.value, searchLabel: option.searchLabel, label: option.label }];
     }
 
-    searchOptions.push({
-      value: option.value,
-      searchLabel: option.searchLabel,
-      label: option.label,
-    });
+    const group = typeof option.label === 'string' ? option.label : option.searchLabel;
+    return option.items.map(child => ({
+      value: child.value,
+      searchLabel: child.searchLabel,
+      label: child.label,
+      group,
+    }));
   });
-
-  return { options: searchOptions, groups: searchGroups };
-};
 
 type BaseSelectFieldProps<TFormValues extends FieldValues = FieldValues> = {
   context: string;
@@ -144,63 +131,61 @@ const BaseSelectField = <TFormValues extends FieldValues = FieldValues>({
           };
           const leading = adornment?.({ apply, selectedIds });
 
-          if (singleSelect) {
-            return (
-              <div className="flex flex-col gap-1.5">
-                {leading}
-                <SearchSelect
-                  id={field}
-                  label={adornment ? undefined : labelContent}
-                  hideLabel={hideLabel}
-                  hideClear={hideClear}
-                  placeholder={placeholder}
-                  options={searchSelectOptions.options}
-                  groups={searchSelectOptions.groups}
-                  value={selectedIds[0] ?? ''}
-                  disabled={disabled}
-                  hasErrors={showError}
-                  onChange={value => apply(value ? [value] : [])}
-                />
-                <EntityFieldError showError={showError} message={message} />
-              </div>
-            );
-          }
-
           return (
-            <div className="flex flex-col gap-1.5">
-              {leading}
-              <div className="flex items-start justify-between gap-2">
-                {hideLabel ? null : (
-                  <Label htmlFor={field} hasErrors={showError}>
-                    {labelContent}
-                  </Label>
-                )}
-                {showValueClear && !disabled && selectedIds.length > 0 ? (
-                  <FieldClearButton onClick={() => apply([])} />
-                ) : null}
-              </div>
-              <MultiselectList
-                id={field}
-                panel
-                checkboxes
-                label={undefined}
-                items={optionsState}
-                onSearch={async search => {
-                  if (lookupSearch) {
-                    const lookedUpOptions = await lookupSearch(search);
-                    setOptionsState(lookedUpOptions);
-                    return;
-                  }
+            <>
+              {singleSelect ? (
+                <div className="flex flex-col gap-1.5">
+                  {leading}
+                  <SearchSelect
+                    id={field}
+                    label={adornment ? undefined : labelContent}
+                    hideLabel={hideLabel}
+                    hideClear={hideClear}
+                    placeholder={placeholder}
+                    options={searchSelectOptions}
+                    value={selectedIds[0] ?? ''}
+                    disabled={disabled}
+                    hasErrors={showError}
+                    onChange={value => apply(value ? [value] : [])}
+                  />
+                </div>
+              ) : (
+                <div className="flex flex-col gap-1.5">
+                  {leading}
+                  <div className="flex items-start justify-between gap-2">
+                    {hideLabel ? null : (
+                      <Label htmlFor={field} hasErrors={showError}>
+                        {labelContent}
+                      </Label>
+                    )}
+                    {showValueClear && !disabled && selectedIds.length > 0 ? (
+                      <FieldClearButton onClick={() => apply([])} />
+                    ) : null}
+                  </div>
+                  <MultiselectList
+                    id={field}
+                    panel
+                    checkboxes
+                    label={undefined}
+                    items={optionsState}
+                    onSearch={async search => {
+                      if (lookupSearch) {
+                        const lookedUpOptions = await lookupSearch(search);
+                        setOptionsState(lookedUpOptions);
+                        return;
+                      }
 
-                  setOptionsState(defaultSearch(search, options));
-                }}
-                selectedValues={selectedIds}
-                onChange={apply}
-                hasErrors={showError}
-                hideFilters={hideFilters}
-              />
+                      setOptionsState(defaultSearch(search, options));
+                    }}
+                    selectedValues={selectedIds}
+                    onChange={apply}
+                    hasErrors={showError}
+                    hideFilters={hideFilters}
+                  />
+                </div>
+              )}
               <EntityFieldError showError={showError} message={message} />
-            </div>
+            </>
           );
         }}
       />

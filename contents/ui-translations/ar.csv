@@ -2013,3 +2013,9 @@ Zoom in,تكبير
 Zoom in library view,تكبير في المعاينة المكتبية
 Zoom out,تصغير
 Zoom out library view,تصغير في المعاينة المكتبية
+validation_error.invalid_date,must be a date ({format})
+validation_error.required,must have required property '{property}'
+validation_error.taken,The name {name} is taken
+validation_error.invalid_type,"Invalid input: expected {expected}, received {received}"
+validation_error.too_small,Too small: expected {origin} to have >= {minimum}
+validation_error.additionalProperties,must NOT have additional properties: {property}
