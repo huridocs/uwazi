@@ -2,6 +2,7 @@
  * @jest-environment jsdom
  */
 import { FetchResponseError } from '#shared/JSONRequest.js';
+import type { ClientTranslationSchema } from '#app/istore.js';
 import * as translationsApi from '#V2/api/translations/index.js';
 import { httpTranslationsService } from '../HttpTranslationsService.js';
 
@@ -54,7 +55,9 @@ describe('HttpTranslationsService', () => {
       status: 400,
       json: { message: 'bad' },
     });
-    jest.mocked(translationsApi.post).mockResolvedValue(fetchError);
+    jest
+      .mocked(translationsApi.post)
+      .mockImplementation(async () => fetchError as unknown as ClientTranslationSchema[]);
 
     const [data, error] = await httpTranslationsService.save([], 'System');
 

@@ -37,7 +37,11 @@ const createServerTranslationsService = (api: ServerApiClient) => ({
     }
   },
 
-  save: async () => notImplemented<ClientTranslationSchema[]>(),
+  save: async (
+    _translations: ClientTranslationSchema[],
+    _contextId: string,
+    _options?: ServiceRequestOptions
+  ) => notImplemented<ClientTranslationSchema[]>(),
 });
 
 export { createServerTranslationsService };
