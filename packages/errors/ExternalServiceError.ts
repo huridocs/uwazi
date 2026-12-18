@@ -1,9 +1,12 @@
 type ExternalServiceErrorInit = {
   cause: unknown;
   retryAfterMs?: number;
-  /** Stable identifier for the CLI and the logs. HTTP clients always get `service_unavailable`. */
+  /**
+   * Stable identifier, and with a `template` the key it is translated under. HTTP clients get it
+   * only with its text; without one they get `service_unavailable` and a generic text.
+   */
   code?: string;
-  /** English text for the user, and the translation key. Without it they get a generic one. */
+  /** English text for the user. Without it they get a generic one. */
   template?: string;
 };
 

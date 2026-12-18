@@ -48,7 +48,11 @@ describe('DatavizController', () => {
       code: 'DATAVIZ_SNAPSHOT_UNAVAILABLE',
     },
     { error: new DatavizQueryTimeoutError(), status: 503, code: 'DATAVIZ_QUERY_TIMEOUT' },
-    { error: DatavizInvalidQueryError.nameRequired(), status: 400, code: 'DATAVIZ_INVALID_QUERY' },
+    {
+      error: DatavizInvalidQueryError.nameRequired(),
+      status: 400,
+      code: 'dataviz.invalid_query.name_required',
+    },
     {
       error: new DatavizLiveNotAllowedError(['MULTI_SOURCE']),
       status: 400,

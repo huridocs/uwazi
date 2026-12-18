@@ -9,7 +9,7 @@ import {
   stubsForAddedKeys,
   type TranslationContextRow,
 } from './translationContext.js';
-import { applyCsvKeyUpdates, loadEnglishTranslations } from './translations.js';
+import { applyCsvKeyUpdates, englishOfFindings, loadEnglishTranslations } from './translations.js';
 import type { Finding } from './types.js';
 import { listSourceFilesIn } from './walkFiles.js';
 
@@ -115,7 +115,7 @@ Also appends translator-brief stubs to contents/translation-context.csv.
   --translations-dir    Locale CSV directory (default: contents/ui-translations)
   --context-file        Translator brief CSV (default: contents/translation-context.csv)
 
-Adds: t()/Translate keys and #errors templates missing from the CSV, plus unwrapped JSX text,
+Adds: t()/Translate keys and #errors codes (with their template as the text) missing from the CSV, plus unwrapped JSX text,
 native attributes and notify() messages. Does not add option-label maps or
 composed interpolations. Locale values start as the English key — fill them
 with yarn check-untranslated-csv --only-new after completing the context stubs.
@@ -205,11 +205,11 @@ const runUpdateTranslationsCsv = async (options: UpdateCsvOptions): Promise<Upda
       dry: true,
     };
   }
-  const written = await applyCsvKeyUpdates(
-    scan.translationsDir,
-    scan.planned.addedKeys,
-    scan.planned.removedKeys
-  );
+  const written = await applyCsvKeyUpdates(scan.translationsDir, {
+    add: scan.planned.addedKeys,
+    remove: scan.planned.removedKeys,
+    english: englishOfFindings(scan.findings),
+  });
   return {
     ...written,
     addedContextKeys: await resolveContextAdds(scan.contextFile, stubs, false),

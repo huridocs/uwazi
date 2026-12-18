@@ -37,6 +37,11 @@ $release_notes
 - \`ghcr.io/$repo:$release_version\`
 EOF
 
+if gh release view "$release_version" --repo "$repo" >/dev/null 2>&1; then
+  echo "Release $release_version already exists; skipping creation."
+  exit 0
+fi
+
 gh release create "$release_version" \
   --title "$release_version" \
   --notes-file pre_release_notes.txt \

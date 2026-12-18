@@ -1,12 +1,17 @@
-import { DatavizError } from '#api/dataviz.v2/domain/errors.js';
+import {
+  DatavizInvalidQueryError,
+  DatavizLiveNotAllowedError,
+  DatavizNotFoundError,
+} from '#api/dataviz.v2/domain/errors.js';
 
-const NON_RETRYABLE_DATAVIZ_REFRESH_CODES = new Set([
-  'DATAVIZ_NOT_FOUND',
-  'DATAVIZ_INVALID_QUERY',
-  'DATAVIZ_LIVE_NOT_ALLOWED',
-]);
+/** Errors a retry cannot fix. By class: each text of an invalid query has its own code. */
+const NON_RETRYABLE_DATAVIZ_REFRESH_ERRORS = [
+  DatavizNotFoundError,
+  DatavizInvalidQueryError,
+  DatavizLiveNotAllowedError,
+];
 
 const isNonRetryableDatavizRefreshError = (error: unknown): boolean =>
-  error instanceof DatavizError && NON_RETRYABLE_DATAVIZ_REFRESH_CODES.has(error.code);
+  NON_RETRYABLE_DATAVIZ_REFRESH_ERRORS.some(errorClass => error instanceof errorClass);
 
-export { isNonRetryableDatavizRefreshError, NON_RETRYABLE_DATAVIZ_REFRESH_CODES };
+export { isNonRetryableDatavizRefreshError, NON_RETRYABLE_DATAVIZ_REFRESH_ERRORS };

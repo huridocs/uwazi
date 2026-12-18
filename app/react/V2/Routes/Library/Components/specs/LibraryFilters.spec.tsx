@@ -113,8 +113,10 @@ const renderFilters = ({
   permissionsAnd = false,
   aggs = aggregations,
   settings = {},
+  live = false,
 }: {
-  onChange?: jest.Mock;
+  onChange?: (filters: Record<string, string[]>) => void;
+  live?: boolean;
   onAndFiltersChange?: jest.Mock;
   onPermissionFiltersChange?: jest.Mock;
   onPermissionsAndChange?: jest.Mock;
@@ -125,31 +127,42 @@ const renderFilters = ({
   permissionsAnd?: boolean;
   aggs?: LibraryAggregations;
   settings?: ClientSettings;
-} = {}) =>
-  render(
-    <TestAtomStoreProvider
-      initialValues={[
-        [localeAtom, 'en'],
-        [templatesAtom, filterTemplates],
-        [translationsAtom, translations],
-        [settingsAtom, settings],
-        [userAtom, { _id: 'admin1', role: 'admin', username: 'admin' }],
-      ]}
-    >
-      <LibraryFilters
-        aggregations={aggs}
-        filters={filterState}
-        andFilters={andFilters}
-        permissionFilters={permissionFilters}
-        permissionsAnd={permissionsAnd}
-        onChange={onChange}
-        onAndFiltersChange={onAndFiltersChange}
-        onPermissionFiltersChange={onPermissionFiltersChange}
-        onPermissionsAndChange={onPermissionsAndChange}
-        chips={chips}
-      />
-    </TestAtomStoreProvider>
-  );
+} = {}) => {
+  const View = () => {
+    const [filters, setFilters] = React.useState(filterState);
+    const change = (next: Record<string, string[]>) => {
+      if (live) {
+        setFilters(next);
+      }
+      onChange(next);
+    };
+    return (
+      <TestAtomStoreProvider
+        initialValues={[
+          [localeAtom, 'en'],
+          [templatesAtom, filterTemplates],
+          [translationsAtom, translations],
+          [settingsAtom, settings],
+          [userAtom, { _id: 'admin1', role: 'admin', username: 'admin' }],
+        ]}
+      >
+        <LibraryFilters
+          aggregations={aggs}
+          filters={live ? filters : filterState}
+          andFilters={andFilters}
+          permissionFilters={permissionFilters}
+          permissionsAnd={permissionsAnd}
+          onChange={change}
+          onAndFiltersChange={onAndFiltersChange}
+          onPermissionFiltersChange={onPermissionFiltersChange}
+          onPermissionsAndChange={onPermissionsAndChange}
+          chips={chips}
+        />
+      </TestAtomStoreProvider>
+    );
+  };
+  return render(<View />);
+};
 
 const expectVisible = (labels: string[]) => {
   labels.forEach(label => expect(screen.getByText(label)).toBeInTheDocument());
@@ -157,6 +170,18 @@ const expectVisible = (labels: string[]) => {
 
 const expectHidden = (labels: string[]) => {
   labels.forEach(label => expect(screen.queryByText(label)).not.toBeInTheDocument());
+};
+
+const countryWithAfrica: LibraryAggregations = {
+  ...aggregations,
+  properties: {
+    ...aggregations.properties,
+    country: [
+      { id: 'any', label: 'Any', count: 4 },
+      { id: 'eu', label: 'Europe', count: 3, values: [{ id: 'ES', label: 'Spain', count: 1 }] },
+      { id: 'af', label: 'Africa', count: 1, values: [{ id: 'KE', label: 'Kenya', count: 1 }] },
+    ],
+  },
 };
 
 describe('LibraryFilters', () => {
@@ -183,6 +208,37 @@ describe('LibraryFilters', () => {
 
     await user.click(screen.getByRole('button', { name: 'Expand all' }));
     expectVisible(['Restricted', 'Documents', 'Spain', '1.1']);
+  });
+
+  it('keeps an already selected group closed after collapse all', async () => {
+    const user = userEvent.setup();
+    renderFilters({
+      live: true,
+      aggs: countryWithAfrica,
+      filterState: { type: ['template1'], country: ['ES'] },
+    });
+    expect(screen.getByText('Spain')).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Collapse all' }));
+    const africaRow = screen.getByText('Africa').closest('div');
+    await user.click(within(africaRow!).getByRole('button', { name: 'Expand' }));
+    await user.click(screen.getByText('Kenya'));
+    expect(screen.queryByText('Spain')).not.toBeInTheDocument();
+    expect(screen.getByText('Kenya')).toBeInTheDocument();
+  });
+
+  it('keeps a collapsed group closed when selecting a value reorders the list', async () => {
+    const user = userEvent.setup();
+    renderFilters({ live: true, aggs: countryWithAfrica });
+
+    await user.click(screen.getByRole('button', { name: 'Expand all' }));
+    const europeRow = screen.getByText('Europe').closest('div');
+    await user.click(within(europeRow!).getByRole('button', { name: 'Collapse' }));
+    expect(screen.queryByText('Spain')).not.toBeInTheDocument();
+
+    await user.click(screen.getByText('Kenya'));
+    expect(screen.queryByText('Spain')).not.toBeInTheDocument();
+    expect(screen.getByText('Kenya')).toBeInTheDocument();
   });
 
   it('lets a group chevron override expand/collapse all', async () => {

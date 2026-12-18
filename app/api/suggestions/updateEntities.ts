@@ -409,7 +409,10 @@ const getValue = (
 ) => {
   const type = checkTypeIsAllowed(property.type);
   if (type === 'title') {
-    throw new SuggestionAcceptanceError({ template: 'Title should not be handled here.' });
+    throw new SuggestionAcceptanceError({
+      code: 'suggestion.not_accepted.title_property',
+      template: 'Title should not be handled here.',
+    });
   }
   const getter = valueGetters[type];
   return getter(property, entity, suggestionsById, acceptedSuggestionsByEntityId, resources);
