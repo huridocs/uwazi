@@ -281,3 +281,17 @@ describe('SearchSelect', () => {
     expect(screen.getByTestId('template-swatch')).toBeInTheDocument();
   });
 });
+
+describe('SearchSelect option order', () => {
+  it('indents a grouped option between surrounding leaves', () => {
+    const grouped = { ...option('navy', 'Navy'), group: 'Blues' };
+    const options = [option('red', 'Red'), grouped, option('green', 'Green')];
+    render(<SearchSelect id="color" label="Color" options={options} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Color' }));
+    const names = screen.getAllByRole('option').map(node => node.textContent);
+    expect(names).toEqual(['Red', 'Navy', 'Green']);
+    expect(screen.getByRole('option', { name: 'Navy' })).toHaveClass('ps-5');
+    expect(screen.getByRole('option', { name: 'Red' })).not.toHaveClass('ps-5');
+    expect(screen.getByText('Blues')).not.toHaveClass('ps-5');
+  });
+});
