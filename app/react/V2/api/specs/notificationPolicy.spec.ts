@@ -8,6 +8,8 @@ import { createNotificationPolicy } from '../policies.js';
 const spanish: Record<string, string> = {
   'user.not_found': 'Usuario {id} no encontrado',
   'page.version_conflict': 'La página {id} cambió',
+  'validation_error.invalid_date': 'debe ser una fecha ({format})',
+  'validation_error.required': "falta la propiedad obligatoria '{property}'",
 };
 
 jest.mock('#app/I18N/index.js', () => ({
@@ -28,7 +30,7 @@ const notified = (status: number, body: Record<string, unknown>) => {
 };
 
 describe('createNotificationPolicy', () => {
-  it('should translate the error of the contract by its type, filling in its params', () => {
+  it('should title the notification with the translated contract text', () => {
     expect(
       notified(400, {
         error: 'User abc not found',
@@ -37,7 +39,7 @@ describe('createNotificationPolicy', () => {
         message: 'User {id} not found',
         params: { id: 'abc' },
       })
-    ).toEqual({ type: 'error', title: 'An error occurred', details: 'Usuario abc no encontrado' });
+    ).toEqual({ type: 'error', title: 'Usuario abc no encontrado' });
   });
 
   it('should title a conflict with its translated text', () => {
@@ -50,6 +52,34 @@ describe('createNotificationPolicy', () => {
         params: { id: 'abc' },
       })
     ).toMatchObject({ type: 'warning', title: 'La página abc cambió' });
+  });
+
+  it('should put translated validation sub-errors in the details', () => {
+    expect(
+      notified(422, {
+        error: 'validation failed',
+        prettyMessage: 'validation failed\nbody.date: must be a date (YYYY-MM-DD)',
+        type: 'validation_error',
+        errors: [
+          {
+            type: 'invalid_date',
+            message: 'must be a date ({format})',
+            params: { format: 'YYYY-MM-DD' },
+            pointer: 'body.date',
+          },
+          {
+            type: 'required',
+            message: "must have required property '{property}'",
+            params: { property: 'title' },
+            pointer: '',
+          },
+        ],
+      })
+    ).toEqual({
+      type: 'error',
+      title: 'An error occurred',
+      details: "debe ser una fecha (YYYY-MM-DD)\nfalta la propiedad obligatoria 'title'",
+    });
   });
 
   it('should keep the English text of an error outside the contract', () => {
