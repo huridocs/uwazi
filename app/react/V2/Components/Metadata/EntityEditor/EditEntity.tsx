@@ -40,6 +40,7 @@ import {
 } from './functions/relationshipGrouping.js';
 import { sortByTemplatePropertyOrder } from '../sortByTemplatePropertyOrder.js';
 import { sortAvailableTemplates } from './functions/sortAvailableTemplates.js';
+import { templateTitleField } from '../templateTitleField.js';
 import {
   defaultRelationshipLookup,
   mergeRelationshipLookupOptions,
@@ -110,6 +111,7 @@ const EditEntity = ({
       templates.find(template => template._id === entity?.template),
     [entity?.template, selectedTemplate, templates]
   );
+  const titleField = templateTitleField(activeTemplate);
 
   const metadataProperties = useMemo(
     () => activeTemplate?.properties?.map(mapTemplateProperty) || [],
@@ -288,8 +290,8 @@ const EditEntity = ({
         data-testid="entity-edit-form"
       >
         <TitleField<EditEntityFormValues>
-          context="System"
-          label="Title"
+          context={titleField.context}
+          label={titleField.label}
           field="title"
           registerOptions={{ required: true }}
           disabled={disabled}

@@ -5,7 +5,6 @@ import {
   MultiselectList,
   MultiselectListOption,
   SearchSelect,
-  type SearchSelectGroup,
   type SearchSelectOption,
 } from '#V2/Components/Forms/index.js';
 import { Label } from '#V2/Components/Forms/Label.js';
@@ -14,32 +13,20 @@ import { EntityFieldError, getFieldErrorState } from '../functions/fieldErrorSta
 import { EntityField } from './EntityField.js';
 import { FieldClearButton } from './FieldClearButton.js';
 
-const toSearchSelectOptions = (options: MultiselectListOption[]) => {
-  const searchOptions: SearchSelectOption[] = [];
-  const searchGroups: SearchSelectGroup[] = [];
-
-  options.forEach(option => {
-    if (option.items?.length) {
-      searchGroups.push({
-        label: typeof option.label === 'string' ? option.label : option.searchLabel,
-        options: option.items.map(child => ({
-          value: child.value,
-          searchLabel: child.searchLabel,
-          label: child.label,
-        })),
-      });
-      return;
+const toSearchSelectOptions = (options: MultiselectListOption[]): SearchSelectOption[] =>
+  options.flatMap(option => {
+    if (!option.items?.length) {
+      return [{ value: option.value, searchLabel: option.searchLabel, label: option.label }];
     }
 
-    searchOptions.push({
-      value: option.value,
-      searchLabel: option.searchLabel,
-      label: option.label,
-    });
+    const group = typeof option.label === 'string' ? option.label : option.searchLabel;
+    return option.items.map(child => ({
+      value: child.value,
+      searchLabel: child.searchLabel,
+      label: child.label,
+      group,
+    }));
   });
-
-  return { options: searchOptions, groups: searchGroups };
-};
 
 type BaseSelectFieldProps<TFormValues extends FieldValues = FieldValues> = {
   context: string;
@@ -154,8 +141,7 @@ const BaseSelectField = <TFormValues extends FieldValues = FieldValues>({
                   hideLabel={hideLabel}
                   hideClear={hideClear}
                   placeholder={placeholder}
-                  options={searchSelectOptions.options}
-                  groups={searchSelectOptions.groups}
+                  options={searchSelectOptions}
                   value={selectedIds[0] ?? ''}
                   disabled={disabled}
                   hasErrors={showError}
