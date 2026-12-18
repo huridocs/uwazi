@@ -32,10 +32,15 @@ const TranslateModal = () => {
 
     let cancelled = false;
     get(undefined, { context: inlineEditState.context })
-      .then(result => {
-        if (!cancelled) {
-          setContextTranslations(result);
+      .then(([result, error]) => {
+        if (cancelled) {
+          return;
         }
+        if (error || !result) {
+          setContextTranslations(translations);
+          return;
+        }
+        setContextTranslations(result);
       })
       .catch(() => {
         if (!cancelled) {

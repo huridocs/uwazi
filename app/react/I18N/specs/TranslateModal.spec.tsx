@@ -17,7 +17,7 @@ describe('TranslateModal', () => {
     jest.spyOn(translationsAPI, 'postV2').mockImplementation(async () => Promise.resolve(200));
     jest
       .spyOn(translationsAPI, 'get')
-      .mockImplementation(async () => Promise.resolve(translations));
+      .mockImplementation(async () => Promise.resolve([translations]));
   });
 
   afterEach(() => {
@@ -25,7 +25,7 @@ describe('TranslateModal', () => {
     jest.spyOn(translationsAPI, 'postV2').mockImplementation(async () => Promise.resolve(200));
     jest
       .spyOn(translationsAPI, 'get')
-      .mockImplementation(async () => Promise.resolve(translations));
+      .mockImplementation(async () => Promise.resolve([translations]));
   });
 
   const renderComponent = (

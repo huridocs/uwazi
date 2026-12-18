@@ -7,4 +7,5 @@ export { createServerUserGroupsService } from './ServerUserGroupsService.js';
 export { createServerRelationshipTypesService } from './ServerRelationshipTypesService.js';
 export { createServerLanguagesService } from './ServerLanguagesService.js';
 export { createServerSettingsService } from './ServerSettingsService.js';
+export { createServerTranslationsService } from './ServerTranslationsService.js';
 export type { ServerServiceContext } from './types.js';
