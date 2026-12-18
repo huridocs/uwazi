@@ -121,9 +121,9 @@ const LibrarySelectionPanel = ({
               onClick={() => setVisible(current => current + LIST_STEP)}
               className="cursor-pointer rounded-md bg-warm px-3 py-1.5 text-xs font-medium text-ink-secondary transition-colors hover:bg-parchment hover:text-ink"
             >
-              <Translate>Show more</Translate>
-              {` — ${(listedIds.length - visible).toLocaleString()} `}
-              <Translate>remaining</Translate>
+              <Translate params={{ count: (listedIds.length - visible).toLocaleString() }}>
+                {'Show more — {{count}} remaining'}
+              </Translate>
             </button>
           </div>
         ) : null}

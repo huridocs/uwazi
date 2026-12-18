@@ -6,10 +6,16 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { DEFAULT_DEBOUNCE_MS } from '#V2/CustomHooks/useDebouncedDraft.js';
 import { MultiLanguageField } from '../MultiLanguageField.js';
 
-jest.mock('#app/I18N/index.js', () => ({
-  Translate: ({ children }: { children: React.ReactNode }) => <>{children}</>,
-  t: (_context: string, key: string) => key,
-}));
+jest.mock('#app/I18N/index.js', () => {
+  const { applyTranslationParams } = jest.requireActual('#shared/translate.js');
+  return {
+    Translate: ({ children, params }: { children: string; params?: Record<string, unknown> }) => (
+      <>{applyTranslationParams(children, params)}</>
+    ),
+    t: (_ctx: string, key: string, ...rest: unknown[]) =>
+      applyTranslationParams(key, rest[3] as Record<string, unknown> | undefined),
+  };
+});
 
 class ResizeObserverMock {
   callback: ResizeObserverCallback;

@@ -134,8 +134,9 @@ const CopyFromSourcePreview = ({
             disabled={selectedCount === 0}
             onClick={() => onStage(selectedNames)}
           >
-            <Translate>Copy</Translate> {selectedCount}{' '}
-            <Translate>{selectedCount === 1 ? 'field' : 'fields'}</Translate>
+            <Translate params={{ count: selectedCount }}>
+              {selectedCount === 1 ? 'Copy {{count}} field' : 'Copy {{count}} fields'}
+            </Translate>
           </Button>
           <button
             type="button"

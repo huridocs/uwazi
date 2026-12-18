@@ -80,8 +80,9 @@ const ThesauriList = () => {
               >
                 <Translate>Delete</Translate>
               </Button>
-              <Translate>Selected</Translate> {selectedThesauri.length} <Translate>of</Translate>{' '}
-              {thesauri.length}
+              <Translate params={{ selected: selectedThesauri.length, total: thesauri.length }}>
+                {'Selected {{selected}} of {{total}}'}
+              </Translate>
             </div>
           ) : (
             <div className="flex justify-between w-full">

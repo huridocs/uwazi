@@ -14,3 +14,16 @@ export class LanguageNotInstalled extends ApplicationError<{ language: string }>
     });
   }
 }
+
+export class PredefinedTranslationKeyNotFound extends ApplicationError<{
+  language: string;
+  key: string;
+}> {
+  constructor(language: string, key: string) {
+    super({
+      code: 'translation.predefined_key_not_found',
+      template: 'Predefined translation key "{key}" is not available for locale "{language}".',
+      params: { language, key },
+    });
+  }
+}

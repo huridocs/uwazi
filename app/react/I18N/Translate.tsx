@@ -3,6 +3,7 @@ import { useAtom, useAtomValue } from 'jotai';
 import { translationsAtom, inlineEditAtom, localeAtom } from '#V2/atoms/index.js';
 import { Truncate } from '#V2/Components/UI/Truncate.js';
 import type { ClientTranslationContextSchema } from '#app/istore.js';
+import { applyTranslationParams } from '#shared/translate.js';
 
 const parseMarkdownMarker = (
   line: string,
@@ -31,12 +32,42 @@ const parseMarkdownBoldMarker = (line: string) =>
 const parseMarkdownItalicMarker = (line: string) =>
   parseMarkdownMarker(line, /\*(.+?)\*/, text => <i>{text}</i>);
 
+type TranslateParams = Record<string, string | number | boolean | null | undefined>;
+
 type TranslateProps = {
   className?: string;
   children?: string;
   context?: string;
   translationKey?: string;
   truncate?: number;
+  params?: TranslateParams;
+};
+
+const resolveTranslatedText = ({
+  translations,
+  locale,
+  context,
+  translationKey,
+  children,
+  params,
+}: {
+  translations: { locale: string; contexts: ClientTranslationContextSchema[] }[] | undefined;
+  locale: string;
+  context: string;
+  translationKey: string | undefined;
+  children: string | undefined;
+  params: TranslateParams | undefined;
+}) => {
+  const language = (translations ?? []).find(
+    (translation: { locale: string }) => translation.locale === locale
+  );
+  const translationContext = language?.contexts.find(
+    (ctx: ClientTranslationContextSchema) => ctx.id === context
+  ) || { values: {} };
+  return applyTranslationParams(
+    translationContext.values[(translationKey || children)!] || children,
+    params
+  );
 };
 
 const Translate = ({
@@ -45,20 +76,20 @@ const Translate = ({
   context = 'System',
   translationKey,
   truncate,
+  params,
 }: TranslateProps) => {
   const translations = useAtomValue(translationsAtom);
   const locale = useAtomValue(localeAtom);
   const [inlineEditState, setInlineEditState] = useAtom(inlineEditAtom);
-
-  const language = (translations ?? []).find(
-    (translation: { locale: string }) => translation.locale === locale
-  );
   const activeClassName = inlineEditState.inlineEdit ? 'translation active' : 'translation';
-
-  const translationContext = language?.contexts.find(
-    (ctx: ClientTranslationContextSchema) => ctx.id === context
-  ) || { values: {} };
-  const text = translationContext.values[(translationKey || children)!] || children;
+  const text = resolveTranslatedText({
+    translations,
+    locale,
+    context,
+    translationKey,
+    children,
+    params,
+  });
   const lines = text ? text.split('\n') : [];
 
   const renderText = () =>
@@ -96,3 +127,4 @@ const Translate = ({
 };
 
 export { Translate };
+export type { TranslateParams };

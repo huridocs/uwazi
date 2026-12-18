@@ -142,11 +142,10 @@ const PXEntityDashboard = () => {
                 selected={selected}
                 disabled={isSaving}
               />
-              <div className="text-ink-secondary">
-                <Translate>Selected</Translate>{' '}
-                <span className="font-semibold text-ink">{selected.length}</span>{' '}
-                <Translate>of</Translate>{' '}
-                <span className="font-semibold text-ink">{totalRows}</span>
+              <div className="text-ink-secondary [&_strong]:font-semibold [&_strong]:text-ink">
+                <Translate params={{ selected: selected.length, total: totalRows }}>
+                  {'Selected **{{selected}}** of **{{total}}**'}
+                </Translate>
               </div>
             </div>
           )}

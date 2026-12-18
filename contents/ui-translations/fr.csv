@@ -1,6 +1,13 @@
 Key,French
 """Costa Rica""","""Costa Rica"""
 """the status""~5","""le statut""~5"
+{{empty}} of {{total}} other languages empty,{{empty}} of {{total}} other languages empty
+{{selected}} of {{total}},{{selected}} of {{total}}
+**{{current}}** of **{{total}}** hubs,**{{current}}** of **{{total}}** hubs
+"**{{relationships}}** relationships, **{{entities}}** entities","**{{relationships}}** relationships, **{{entities}}** entities"
+**{{selected}}** selected of **{{shown}}** shown of **{{total}}** entities,**{{selected}}** selected of **{{shown}}** shown of **{{total}}** entities
+**{{shown}}** shown of **{{total}}** entities,**{{shown}}** shown of **{{total}}** entities
+**{{start}}-{{end}}** of **{{total}}**,**{{start}}-{{end}}** of **{{total}}**
 *land,*lande
 *please keep this key secret and don't share it.,*Veuillez garder cette clé secrète et ne la communiquez à personne.
 + Add data source,+ Ajouter une source de données
@@ -86,6 +93,7 @@ Added at the end of the thesaurus.,Added at the end of the thesaurus.
 Added in,Added in
 Added language,Langue ajoutée
 Added new user,Ajout d'un nouvel utilisateur
+"Added relation type ""{{name}}""","Added relation type ""{{name}}"""
 "Added relation type ""{name}""","Ajout du type de relation ""{name}"""
 added to hub with the following errors:,Ajouté au hub avec les erreurs suivantes :
 added to hub.,ajouté au hub.
@@ -140,6 +148,9 @@ application.property_creator.incorrect_property_type_error,The following type is
 Apply,Appliquer
 Are you sure you want to continue?,Êtes-vous sûr de vouloir continuer ?
 Are you sure you want to delete,Êtes-vous sûr de vouloir supprimer
+"Are you sure you want to delete ""{{name}}""?","Are you sure you want to delete ""{{name}}""?"
+Are you sure you want to delete {{count}} files?,Are you sure you want to delete {{count}} files?
+Are you sure you want to delete {{count}} relationships? This action cannot be undone.,Are you sure you want to delete {{count}} relationships? This action cannot be undone.
 "Are you sure you want to delete the selected visualizations? This action cannot be
               undone.","Êtes-vous sûr de vouloir supprimer les visualisations sélectionnées ? Cette action ne peut pas être
 annulée."
@@ -313,6 +324,8 @@ Cookie preferences,Préférences en matière de cookies
 Copied,Copié
 Copied to clipboard,Copié dans le presse-papiers
 Copy,Copier
+Copy {{count}} field,Copy {{count}} field
+Copy {{count}} fields,Copy {{count}} fields
 Copy From,Copier de
 Copy from,Copier depuis
 Copy from this entity,Copier depuis cette entité
@@ -442,6 +455,10 @@ Default template set successfully.,Le modèle par défaut a été défini avec s
 Default View,Affichage par défaut
 Delete,Effacer
 DELETE,Effacer
+Delete {{count}} entities?,Delete {{count}} entities?
+Delete {{count}} entity?,Delete {{count}} entity?
+Delete {{count}} files,Delete {{count}} files
+Delete {{count}} files?,Delete {{count}} files?
 Delete entities and documents,Supprimer des entités et des documents
 Delete entry,Supprimer l’entrée
 Delete file,Supprimer le fichier
@@ -501,6 +518,7 @@ Done creating thesauri,La création des thésaurus est terminée
 Done extracting files,Extraction des fichiers terminée
 Done scanning,La numérisation est terminée
 Download,Télécharger
+Download {{count}} files,Download {{count}} files
 Download a third-party authenticator app from your mobile store.,Téléchargez une application d'authentification tierce depuis votre boutique d'applications mobile.
 Download all,Tout télécharger
 Download failed rows,Télécharger les lignes en échec
@@ -564,6 +582,7 @@ Entities across all languages,Entités dans toutes les langues
 Entities created,Entités créées
 Entities updated,Entités mises à jour
 Entity,Entité
+Entity {{sharedId}} not found,Entity {{sharedId}} not found
 Entity creation stage completed.,La phase de création de l'entité est terminée.
 Entity deleted,Entité supprimée
 Entity Page,Page d'entité
@@ -651,6 +670,7 @@ files,fichiers
 Files and database usage,Utilisation des fichiers et de la base de données
 Files list,Liste des fichiers
 Fill,Remplir
+Fill {{languages}} from {{language}},Fill {{languages}} from {{language}}
 Filter,Filtre
 Filter unauthorized relationships,"Par défaut, les relations pointant vers des entités restreintes sont visibles par les utilisateurs anonymes, mais sans lien actif. Lorsque cette option est activée, ces relations sont entièrement masquées, empêchant les utilisateurs publics de savoir qu'un contenu restreint existe."
 Filters,Filtres
@@ -752,6 +772,7 @@ ID:,ID :
 "If you want to continue, please type","Si vous voulez continuer, veuillez taper"
 Image,Image
 Image doesn't match the required size.,La taille de l'image ne correspond pas à celle requise.
+Image doesn't match the required size. Actual: {{actual}}. Expected: {{expected}},Image doesn't match the required size. Actual: {{actual}}. Expected: {{expected}}
 Import,Importer
 Import asset,Importer un élément
 Import CSV,Importer CSV
@@ -995,6 +1016,7 @@ New user,Nouvel utilisateur
 New value in,New value in
 Next,Suivant
 No,Non
+No {{language}} {{label}} yet,No {{language}} {{label}} yet
 No attachments,Pas de pièces jointes
 No audio or video on this entity,Cette entité ne comporte ni audio ni vidéo
 No chart types match your search.,Aucun type de graphique ne correspond à votre recherche.
@@ -1195,6 +1217,8 @@ Please type in,Veuillez saisir
 Please type in letters and numbers from the image to start the export.,Veuillez saisir les lettres et les chiffres de l'image pour lancer l'exportation.
 Portrait,Portrait
 Pre-filled from your selection. Edit as needed.,Prérempli en fonction de votre sélection. Modifiez si nécessaire.
+Predefined translation for locale {locale} is not available,Predefined translation for locale {locale} is not available
+"Predefined translation key ""{key}"" is not available for locale ""{language}"".","Predefined translation key ""{key}"" is not available for locale ""{language}""."
 Preflight scan completed.,La vérification préalable est terminée.
 Preparing required relationships.,Préparation des relations requises.
 Preparing required thesauri values.,Préparation des valeurs requises du thésaurus.
@@ -1226,6 +1250,7 @@ Process selected,Traiter la sélection
 Processed,Traité
 Processed rows,Lignes traitées
 Processing,Traitement
+Processing {{count}} entities,Processing {{count}} entities
 Progress,Progression
 Properties,Propriétés
 Properties from other templates in the collection using the same label,Propriétés d'autres modèles de la collection utilisant la même étiquette
@@ -1283,6 +1308,9 @@ RAW,RAW
 "Re-runs the query against your current collection. Use this after importing
                         or editing entities—not when changing chart settings (save handles that).","Réexécute la requête sur votre collection actuelle. Utilisez cette fonction après avoir importé
 ou modifié des entités — et non lorsque vous modifiez les paramètres du graphique (la sauvegarde s'en charge)."
+Re-translate {{language}} {{label}},Re-translate {{language}} {{label}}
+Re-translate {{language}} from {{source}},Re-translate {{language}} from {{source}}
+Re-translate {{language}} from {{source}} — replaces what is there,Re-translate {{language}} from {{source}} — replaces what is there
 Re-uploaded document,Document remis en ligne
 Ready,Prêt
 Receiving email,Reception d'e-mail
@@ -1325,6 +1353,7 @@ Remember username,Se souvenir du nom d'utilisateur
 Remote public form destination not configured,Remote public form destination not configured
 Remote Server Unreachable,Serveur distant inaccessible
 Remove,Supprimer
+Remove {{title}} from selection,Remove {{title}} from selection
 Remove data source,Retirer la source de données
 Remove filter,Retirer le filtre
 Remove from connection,Déconnecter
@@ -1437,6 +1466,8 @@ Seconds,Secondes
 Secret keys,Clés secrètes
 Security,Sécurité
 Select,Sélectionner
+"Select {{name}}, {{type}}, {{size}}","Select {{name}}, {{type}}, {{size}}"
+"Select {{name}}, {{type}}, {{size}}, {{duration}}","Select {{name}}, {{type}}, {{size}}, {{duration}}"
 Select & Search,Sélectionner et rechercher
 "Select a dimension to see supported chart types, or use Metric for a total count.","Sélectionnez une dimension pour afficher les types de graphiques pris en charge, ou utilisez ""Métrique"" pour obtenir un décompte total."
 Select a document to connect to a specific paragraph,Sélectionnez un document pour accéder à un paragraphe spécifique
@@ -1470,6 +1501,8 @@ Select...,Sélectionner...
 Select…,Sélectionner…
 Selected,Sélectionné
 selected,Sélectionné
+Selected {{selected}} of {{total}},Selected {{selected}} of {{total}}
+Selected **{{selected}}** of **{{total}}**,Selected **{{selected}}** of **{{total}}**
 Selected entities,Entités sélectionnées
 selected of,sélectionné sur
 Selected or suggested,Sélectionnés ou suggérés
@@ -1517,6 +1550,7 @@ Shared as editor,Partagé en tant qu'éditeur
 Shared as viewer,Partagé en tant que visualisateur
 Show actions,Afficher les actions
 Show all,Afficher tout
+Show all {{count}} files,Show all {{count}} files
 Show cookie policy,Afficher la politique en matière de cookies
 Show details,Afficher les détails
 Show filters,Afficher les filtres
@@ -1524,13 +1558,16 @@ Show in cards,Afficher sur les cartes
 Show information,Afficher les informations
 Show less,Afficher moins
 Show more,Afficher plus
+Show more — {{count}} remaining,Show more — {{count}} remaining
 Show password,Afficher le mot de passe
 Show remaining in panel,Afficher le reste dans le panneau
 Show the matches in,Afficher les correspondances dans
 Show the selected records,Afficher les enregistrements sélectionnés
 Show toolbar,Afficher la barre d'outils
 Showing,Affichage
+Showing **{{from}}-{{to}}** of **{{total}}**,Showing **{{from}}-{{to}}** of **{{total}}**
 Showing the top,Affichage des
+Showing the top {{cap}} of {{total}} relationships,Showing the top {{cap}} of {{total}} relationships
 Shown in the header at,Affiché dans l'en-tête à
 shown of,Listé sur un total de
 Side panel tabs,Onglets du panneau latéral
@@ -1618,6 +1655,7 @@ Table of contents,Table des matières
 Table of contents saved successfully,La table des matières a été enregistrée avec succès
 Table view,Vue tabulaire
 Tall,Grande
+Target and Source template cannot be the same,Target and Source template cannot be the same
 Target entity,Entité cible
 Target entity type,Type d'entité cible
 Target relationship type,Type de relation cible
@@ -1819,6 +1857,7 @@ Translating,Translating
 Translation,Traduction
 Translation service is unavailable,Translation service is unavailable
 translation.language_not_installed,"Language ""{language}"" is not installed."
+translation.predefined_key_not_found,"Predefined translation key ""{key}"" is not available for locale ""{language}""."
 translation.predefined_not_available,Predefined translation for locale {locale} is not available
 Translations,Traductions
 Translations are still pending,Des traductions sont encore en attente
@@ -1873,6 +1912,7 @@ Updated settings,Paramètres mis à jour
 Updated translations,Traductions mises à jour
 Updated user,Utilisateur mis à jour
 Updating template properties across,Mise à jour des propriétés des modèles dans l'ensemble de
+Updating template properties across {{count}} entities ...,Updating template properties across {{count}} entities ...
 Updating…,Mise à jour en cours…
 Upload,Téléverser
 Upload and select file,Télécharger et sélectionner le fichier
@@ -1887,6 +1927,7 @@ Uploaded document,Document téléchargé
 Uploaded file,Fichier téléchargé
 Uploading,Chargement
 Uploading ...,Transfert en cours ...
+Uploading {{filename}} {{progress}}%,Uploading {{filename}} {{progress}}%
 Uploads,Fichiers Mis en ligne
 URL,URL
 Use,Utilisez
@@ -1898,8 +1939,10 @@ Use image,Utiliser l'image
  nécessaire."
 Use this image?,Utiliser cette image ?
 Use URL,Utiliser l'URL
+Used in {{count}} refs — cannot delete,Used in {{count}} refs — cannot delete
 Used in {n} refs — cannot delete,Utilisé dans {n} références — ne peut pas être supprimé
 Used in templates — cannot delete,Utilisé dans des modèles — ne peut pas être supprimé
+Used in templates and {{count}} refs — cannot delete,Used in templates and {{count}} refs — cannot delete
 Used in templates and {n} refs — cannot delete,Utilisé dans des modèles et {n} références — ne peut pas être supprimé
 User,Utilisateur
 User Action,Action de l'utilisateur
@@ -1942,6 +1985,12 @@ Uwazi UI,Interface utilisateur d'Uwazi
 uwazi.io,uwazi.io
 Validating,Validation
 Validating file structure and headers.,Vérification de la structure du fichier et des en-têtes.
+validation_error.additionalProperties,must NOT have additional properties: {property}
+validation_error.invalid_date,must be a date ({format})
+validation_error.invalid_type,"Invalid input: expected {expected}, received {received}"
+validation_error.required,must have required property '{property}'
+validation_error.taken,The name {name} is taken
+validation_error.too_small,Too small: expected {origin} to have >= {minimum}
 Value,Valeur
 Value and percentage,Valeur et pourcentage
 Value cannot be transformed to the correct type,La valeur ne peut pas être convertie dans le type approprié
@@ -1987,6 +2036,7 @@ With your Uwazi username.,Avec votre nom d'utilisateur Uwazi.
 words that start with these letters,mots qui commencent par ces lettres
 "words that start with these letters, such as jurisdiction and jurists","mots qui commencent par ces lettres, comme juridiction et juristes"
 "words together and in that order, unlike without quotes","mots ensemble et dans cet ordre, différent de sans guillemets"
+Write the {{language}} {{label}} first,Write the {{language}} {{label}} first
 x,x
 x less,x en moins
 x more,x en plus
@@ -2013,9 +2063,3 @@ Zoom in,Zoom avant
 Zoom in library view,Zoom avant sur la vue de la bibliothèque
 Zoom out,Zoom arrière
 Zoom out library view,Zoom arrière sur la vue de la bibliothèque
-validation_error.invalid_date,must be a date ({format})
-validation_error.required,must have required property '{property}'
-validation_error.taken,The name {name} is taken
-validation_error.invalid_type,"Invalid input: expected {expected}, received {received}"
-validation_error.too_small,Too small: expected {origin} to have >= {minimum}
-validation_error.additionalProperties,must NOT have additional properties: {property}

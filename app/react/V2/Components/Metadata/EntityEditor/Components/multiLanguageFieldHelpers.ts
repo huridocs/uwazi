@@ -31,7 +31,10 @@ const translationServiceUnavailable = () =>
   t('System', 'Translation service is unavailable', null, false);
 
 const writeSourceFirstHint = (current: string, label: string) =>
-  t('System', `Write the ${languageLabel(current)} ${label.toLowerCase()} first`, null, false);
+  t('System', 'Write the {{language}} {{label}} first', null, false, undefined, {
+    language: languageLabel(current),
+    label: label.toLowerCase(),
+  });
 
 const translateHint = ({
   source,
@@ -48,12 +51,10 @@ const translateHint = ({
   if (empties.length === 0) {
     return t('System', `Replace other languages from ${languageLabel(current)}`, null, false);
   }
-  return t(
-    'System',
-    `Fill ${empties.map(languageLabel).join(', ')} from ${languageLabel(current)}`,
-    null,
-    false
-  );
+  return t('System', 'Fill {{languages}} from {{language}}', null, false, undefined, {
+    languages: empties.map(languageLabel).join(', '),
+    language: languageLabel(current),
+  });
 };
 
 const languageRowSummary = ({
@@ -79,9 +80,14 @@ const languageRowSummary = ({
   const setText = t('System', `${others.length} other languages set`, null, false);
   const emptyText = t(
     'System',
-    `${empties.length} of ${others.length} other languages empty`,
+    '{{empty}} of {{total}} other languages empty',
     null,
-    false
+    false,
+    undefined,
+    {
+      empty: empties.length,
+      total: others.length,
+    }
   );
   return {
     others,

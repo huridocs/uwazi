@@ -232,18 +232,8 @@ exports[`Settings Thesauri ThesauriList Thesaurus deletion should show the selec
     <span
       class="translation "
     >
-      Selected
+      Selected 2 of 3
     </span>
-     
-    2
-     
-    <span
-      class="translation "
-    >
-      of
-    </span>
-     
-    3
   </div>
 </div>
 `;

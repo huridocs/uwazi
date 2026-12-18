@@ -64,7 +64,14 @@ const getImageFeedback = (
   const { width: w, height: h } = dimensions;
   const got = formatPx(dimensions);
   const band = rangeDescription(rule);
-  const message = `${t('System', "Image doesn't match the required size.", null, false)} Actual: ${got}. Expected: ${band}`;
+  const message = t(
+    'System',
+    "Image doesn't match the required size. Actual: {{actual}}. Expected: {{expected}}",
+    null,
+    false,
+    undefined,
+    { actual: got, expected: band }
+  );
 
   if (rule.square && w !== h) {
     return { type: 'error', message };
