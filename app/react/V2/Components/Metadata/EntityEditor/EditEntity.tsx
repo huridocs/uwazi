@@ -286,8 +286,9 @@ const EditEntity = ({
       <form
         id={formId}
         onSubmit={submit}
-        className="flex w-full min-w-0 flex-col gap-3 font-sans text-base text-ink"
+        className="block w-full min-w-0 space-y-(--field-gap) px-3 pt-3 font-sans text-base text-ink"
         data-testid="entity-edit-form"
+        data-edit-form=""
       >
         <TitleField<EditEntityFormValues>
           context={titleField.context}
@@ -309,25 +310,24 @@ const EditEntity = ({
         {isMetadataReady && (
           <Fragment key={selectedTemplate}>
             {displayProperties.map(property => (
-              <div key={property._id} className="flex flex-col gap-1">
-                <EditEntityPropertyField
-                  property={property}
-                  disabled={disabled}
-                  activeTemplateId={activeTemplate?._id ?? ''}
-                  thesauri={thesauri}
-                  templates={templates}
-                  metadataProperties={metadataProperties}
-                  entityMetadata={entity?.metadata}
-                  entitySharedId={entity?.sharedId ?? 'NEW_ENTITY'}
-                  entityAttachments={entityAttachments}
-                  pendingAttachments={pendingAttachments}
-                  registerPendingAttachment={registerPendingAttachment}
-                  removePendingAttachmentIfUnused={removePendingAttachmentIfUnused}
-                  onEditSource={onEditSource}
-                  relationshipLookup={relationshipLookup}
-                  relationshipLookupSearch={relationshipLookupSearch}
-                />
-              </div>
+              <EditEntityPropertyField
+                key={property._id}
+                property={property}
+                disabled={disabled}
+                activeTemplateId={activeTemplate?._id ?? ''}
+                thesauri={thesauri}
+                templates={templates}
+                metadataProperties={metadataProperties}
+                entityMetadata={entity?.metadata}
+                entitySharedId={entity?.sharedId ?? 'NEW_ENTITY'}
+                entityAttachments={entityAttachments}
+                pendingAttachments={pendingAttachments}
+                registerPendingAttachment={registerPendingAttachment}
+                removePendingAttachmentIfUnused={removePendingAttachmentIfUnused}
+                onEditSource={onEditSource}
+                relationshipLookup={relationshipLookup}
+                relationshipLookupSearch={relationshipLookupSearch}
+              />
             ))}
           </Fragment>
         )}

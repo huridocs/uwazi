@@ -88,7 +88,7 @@ describe('IconField', () => {
   it('shows picker and Remove icon when the entity has an icon', () => {
     render(<Harness defaultValues={iconValues} />);
 
-    expect(screen.getByText('Icon')).toBeInTheDocument();
+    expect(screen.getByText('Icon')).toHaveClass('text-sm', 'font-semibold', 'text-ink');
     expect(screen.getByRole('textbox', { name: 'Select icon...' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Remove icon' })).toHaveAttribute(
       'aria-expanded',

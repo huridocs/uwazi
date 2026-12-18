@@ -130,7 +130,7 @@ const IconField = ({ disabled = false }: IconFieldProps) => {
 
   return (
     <EntityField>
-      <div className="text-sm font-normal text-ink">
+      <div className="text-sm font-semibold text-ink">
         <Translate context="System">Icon</Translate>
       </div>
 

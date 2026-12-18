@@ -19,7 +19,7 @@ const PreviewField = ({ context, label, field }: PreviewFieldProps) => {
   const value = previewSrc(useWatch({ name: field }));
   return (
     <EntityField>
-      <div className="text-sm font-normal text-ink">
+      <div className="text-sm font-semibold text-ink">
         <Translate context={context}>{label}</Translate>
       </div>
       <p className="mb-3 text-sm text-ink-secondary">

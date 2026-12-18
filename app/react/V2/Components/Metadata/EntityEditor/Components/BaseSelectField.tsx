@@ -131,62 +131,61 @@ const BaseSelectField = <TFormValues extends FieldValues = FieldValues>({
           };
           const leading = adornment?.({ apply, selectedIds });
 
-          if (singleSelect) {
-            return (
-              <div className="flex flex-col gap-1.5">
-                {leading}
-                <SearchSelect
-                  id={field}
-                  label={adornment ? undefined : labelContent}
-                  hideLabel={hideLabel}
-                  hideClear={hideClear}
-                  placeholder={placeholder}
-                  options={searchSelectOptions}
-                  value={selectedIds[0] ?? ''}
-                  disabled={disabled}
-                  hasErrors={showError}
-                  onChange={value => apply(value ? [value] : [])}
-                />
-                <EntityFieldError showError={showError} message={message} />
-              </div>
-            );
-          }
-
           return (
-            <div className="flex flex-col gap-1.5">
-              {leading}
-              <div className="flex items-start justify-between gap-2">
-                {hideLabel ? null : (
-                  <Label htmlFor={field} hasErrors={showError}>
-                    {labelContent}
-                  </Label>
-                )}
-                {showValueClear && !disabled && selectedIds.length > 0 ? (
-                  <FieldClearButton onClick={() => apply([])} />
-                ) : null}
-              </div>
-              <MultiselectList
-                id={field}
-                panel
-                checkboxes
-                label={undefined}
-                items={optionsState}
-                onSearch={async search => {
-                  if (lookupSearch) {
-                    const lookedUpOptions = await lookupSearch(search);
-                    setOptionsState(lookedUpOptions);
-                    return;
-                  }
+            <>
+              {singleSelect ? (
+                <div className="flex flex-col gap-1.5">
+                  {leading}
+                  <SearchSelect
+                    id={field}
+                    label={adornment ? undefined : labelContent}
+                    hideLabel={hideLabel}
+                    hideClear={hideClear}
+                    placeholder={placeholder}
+                    options={searchSelectOptions}
+                    value={selectedIds[0] ?? ''}
+                    disabled={disabled}
+                    hasErrors={showError}
+                    onChange={value => apply(value ? [value] : [])}
+                  />
+                </div>
+              ) : (
+                <div className="flex flex-col gap-1.5">
+                  {leading}
+                  <div className="flex items-start justify-between gap-2">
+                    {hideLabel ? null : (
+                      <Label htmlFor={field} hasErrors={showError}>
+                        {labelContent}
+                      </Label>
+                    )}
+                    {showValueClear && !disabled && selectedIds.length > 0 ? (
+                      <FieldClearButton onClick={() => apply([])} />
+                    ) : null}
+                  </div>
+                  <MultiselectList
+                    id={field}
+                    panel
+                    checkboxes
+                    label={undefined}
+                    items={optionsState}
+                    onSearch={async search => {
+                      if (lookupSearch) {
+                        const lookedUpOptions = await lookupSearch(search);
+                        setOptionsState(lookedUpOptions);
+                        return;
+                      }
 
-                  setOptionsState(defaultSearch(search, options));
-                }}
-                selectedValues={selectedIds}
-                onChange={apply}
-                hasErrors={showError}
-                hideFilters={hideFilters}
-              />
+                      setOptionsState(defaultSearch(search, options));
+                    }}
+                    selectedValues={selectedIds}
+                    onChange={apply}
+                    hasErrors={showError}
+                    hideFilters={hideFilters}
+                  />
+                </div>
+              )}
               <EntityFieldError showError={showError} message={message} />
-            </div>
+            </>
           );
         }}
       />
