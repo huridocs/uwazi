@@ -63,3 +63,4 @@ export type { Template } from '#shared/contracts/Template.js';
 export type { ServiceRequestOptions } from './contracts/ServiceRequestOptions.js';
 export type { SearchService } from './contracts/SearchService.js';
 export type { LanguagesService, LanguageInput } from './contracts/LanguagesService.js';
+export type { SettingsService } from './contracts/SettingsService.js';

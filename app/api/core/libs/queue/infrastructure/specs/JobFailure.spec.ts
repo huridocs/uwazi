@@ -9,7 +9,7 @@ class ThingMissing extends ApplicationError {
   }
 }
 
-const invalid = new ValidationError([{ pointer: '/a', code: 'required', template: 'is required' }]);
+const invalid = new ValidationError([{ pointer: 'a', type: 'required', template: 'is required' }]);
 const outage = new ExternalServiceError('s3', { cause: new Error('SlowDown') });
 
 describe('JobFailure', () => {

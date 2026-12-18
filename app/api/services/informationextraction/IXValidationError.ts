@@ -5,6 +5,7 @@ export enum IXErrorCode {
   TEMPLATE_MISSING = 'TEMPLATE_MISSING',
   TEMPLATES_REQUIRED = 'TEMPLATES_REQUIRED',
   PROPERTY_MISSING = 'PROPERTY_MISSING',
+  SOURCE_PROPERTY_MISSING = 'SOURCE_PROPERTY_MISSING',
   PROPERTY_TYPE_NOT_ALLOWED = 'PROPERTY_TYPE_NOT_ALLOWED',
   SOURCE_REQUIRED = 'SOURCE_REQUIRED',
 }
@@ -49,7 +50,7 @@ export class IXValidationError extends ApplicationError<Params> {
 
   static sourcePropertyMissing(property: string, templateId: string) {
     return new IXValidationError({
-      code: IXErrorCode.PROPERTY_MISSING,
+      code: IXErrorCode.SOURCE_PROPERTY_MISSING,
       template: 'source property "{property}" does not exist in template "{templateId}"',
       params: { property, templateId },
     });

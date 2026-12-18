@@ -3,17 +3,16 @@ import type { ApiValidation } from './ApiError.js';
 type ProblemParams = Record<string, string | number | boolean>;
 
 type ProblemFieldError = {
-  /** JSON Pointer to the offending field, e.g. `/metadata/date`. */
+  /** Dotted path to the offending field, e.g. `body.date`; empty for the whole input. */
   pointer: string;
-  code: string;
-  /** English text with `{placeholders}`; the translation key. */
-  template: string;
-  params?: ProblemParams;
-  /** `template` with `params` filled in; the fallback when there is no translation. */
+  /** Stable identifier of the failure; the translation key. */
+  type: string;
+  /** English text with `{placeholders}`, the fallback when there is no translation. */
   message: string;
-  /** @deprecated legacy name of `pointer`, kept while API clients migrate. */
+  params?: ProblemParams;
+  /** @deprecated `pointer` as a JSON Pointer (`/body/date`), kept while API clients migrate. */
   instancePath?: string;
-  /** @deprecated legacy name of `code`, kept while API clients migrate. */
+  /** @deprecated legacy name of `type`, kept while API clients migrate. */
   keyword?: string;
 };
 
@@ -21,17 +20,16 @@ type ProblemFieldError = {
  * RFC 9457 problem details, as the API sends them for an error. The backend writes this body and
  * the client reads it, so both import this one definition.
  *
- * - `type` is a stable identifier to branch on.
- * - `template` + `params` are the translation key and its values; `detail` is the English
- *   fallback with the values filled in.
+ * - `type` is a stable identifier to branch on, and the translation key.
+ * - `params` fill the translation's placeholders, or those of `message`, the English text that is
+ *   the fallback when there is no translation.
  */
 type ProblemDetails = {
   type: string;
   title?: string;
   status?: number;
-  detail?: string;
   instance?: string;
-  template?: string;
+  message?: string;
   params?: ProblemParams;
   errors?: ProblemFieldError[];
   requestId?: string;

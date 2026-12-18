@@ -3,7 +3,10 @@ import { PropertyAssignmentCreatorServiceStrategy } from '#api/core/application/
 import { Template } from '#api/core/domain/template/Template.js';
 import { LanguageISO6391 } from '#shared/types/commonTypes.js';
 import { CsvImportRowFilesResolver } from '../services/CsvImportRowFilesResolver.js';
-import { CsvEntitiesImportMapper } from '../services/CsvEntitiesImportMapper.js';
+import {
+  CsvEntitiesImportMapper,
+  SelectValuesContext,
+} from '../services/CsvEntitiesImportMapper.js';
 import { CsvHeaderAnalyzer } from '../services/CsvHeaderAnalyzer.js';
 import { CsvImportRowEmptyError } from '../services/CsvImportRowProcessingError.js';
 import {
@@ -32,6 +35,7 @@ const prepareRowImport = async (params: {
   headerAnalysis: ReturnType<typeof CsvHeaderAnalyzer.analyze>;
   template: Template;
   thesaurusIndex: Awaited<ReturnType<CsvEntitiesImportMapper['buildAppliedValuesIndex']>>;
+  selectValues: SelectValuesContext;
   relationshipIndex: Awaited<ReturnType<CsvEntitiesImportMapper['buildRelationshipValuesIndex']>>;
   languages: LanguageISO6391[];
   defaultLanguage: LanguageISO6391;
@@ -57,6 +61,7 @@ const prepareRowImport = async (params: {
     sanitizedHeaders: params.sanitizedHeaders,
     rowValues: params.rowValues,
     thesaurusIndex: params.thesaurusIndex,
+    selectValues: params.selectValues,
     relationshipIndex: params.relationshipIndex,
     languages: params.languages,
     defaultLanguage: params.defaultLanguage,

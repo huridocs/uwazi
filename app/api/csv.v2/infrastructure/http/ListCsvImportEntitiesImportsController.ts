@@ -4,7 +4,9 @@ import { CSVImportEntitiesFactories } from '../factories/CSVImportEntitiesFactor
 export class ListCsvImportEntitiesImportsController extends AbstractController {
   protected async handle(): Promise<void> {
     const useCase = CSVImportEntitiesFactories.listCsvImportEntitiesImportsUseCaseDefault();
-    const response = await useCase.execute();
+    const response = await useCase.execute({
+      requester: { id: this.user._id, role: this.user.role },
+    });
     this.jsonResponse(response);
   }
 }

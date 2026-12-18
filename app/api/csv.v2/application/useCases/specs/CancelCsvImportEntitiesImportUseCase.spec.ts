@@ -1,5 +1,11 @@
-import { CsvImportDomain, CsvImportStatus } from '../../../domain/CsvImport.js';
+import {
+  CsvImportDomain,
+  CsvImportStatus,
+  ThesauriValuesCreation,
+} from '../../../domain/CsvImport.js';
 import { CancelCsvImportEntitiesImportUseCase } from '../CancelCsvImportEntitiesImportUseCase.js';
+
+const admin = { id: 'admin-user', role: 'admin' as const };
 
 jest.mock('#api/tenants/tenantContext.js', () => ({
   tenants: {
@@ -15,6 +21,7 @@ describe('CancelCsvImportEntitiesImportUseCase', () => {
         templateId: 'template-cancel',
         file: { originalName: 'cancel.csv', mimeType: 'text/csv', size: 10 },
         createdBy: 'user-cancel',
+        thesauriValuesCreation: ThesauriValuesCreation.Allowed,
       }),
       CsvImportStatus.PreflightScan
     );
@@ -27,14 +34,14 @@ describe('CancelCsvImportEntitiesImportUseCase', () => {
         .mockResolvedValueOnce({ getDataOrThrow: () => cancelledImport }),
       cancel: jest.fn().mockResolvedValue(undefined),
     };
-    const sockets = { emitToTenantAdmins: jest.fn() };
+    const sockets = { emitToTenantAdminsAndEditors: jest.fn() };
     const useCase = new CancelCsvImportEntitiesImportUseCase({
       csvImportEntitiesImportsDS: csvImportEntitiesImportsDS as any,
       sockets: sockets as any,
     });
 
-    const first = await useCase.execute({ id: csvImport.id });
-    const second = await useCase.execute({ id: csvImport.id });
+    const first = await useCase.execute({ id: csvImport.id, requester: admin });
+    const second = await useCase.execute({ id: csvImport.id, requester: admin });
 
     expect(first).toEqual({ id: csvImport.id, status: CsvImportStatus.Cancelled, cancelled: true });
     expect(second).toEqual({
@@ -43,12 +50,12 @@ describe('CancelCsvImportEntitiesImportUseCase', () => {
       cancelled: true,
     });
     expect(csvImportEntitiesImportsDS.cancel).toHaveBeenCalledTimes(1);
-    expect(sockets.emitToTenantAdmins).toHaveBeenCalledWith(
+    expect(sockets.emitToTenantAdminsAndEditors).toHaveBeenCalledWith(
       'test-tenant',
       'csvImport:import:cancelled',
       { importId: csvImport.id }
     );
-    expect(sockets.emitToTenantAdmins).toHaveBeenCalledTimes(1);
+    expect(sockets.emitToTenantAdminsAndEditors).toHaveBeenCalledTimes(1);
   });
 
   it('returns no-op for terminal imports without rewriting status', async () => {
@@ -58,6 +65,7 @@ describe('CancelCsvImportEntitiesImportUseCase', () => {
         templateId: 'template-terminal',
         file: { originalName: 'terminal.csv', mimeType: 'text/csv', size: 10 },
         createdBy: 'user-terminal',
+        thesauriValuesCreation: ThesauriValuesCreation.Allowed,
       }),
       CsvImportStatus.ImportEntitiesDone
     );
@@ -65,13 +73,13 @@ describe('CancelCsvImportEntitiesImportUseCase', () => {
       getById: jest.fn().mockResolvedValue({ getDataOrThrow: () => csvImport }),
       cancel: jest.fn().mockResolvedValue(undefined),
     };
-    const sockets = { emitToTenantAdmins: jest.fn() };
+    const sockets = { emitToTenantAdminsAndEditors: jest.fn() };
     const useCase = new CancelCsvImportEntitiesImportUseCase({
       csvImportEntitiesImportsDS: csvImportEntitiesImportsDS as any,
       sockets: sockets as any,
     });
 
-    const response = await useCase.execute({ id: csvImport.id });
+    const response = await useCase.execute({ id: csvImport.id, requester: admin });
 
     expect(response).toEqual({
       id: csvImport.id,

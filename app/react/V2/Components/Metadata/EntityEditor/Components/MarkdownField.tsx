@@ -24,6 +24,7 @@ import {
   type PdfFillTarget,
 } from './EntityPdfFillField.js';
 import { EntityTranslationField } from './EntityTranslationField.js';
+import { useEntityLanguageRow } from './useInstalledEntityLanguages.js';
 
 type MarkdownFieldProps<TFormValues extends FieldValues = FieldValues> = {
   context: string;
@@ -62,12 +63,12 @@ const MarkdownField = <TFormValues extends FieldValues = FieldValues>({
   const registration = register(field, registerOptions);
   const markdownValue = useWatch({ control, name: field });
   const [mode, setMode] = useState<MarkdownFieldMode>('write');
+  const showLanguageRow = useEntityLanguageRow() && Boolean(translatableName);
   const onCurrentChange = useCallback(
     (value: string) => applyPdfFillFormValue({ setValue, field, value, shouldValidate: true }),
     [field, setValue]
   );
-  const writePanelId = `${field}-panel-write`;
-  const previewPanelId = `${field}-panel-preview`;
+  const panelId = (panel: MarkdownFieldMode) => `${field}-panel-${panel}`;
 
   return (
     <EntityPdfFillField
@@ -76,6 +77,9 @@ const MarkdownField = <TFormValues extends FieldValues = FieldValues>({
       label={label}
       disabled={disabled}
       pdfFill={pdfFill}
+      message={
+        showLanguageRow ? null : <EntityFieldError showError={showError} message={message} />
+      }
     >
       {slot => (
         <>
@@ -105,7 +109,7 @@ const MarkdownField = <TFormValues extends FieldValues = FieldValues>({
                   type="button"
                   role="tab"
                   aria-selected={mode === 'write'}
-                  aria-controls={writePanelId}
+                  aria-controls={panelId('write')}
                   className={tabClass(mode === 'write')}
                   onClick={() => setMode('write')}
                 >
@@ -115,7 +119,7 @@ const MarkdownField = <TFormValues extends FieldValues = FieldValues>({
                   type="button"
                   role="tab"
                   aria-selected={mode === 'preview'}
-                  aria-controls={previewPanelId}
+                  aria-controls={panelId('preview')}
                   className={tabClass(mode === 'preview')}
                   onClick={() => setMode('preview')}
                 >
@@ -133,7 +137,7 @@ const MarkdownField = <TFormValues extends FieldValues = FieldValues>({
               </a>
             </div>
             {mode === 'write' ? (
-              <div id={writePanelId} role="tabpanel">
+              <div id={panelId('write')} role="tabpanel">
                 <Textarea
                   id={field}
                   hideLabel
@@ -164,7 +168,7 @@ const MarkdownField = <TFormValues extends FieldValues = FieldValues>({
               </div>
             ) : (
               <div
-                id={previewPanelId}
+                id={panelId('preview')}
                 role="tabpanel"
                 data-testid="markdown-preview"
                 className="min-h-36 overflow-auto px-3 py-2 text-sm"
@@ -173,7 +177,7 @@ const MarkdownField = <TFormValues extends FieldValues = FieldValues>({
               </div>
             )}
           </div>
-          {translatableName ? (
+          {showLanguageRow && translatableName ? (
             <EntityTranslationField
               propertyName={translatableName}
               label={label}
@@ -183,9 +187,7 @@ const MarkdownField = <TFormValues extends FieldValues = FieldValues>({
               multiline
               disabled={disabled}
             />
-          ) : (
-            <EntityFieldError showError={showError} message={message} />
-          )}
+          ) : null}
         </>
       )}
     </EntityPdfFillField>

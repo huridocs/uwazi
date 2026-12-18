@@ -21,6 +21,8 @@ const PostgresEnvSchema = z
     POSTGRES_APP_PASSWORD: z.string().default('app_user'),
     POSTGRES_ADMIN_USER: z.string().default('admin'),
     POSTGRES_ADMIN_PASSWORD: z.string().default('admin'),
+    POSTGRES_READ_HOST: z.string().optional(),
+    POSTGRES_READ_PORT: z.coerce.number().optional(),
   })
   .passthrough();
 
@@ -286,6 +288,10 @@ export const config = {
       user: pgEnv.POSTGRES_ADMIN_USER,
       password: pgEnv.POSTGRES_ADMIN_PASSWORD,
     },
+    /** A read replica, for reporting reads that can be slightly behind. Unset: they read the primary. */
+    read: (pgEnv.POSTGRES_READ_HOST
+      ? { host: pgEnv.POSTGRES_READ_HOST, port: pgEnv.POSTGRES_READ_PORT ?? pgEnv.POSTGRES_PORT }
+      : undefined) as { host: string; port: number } | undefined,
   },
 };
 

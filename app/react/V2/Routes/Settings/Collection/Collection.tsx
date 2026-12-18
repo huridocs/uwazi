@@ -1,25 +1,19 @@
 /* eslint-disable max-lines */
 /* eslint-disable react/jsx-props-no-spreading */
 import React from 'react';
-import { IncomingHttpHeaders } from 'http';
-import { LoaderFunction, useLoaderData, useRevalidator } from 'react-router';
+import { useLoaderData, useRevalidator } from 'react-router';
 import { useForm } from 'react-hook-form';
 import { QuestionMarkCircleIcon } from '@heroicons/react/20/solid';
 import { useSetAtom } from 'jotai';
-import * as FilesAPI from '#V2/api/files/index.js';
-import * as SettingsAPI from '#V2/api/settings/index.js';
-import * as TemplatesAPI from '#V2/api/templates/index.js';
 import { InputField, Select, MultiSelect, Geolocation } from '#V2/Components/Forms/index.js';
 import { Button, Card, Tooltip } from '#V2/Components/UI/index.js';
 import { mergeClientSettings } from '#V2/atoms/mergeClientSettings.js';
 import { settingsAtom } from '#V2/atoms/settingsAtom.js';
 import { SettingsContent } from '#V2/Components/Layouts/SettingsContent.js';
 import { Translate, t } from '#app/I18N/index.js';
-import { clientVersionCookie, previewThemeCustomization } from '#app/utils/v2Preview.js';
-import { isClient } from '#app/utils/index.js';
-import { getStore } from '#shared/atomStore/index.js';
 import { ClientSettings, Template } from '#app/apiResponseTypes.js';
-import { apiErrorToRequestError } from '#V2/shared/errorUtils.js';
+import { useServices } from '#V2/services/index.js';
+import type { ApiError } from '#shared/apiClient/ApiError.js';
 import * as tips from './collectionSettingsTips.js';
 import { CollectionOptionToggle } from './CollectionOptionToggle.js';
 import { SeoSettingsCard } from './SeoSettingsCard.js';
@@ -27,46 +21,32 @@ import { CustomUploadImagePicker } from './Theming/CustomUploadImagePicker.js';
 import { FileType } from '#shared/types/fileType.js';
 import { useRequestStatus } from '#V2/atoms/requestStatusAtom.js';
 import { faviconImageSizeRule } from './Theming/brandImageUploadRules.js';
+import type { SettingsWithVersionFlag } from './createCollectionLoader.js';
 
-type SettingsWithVersionFlag = ClientSettings & {
-  themeCustomization?: boolean;
-  frontendv1?: boolean;
+const isSettingsVersionConflict = (error: ApiError) =>
+  error.code === 'settings.version_conflict' ||
+  error.extensions?.type === 'settings.version_conflict';
+
+const buildCollectionSavePayload = (
+  data: ClientSettings,
+  themeCustomization: boolean
+): ClientSettings => {
+  const {
+    themeVars: _themeVars,
+    themeAssets: _themeAssets,
+    site_logo: _siteLogo,
+    favicon: _favicon,
+    ...withoutTheme
+  } = data;
+  const payload = themeCustomization ? { ...withoutTheme } : { ...data };
+  payload.private = !payload.private;
+  const {
+    themeCustomization: _,
+    frontendv1: _frontendV1,
+    ...rest
+  } = payload as SettingsWithVersionFlag;
+  return rest;
 };
-
-const collectionLoader =
-  (headers?: IncomingHttpHeaders): LoaderFunction =>
-  async ({ request }) => {
-    const [raw] = await SettingsAPI.get(headers);
-    const {
-      themeCustomization: _themeFlag,
-      frontendv1: frontendV1Flag,
-      ...settings
-    } = (raw ?? {}) as SettingsWithVersionFlag;
-    const headerCookie = typeof headers?.cookie === 'string' ? headers.cookie : undefined;
-    const cookieHeader = headerCookie ?? request.headers.get('cookie') ?? undefined;
-    const hydratedPreview =
-      isClient && !cookieHeader
-        ? clientVersionCookie(
-            Boolean(frontendV1Flag),
-            getStore().get(settingsAtom).themeCustomization
-          )
-        : undefined;
-    const [[templates, templatesError], customFilesRaw] = await Promise.all([
-      TemplatesAPI.getAll(headers),
-      FilesAPI.getByType('custom', headers),
-    ]);
-    if (templatesError) throw apiErrorToRequestError(templatesError);
-    const customUploadFiles = Array.isArray(customFilesRaw) ? customFilesRaw : [];
-    return {
-      settings,
-      templates,
-      themeCustomization: previewThemeCustomization(Boolean(frontendV1Flag), {
-        search: new URL(request.url).search,
-        cookieHeader: cookieHeader ?? hydratedPreview,
-      }),
-      customUploadFiles,
-    };
-  };
 
 const dateOptions = () => {
   const date = new Date();
@@ -129,6 +109,7 @@ const Collection = () => {
   const { links, custom, ...formData } = settings;
 
   const { notify } = useRequestStatus();
+  const { settings: settingsService } = useServices();
   const setSettings = useSetAtom(settingsAtom);
   const revalidator = useRevalidator();
   const {
@@ -151,28 +132,18 @@ const Collection = () => {
   });
 
   const submit = async (data: ClientSettings) => {
-    const {
-      themeVars: _themeVars,
-      themeAssets: _themeAssets,
-      site_logo: _siteLogo,
-      favicon: _favicon,
-      ...withoutTheme
-    } = data;
-    const payload = themeCustomization ? { ...withoutTheme } : { ...data };
-    payload.private = !payload.private;
-    const {
-      themeCustomization: _,
-      frontendv1: _frontendV1,
-      ...rest
-    } = payload as SettingsWithVersionFlag;
-    const [response, error] = await SettingsAPI.save(rest);
+    const rest = buildCollectionSavePayload(data, themeCustomization);
+    const [response, error] = await settingsService.save(rest);
     if (error) {
-      notify(
-        'error',
-        t('System', 'An error occurred', null, false),
-        undefined,
-        error.message || undefined
-      );
+      const message = isSettingsVersionConflict(error)
+        ? t(
+            'System',
+            'Settings changed since you opened this page. Reload and try again.',
+            null,
+            false
+          )
+        : t('System', 'An error occurred', null, false);
+      notify('error', message, undefined, error.detail ?? error.message);
     } else {
       setSettings(prev => mergeClientSettings(prev, response));
       notify('success', t('System', 'Settings updated', null, false));
@@ -465,4 +436,4 @@ const Collection = () => {
   );
 };
 
-export { Collection, collectionLoader };
+export { Collection };

@@ -19,6 +19,11 @@ enum CsvImportStatus {
   Cancelled = 'cancelled',
 }
 
+enum ThesauriValuesCreation {
+  Allowed = 'allowed',
+  Rejected = 'rejected',
+}
+
 type CsvImportStorage = {
   path: string;
   provider?: string;
@@ -39,6 +44,7 @@ type CsvImportToCreate = {
   createdBy: string;
   createdAt: number;
   updatedAt: number;
+  thesauriValuesCreation?: ThesauriValuesCreation;
 };
 
 type CsvImportFailureIssue = {
@@ -132,11 +138,22 @@ class CsvImportDomain {
 
   readonly failure?: CsvImportFailure;
 
+  readonly thesauriValuesCreation!: ThesauriValuesCreation;
+
   private constructor(props: CsvImportProps) {
-    Object.assign(this, props);
+    Object.assign(this, props, {
+      // Imports stored before this rule existed were all started by admins, so they allow it.
+      thesauriValuesCreation: props.thesauriValuesCreation ?? ThesauriValuesCreation.Allowed,
+    });
   }
 
-  static create(input: { id: string; templateId: string; file: CsvImportFile; createdBy: string }) {
+  static create(input: {
+    id: string;
+    templateId: string;
+    file: CsvImportFile;
+    createdBy: string;
+    thesauriValuesCreation: ThesauriValuesCreation;
+  }) {
     const now = Date.now();
 
     if (!input.templateId) {
@@ -237,6 +254,7 @@ class CsvImportDomain {
       extraction: this.extraction,
       filesCleanup: this.filesCleanup,
       failure: this.failure,
+      thesauriValuesCreation: this.thesauriValuesCreation,
     };
   }
 
@@ -289,7 +307,7 @@ class CsvImportDomain {
 
 type CsvImport = CsvImportDomain;
 
-export { CsvImportStatus, CsvImportDomain };
+export { CsvImportStatus, CsvImportDomain, ThesauriValuesCreation };
 export type {
   CsvImport,
   CsvImportStorage,

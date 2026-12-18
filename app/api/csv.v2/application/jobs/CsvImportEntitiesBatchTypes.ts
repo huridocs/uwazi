@@ -21,6 +21,7 @@ type BatchContext = {
   defaultLanguage: LanguageISO6391;
   dateFormat?: string;
   thesaurusIndex: AppliedValueIndex;
+  thesaurusNames: Map<string, string>;
   relationshipIndex: Awaited<ReturnType<CsvEntitiesImportMapper['buildRelationshipValuesIndex']>>;
   sanitizedHeaders: string[];
   headerAnalysis: ReturnType<typeof CsvHeaderAnalyzer.analyze>;

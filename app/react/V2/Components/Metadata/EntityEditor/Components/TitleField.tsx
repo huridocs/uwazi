@@ -9,9 +9,14 @@ import {
 } from 'react-hook-form';
 import { Translate } from '#app/I18N/index.js';
 import { Textarea } from '#V2/Components/Forms/index.js';
-import { getFieldErrorState, translationMessageSlot } from '../functions/fieldErrorState.js';
+import {
+  EntityFieldError,
+  getFieldErrorState,
+  translationMessageSlot,
+} from '../functions/fieldErrorState.js';
 import { applyPdfFillFormValue, EntityPdfFillField } from './EntityPdfFillField.js';
 import { EntityTranslationField } from './EntityTranslationField.js';
+import { useEntityLanguageRow } from './useInstalledEntityLanguages.js';
 
 type TitleFieldProps<TFormValues extends FieldValues = FieldValues> = {
   context: string;
@@ -34,6 +39,7 @@ const TitleField = <TFormValues extends FieldValues = FieldValues>({
   const registration = register(field, registerOptions);
   const watched = useWatch({ control, name: field });
   const hasValue = watched !== undefined && watched !== null && String(watched) !== '';
+  const languageRow = useEntityLanguageRow();
   const onCurrentChange = useCallback(
     (value: string) => applyPdfFillFormValue({ setValue, field, value, shouldValidate: true }),
     [field, setValue]
@@ -46,6 +52,7 @@ const TitleField = <TFormValues extends FieldValues = FieldValues>({
       label={label}
       disabled={disabled}
       pdfFill={{ name: 'title', coerceType: 'text' }}
+      message={languageRow ? null : <EntityFieldError showError={showError} message={message} />}
     >
       {slot => (
         <>
@@ -76,14 +83,16 @@ const TitleField = <TFormValues extends FieldValues = FieldValues>({
             }
             onFocus={() => slot?.onFocus()}
           />
-          <EntityTranslationField
-            propertyName="title"
-            label={label}
-            idPrefix={String(field)}
-            onCurrentChange={onCurrentChange}
-            messageSlot={translationMessageSlot(showError, message)}
-            disabled={disabled}
-          />
+          {languageRow ? (
+            <EntityTranslationField
+              propertyName="title"
+              label={label}
+              idPrefix={String(field)}
+              onCurrentChange={onCurrentChange}
+              messageSlot={translationMessageSlot(showError, message)}
+              disabled={disabled}
+            />
+          ) : null}
         </>
       )}
     </EntityPdfFillField>

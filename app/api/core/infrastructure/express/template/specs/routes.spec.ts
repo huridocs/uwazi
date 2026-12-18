@@ -263,7 +263,7 @@ describe('templates routes', () => {
       expect(response.body.validations).toMatchObject([
         {
           keyword: 'entityViewPageExists',
-          instancePath: '.templates',
+          instancePath: '/templates',
           message: 'The selected page does not exist',
         },
       ]);
@@ -322,7 +322,8 @@ describe('templates routes', () => {
 
       expect(response).toHaveStatus(422);
       expect(response.body).toMatchObject({
-        detail: 'Properties cannot swap names',
+        type: 'validation_error',
+        errors: [expect.objectContaining({ message: 'Properties cannot swap names' })],
         validations: [{ instancePath: '/numeric', message: 'Properties cannot swap names' }],
       });
     });

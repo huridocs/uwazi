@@ -219,9 +219,9 @@ describe('DownloadFileController', () => {
       });
     });
 
-    describe('edge cases', () => {
-      it('should re-throw original error when request is aborted but error code is different', async () => {
-        const error: any = new Error('Connection reset');
+    describe('when stream fails with ECONNRESET', () => {
+      it('should throw ClientAbortedRequestError when request was aborted', async () => {
+        const error: any = new Error('aborted');
         error.code = 'ECONNRESET';
 
         const { sut } = createSut({
@@ -231,7 +231,21 @@ describe('DownloadFileController', () => {
 
         const promise = sut.handleAsync();
 
-        await expect(promise).rejects.toThrow('Connection reset');
+        await expect(promise).rejects.toThrow(ClientAbortedRequestError);
+      });
+
+      it('should re-throw original error when request was NOT aborted', async () => {
+        const error: any = new Error('aborted');
+        error.code = 'ECONNRESET';
+
+        const { sut } = createSut({
+          requestAborted: false,
+          fileContents: createFailingFileContents(error),
+        });
+
+        const promise = sut.handleAsync();
+
+        await expect(promise).rejects.toThrow('aborted');
         await expect(promise).rejects.not.toThrow(ClientAbortedRequestError);
 
         try {

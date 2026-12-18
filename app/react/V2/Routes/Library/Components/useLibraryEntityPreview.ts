@@ -34,15 +34,22 @@ const usePreviewEscape = (onClose: () => void) => {
 
 const emptyFilesSideTabs = { showTranslationsTab: false, translationsCount: 0 };
 
-const usePreviewDefaultTab = (entityId: string, hasMainDocument: boolean) => {
+const usePreviewDefaultTab = (
+  entityId: string,
+  hasMainDocument: boolean,
+  availableTabIds: readonly string[]
+) => {
   const { activeTabId, selectTab } = useTabGroup('entity-main');
   const defaultTab = hasMainDocument ? MAIN_TAB.DOCUMENT : MAIN_TAB.METADATA;
+  const keptTab = availableTabIds.includes(activeTabId) ? activeTabId : defaultTab;
   const [settledFor, setSettledFor] = useState<string | null>(null);
   useLayoutEffect(() => {
-    selectTab(defaultTab);
+    if (activeTabId !== keptTab) {
+      selectTab(keptTab);
+    }
     setSettledFor(entityId);
-  }, [defaultTab, entityId, selectTab]);
-  return { activeTabId: settledFor === entityId ? activeTabId : defaultTab, defaultTab };
+  }, [activeTabId, entityId, keptTab, selectTab]);
+  return { activeTabId: settledFor === entityId ? activeTabId : keptTab, defaultTab };
 };
 
 const useLibraryPreviewTab = () => {
@@ -65,7 +72,11 @@ const useLibraryPreviewTab = () => {
     [hasMainDocument]
   );
   const buttons = useMemo(() => pickTabButtons(catalogFor(false), leftIds), [catalogFor, leftIds]);
-  const { activeTabId, defaultTab } = usePreviewDefaultTab(entity.sharedId, hasMainDocument);
+  const { activeTabId, defaultTab } = usePreviewDefaultTab(
+    entity.sharedId,
+    hasMainDocument,
+    leftIds
+  );
   const tabId = leftIds.find(id => id === activeTabId) ?? defaultTab;
   return { tabId, buttons };
 };

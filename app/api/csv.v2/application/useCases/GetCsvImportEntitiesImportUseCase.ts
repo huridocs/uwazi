@@ -1,6 +1,7 @@
 import { AbstractUseCase } from '#api/core/libs/UseCase.js';
 import { CsvImportEntitiesImportsDataSource } from '../contracts/CsvImportEntitiesImportsDataSource.js';
 import { CsvImportRowErrorsDataSource } from '../contracts/CsvImportRowErrorsDataSource.js';
+import { CsvImportManagementPolicy, Requester } from '../services/CsvImportManagementPolicy.js';
 
 type Deps = {
   csvImportEntitiesImportsDS: CsvImportEntitiesImportsDataSource;
@@ -9,6 +10,7 @@ type Deps = {
 
 type Input = {
   id: string;
+  requester: Requester;
 };
 
 class GetCsvImportEntitiesImportUseCase extends AbstractUseCase<Input, Record<string, any>, Deps> {
@@ -20,6 +22,7 @@ class GetCsvImportEntitiesImportUseCase extends AbstractUseCase<Input, Record<st
     const importObject = csvImport.toObject();
     return {
       ...importObject,
+      canManage: CsvImportManagementPolicy.canManage(input.requester, csvImport),
       rowErrorsSummary: importObject.rowErrors,
       rowErrors: rowErrors.map(error => error.toObject()),
     };

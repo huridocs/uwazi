@@ -25,4 +25,9 @@ const useInstalledEntityLanguages = () => {
   };
 };
 
-export { useInstalledEntityLanguages };
+const useEntityLanguageRow = () => {
+  const { languages, current } = useInstalledEntityLanguages();
+  return Boolean(current && languages.length >= 2);
+};
+
+export { useEntityLanguageRow, useInstalledEntityLanguages };

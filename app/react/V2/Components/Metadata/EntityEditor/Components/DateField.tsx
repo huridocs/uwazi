@@ -1,9 +1,16 @@
 import React from 'react';
-import { Controller, FieldValues, Path, RegisterOptions, useFormContext } from 'react-hook-form';
+import {
+  Controller,
+  FieldValues,
+  Path,
+  RegisterOptions,
+  useFormContext,
+  useFormState,
+} from 'react-hook-form';
 import { Translate } from '#app/I18N/index.js';
 import { DatePicker } from '#V2/Components/Forms/DatePicker/DatePicker.js';
 import { fromPickerMs, toPickerMs } from '#V2/Components/Forms/DatePicker/datePickerBounds.js';
-import { getFieldErrorState } from '../functions/fieldErrorState.js';
+import { EntityFieldError, getFieldErrorState } from '../functions/fieldErrorState.js';
 import { EntityPdfFillField, type PdfFillTarget } from './EntityPdfFillField.js';
 
 type DateFieldProps<TFormValues extends FieldValues = FieldValues> = {
@@ -23,7 +30,9 @@ const DateField = <TFormValues extends FieldValues = FieldValues>({
   disabled,
   pdfFill,
 }: DateFieldProps<TFormValues>) => {
-  const { control, setValue } = useFormContext<TFormValues>();
+  const { control, setValue, getFieldState } = useFormContext<TFormValues>();
+  const formState = useFormState({ control, name: field, exact: true });
+  const { showError, message } = getFieldErrorState(getFieldState(field, formState));
 
   return (
     <EntityPdfFillField
@@ -33,14 +42,14 @@ const DateField = <TFormValues extends FieldValues = FieldValues>({
       disabled={disabled}
       pdfFill={pdfFill}
       placement="beside"
+      message={<EntityFieldError showError={showError} message={message} />}
     >
       {slot => (
         <Controller
           control={control}
           name={field}
           rules={registerOptions}
-          render={({ field: { onChange, onBlur, value, ref }, fieldState }) => {
-            const { showError, message } = getFieldErrorState(fieldState);
+          render={({ field: { onChange, onBlur, value, ref } }) => {
             const canClear = !disabled && typeof value === 'number';
 
             return (
@@ -58,7 +67,6 @@ const DateField = <TFormValues extends FieldValues = FieldValues>({
                 latched={slot?.latched}
                 disabled={disabled}
                 hasErrors={showError}
-                errorMessage={message}
                 value={toPickerMs(typeof value === 'number' ? value : null)}
                 clearFieldAction={canClear ? () => onChange(null) : undefined}
                 onBlur={onBlur}

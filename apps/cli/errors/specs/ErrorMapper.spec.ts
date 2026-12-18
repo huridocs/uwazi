@@ -31,8 +31,8 @@ class InvalidLanguage extends ValidationError {
     super(
       [
         {
-          pointer: '/language',
-          code: 'unknownLanguage',
+          pointer: 'language',
+          type: 'unknownLanguage',
           template: 'Language "{language}" is not installed.',
           params: { language: 'xx' },
         },
@@ -52,8 +52,8 @@ class SpecialThingMissing extends ThingMissing {}
 
 const invalidThing = new ValidationError(
   [
-    { pointer: '/language', code: 'unknownLanguage', template: 'is not installed' },
-    { pointer: '/values/0', code: 'required', template: 'is required' },
+    { pointer: 'language', type: 'unknownLanguage', template: 'is not installed' },
+    { pointer: 'values.0', type: 'required', template: 'is required' },
   ],
   { code: 'thing.invalid' }
 );

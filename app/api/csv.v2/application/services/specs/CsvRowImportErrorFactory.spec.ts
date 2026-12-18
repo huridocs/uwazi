@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { ApplicationError, ValidationError } from '#errors';
 import { RowErrorCode } from '../../../domain/CsvImportRowError.js';
+import { ThesauriValuesCreation } from '../../../domain/CsvImport.js';
 import { CsvRowImportErrorFactory } from '../CsvRowImportErrorFactory.js';
 import {
   CsvImportFileNotFoundError,
@@ -8,6 +9,7 @@ import {
   CsvImportPropertyValidationError,
   CsvImportRelationshipResolutionError,
   CsvImportRowEmptyError,
+  CsvImportThesaurusValueNotFoundError,
 } from '../CsvImportRowProcessingError.js';
 
 const createZodValidationError = () => {
@@ -39,6 +41,36 @@ describe('CsvRowImportErrorFactory', () => {
     expect(rowError.details).toEqual({
       filename: 'missing.pdf',
       column: 'files',
+    });
+  });
+
+  it('maps thesaurus values that do not exist to THESAURUS_VALUE_NOT_FOUND', () => {
+    const rowError = CsvRowImportErrorFactory.fromException({
+      generateId: () => 'error-id',
+      importId: 'import-1',
+      rowIndex: 3,
+      error: new CsvImportThesaurusValueNotFoundError({
+        property: 'country',
+        propertyLabel: 'Country of origin',
+        thesaurusName: 'Countries',
+        column: 'country__en',
+        rawValue: 'Portugal',
+        thesauriValuesCreation: ThesauriValuesCreation.Rejected,
+      }),
+    });
+
+    expect(rowError.code).toBe(RowErrorCode.ThesaurusValueNotFound);
+    expect(rowError.message).toBe(
+      '"Portugal" is not a value of the thesaurus "Countries" used by "Country of origin". ' +
+        "Editors can't add new thesaurus values: check the spelling, or ask an admin to add it."
+    );
+    expect(rowError.property).toBe('country');
+    expect(rowError.rawValue).toBe('Portugal');
+    expect(rowError.details).toEqual({
+      column: 'country__en',
+      propertyLabel: 'Country of origin',
+      thesaurusName: 'Countries',
+      thesauriValuesCreation: 'rejected',
     });
   });
 
@@ -186,8 +218,8 @@ describe('CsvRowImportErrorFactory', () => {
       rowIndex: 3,
       error: new ValidationError(
         [
-          { pointer: '/a', code: 'required', template: 'a is required' },
-          { pointer: '/b', code: 'required', template: 'b is required' },
+          { pointer: 'a', type: 'required', template: 'a is required' },
+          { pointer: 'b', type: 'required', template: 'b is required' },
         ],
         { code: 'thing.invalid' }
       ),

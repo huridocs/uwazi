@@ -1082,7 +1082,7 @@ describe('search', () => {
     await expect(async () =>
       searchEntities({ types: [], order: 'badOrder', sort: 'title' }, 'en')
     ).rejects.toMatchObject({
-      errors: [{ pointer: '/query/order', message: 'order must be "asc" or "desc"' }],
+      errors: [{ pointer: 'query.order', message: 'order must be "asc" or "desc"' }],
     });
   });
 

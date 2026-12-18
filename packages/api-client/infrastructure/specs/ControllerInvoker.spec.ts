@@ -51,7 +51,7 @@ class HeadersObjectController extends AbstractController {
 
 class InvalidDomainInput extends ValidationError {
   constructor() {
-    super([{ pointer: '/field', code: 'invalid', template: 'invalid domain input' }], {
+    super([{ pointer: 'field', type: 'invalid', template: 'invalid domain input' }], {
       code: 'invalid_domain_input',
     });
   }

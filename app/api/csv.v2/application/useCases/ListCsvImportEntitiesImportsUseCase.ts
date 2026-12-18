@@ -1,5 +1,6 @@
 import { AbstractUseCase } from '#api/core/libs/UseCase.js';
 import { CsvImportEntitiesImportsDataSource } from '../contracts/CsvImportEntitiesImportsDataSource.js';
+import { CsvImportManagementPolicy, Requester } from '../services/CsvImportManagementPolicy.js';
 
 type Deps = {
   csvImportEntitiesImportsDS: CsvImportEntitiesImportsDataSource;
@@ -7,6 +8,7 @@ type Deps = {
 
 type CsvImportEntitiesImportListRow = {
   id: string;
+  canManage: boolean;
   status: string;
   templateId: string;
   file: {
@@ -59,17 +61,22 @@ type CsvImportEntitiesImportListRow = {
   };
 };
 
+type Input = {
+  requester: Requester;
+};
+
 type Output = {
   rows: CsvImportEntitiesImportListRow[];
 };
 
-class ListCsvImportEntitiesImportsUseCase extends AbstractUseCase<void, Output, Deps> {
-  async execute(): Promise<Output> {
+class ListCsvImportEntitiesImportsUseCase extends AbstractUseCase<Input, Output, Deps> {
+  async execute(input: Input): Promise<Output> {
     const imports = await this.deps.csvImportEntitiesImportsDS.getAll();
     const rows = imports.map(csvImport => {
       const model = csvImport.toObject();
       return {
         id: model.id,
+        canManage: CsvImportManagementPolicy.canManage(input.requester, csvImport),
         status: model.status,
         templateId: model.templateId,
         file: model.file,

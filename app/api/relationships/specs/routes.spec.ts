@@ -89,7 +89,7 @@ describe('relationships routes', () => {
         type: 'validation_error',
         error: 'validation failed',
         prettyMessage:
-          'validation failed\n/0: must NOT have additional properties: notAllowedProperty',
+          'validation failed\n0: must NOT have additional properties: notAllowedProperty',
       });
     });
 

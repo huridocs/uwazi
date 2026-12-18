@@ -11,6 +11,23 @@ import type { Group, User } from '../types.js';
 import { createUsersSettingsTree } from './mountUsersSettings.js';
 import { groups, users } from './fixtures.js';
 
+const bannerWithText = (text: string) => (_: string, element: Element | null) =>
+  element?.getAttribute('role') === 'status' && (element.textContent || '').includes(text);
+
+const waitForUsersTable = async () => {
+  await waitFor(() => {
+    expect(screen.getByRole('table')).toHaveTextContent('admin');
+  });
+};
+
+const dismissBanner = async (message: string) => {
+  const banner = await screen.findByText(bannerWithText(message));
+  fireEvent.click(within(banner).getByRole('button', { name: /Dismiss/i }));
+  await waitFor(() => {
+    expect(screen.queryByText(bannerWithText(message))).not.toBeInTheDocument();
+  });
+};
+
 describe('Settings Users', () => {
   beforeEach(() => {
     jest.spyOn(console, 'error').mockImplementation(jest.fn());
@@ -61,25 +78,57 @@ describe('Settings Users', () => {
     it('deletes selected users and revalidates the list', async () => {
       const { tree, users: usersService } = createUsersSettingsTree();
       render(tree);
-
-      await waitFor(() => {
-        expect(screen.getByRole('table')).toHaveTextContent('admin');
-      });
+      await waitForUsersTable();
 
       const adminRow = screen.getByRole('row', { name: /admin/i });
-      const checkbox = within(adminRow as HTMLElement).getByRole('checkbox');
-      fireEvent.click(checkbox);
-
+      fireEvent.click(within(adminRow as HTMLElement).getByRole('checkbox'));
       fireEvent.click(screen.getByRole('button', { name: /Delete/i }));
 
       const modal = await screen.findByTestId('modal');
-      const passwordInput = within(modal).getByLabelText(/Enter your current password/i);
-      fireEvent.change(passwordInput, { target: { value: 'admin' } });
+      fireEvent.change(within(modal).getByLabelText(/Enter your current password/i), {
+        target: { value: 'admin' },
+      });
       fireEvent.click(within(modal).getByTestId('accept-button'));
 
       await waitFor(() => {
         expect(usersService.snapshotUsers().map(user => user.username)).toEqual(['editor']);
       });
+    });
+
+    it('shows a dismissible success banner above the table after bulk password reset', async () => {
+      const message = 'Instructions to reset the password were sent to 2 Users.';
+      render(createUsersSettingsTree().tree);
+      await waitForUsersTable();
+
+      fireEvent.click(
+        within(screen.getByRole('row', { name: /Select admin Password/i })).getByRole('checkbox')
+      );
+      fireEvent.click(
+        within(screen.getByRole('row', { name: /Select editor Password/i })).getByRole('checkbox')
+      );
+      fireEvent.click(screen.getByRole('button', { name: /Reset Password/i }));
+      fireEvent.click(within(await screen.findByTestId('modal')).getByTestId('accept-button'));
+
+      await dismissBanner(message);
+    });
+  });
+
+  describe('User editor password reset', () => {
+    it('shows a dismissible success banner under Reset Password with the user email', async () => {
+      const message = 'Instructions to reset the password were sent to admin@example.com.';
+      const { tree, users: usersService } = createUsersSettingsTree();
+      const requestPasswordReset = jest.spyOn(usersService, 'requestPasswordReset');
+      render(tree);
+      await waitForUsersTable();
+
+      fireEvent.click(
+        within(screen.getByRole('row', { name: /Select admin Password/i })).getByRole('button', {
+          name: /Edit/i,
+        })
+      );
+      fireEvent.click(await screen.findByRole('button', { name: /^Reset Password$/i }));
+      await waitFor(() => expect(requestPasswordReset).toHaveBeenCalled());
+      await dismissBanner(message);
     });
   });
 });

@@ -42,7 +42,7 @@ export class UnknownTranslationLanguageError extends ValidationError {
       [
         {
           pointer: '',
-          code: 'unknownTranslationLanguage',
+          type: 'unknownTranslationLanguage',
           template: 'Translation language "{language}" is not installed.',
           params: { language },
         },
@@ -58,7 +58,7 @@ export class UnknownTargetLanguageError extends ValidationError {
       [
         {
           pointer: '',
-          code: 'unknownTargetLanguage',
+          type: 'unknownTargetLanguage',
           template: 'Language "{language}" is not installed.',
           params: { language },
         },
@@ -74,7 +74,7 @@ export class TargetLanguageInTranslationsError extends ValidationError {
       [
         {
           pointer: '',
-          code: 'targetLanguageInTranslations',
+          type: 'targetLanguageInTranslations',
           template:
             'Translations cannot include "{language}": it is the target language of the request.',
           params: { language },
@@ -91,7 +91,7 @@ export class MissingTranslationLanguageError extends ValidationError {
       [
         {
           pointer: '',
-          code: 'missingTranslationLanguage',
+          type: 'missingTranslationLanguage',
           template: 'Translations are missing the installed language "{language}".',
           params: { language },
         },

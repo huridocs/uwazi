@@ -1,3 +1,4 @@
+/* eslint-disable max-statements */
 import React, { useState } from 'react';
 import { IncomingHttpHeaders } from 'http';
 import { LoaderFunction, useLoaderData, useRevalidator } from 'react-router';
@@ -10,6 +11,8 @@ import { ThemeSelector } from '#V2/Components/ThemeSelector/index.js';
 import { mergeClientSettings } from '#V2/atoms/mergeClientSettings.js';
 import { settingsAtom } from '#V2/atoms/settingsAtom.js';
 import { useRequestStatus } from '#V2/atoms/requestStatusAtom.js';
+import { useServices } from '#V2/services/index.js';
+import type { SettingsService } from '#V2/services/contracts/SettingsService.js';
 import { Translate, t } from '#app/I18N/index.js';
 import { clientVersionCookie, previewThemeCustomization } from '#app/utils/v2Preview.js';
 import { isClient } from '#app/utils/index.js';
@@ -100,6 +103,7 @@ const persistTheme = async ({
   themeVars,
   themeAssets,
   notify,
+  settingsService,
   setSettings,
   setThemeVars,
   setThemeAssets,
@@ -109,6 +113,7 @@ const persistTheme = async ({
   themeVars: Record<string, string | undefined>;
   themeAssets: ThemeAssets;
   notify: ReturnType<typeof useRequestStatus>['notify'];
+  settingsService: SettingsService;
   setSettings: (update: (prev: ClientSettings) => ClientSettings) => void;
   setThemeVars: (value: Record<string, string | undefined>) => void;
   setThemeAssets: (value: ThemeAssets) => void;
@@ -118,7 +123,9 @@ const persistTheme = async ({
   }) => void;
   revalidate: () => Promise<void>;
 }) => {
-  const [response, error] = await SettingsAPI.save(buildThemeSavePayload(themeVars, themeAssets));
+  const [response, error] = await settingsService.save(
+    buildThemeSavePayload(themeVars, themeAssets)
+  );
   if (error) {
     notify(
       'error',
@@ -149,6 +156,7 @@ const Theming = () => {
     customUploadFiles: FileType[];
   };
   const { notify } = useRequestStatus();
+  const { settings: settingsService } = useServices();
   const setSettings = useSetAtom(settingsAtom);
   const revalidator = useRevalidator();
   const [saving, setSaving] = useState(false);
@@ -265,6 +273,7 @@ const Theming = () => {
                     themeVars,
                     themeAssets,
                     notify,
+                    settingsService,
                     setSettings,
                     setThemeVars,
                     setThemeAssets,

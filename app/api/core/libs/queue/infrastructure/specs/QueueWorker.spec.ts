@@ -229,7 +229,7 @@ it('should have a maximum number of retries', async () => {
 it.each([
   ['NonRetryableJobError', new NonRetryableJobError(new Error('Non retryable error'))],
   ['ApplicationError', new ThingMissing()],
-  ['ValidationError', new ValidationError([{ pointer: '', code: 'a', template: 'b' }])],
+  ['ValidationError', new ValidationError([{ pointer: '', type: 'a', template: 'b' }])],
 ])('should not retry jobs that throw a %s', async (_name, failure) => {
   const adapter = DefaultTestingQueueAdapter();
   const dispatcher = new NamespacedDispatcher('namespace', 'name', adapter);

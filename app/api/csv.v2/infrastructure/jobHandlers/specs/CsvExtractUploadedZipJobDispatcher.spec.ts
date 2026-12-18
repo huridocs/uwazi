@@ -15,7 +15,11 @@ import { JobsDispatcher } from '#api/core/libs/queue/application/contracts/JobsD
 import { DiskFile } from '#api/core/infrastructure/files/DiskFile.js';
 import { CsvPreflightJobHandler } from '../CsvPreflightJobHandler.js';
 import { CsvCleanupImportFilesJobHandler } from '../CsvCleanupImportFilesJobHandler.js';
-import { CsvImportDomain, CsvImportStatus } from '#api/csv.v2/domain/CsvImport.js';
+import {
+  CsvImportDomain,
+  CsvImportStatus,
+  ThesauriValuesCreation,
+} from '#api/csv.v2/domain/CsvImport.js';
 import { CsvExtractUploadedZipJobHandler } from '../CsvExtractUploadedZipJobHandler.js';
 import { CsvExtractUploadedZipJobFactory } from '../../factories/CsvExtractUploadedZipJobFactory.js';
 import { UserRole } from '#api/core/domain/user/User.js';
@@ -104,7 +108,7 @@ describe('CsvExtractUploadedZipJob (integration)', () => {
     });
 
     itWithContext(
-      'should emit start/progress/success to tenant admins and extract files',
+      'should emit start/progress/success to tenant admins and editors and extract files',
       async () => {
         const { csvImportsDS, fileStorage, job, sockets, jobsDispatcher } = setUp();
         const id = f.idString('zip-happy');
@@ -140,6 +144,7 @@ describe('CsvExtractUploadedZipJob (integration)', () => {
             templateId: 't1',
             file: { originalName: 'upload.zip', mimeType: 'application/zip', size: 10 },
             createdBy: 'u1',
+            thesauriValuesCreation: ThesauriValuesCreation.Allowed,
           }),
           `${destination}/${zipFilename}`
         );
@@ -151,21 +156,21 @@ describe('CsvExtractUploadedZipJob (integration)', () => {
         const updated = (await csvImportsDS.getById(id)).getDataOrThrow();
         expect(updated.status).toBe(CsvImportStatus.ExtractingFilesDone);
         expect(updated.failure ?? undefined).toBeUndefined();
-        expect(sockets.emitToTenantAdmins).toHaveBeenCalledWith(
+        expect(sockets.emitToTenantAdminsAndEditors).toHaveBeenCalledWith(
           tenants.current().name,
           'csvImport:extract:start',
           {
             importId: id,
           }
         );
-        expect(sockets.emitToTenantAdmins).toHaveBeenCalledWith(
+        expect(sockets.emitToTenantAdminsAndEditors).toHaveBeenCalledWith(
           tenants.current().name,
           'csvImport:extract:success',
           {
             importId: id,
           }
         );
-        expect(sockets.emitToTenantAdmins).toHaveBeenCalledWith(
+        expect(sockets.emitToTenantAdminsAndEditors).toHaveBeenCalledWith(
           tenants.current().name,
           'csvImport:extract:progress',
           expect.objectContaining({
@@ -174,7 +179,7 @@ describe('CsvExtractUploadedZipJob (integration)', () => {
             processedFiles: expect.any(Number),
           })
         );
-        expect(sockets.emitToTenantAdmins).toHaveBeenCalledWith(
+        expect(sockets.emitToTenantAdminsAndEditors).toHaveBeenCalledWith(
           tenants.current().name,
           'csvImport:extract:progress',
           expect.objectContaining({
@@ -216,6 +221,7 @@ describe('CsvExtractUploadedZipJob (integration)', () => {
           templateId: 't1',
           file: { originalName: 'upload.zip', mimeType: 'application/zip', size: 10 },
           createdBy: f.idString('uploader-error'),
+          thesauriValuesCreation: ThesauriValuesCreation.Allowed,
         }),
         `${destination}/${zipFilename}`
       );

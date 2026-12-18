@@ -84,16 +84,31 @@ describe('KeywordFacet', () => {
     expect(screen.getByText('Option 12')).toBeInTheDocument();
   });
 
-  it('filters options locally when searching', async () => {
-    const user = userEvent.setup();
-    renderFacet();
+  describe('local search', () => {
+    it('filters options when searching', async () => {
+      const user = userEvent.setup();
+      renderFacet();
 
-    const search = screen.getByRole('searchbox');
-    await user.clear(search);
-    await user.paste('opt-12');
-    expect(screen.getByText('Option 12')).toBeInTheDocument();
-    expect(screen.queryByText('Option 1')).not.toBeInTheDocument();
-    expect(screen.queryByText('Option 10')).not.toBeInTheDocument();
+      const search = screen.getByRole('searchbox');
+      await user.clear(search);
+      await user.paste('opt-12');
+      expect(screen.getByText('Option 12')).toBeInTheDocument();
+      expect(screen.queryByText('Option 1')).not.toBeInTheDocument();
+      expect(screen.queryByText('Option 10')).not.toBeInTheDocument();
+    });
+
+    it('keeps the search field and shows No matches when nothing matches', async () => {
+      const user = userEvent.setup();
+      renderFacet();
+
+      const search = screen.getByRole('searchbox');
+      await user.clear(search);
+      await user.paste('zzznomatch');
+
+      expect(screen.getByRole('searchbox')).toBeInTheDocument();
+      expect(screen.getByRole('searchbox')).toHaveValue('zzznomatch');
+      expect(screen.getByText('No matches.')).toBeInTheDocument();
+    });
   });
 
   it('toggles AND / OR', async () => {
@@ -186,7 +201,7 @@ describe('KeywordFacet', () => {
 
     expect(screen.getAllByText('Sin etiqueta')).toHaveLength(2);
     expect(screen.queryByText('No label')).not.toBeInTheDocument();
-    await user.click(screen.getAllByRole('checkbox')[0]);
+    await user.click(screen.getByRole('checkbox', { name: 'Sin etiqueta 2' }));
     expect(onToggle).toHaveBeenCalledWith('missing');
   });
 

@@ -9,6 +9,8 @@ import { MISSING_FACET_ID, NO_LABEL_KEY, SYSTEM_CONTEXT } from '../missingFacetL
 import type { FacetLookup } from '../lookupAggregation.js';
 import { AndOrToggle } from './AndOrToggle.js';
 import { FacetCard, FacetTree, type FacetMode } from './FacetCard.js';
+import { capFacetBuckets, sortFacetBuckets } from './facetBucketOrder.js';
+import { useRememberedBuckets, withSelectedBuckets } from './rememberedFacetBuckets.js';
 
 const OPTIONS_CAP = 10;
 
@@ -26,22 +28,25 @@ type KeywordFacetProps = {
   defaultExpanded?: boolean;
   alwaysSearch?: boolean;
   optionsCap?: number;
+  sort?: boolean;
 };
 
-const bucketSearchText = (bucket: LibraryFacetBucket, missingLabel: string) => {
-  const systemLabel = bucket.id === MISSING_FACET_ID ? missingLabel : '';
-  return `${systemLabel} ${bucket.label || ''} ${bucket.id}`.toLowerCase();
+type BucketLabel = (bucket: LibraryFacetBucket) => string;
+
+type FacetSearch = {
+  missingLabel: string;
+  labelOf: BucketLabel;
 };
 
-const matchesQuery = (bucket: LibraryFacetBucket, query: string, missingLabel: string): boolean => {
-  if (!query) {
-    return true;
-  }
-  if (bucketSearchText(bucket, missingLabel).includes(query)) {
-    return true;
-  }
-  return Boolean(bucket.values?.some(child => matchesQuery(child, query, missingLabel)));
+const bucketSearchText = (bucket: LibraryFacetBucket, search: FacetSearch) => {
+  const systemLabel = bucket.id === MISSING_FACET_ID ? search.missingLabel : '';
+  return `${systemLabel} ${search.labelOf(bucket)} ${bucket.label || ''} ${bucket.id}`.toLowerCase();
 };
+
+const matchesQuery = (bucket: LibraryFacetBucket, query: string, search: FacetSearch): boolean =>
+  !query ||
+  bucketSearchText(bucket, search).includes(query) ||
+  Boolean(bucket.values?.some(child => matchesQuery(child, query, search)));
 
 const useFacetLookup = (lookup: FacetLookup | undefined, search: string) => {
   const [lookupBuckets, setLookupBuckets] = useState<LibraryFacetBucket[] | null>(null);
@@ -79,23 +84,12 @@ const useFacetLookup = (lookup: FacetLookup | undefined, search: string) => {
   return { lookupBuckets, lookupTotal, lookupError };
 };
 
-const searchedBuckets = (source: LibraryFacetBucket[], query: string, missingLabel: string) => {
-  const filtered = query
-    ? source.filter(bucket => matchesQuery(bucket, query, missingLabel))
-    : source;
-  const groups = filtered.filter(bucket => bucket.id !== 'any');
-  return { groups, anyBucket: source.find(bucket => bucket.id === 'any') };
-};
+const listExpanded = (showAll: boolean, count: number, cap: number) => showAll && count > cap;
 
-const cappedBuckets = (
-  groups: LibraryFacetBucket[],
-  anyBucket: LibraryFacetBucket | undefined,
-  cap: { showAll: boolean; optionsCap: number }
-) => {
-  const visibleGroups = cap.showAll ? groups : groups.slice(0, cap.optionsCap);
-  const hidden = Math.max(0, groups.length - visibleGroups.length);
-  const visible = anyBucket ? [...visibleGroups, anyBucket] : visibleGroups;
-  return { visible, hidden };
+const searchedBuckets = (source: LibraryFacetBucket[], query: string, search: FacetSearch) => {
+  const filtered = query ? source.filter(bucket => matchesQuery(bucket, query, search)) : source;
+  const groups = filtered.filter(bucket => bucket.id !== 'any');
+  return { groups, anyBucket: filtered.find(bucket => bucket.id === 'any') };
 };
 
 const keywordFacetView = (input: {
@@ -108,31 +102,64 @@ const keywordFacetView = (input: {
   optionsCap: number;
   alwaysSearch: boolean;
   missingLabel: string;
+  selected: string[];
+  sort: boolean;
+  labelOf: BucketLabel;
+  remembered: LibraryFacetBucket[];
 }) => {
-  const source = input.lookup ? (input.lookupBuckets ?? input.buckets) : input.buckets;
+  const source = withSelectedBuckets(
+    input.lookup ? (input.lookupBuckets ?? input.buckets) : input.buckets,
+    input.lookup && !input.search.trim() ? input.remembered : [],
+    input.selected
+  );
   const query = input.lookup ? '' : input.search.trim().toLowerCase();
-  const { groups, anyBucket } = searchedBuckets(source, query, input.missingLabel);
-  const capped = cappedBuckets(groups, anyBucket, {
-    showAll: input.showAll,
-    optionsCap: input.optionsCap,
+  const { groups, anyBucket } = searchedBuckets(source, query, {
+    missingLabel: input.missingLabel,
+    labelOf: input.labelOf,
   });
-  const totalKnown = input.lookupTotal ?? groups.length;
+  const pinnedAny = anyBucket && input.selected.includes(anyBucket.id) ? anyBucket : undefined;
+  const expanded = listExpanded(input.showAll, groups.length, input.optionsCap);
+  const ordered = sortFacetBuckets({
+    buckets: pinnedAny ? [...groups, pinnedAny] : groups,
+    selected: input.selected,
+    showAll: expanded,
+    sort: input.sort,
+    labelOf: input.labelOf,
+  });
+  const capped = capFacetBuckets(ordered, pinnedAny ? undefined : anyBucket, {
+    showAll: expanded,
+    optionsCap: input.optionsCap,
+    selected: input.selected,
+  });
+  const totalKnown = input.lookupTotal ?? source.filter(bucket => bucket.id !== 'any').length;
   const showSearch =
     input.alwaysSearch ||
     Boolean(input.lookup) ||
-    groups.length > input.optionsCap ||
+    Boolean(input.search.trim()) ||
     totalKnown > input.optionsCap;
-  return { ...capped, groups, showSearch, query };
+  return { ...capped, showSearch, query, expanded };
 };
 
-const useMissingFacetSearchLabel = () => {
+const useFacetLabel = (valueContext?: string) => {
   const translations = useAtomValue(translationsAtom);
   const locale = useAtomValue(localeAtom);
-  return translate(
-    getContext(getLocaleTranslation(translations, locale), SYSTEM_CONTEXT),
+  const localeTranslation = getLocaleTranslation(translations, locale);
+  const missingLabel = translate(
+    getContext(localeTranslation, SYSTEM_CONTEXT),
     NO_LABEL_KEY,
     NO_LABEL_KEY
   );
+  const labelOf = (bucket: LibraryFacetBucket) => {
+    if (bucket.id === MISSING_FACET_ID) {
+      return missingLabel;
+    }
+    const source = bucket.label ?? '';
+    if (!valueContext) {
+      return source;
+    }
+    return translate(getContext(localeTranslation, valueContext), source, source);
+  };
+  return { missingLabel, labelOf };
 };
 
 const KeywordFacet = ({
@@ -149,11 +176,13 @@ const KeywordFacet = ({
   defaultExpanded = false,
   alwaysSearch = false,
   optionsCap = OPTIONS_CAP,
+  sort = false,
 }: KeywordFacetProps) => {
-  const missingLabel = useMissingFacetSearchLabel();
+  const { missingLabel, labelOf } = useFacetLabel(valueContext);
   const [search, setSearch] = useState('');
   const [showAll, setShowAll] = useState(false);
   const lookupState = useFacetLookup(lookup, search);
+  const remembered = useRememberedBuckets(buckets, lookupState.lookupBuckets, selected);
   const view = keywordFacetView({
     buckets,
     lookup,
@@ -162,10 +191,14 @@ const KeywordFacet = ({
     optionsCap,
     alwaysSearch,
     missingLabel,
+    selected,
+    sort,
+    labelOf,
+    remembered,
     ...lookupState,
   });
   const { lookupError } = lookupState;
-  const { visible, hidden, groups, showSearch, query } = view;
+  const { visible, hidden, showSearch, query, expanded } = view;
 
   const headerAction = onModeChange ? (
     <AndOrToggle value={mode} onChange={onModeChange} />
@@ -215,6 +248,7 @@ const KeywordFacet = ({
         ) : (
           <FacetTree
             buckets={visible}
+            catalog={buckets}
             selected={selected}
             onToggle={onToggle}
             valueContext={valueContext}
@@ -232,7 +266,7 @@ const KeywordFacet = ({
             {` (${hidden})`}
           </button>
         )}
-        {showAll && groups.length > optionsCap && (
+        {expanded && (
           <button
             type="button"
             onClick={() => setShowAll(false)}

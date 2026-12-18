@@ -20,6 +20,7 @@ import { CsvEntitiesImportMapper } from '../services/CsvEntitiesImportMapper.js'
 import { persistRowErrorsReport } from '../services/CsvImportEntitiesErrorReporting.js';
 import { processImportRows } from './CsvImportEntitiesRowsProcessor.js';
 import { CSV_IMPORT_FAILURE_POLICY } from './CsvImportEntitiesFailurePolicy.js';
+import { ThesauriDataSource } from '#api/core/application/contracts/ThesauriDataSource.js';
 import { loadCsvImportEntitiesContext } from './CsvImportEntitiesContextLoader.js';
 import { Callbacks } from './CsvImportEntitiesTypes.js';
 import { CsvCleanupAwareJob } from './CsvCleanupAwareJob.js';
@@ -35,6 +36,7 @@ type Deps = {
   rowErrorsDS: CsvImportRowErrorsDataSource;
   thesauriValuesDS: CsvImportThesauriValuesDataSource;
   templatesDS: TemplatesDataSource;
+  thesauriDS: ThesauriDataSource;
   settingsDS: SettingsDataSource;
   entitiesService: EntitiesService;
   entitiesDS: EntitiesDataSource;
@@ -123,6 +125,7 @@ class CsvImportEntitiesJob extends CsvCleanupAwareJob<Input, void, Deps> {
         csvImportsDS: this.deps.csvImportsDS,
         rowsDS: this.deps.rowsDS,
         templatesDS: this.deps.templatesDS,
+        thesauriDS: this.deps.thesauriDS,
         settingsDS: this.deps.settingsDS,
         mapper: this.deps.mapper,
       },

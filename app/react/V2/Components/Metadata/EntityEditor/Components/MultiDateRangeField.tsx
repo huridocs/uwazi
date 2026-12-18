@@ -92,123 +92,128 @@ const MultiDateRangeField = <TFormValues extends FieldValues = FieldValues>({
           const { showError, message } = getFieldErrorState(fieldState);
 
           return (
-            <div className="flex flex-col gap-1.5">
-              <div className="flex items-start justify-between gap-2">
-                <EntityFieldLabel
-                  htmlFor={`${field}.0-from`}
-                  context={context}
-                  label={label}
-                  required={Boolean(registerOptions?.required)}
-                  showError={showError}
-                />
-                {hasRange && !disabled ? (
-                  <FieldClearButton
-                    onClick={() => {
-                      rowKeysRef.current = [uniqueID()];
-                      onChange([{ value: { from: null, to: null } }]);
-                    }}
+            <>
+              <div className="flex flex-col gap-1.5">
+                <div className="flex items-start justify-between gap-2">
+                  <EntityFieldLabel
+                    htmlFor={`${field}.0-from`}
+                    context={context}
+                    label={label}
+                    required={Boolean(registerOptions?.required)}
+                    showError={showError}
                   />
-                ) : null}
-              </div>
-              <div className="flex flex-col gap-2">
-                {entries.map((entry, index) => {
-                  const { from, to } = entry.value;
+                  {hasRange && !disabled ? (
+                    <FieldClearButton
+                      onClick={() => {
+                        rowKeysRef.current = [uniqueID()];
+                        onChange([{ ...entries[0], value: { from: null, to: null } }]);
+                      }}
+                    />
+                  ) : null}
+                </div>
+                <div className="flex flex-col gap-2">
+                  {entries.map((entry, index) => {
+                    const { from, to } = entry.value;
 
-                  return (
-                    <div key={rowKeys[index]} className="flex items-center gap-2">
-                      <div className="min-w-0 flex-1">
-                        <DateRangePicker
-                          id={`${field}.${index}`}
-                          hideLabel
+                    return (
+                      <div key={rowKeys[index]} className="flex items-center gap-2">
+                        <div className="min-w-0 flex-1">
+                          <DateRangePicker
+                            id={`${field}.${index}`}
+                            hideLabel
+                            disabled={disabled}
+                            hasErrors={showError}
+                            from={toPickerMs(from)}
+                            to={toPickerMs(to)}
+                            onBlur={onBlur}
+                            ref={index === 0 ? ref : undefined}
+                            onFromDateSelected={timestamp => {
+                              const next = entriesRef.current.map((current, currentIndex) =>
+                                currentIndex === index
+                                  ? {
+                                      ...current,
+                                      value: {
+                                        from: fromPickerMs(timestamp, false),
+                                        to: current.value.to,
+                                      },
+                                    }
+                                  : current
+                              );
+                              entriesRef.current = next;
+                              onChange(next);
+                            }}
+                            onToDateSelected={timestamp => {
+                              const next = entriesRef.current.map((current, currentIndex) =>
+                                currentIndex === index
+                                  ? {
+                                      ...current,
+                                      value: {
+                                        from: current.value.from,
+                                        to: fromPickerMs(timestamp, true),
+                                      },
+                                    }
+                                  : current
+                              );
+                              entriesRef.current = next;
+                              onChange(next);
+                            }}
+                            onClear={bound => {
+                              const next = entriesRef.current.map((current, currentIndex) => {
+                                if (currentIndex !== index) {
+                                  return current;
+                                }
+                                return {
+                                  ...current,
+                                  value:
+                                    bound === 'from'
+                                      ? { from: null, to: current.value.to }
+                                      : { from: current.value.from, to: null },
+                                };
+                              });
+                              entriesRef.current = next;
+                              onChange(next);
+                            }}
+                          />
+                        </div>
+                        <button
+                          type="button"
                           disabled={disabled}
-                          hasErrors={showError}
-                          from={toPickerMs(from)}
-                          to={toPickerMs(to)}
-                          onBlur={onBlur}
-                          ref={index === 0 ? ref : undefined}
-                          onFromDateSelected={timestamp => {
-                            const next = entriesRef.current.map((current, currentIndex) =>
-                              currentIndex === index
-                                ? {
-                                    value: {
-                                      from: fromPickerMs(timestamp, false),
-                                      to: current.value.to,
-                                    },
-                                  }
-                                : current
+                          onClick={() => {
+                            if (entries.length === 1) {
+                              rowKeysRef.current = [uniqueID()];
+                              onChange([{ ...entry, value: { from: null, to: null } }]);
+                              return;
+                            }
+                            rowKeysRef.current = rowKeys.filter(
+                              (_, currentIndex) => currentIndex !== index
                             );
-                            entriesRef.current = next;
-                            onChange(next);
+                            onChange(entries.filter((_, currentIndex) => currentIndex !== index));
                           }}
-                          onToDateSelected={timestamp => {
-                            const next = entriesRef.current.map((current, currentIndex) =>
-                              currentIndex === index
-                                ? {
-                                    value: {
-                                      from: current.value.from,
-                                      to: fromPickerMs(timestamp, true),
-                                    },
-                                  }
-                                : current
-                            );
-                            entriesRef.current = next;
-                            onChange(next);
-                          }}
-                          onClear={bound => {
-                            const next = entriesRef.current.map((current, currentIndex) => {
-                              if (currentIndex !== index) {
-                                return current;
-                              }
-                              return {
-                                value:
-                                  bound === 'from'
-                                    ? { from: null, to: current.value.to }
-                                    : { from: current.value.from, to: null },
-                              };
-                            });
-                            entriesRef.current = next;
-                            onChange(next);
-                          }}
-                        />
+                        >
+                          <Translate className="sr-only">Remove</Translate>
+                          <XCircleIcon className="h-4 w-4" />
+                        </button>
                       </div>
-                      <button
-                        type="button"
-                        disabled={disabled}
-                        onClick={() => {
-                          if (entries.length === 1) {
-                            rowKeysRef.current = [uniqueID()];
-                            onChange([{ value: { from: null, to: null } }]);
-                            return;
-                          }
-                          rowKeysRef.current = rowKeys.filter(
-                            (_, currentIndex) => currentIndex !== index
-                          );
-                          onChange(entries.filter((_, currentIndex) => currentIndex !== index));
-                        }}
-                      >
-                        <Translate className="sr-only">Remove</Translate>
-                        <XCircleIcon className="h-4 w-4" />
-                      </button>
-                    </div>
-                  );
-                })}
+                    );
+                  })}
 
-                <div>
-                  <button
-                    type="button"
-                    disabled={disabled}
-                    onClick={() => {
-                      rowKeysRef.current = [...rowKeys, uniqueID()];
-                      onChange([...entries, { value: { from: null, to: null } }]);
-                    }}
-                    className="rounded-lg border border-border px-3 py-2 text-sm"
-                  >
-                    <Translate>Add date</Translate>
-                  </button>
+                  <div>
+                    <button
+                      type="button"
+                      disabled={disabled}
+                      onClick={() => {
+                        rowKeysRef.current = [...rowKeys, uniqueID()];
+                        onChange([...entries, { value: { from: null, to: null } }]);
+                      }}
+                      className="rounded-lg border border-border px-3 py-2 text-sm"
+                    >
+                      <Translate>Add date</Translate>
+                    </button>
+                  </div>
                 </div>
               </div>
               <EntityFieldError showError={showError} message={message} />
-            </div>
+            </>
           );
         }}
       />

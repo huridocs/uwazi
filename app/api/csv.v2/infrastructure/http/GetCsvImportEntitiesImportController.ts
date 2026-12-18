@@ -13,7 +13,10 @@ export class GetCsvImportEntitiesImportController extends AbstractController {
   protected async handle(): Promise<void> {
     const { id } = ParamsSchema.parse(this.request.params || {});
     const useCase = CSVImportEntitiesFactories.getCsvImportEntitiesImportUseCaseDefault();
-    const response = await useCase.execute({ id });
+    const response = await useCase.execute({
+      id,
+      requester: { id: this.user._id, role: this.user.role },
+    });
     this.jsonResponse(response);
   }
 }

@@ -289,7 +289,7 @@ export default function () {
     sort(property, order = 'desc', sortByLabel = false, sortField = '.sort') {
       if (!['desc', 'asc'].includes(order)) {
         throw new ValidationError([
-          { pointer: '/query/order', code: 'enum', template: 'order must be "asc" or "desc"' },
+          { pointer: 'query.order', type: 'enum', template: 'order must be "asc" or "desc"' },
         ]);
       }
       if (property === '_score') {

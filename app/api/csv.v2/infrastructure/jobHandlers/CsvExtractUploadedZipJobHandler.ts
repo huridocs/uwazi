@@ -63,7 +63,7 @@ export class CsvExtractUploadedZipJobHandler extends UwaziJobHandler<Params> {
         userId: params.userId,
         callbacks: {
           onStart: ({ importId }: { importId: string }) => {
-            this.deps.sockets.emitToTenantAdmins(tenantName, 'csvImport:extract:start', {
+            this.deps.sockets.emitToTenantAdminsAndEditors(tenantName, 'csvImport:extract:start', {
               importId,
             });
           },
@@ -72,26 +72,38 @@ export class CsvExtractUploadedZipJobHandler extends UwaziJobHandler<Params> {
             // eslint-disable-next-line @typescript-eslint/no-floating-promises
             heartbeat();
             if (info.type === 'files') {
-              this.deps.sockets.emitToTenantAdmins(tenantName, 'csvImport:extract:progress', {
-                importId: info.importId,
-                stage: 'files',
-                processedFiles: info.processedFiles,
-              });
+              this.deps.sockets.emitToTenantAdminsAndEditors(
+                tenantName,
+                'csvImport:extract:progress',
+                {
+                  importId: info.importId,
+                  stage: 'files',
+                  processedFiles: info.processedFiles,
+                }
+              );
               return;
             }
-            this.deps.sockets.emitToTenantAdmins(tenantName, 'csvImport:extract:progress', {
-              importId: info.importId,
-              stage: 'rows',
-              stagedRows: info.stagedRows,
-            });
+            this.deps.sockets.emitToTenantAdminsAndEditors(
+              tenantName,
+              'csvImport:extract:progress',
+              {
+                importId: info.importId,
+                stage: 'rows',
+                stagedRows: info.stagedRows,
+              }
+            );
           },
           onSuccess: ({ importId }: { importId: string }) => {
-            this.deps.sockets.emitToTenantAdmins(tenantName, 'csvImport:extract:success', {
-              importId,
-            });
+            this.deps.sockets.emitToTenantAdminsAndEditors(
+              tenantName,
+              'csvImport:extract:success',
+              {
+                importId,
+              }
+            );
           },
           onError: ({ importId, error }: { importId: string; error: Error }) => {
-            this.deps.sockets.emitToTenantAdmins(tenantName, 'csvImport:extract:error', {
+            this.deps.sockets.emitToTenantAdminsAndEditors(tenantName, 'csvImport:extract:error', {
               importId,
               message: error.message,
             });

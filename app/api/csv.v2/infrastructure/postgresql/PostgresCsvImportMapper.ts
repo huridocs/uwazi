@@ -9,6 +9,7 @@ import {
   CsvImportStats,
   CsvImportStatus,
   CsvImportStorage,
+  ThesauriValuesCreation,
 } from '../../domain/CsvImport.js';
 
 export type CsvImportRow = {
@@ -26,6 +27,7 @@ export type CsvImportRow = {
   extraction?: CsvImportExtraction;
   failure?: CsvImportFailure;
   row_errors?: unknown;
+  thesauri_values_creation: ThesauriValuesCreation;
 };
 
 export class PostgresCsvImportMapper {
@@ -45,6 +47,7 @@ export class PostgresCsvImportMapper {
       extraction: row.extraction,
       failure: row.failure,
       rowErrors: row.row_errors,
+      thesauriValuesCreation: row.thesauri_values_creation,
     });
   }
 
@@ -65,6 +68,7 @@ export class PostgresCsvImportMapper {
       extraction: obj.extraction,
       failure: obj.failure,
       row_errors: obj.rowErrors,
+      thesauri_values_creation: obj.thesauriValuesCreation,
     };
   }
 }

@@ -13,7 +13,7 @@ class ListActivityRoute implements Route<ListActivityRequest, ListActivityOutput
 
   readonly tenancy = 'single';
 
-  readonly needs = { redis: false, sessions: false };
+  readonly needs = { redis: false, sessions: false, database: 'replica' } as const;
 
   readonly request = ListActivityRequestSchema;
 

@@ -1,8 +1,4 @@
 Key,Thai
-"""{label}"" links to a different template than the property with the same name in ""{existingTemplateName}"". Properties with the same name must use the same relationship type and related template. Rename this property to save the template.","""{label}"" links to a different template than the property with the same name in ""{existingTemplateName}"". Properties with the same name must use the same relationship type and related template. Rename this property to save the template."
-"""{label}"" links to a different template than the property with the same name in another template. Properties with the same name must use the same relationship type and related template. Rename this property to save the template.","""{label}"" links to a different template than the property with the same name in another template. Properties with the same name must use the same relationship type and related template. Rename this property to save the template."
-"""{label}"" uses a different relationship type than the property with the same name in ""{existingTemplateName}"". Properties with the same name must use the same relationship type and related template. Rename this property to save the template.","""{label}"" uses a different relationship type than the property with the same name in ""{existingTemplateName}"". Properties with the same name must use the same relationship type and related template. Rename this property to save the template."
-"""{label}"" uses a different relationship type than the property with the same name in another template. Properties with the same name must use the same relationship type and related template. Rename this property to save the template.","""{label}"" uses a different relationship type than the property with the same name in another template. Properties with the same name must use the same relationship type and related template. Rename this property to save the template."
 """Costa Rica""","""คอสตาริกา"""
 """the status""~5","""สถานภาพ ทางกฎหมาย""~5"
 {{empty}} of {{total}} other languages empty,{{empty}} of {{total}} other languages empty
@@ -14,24 +10,19 @@ Key,Thai
 2FA,2FA
 2FA Enabled,เปิดใช้งาน 2FA แล้ว
 A → Z,A → Z
-"A dataviz named ""{name}"" already exists","A dataviz named ""{name}"" already exists"
 A default template cannot be deleted.,ไม่สามารถลบแม่แบบเริ่มต้นได้
-"A default template is required, but none is configured in the system.","A default template is required, but none is configured in the system."
-A dependent service is unavailable,A dependent service is unavailable
 A friendly hand for serious work — I'll act in the context shown above.,มือที่อบอุ่นสำหรับงานที่จริงจัง — ฉันจะดำเนินการตามบริบทที่แสดงไว้ข้างต้น
 A generated ID will be the default title.,ID ที่สร้างขึ้นจะเป็นชื่อเริ่มต้น
 A label like this already exists in this template,A label like this already exists in this template
 "A shorter bar: the collection's menu after the logo at a smaller size, utilities at the end.",แถบสั้นลง: เมนูคอลเลกชันหลังโลโก้ขนาดเล็กลง ยูทิลิตี้ด้านท้าย
 A source template must,แม่แบบต้นแบบต้อง
 A target template needs to have the following properties,แม่แบบเป้าหมายต้องมีคุณสมบัติต่อไปนี้
-"A thesaurus with name ""{name}"" already exists","A thesaurus with name ""{name}"" already exists"
 A valid email is required,จำเป็นต้องใช้อีเมล
 About Uwazi,เกี่ยวกับ Uwazi
 Accept,ตกลง
 Accept all,ยอมรับทั้งหมด
 Accepted suggestion on entity,ข้อเสนอที่ได้รับการยอมรับเกี่ยวกับเอนทิตี
 Accepting suggestions,กำลังยอมรับข้อเสนอแนะ
-Access grants must be unique per refId,Access grants must be unique per refId
 Accessibility checks need attention,การตรวจสอบการช่วยการเข้าถึงต้องได้รับความสนใจ
 Account,บัญชี
 Account locked,บัญชีถูกล็อก
@@ -112,6 +103,8 @@ Advanced,ขั้นสูง
 Advanced colors,สีขั้นสูง
 Advanced ECharts overrides,การแทนที่ Advanced ECharts
 Aggregation,การรวม
+ai_assistant.session_not_found,Session not found
+ai_assistant.username_not_found,User username not found
 Alias,นามแฝง
 ALL,ทั้งหมด
 All,ทั้งหมด
@@ -120,7 +113,6 @@ All data,ข้อมูลทั้งหมด
 All editing options will be disabled.,ตัวเลือกการแก้ไขทั้งหมดจะถูกปิดใช้งาน
 All of the paragraphs will be deleted,ทุกย่อหน้าจะถูกลบทั้งหมด
 All of the previously created paragraphs will be deleted and recreated after the process.,ย่อหน้าทั้งหมดที่สร้างไว้ก่อนหน้านี้ จะถูกลบและสร้างขึ้นใหม่หลังจากกระบวนการนี้เสร็จสิ้น
-All suggestions must come from the same extractor,All suggestions must come from the same extractor
 Allow captcha bypass,อนุญาตให้ข้ามระบบ captcha
 Allow public embedding without login,อนุญาตให้ผู้ใช้ทั่วไปฝังเนื้อหาได้โดยไม่ต้องเข้าสู่ระบบ
 Already exists,มีอยู่แล้ว
@@ -136,8 +128,6 @@ An error has occurred during data export,เกิดข้อผิดพลา
 An error has occurred while installing languages:,เกิดข้อผิดพลาดระหว่างการติดตั้งภาษา:
 An error has occurred while uninstalling a language:,เกิดข้อผิดพลาดระหว่างการถอนการติดตั้งภาษา:
 An error occurred,เกิดข้อผิดพลาด
-an extractor must target at least one template,an extractor must target at least one template
-an extractor source must be either a pdf or a property,an extractor source must be either a pdf or a property
 Analytics,การวิเคราะห์
 Analytics description,หากท่านต้องการติดตามข้อมูลวิเคราะห์ที่เกี่ยวข้องกับจำนวนผู้เข้าชมคอลเลกชัน Uwazi รองรับทั้ง Google Analytics และ Matomo
 AND OR NOT,AND OR NOT
@@ -147,6 +137,8 @@ Any type,ประเภทใดก็ตาม
 Anyone can see this entity,ใครก็ตามสามารถเห็นเอนทิตีนี้ได้
 Anyone can view a published entity,ทุกคนสามารถดูเอนทิตีที่เผยแพร่ได้
 Appearance,ลำดับการปรากฏ
+application.property_assignment_creator.thesaurus_value_not_found_error,"The value ""{value}"" does not exist in the referenced Thesaurus ""{thesaurusName}"""
+application.property_creator.incorrect_property_type_error,The following type is incorrect for {serviceName}. Type = {actualType}
 Apply,นำไปใช้
 Are you sure you want to continue?,คุณแน่ใจหรือไม่ว่าต้องการดำเนินการต่อ?
 Are you sure you want to delete,คุณแน่ใจหรือไม่ว่าต้องการลบ
@@ -163,11 +155,8 @@ Are you sure you want to delete this visualization? This action cannot be undone
 Are you sure?,คุณแน่ใจไหม?
 Ask Bert,ถาม Bert
 "Ask Bert anything, or describe a task…",ถาม Bert อะไรก็ได้ หรืออธิบายงาน…
-At least one data source is required,At least one data source is required
-At least one dimension is required for this measure,At least one dimension is required for this measure
 At least one measure is required,At least one measure is required
 Attachment,ไฟล์แนบ
-Attachment at index '{index}' was not found. {available},Attachment at index '{index}' was not found. {available}
 Attachment deleted,ไฟล์แนบถูกลบแล้ว
 Attachment renamed,เปลี่ยนชื่อไฟล์แนบแล้ว
 Attachment uploaded,ไฟล์แนบได้อัปโหลดแล้ว
@@ -200,44 +189,23 @@ Browse files to upload,เรียกดูไฟล์ที่จะอัป
 "by ids, methods, keywords, etc.","ตาม ID, วิธี, คำสำคัญ เป็นต้น"
 By logging in you accept the essential session cookie required to stay signed in.,เมื่อคุณเข้าสู่ระบบ คุณกำลังยอมรับคุกกี้เซสชันที่จำเป็นเพื่อรักษาสถานะการเข้าสู่ระบบไว้
 Can edit,แก้ไขได้
-Can only compare with another {expectedType},Can only compare with another {expectedType}
 Can see,มองเห็นได้
 Can view,มองเห็นได้
-Can't change property types.,Can't change property types.
 Cancel,ยกเลิก
 cancel csv import,ยกเลิกกระบวนการนำเข้า สิ่งนี้จะหยุดการสร้างเอนทิตีใหม่ เอนทิตีที่สร้างไว้แล้วจะไม่ได้รับผลกระทบ
 Canceling,การยกเลิก
 Canceling...,กำลังยกเลิก...
 Cancelled,ถูกยกเลิก
-Cannot change own role,Cannot change own role
-Cannot change status to '{status}' of a EntityStatus that does not exist. entityStatusId: {entityStatusId},Cannot change status to '{status}' of a EntityStatus that does not exist. entityStatusId: {entityStatusId}
-Cannot change the type of property {propertyName} from {currentType} to {newType},Cannot change the type of property {propertyName} from {currentType} to {newType}
 Cannot connect to server,ไม่สามารถเชื่อมต่อกับเซิร์ฟเวอร์ได้
-Cannot create an Extractor with a Source relationship type that does not exist,Cannot create an Extractor with a Source relationship type that does not exist
-Cannot create an Extractor with a source template that already has an Extractor. sourceTemplateId: {sourceTemplateId},Cannot create an Extractor with a source template that already has an Extractor. sourceTemplateId: {sourceTemplateId}
-Cannot create an Extractor with a Target relationship type that does not exist,Cannot create an Extractor with a Target relationship type that does not exist
-Cannot create an Extractor with the same source and target relationship type: {id},Cannot create an Extractor with the same source and target relationship type: {id}
-Cannot create entity from non-PDF file.,Cannot create entity from non-PDF file.
-Cannot delete a template that has existing entities. Please remove the related entities first.,Cannot delete a template that has existing entities. Please remove the related entities first.
-Cannot delete an Extractor that does not exist. Id: {id},Cannot delete an Extractor that does not exist. Id: {id}
-Cannot delete last remaining user,Cannot delete last remaining user
-Cannot delete system users,Cannot delete system users
-Cannot delete the default language.,Cannot delete the default language.
-Cannot delete thesaurus with {templateCount} associated templates. Please remove the related templates first.,Cannot delete thesaurus with {templateCount} associated templates. Please remove the related templates first.
-Cannot delete type being used in relationship queries,Cannot delete type being used in relationship queries
-Cannot delete type being used in relationships,Cannot delete type being used in relationships
-Cannot delete type being used in templates: {templates},Cannot delete type being used in templates: {templates}
 Cannot find extractor,ไม่สามารถหาเครื่องมือสกัดได้
-Cannot modify system user,Cannot modify system user
-Cannot remove the last locale from a page,Cannot remove the last locale from a page
-Cannot remove the last remaining admin,Cannot remove the last remaining admin
-Cannot update denormalized property of a relationship property. The following properties try to do so: {properties},Cannot update denormalized property of a relationship property. The following properties try to do so: {properties}
+CANNOT_DELETE_EXTRACTOR_THAT_DOES_NOT_EXIST,Cannot delete an Extractor that does not exist. Id: {id}
 Captcha,captcha
-"Captcha ""{id}"" not found","Captcha ""{id}"" not found"
 Captcha bypass,"เมื่อเปิดใช้งานตัวเลือกนี้ คุณสามารถอนุญาตให้ผู้ใช้ส่งข้อมูลไปยังแม่แบบที่อยู่ในรายชื่ออนุญาตของคุณได้โดยไม่ต้องกรอก CAPTCHA
 แบบฟอร์มจะยังคงแสดง CAPTCHA ให้ผู้ใช้ปลายทางเห็นอยู่ แต่ API endpoint จะอนุญาตให้ส่งข้อมูลได้โดยไม่ต้องผ่านการตรวจสอบ CAPTCHA หากมีการส่ง
 header ""Bypass-Captcha: true"" มาด้วย ตัวเลือกนี้ไม่ปลอดภัยและอาจถูกใช้ประโยชน์ในทางที่ผิดเพื่อถล่มอินสแตนซ์ของคุณด้วยสแปมหรือ
 เนื้อหาที่เป็นอันตราย"
+captcha.invalid,captcha ไม่ถูกต้อง
+captcha.not_found,"Captcha ""{id}"" not found"
 Cards,บัตร
 Cards and panels,การ์ดและแผง
 Cards view,มุมมองการ์ด
@@ -402,6 +370,9 @@ CSV import cancelled,การนำเข้า CSV ถูกยกเลิก
 CSV import completed,การนำเข้าไฟล์ CSV เสร็จสิ้นแล้ว
 CSV import failed,การนำเข้าไฟล์ CSV ไม่สำเร็จ
 CSV or ZIP,ไฟล์ CSV หรือ ZIP
+csv.import.csv_import_does_not_exist_error,"The CSV Import with Id ""{importId}"" was not found."
+csv.import.csv_import_failed_rows_csv_does_not_exist_error,"The CSV Import with Id ""{importId}"" does not have a failed rows CSV report."
+csv.import.csv_import_not_manageable_error,"You can only manage the CSV imports you started. Import ""{importId}"" is not yours."
 Ctrl K,Ctrl K
 Current link and header button hover,ลิงก์ปัจจุบันและการชี้ปุ่มส่วนหัว
 Current Value/Suggestion,ค่าปัจจุบัน/ข้อเสนอแนะ
@@ -432,10 +403,20 @@ Data visualizations,การแสดงข้อมูลแบบภาพ
 Data was updated recently. You can refresh again in a few seconds.,ข้อมูลได้รับการอัปเดตเมื่อเร็วๆ นี้ คุณสามารถรีเฟรชอีกครั้งได้ภายในไม่กี่วินาที
 Dataviz editor,ตัวแก้ไขภาพข้อมูล
 Dataviz name is required,Dataviz name is required
-Dataviz not found: {datavizId},Dataviz not found: {datavizId}
 Dataviz preview,ตัวอย่างภาพข้อมูล
-Dataviz query timed out,Dataviz query timed out
-Dataviz snapshot is being refreshed: {datavizId},Dataviz snapshot is being refreshed: {datavizId}
+DATAVIZ_DUPLICATE_NAME,"A dataviz named ""{name}"" already exists"
+DATAVIZ_LIVE_NOT_ALLOWED,Live refresh is not allowed for this configuration
+DATAVIZ_NOT_FOUND,Dataviz not found: {datavizId}
+DATAVIZ_PROCESSING,Dataviz snapshot is being refreshed: {datavizId}
+DATAVIZ_QUERY_TIMEOUT,Dataviz query timed out
+DATAVIZ_SNAPSHOT_UNAVAILABLE,No snapshot available for public embed: {datavizId}
+DATAVIZ_UNAUTHORIZED,ไม่ได้รับอนุญาต
+dataviz.invalid_query.dimension_required,At least one dimension is required for this measure
+dataviz.invalid_query.manual_cannot_be_refreshed,Manual data visualizations cannot be refreshed
+dataviz.invalid_query.measure_required,At least one measure is required
+dataviz.invalid_query.name_required,Dataviz name is required
+dataviz.invalid_query.relationship_join_not_supported,Relationship joins are not supported yet
+dataviz.invalid_query.source_required,At least one data source is required
 Date,วันที่
 Date added,เพิ่ม ณ วันที่
 Date interval,ช่วงวันที่
@@ -458,7 +439,6 @@ Default file,ไฟล์เริ่มต้น
 Default filter,ตัวกรองเริ่มต้น
 Default language,ภาษาเริ่มต้น
 Default language change success,เปลี่ยนภาษาเริ่มต้น สำเร็จ
-Default language needs to be defined.,Default language needs to be defined.
 Default template,เทมเพลตเริ่มต้น
 Default template set successfully.,ตั้งค่าแม่แบบเริ่มต้นสำเร็จแล้ว
 Default View,มุมมองเริ่มต้น
@@ -508,10 +488,11 @@ Do you want to delete the following items?,คุณต้องการลบ�
 Document,เอกสาร
 Document contents,เนื้อหาของเอกสาร
 Document deleted,ลบเอกสารแล้ว
-document does not exists,document does not exists
 Document OCR trigger,ตัวกระตุ้น OCR ของเอกสาร
 Document Title,ชื่อเอกสาร
 Document updated,เอกสารได้รับการอัปเดตแล้ว
+document.not_found,document does not exists
+document.page_not_found,page does not exists
 Documentation,เอกสาร
 documents,เอกสาร
 Documents,เอกสาร
@@ -531,7 +512,6 @@ Draft restored from release.,ฉบับร่างที่กู้คืน
 Drag and drop file in this window to upload,นำไฟล์มาวางในหน้าต่างนี้เพื่ออัปโหลด
 Drag row,ลากแถว
 Drop your files here to upload or,นำไฟล์มาวางที่นี่เพื่ออัปโหลด หรือ
-Duplicate member ids: {memberIds},Duplicate member ids: {memberIds}
 Duplicate values not allowed.,ไม่อนุญาตให้มีค่าซ้ำ
 Duplicated email,อีเมลที่ซ้ำกัน
 Duplicated name,ชื่อที่ซ้ำกัน
@@ -586,7 +566,6 @@ entities,รายการ
 entities · generated,เอนทิตี · ที่สร้างขึ้น
 Entities across all languages,เอนทิตีในทุกภาษา
 Entities created,เอนทิตีที่สร้างขึ้น
-Entities reference non-existent templates: {templateIds},Entities reference non-existent templates: {templateIds}
 Entities updated,เอนทิตีที่อัปเดตแล้ว
 Entity,รายการ
 Entity {{sharedId}} not found,Entity {{sharedId}} not found
@@ -601,9 +580,22 @@ Entity type (template),ประเภทเอนทิตี (เทมเพ�
 Entity types,ประเภทรายการ
 Entity updated,อัปเดตข้อมูลเอนทิตีแล้ว
 Entity view,มุมมองรายการ
-Entity with shared ID '{sharedId}' does not exist.,Entity with shared ID '{sharedId}' does not exist.
-EntityAccessPolicy for sharedId '{sharedId}' does not exist.,EntityAccessPolicy for sharedId '{sharedId}' does not exist.
-entitySharedId and language are required,entitySharedId and language are required
+entity_access_policy.duplicate_grant_error,Access grants must be unique per refId
+entity_access_policy.insufficient_permissions_to_publish,Insufficient permissions to change the published status of this entity
+entity_access_policy.not_found_error,EntityAccessPolicy for sharedId '{sharedId}' does not exist.
+ENTITY_STATUS_NOT_FOUND,Cannot change status to '{status}' of a EntityStatus that does not exist. entityStatusId: {entityStatusId}
+entity.entity.attachment_not_found_error,Attachment at index '{index}' was not found. {available}
+entity.entity.cannot_create_entity_from_non_pdf_error,Cannot create entity from non-PDF file.
+entity.entity.does_not_exist_error,Entity with shared ID '{sharedId}' does not exist.
+entity.entity.property_does_not_exist_error,Property {propertyName} does not exist in entity metadata
+entity.entity.property_type_mismatch_on_set_error,Cannot change the type of property {propertyName} from {currentType} to {newType}
+entity.entity.relationship_property_does_not_exist_error,"Relationship property ""{propertyName}"" references non-existent entities: {missing}"
+entity.entity.relationship_template_mismatch_error,"Relationship property ""{propertyName}"" expects template {expectedContent}, got: {wrongTemplate}"
+entity.entity.template_does_not_exist_error,Entities reference non-existent templates: {templateIds}
+entity.entity.translation_does_not_exist_error,Translation for language '{language}' does not exist. {availableLanguages}
+entityViewPageExists,The selected page does not exist
+entityViewPageIsEnabled,The selected page is not enabled for entity view
+enum,"order must be ""asc"" or ""desc"""
 Error,ข้อผิดพลาด
 Error adding thesauri.,เกิดข้อผิดพลาดขณะเพิ่มพจนานุกรมคำพ้องความหมาย
 Error loading your image,เกิดข้อผิดพลาดขณะโหลดภาพของคุณ
@@ -628,6 +620,7 @@ Extracting files from uploaded package.,กำลังดึงไฟล์จ�
 Extraction configuration,การตั้งค่าการสกัด
 Extractor Name,ชื่อเครื่องมือสกัด
 Extractor name,ชื่อเครื่องมือสกัด
+EXTRACTOR_ALREADY_EXISTS,Cannot create an Extractor with a source template that already has an Extractor. sourceTemplateId: {sourceTemplateId}
 Extractor/s deleted,ได้ลบเครื่องมือสกัดแล้ว
 Extractors,เครื่องมือสกัด
 Failed,ล้มเหลว
@@ -652,8 +645,12 @@ file not found,file not found
 File preview unavailable,ไม่สามารถดูตัวอย่างไฟล์ได้
 File updated,ไฟล์ได้รับการอัปเดตแล้ว
 File usage,File usage
-file with id: {id} not found,file with id: {id} not found
-file: {filename} not found,file: {filename} not found
+file.file_type_not_supported,The file type is not supported for creation
+file.not_found,file not found
+file.not_found.in_storage,"The content of the file ""{filename}"" is not in storage"
+file.not_found.named,file: {filename} not found
+file.not_found.with_id,file with id: {id} not found
+file.not_found.without_toc,no document without toc found
 Files,ไฟล์
 files,ไฟล์
 Files and database usage,การใช้ไฟล์และฐานข้อมูล
@@ -751,9 +748,7 @@ Hybrid,ไฮบริด
 Icon,ไอคอน
 Icons,ไอคอน
 ID,ID
-Id is invalid: {id} ({thesaurus}).,Id is invalid: {id} ({thesaurus}).
 ID:,ID:
-Ids are invalid: {ids} ({thesaurus}).,Ids are invalid: {ids} ({thesaurus}).
 "If an account exists with the email you provide, you will receive an email with your username and a link to reset your password.",หากมีบัญชีที่ใช้อีเมลที่คุณให้ไว้ คุณจะได้รับอีเมลพร้อมชื่อผู้ใช้และลิงก์สำหรับรีเซ็ตรหัสผ่าน
 "If an account exists with the email you provided, you will receive an email
                         with instructions to reset your password.","หากมีบัญชีที่ใช้ที่อยู่อีเมลที่คุณให้ไว้ คุณจะได้รับอีเมล
@@ -798,17 +793,11 @@ Install the browser extension.,ติดตั้งส่วนขยายข�
 Installing languages,การติดตั้งภาษา
 "Instructions on how to achieve this will vary according to the app used, please refer to the app's documentation.",วิธีการดำเนินการจะแตกต่างกันไปตามแอปที่ใช้ โปรดอ้างอิงจากคู่มือของแอปนั้น
 Instructions to reset password,หากที่อยู่อีเมลที่ให้มาถูกต้อง เราจะส่งคำแนะนำเพื่อตั้งรหัสผ่านใหม่
+Instructions to reset the password were sent to,คำแนะนำสำหรับการตั้งรหัสผ่านใหม่ได้ส่งไปยัง
 Instructions to reset the password were sent to the user,คำแนะนำสำหรับการตั้งรหัสผ่านใหม่ได้ส่งไปยังผู้ใช้แล้ว
-Insufficient permissions to change the published status of this entity,Insufficient permissions to change the published status of this entity
 Invalid captcha,captcha ไม่ถูกต้อง
-Invalid csv: all the values for a row must be either nested or non-nested,CSV ไม่ถูกต้อง: ค่าทั้งหมดในแถวหนึ่งต้องเป็นแบบซ้อนกันหรือแบบไม่ซ้อนกัน
-Invalid csv: nested value need to be under a non-nested value,ไฟล์ CSV ไม่ถูกต้อง: ค่าที่ซ้อนกันต้องอยู่ใต้ค่าที่ไม่ซ้อนกัน
 Invalid form,ต้องกรอกข้อมูลนี้ หรือค่าที่กรอกไม่ถูกต้อง กรุณาแก้ไขแล้วลองใหม่อีกครั้ง
-Invalid Query,Invalid Query
-Invalid search query,Invalid search query
 Invalid URL,URL ไม่ถูกต้อง
-Invalid username or password,Invalid username or password
-Invalid username or unlock code,Invalid username or unlock code
 It could also very easily break the app. Only write code here if you know exactly what you are doing.,มันอาจจะทำให้แอปใช้ไม่ได้ เขียนโค้ดที่นี่ในกรณีที่คุณเข้าใจสิ่งที่คุณทำเท่านั้น
 it has been logged with request id #,ได้บันทึกไว้แล้วด้วยหมายเลขคำขอ #
 Item,รายการ
@@ -835,7 +824,6 @@ Language,ภาษา
 "Language ""{language}"" is not installed.","Language ""{language}"" is not installed."
 Language Code,รหัสภาษา
 Language deleted,ลบภาษาแล้ว
-Language not found: {key},Language not found: {key}
 Language reset success,การตั้งค่าภาษาใหม่สำเร็จแล้ว
 Language uninstalled successfully,ภาษาได้ถอนการติดตั้งสำเร็จแล้ว
 Language:,ภาษา:
@@ -870,7 +858,6 @@ List,รายการ
 List renders as a table. Use the options below to filter empty or zero values.,รายการจะแสดงในรูปแบบตาราง ใช้ตัวเลือกด้านล่างเพื่อกรองค่าที่ว่างหรือค่าเป็นศูนย์
 Live (always up to date),สด (อัปเดตเสมอ)
 Live preview,ดูตัวอย่างแบบเรียลไทม์
-Live refresh is not allowed for this configuration,Live refresh is not allowed for this configuration
 Live translate,แปลแบบเรียลไทม์
 Live translate is on.,เปิดการแปลแบบเรียลไทม์อยู่.
 Load,โหลด
@@ -878,7 +865,6 @@ Load example,โหลดตัวอย่าง
 Load more,โหลดเพิ่มเติม
 Loading,กำลังโหลด
 Local time,เวลาท้องถิ่น
-"Locale ""{language}"" was not found on this page","Locale ""{language}"" was not found on this page"
 Log in,เข้าสู่ระบบ
 Logging in…,กำลังเข้าสู่ระบบ…
 Login,เข้าสู่ระบบ
@@ -901,7 +887,6 @@ Manage site settings and configuration,จัดการการตั้ง�
 Manage types,จัดการประเภท
 Manual,ด้วยตนเอง
 Manual data,ข้อมูลที่ป้อนด้วยมือ
-Manual data visualizations cannot be refreshed,Manual data visualizations cannot be refreshed
 Manually set a color,ตั้งค่าสีด้วยมือ
 Map,แผนที่
 Map api key,API key ของแผนที่
@@ -912,7 +897,6 @@ Map layers description,คำอธิบายชั้นแผนที่
 Map Provider,ผู้ให้บริการแผนที่
 Map view,มุมมองแผนที่
 Mapbox,Mapbox
-mapping conflict,mapping conflict
 Mapping conflict error,"จำเป็นต้องสร้างดัชนีคอลเลกชันของคุณใหม่ สาเหตุอาจแตกต่างกันไป
         -- ตั้งแต่การเปลี่ยนแปลงคุณสมบัติบางอย่างของแม่แบบ ไปจนถึงฟิลด์ใหม่
         ที่ต้องกรอกข้อมูลในทุกเอนทิตี
@@ -961,10 +945,12 @@ Minutes,นาที
 Mismatch,ไม่ตรงกัน
 mismatched passwords,รหัสผ่านไม่ตรงกัน
 mismatching,ไม่ตรงกัน
-Missing extractor.,Missing extractor.
+MissingExtractorError,Missing extractor.
+missingTranslatedProperty,"Translation ""{language}"" is missing the translatable property ""{property}""."
+missingTranslationLanguage,"Translations are missing the installed language ""{language}""."
 Mixed access,การเข้าถึงแบบผสม
 ML TOC,ML TOC
-Model for extractor with ID {extractorId} is not ready.,Model for extractor with ID {extractorId} is not ready.
+MODEL_NOT_READY,Model for extractor with ID {extractorId} is not ready.
 Modified,แก้ไขแล้ว
 Month,เดือน
 Monthly,รายเดือน
@@ -1028,7 +1014,6 @@ No context,ไม่มีบริบท
 No CSVs yet,ยังไม่มีไฟล์ CSV
 No data,ไม่มีข้อมูล
 NO DATA AVAILABLE,ไม่มีข้อมูล
-no document without toc found,no document without toc found
 No entities found,ไม่พบเอนทิตี
 NO EXTRACTORS,ไม่มีเครื่องมือสกัด
 No files available,ไม่มีไฟล์ใดเลย
@@ -1062,7 +1047,6 @@ No relationships to graph,ไม่มีความสัมพันธ์ท
 No releases yet,ยังไม่มีเวอร์ชันที่เผยแพร่
 No results for the selected match types.,ไม่มีผลลัพธ์สำหรับประเภทการตรงกันที่เลือก
 No results found,ไม่พบผลลัพธ์ใด
-No snapshot available for public embed: {datavizId},No snapshot available for public embed: {datavizId}
 No supporting files yet. Add a file to get started.,ยังไม่มีไฟล์สนับสนุน เพิ่มไฟล์เพื่อเริ่มใช้งาน
 No table of contents,ไม่มีสารบัญ
 No Table of contents,ไม่มีสารบัญ
@@ -1082,6 +1066,7 @@ No visualization data available.,ไม่มีข้อมูลภาพแ�
 no-toc-description,"คุณสามารถเริ่มได้โดยเลือกข้อความในเอกสารแล้วคลิกปุ่ม ""เพิ่มไปยัง
 สารบัญ"""
 "No, cancel","ไม่, ยกเลิก"
+noDeleteInheritedProperty,Properties can not be deleted because are being inherited: [properties={properties}]
 Non processed,ไม่ผ่านกระบวนการแปรรูป
 Non-labeled,ไม่มีป้ายกำกับ
 Non-latin characters support,การสนับสนุนตัวอักษรที่ไม่ใช่ตัวอักษรละติน
@@ -1103,8 +1088,13 @@ OCR description tip 1,การตั้งค่านี้จะเปิด�
 OCR description tip 2,เมื่อเปิดใช้งานแล้ว คุณสมบัตินี้จะช่วยให้ผู้ใช้ที่มีสิทธิ์ผู้ดูแลระบบและผู้แก้ไขสามารถส่งเอกสาร PDF ไปยังบริการ OCR ได้
 OCR error,ข้อผิดพลาด OCR
 OCR error tip,ระบบ OCR ไม่สามารถอ่านเอกสารได้ เนื่องจากรูปแบบเอกสารไม่ถูกต้อง อัปเดตครั้งสุดท้าย
-OCR is not enabled,OCR is not enabled
 OCR PDF,OCR PDF
+ocr.already_active,"The file ""{filename}"" already has an OCR task"
+ocr.file_is_not_a_document,"The file ""{filename}"" is not a document"
+ocr.language_not_supported,"The OCR service does not support the language ""{language}"""
+ocr.not_enabled,OCR is not enabled
+ocr.service_not_configured,The OCR feature has no service url configured
+ocr.service_unavailable,The OCR service is unavailable
 of,ของ
 og:description,og:description
 og:image,og:image
@@ -1143,7 +1133,6 @@ or drag and drop PDF files here,หรือลากไฟล์ PDF มาว�
 or drop your files here.,หรือวางไฟล์ของคุณที่นี่
 Or paste a URL,หรือวาง URL ลงมา
 Order,คำสั่ง
-"order must be ""asc"" or ""desc""","order must be ""asc"" or ""desc"""
 Other,อื่น
 other,อื่น
 Other users will be affected by this action!,การดำเนินการนี้จะส่งผลกระทบต่อผู้ใช้คนอื่น ๆ!
@@ -1153,14 +1142,20 @@ Outgoing,ขาออก
 Overview,ภาพรวม
 p.,หน้า
 Page,หน้า
-page does not exists,page does not exists
 Page embed code,โค้ดฝังหน้า
 Page language,ภาษาของหน้า
-Page must have a sharedId to publish,Page must have a sharedId to publish
 Page not found,ไม่พบหน้า
 Page published successfully.,หน้าได้เผยแพร่สำเร็จแล้ว
 Page title,ชื่อหน้า
-"Page with sharedId ""{sharedId}"" was not found","Page with sharedId ""{sharedId}"" was not found"
+page.cannot_remove_last_locale,Cannot remove the last locale from a page
+page.in_use_by_templates,This page is in use by the following templates: {templateNames}. Remove the page from the templates before trying again.
+page.invalid_release.without_message,Release message is required
+page.invalid_release.without_shared_id,Page must have a sharedId to publish
+page.locale_not_found,"Locale ""{language}"" was not found on this page"
+page.page_not_found,"Page with sharedId ""{sharedId}"" was not found"
+page.release_not_found,"Release version {version} for page ""{pageId}"" was not found"
+page.unauthorized,ไม่ได้รับอนุญาต
+page.unknown_language_keys,Unknown language keys: {keys}
 Pages,หน้า
 Pagination,การแบ่งหน้า
 Paragrap number extraction property (numeric),คุณสมบัติการดึงหมายเลขย่อหน้า (ตัวเลข)
@@ -1169,9 +1164,12 @@ Paragraph Extraction,การสกัดย่อหน้า
 Paragraph Extractor added,เพิ่มเครื่องมือสกัดย่อหน้า
 Paragraph extractor wizard,ตัวช่วยแยกย่อหน้า
 Paragraph text extraction property (rich text),คุณสมบัติการสกัดข้อความจากย่อหน้า (Rich Text)
+PARAGRAPH_NUMBER_PROPERTY_DOES_NOT_EXIST,Target Template does not have a Property with the id {id}
+PARAGRAPH_NUMBER_PROPERTY_IS_NOT_A_NUMBER,Property type which store Paragraph number is not of the number type
+PARAGRAPH_PROPERTY_DOES_NOT_EXIST,Target Template does not have a Property with the id {id}
+PARAGRAPH_PROPERTY_IS_NOT_OF_RICH_TEXT,Property type which store Paragraph is not of the rich text type
 Paragraphs,ย่อหน้า
 Paragraphs deleted,ย่อหน้าที่ถูกลบ
-Partial acceptance is only allowed for multiselects or relationships.,Partial acceptance is only allowed for multiselects or relationships.
 parties,ฝ่ายต่างๆ
 Passages,ข้อความที่ตรงกัน
 Password,รหัสผ่าน
@@ -1211,9 +1209,9 @@ Preflight scan completed.,การสแกนตรวจสอบเบื้
 Preparing required relationships.,เตรียมความสัมพันธ์ที่จำเป็น
 Preparing required thesauri values.,กำลังเตรียมค่าในพจนานุกรมคำพ้องความหมายที่จำเป็น
 Preserve,รักษา
-Preserve configuration not found,Preserve configuration not found
 Preserve Extension,ส่วนขยายการเก็บรักษา
 Preserve Setup Description,หากคุณทราบ URL และ TOKEN ของ Uwazi แล้ว ให้คลิกลิงก์ด้านล่าง และกรอกข้อมูลที่จำเป็น
+preserve.not_configured,Preserve configuration not found
 Press enter to add,กด Enter เพื่อเพิ่ม
 Preview,ดูตัวอย่าง
 Preview mode,โหมดตัวอย่าง
@@ -1241,17 +1239,11 @@ Processing,กำลังประมวลผล
 Processing {{count}} entities,Processing {{count}} entities
 Progress,ความก้าวหน้า
 Properties,คุณสมบัติ
-Properties can not be deleted because are being inherited: [properties={properties}],Properties can not be deleted because are being inherited: [properties={properties}]
-Properties cannot swap names,Properties cannot swap names
 Properties from other templates in the collection using the same label,คุณสมบัติจากเทมเพลตอื่นๆในคอลเลกชันที่อยู่ในประเภทเดียวกัน
 Properties from other templates in the collection using the same label.,คุณสมบัติจากเทมเพลตอื่นในคอลเลกชันที่ใช้ชื่อเดียวกัน
 "Properties marked as priority sorting will be used as default sorting criteria. If more than one property is marked as priority sorting the system will try to pick-up the best fit. When listing mixed template types, the system will pick-up the best combined priority sorting.",คุณสมบัติที่ถูกกำหนดให้เป็นเกณฑ์การจัดลำดับความสำคัญจะถูกใช้เป็นเกณฑ์การจัดลำดับเริ่มต้น หากมีคุณสมบัติมากกว่าหนึ่งรายการที่ถูกกำหนดให้เป็นเกณฑ์การจัดลำดับความสำคัญ ระบบจะพยายามเลือกเกณฑ์ที่เหมาะสมที่สุด เมื่อแสดงรายการที่มีประเภทเทมเพลตผสมกัน ระบบจะเลือกเกณฑ์การจัดลำดับความสำคัญที่รวมกันแล้วเหมาะสมที่สุด
+propertiesSwapNames,Properties cannot swap names
 Property,คุณสมบัติ
-"property ""{property}"" does not exist in template ""{templateId}""","property ""{property}"" does not exist in template ""{templateId}"""
-"Property ""{property}"" is not translatable; send it with the target language values, not under ""{language}"".","Property ""{property}"" is not translatable; send it with the target language values, not under ""{language}""."
-"Property ""{property}"" is required and cannot be empty in translation ""{language}"".","Property ""{property}"" is required and cannot be empty in translation ""{language}""."
-Property {property} not found,Property {property} not found
-Property {propertyName} does not exist in entity metadata,Property {propertyName} does not exist in entity metadata
 Property as filter description,คุณสมบัตินี้จะถูกใช้เพื่อกรองผลการค้นหาในไลบรารี เมื่อคุณสมบัติมีชื่อและประเภทฟิลด์ที่ตรงกันกับประเภทเอนทิตีอื่น ๆ คุณสมบัติเหล่านั้นจะถูกรวมกันเพื่อใช้ในการกรอง
 property date,วันที่
 property daterange,ช่วงวันที่
@@ -1270,15 +1262,9 @@ property relationship,ความสัมพันธ์
 property select,เลือก
 property text,ข้อความ
 Property type,ประเภทคุณสมบัติ
-"property type ""{type}"" is not allowed","property type ""{type}"" is not allowed"
-Property type which store Paragraph is not of the rich text type,Property type which store Paragraph is not of the rich text type
-Property type which store Paragraph number is not of the number type,Property type which store Paragraph number is not of the number type
-Property with name {propertyName} not found in template {templateInfo},Property with name {propertyName} not found in template {templateInfo}
-"Property with the name ""{existingName}"" has a thesaurus mismatch. It must be linked to {existingContent} thesaurus, but a link to {attemptedContent} thesaurus was provided.","Property with the name ""{existingName}"" has a thesaurus mismatch. It must be linked to {existingContent} thesaurus, but a link to {attemptedContent} thesaurus was provided."
-"Property with the name ""{existingName}"" must have type ""{existingType}"", but type ""{attemptedType}"" was provided.","Property with the name ""{existingName}"" must have type ""{existingType}"", but type ""{attemptedType}"" was provided."
-"Property with the name ""{name}"" has an inheritance mismatch. It must inherit the property ""{existingType}"", but a configuration to inherit the property ""{attemptedType}"" was provided.","Property with the name ""{name}"" has an inheritance mismatch. It must inherit the property ""{existingType}"", but a configuration to inherit the property ""{attemptedType}"" was provided."
-"Property with the name ""{name}"" has an inheritance mismatch. It must inherit the property ""{existingType}"", but a configuration to not inherit any property was provided.","Property with the name ""{name}"" has an inheritance mismatch. It must inherit the property ""{existingType}"", but a configuration to not inherit any property was provided."
-"Property with the name ""{name}"" has an inheritance mismatch. It must not inherit any property, but a configuration to inherit the property ""{attemptedType}"" was provided.","Property with the name ""{name}"" has an inheritance mismatch. It must not inherit any property, but a configuration to inherit the property ""{attemptedType}"" was provided."
+PROPERTY_MISSING,"property ""{property}"" does not exist in template ""{templateId}"""
+PROPERTY_TYPE_NOT_ALLOWED,"property type ""{type}"" is not allowed"
+propertyNotTranslatable,"Property ""{property}"" is not translatable; send it with the target language values, not under ""{language}""."
 Protection,การป้องกัน
 ProTip!,โปรทิป!
 "Provide chart-ready data as JSON. Each series needs id, label, and a points array with
@@ -1290,6 +1276,9 @@ Public Form submit URL,URL สำหรับการส่งแบบฟอ�
 Public form URL description,หากคุณได้ตั้งค่าแบบฟอร์มสาธารณะแล้ว และต้องการให้คอลเลกชัน Uwazi ที่ต่างออกไปรับข้อมูลที่ส่งมา ให้ป้อน URL ของคอลเลกชันนั้นที่นี่
 Public form whitelist description,หากต้องการเพิ่ม Public Forms ลงในหน้าของคุณ คุณต้องเพิ่ม ID ของเทมเพลตที่คาดว่าจะใช้ Public Forms เข้าสู่รายชื่ออนุญาต (whitelist)
 Public instance,อินสแตนซ์สาธารณะ
+public_entity.id_not_allowed,Unauthorized _id property
+public_entity.template_not_allowed,Unauthorized public template
+public_form.destination_not_configured,Remote public form destination not configured
 Publish,เผยแพร่
 Publish release,เผยแพร่เวอร์ชัน
 Published,ตีพิมพ์แล้ว
@@ -1311,7 +1300,6 @@ Ready,พร้อมแล้ว
 Receiving email,รับอีเมล
 Receiving email description,หากท่านมีแบบฟอร์มติดต่อ นี่คือที่อยู่อีเมลที่จะรับข้อมูลที่ส่งผ่านแบบฟอร์มดังกล่าว
 Recommended,แนะนำ
-Recovery key not found,Recovery key not found
 Reference,อ้างอิง
 References,การอ้างอิง
 references,แหล่งอ้างอิง
@@ -1326,23 +1314,22 @@ Related entities created,สร้างเอนทิตีที่เกี�
 Relation type,ประเภทความสัมพันธ์
 Relationship,ความสัมพันธ์
 Relationship created,สร้างความสัมพันธ์แล้ว
-Relationship joins are not supported yet,Relationship joins are not supported yet
-"Relationship property ""{propertyName}"" expects template {expectedContent}, got: {wrongTemplate}","Relationship property ""{propertyName}"" expects template {expectedContent}, got: {wrongTemplate}"
-"Relationship property ""{propertyName}"" references non-existent entities: {missing}","Relationship property ""{propertyName}"" references non-existent entities: {missing}"
 Relationship Type,ประเภทความสัมพันธ์
 Relationship type,ประเภทความสัมพันธ์
 Relationship type created successfully.,ประเภทความสัมพันธ์ได้สร้างขึ้นสำเร็จแล้ว
 Relationship type name,ชื่อประเภทความสัมพันธ์
 Relationship type name already exists,ชื่อประเภทความสัมพันธ์นี้มีอยู่แล้ว
 Relationship types,ประเภทความสัมพันธ์
+relationship_type.in_use_by_templates,Cannot delete type being used in templates: {templates}
+relationship_type.in_use.by_relationship_queries,Cannot delete type being used in relationship queries
+relationship_type.in_use.by_relationships,Cannot delete type being used in relationships
 relationships,ความสัมพันธ์
 Relationships,ความสัมพันธ์
 Relationships saved,บันทึกความสัมพันธ์แล้ว
 relationships? This action cannot be undone.,ความสัมพันธ์? การกระทำนี้ไม่สามารถย้อนกลับได้
+relationships.search.required_parameters,entitySharedId and language are required
 RelationType saved,บันทึกประเภทความสัมพันธ์
 Release message,ข้อความประกาศ
-Release message is required,Release message is required
-"Release version {version} for page ""{pageId}"" was not found","Release version {version} for page ""{pageId}"" was not found"
 Relevance,ความเกี่ยวข้อง
 remaining,ที่เหลือ
 remaining files,ไฟล์ที่เหลือ
@@ -1368,10 +1355,12 @@ Repeat password,ยืนยันรหัสผ่าน
 Request a new link,ขอลิงก์ใหม่
 Request id #,ขอรหัส #
 Request token,ขอโทเค็น
+request.malformed_body,เนื้อหาของคำขอไม่ใช่ JSON ที่ถูกต้อง
 Required,จำเป็น
 Required property,คุณสมบัติที่จำเป็น
 Required relationships were prepared.,ความสัมพันธ์ที่จำเป็นได้จัดเตรียมไว้แล้ว
 Required thesauri values were prepared.,ได้จัดเตรียมค่าในพจนานุกรมคำพ้องความหมายที่จำเป็นแล้ว
+requiredTranslatedProperty,"Property ""{property}"" is required and cannot be empty in translation ""{language}""."
 Reset,รีเซ็ต
 Reset 2FA,สร้าง 2FA ใหม่
 Reset default translation,ตั้งค่าการแปลกลับเป็นค่าเริ่มต้น
@@ -1404,6 +1393,7 @@ Row density,ความหนาแน่นของแถว
 Rows failed,แถวไม่ผ่าน
 Rows processed,จำนวนแถวที่ประมวลผลแล้ว
 same property name,same property name
+SAME_SOURCE_TARGET_RELATIONTYPE,Cannot create an Extractor with the same source and target relationship type: {id}
 Sample,ตัวอย่าง
 Satellite,ดาวเทียม
 Save,บันทึก
@@ -1448,6 +1438,9 @@ Search Tips: quoted words,"เครื่องหมายคำพูดพ�
 Search Tips: wildcard position,* แทนตัวอักษรที่ขาดในตำแหน่งนั้น เช่น นิติ* ตรงกับคำอย่าง นิติศาสตร์ และนิติบุคคล และ *แลนด์ ตรงกับคำที่ลงท้ายด้วย แลนด์ เช่น ฟินแลนด์และไอซ์แลนด์ ในเนื้อหาเอกสาร * เทียบกับรากคำ และคำสามัญที่ไม่มีเครื่องหมายคำพูดจะถูกตัดออก
 Search title & metadata,ค้นหาชื่อและข้อมูลเมตา
 Search to see where terms match,ค้นหาเพื่อดูว่าคำตรงกับส่วนใด
+search.invalid_query,Invalid search query
+search.malformed_query,Invalid Query
+search.property_not_found,Property {property} not found
 Searching...,กำลังค้นหา...
 Second dimension (series / stacks),มิติที่สอง (ชุด / กอง)
 Secondary button,ปุ่มรอง
@@ -1496,7 +1489,7 @@ selected of,ถูกเลือกโดย
 Selected or suggested,ที่เลือกหรือที่แนะนำ
 Selected templates,แม่แบบที่เลือกไว้
 Selection,รายการที่เลือก
-selectionRectangles should not be empty,selectionRectangles should not be empty
+SelectionRectanglesIsEmptyError,selectionRectangles should not be empty
 Send,ส่ง
 Send message,ส่งข้อความ
 Send recovery email,ส่งอีเมลการกู้คืน
@@ -1512,8 +1505,8 @@ SEO og title description,"ชื่อที่ใช้เมื่อแชร
 SEO page title description,ชื่อที่ชัดเจนและสื่อความหมายสำหรับเว็บไซต์ ใช้เป็นชื่อหน้า HTML เริ่มต้นในแท็บเบราว์เซอร์และผลการค้นหา
 Series,ซีรีส์
 Server disconnected,ตัดการเชื่อมต่อเซิร์ฟเวอร์
+service_unavailable,A dependent service is unavailable
 Services,บริการ
-Session not found,Session not found
 Set a new password,ตั้งรหัสผ่านใหม่
 Set as default,ตั้งเป็นค่าเริ่มต้น
 Set default language,ตั้งภาษาหลัก
@@ -1521,11 +1514,15 @@ Set default template,ตั้งแม่แบบเริ่มต้น
 Set the default starting point for your geolocation properties.,ตั้งค่าจุดเริ่มต้นอัตโนมัติสำหรับคุณสมบัติทางภูมิศาสตร์ของคุณ
 Settings,การตั้งค่า
 settings,การตั้งค่า
+Settings changed since you opened this page. Reload and try again.,การตั้งค่ามีการเปลี่ยนแปลงตั้งแต่คุณเปิดหน้านี้ โปรดโหลดใหม่แล้วลองอีกครั้ง
 Settings navigation,การนำทางการตั้งค่า
 Settings navigation active background,พื้นหลังที่ใช้งานอยู่ในการนำทางเมนูการตั้งค่า
 Settings sidebar,แถบข้างการตั้งค่า
 Settings sidebar background,พื้นหลังของแถบด้านข้างการตั้งค่า
 Settings updated,การตั้งค่าถูกอัปเดตแล้ว
+settings.cannot_delete_default_language,Cannot delete the default language.
+settings.default_language_missing,Default language needs to be defined.
+settings.language_not_found,Language not found: {key}
 Share,แบ่งปัน
 Share edit access with other users,แบ่งปันสิทธิ์การแก้ไขกับผู้ใช้อื่น
 Share entities with the public,แบ่งปันเอนทิตีกับสาธารณชน
@@ -1563,9 +1560,6 @@ Size,ขนาด
 Skip to main content,ข้ามไปยังเนื้อหาหลัก
 Snapshot (manual),สแนปชอต (ด้วยตนเอง)
 Snapshot (scheduled),สแนปชอต (ตามกำหนด)
-Some of the accepted values do not exist in the suggestion: {values}. Cannot accept values that are not suggested.,Some of the accepted values do not exist in the suggestion: {values}. Cannot accept values that are not suggested.
-Some of the removed values exist in the suggestion: {values}. Cannot remove values that are suggested.,Some of the removed values exist in the suggestion: {values}. Cannot remove values that are suggested.
-Some Suggestions have an error.,Some Suggestions have an error.
 Some tasks may take a while. Bert will reply when it's done.,บางงานอาจใช้เวลาสักพัก Bert จะตอบกลับเมื่อเสร็จแล้ว
 "Some translations are still pending, saving would stop the translation process.","การแปลบางส่วนยังไม่เสร็จ, การบันทึกจะหยุดกระบวนการแปล"
 Something went wrong,มีสิ่งผิดปกติเกิดขึ้น
@@ -1577,11 +1571,13 @@ sorted by,เรียงลำดับโดย
 Source,แหล่งที่มา
 Source entity,เอนทิตีต้นทาง
 Source page,หน้าต้นฉบับ
-"source property ""{property}"" does not exist in template ""{templateId}""","source property ""{property}"" does not exist in template ""{templateId}"""
 Source relationship type,ประเภทความสัมพันธ์ของแหล่งข้อมูล
 Source template,แม่แบบต้นฉบับ
 Source Template,แม่แบบต้นฉบับ
-Source template with id {id} was not found,Source template with id {id} was not found
+SOURCE_PROPERTY_MISSING,"source property ""{property}"" does not exist in template ""{templateId}"""
+SOURCE_RELATIONSHIP_TYPE_NOT_FOUND,Cannot create an Extractor with a Source relationship type that does not exist
+SOURCE_REQUIRED,an extractor source must be either a pdf or a property
+SOURCE_TEMPLATE_NOT_FOUND,Source template with id {id} was not found
 Source's role in the relationship Source-Target.,บทบาทของ Source ในความสัมพันธ์ระหว่าง Source และ Target
 Stage,ขั้นตอน
 Standard,มาตรฐาน
@@ -1604,7 +1600,16 @@ Success messages,ข้อความสำเร็จ
 "Success, Upload another?",สำเร็จแล้ว จะอัปโหลดอีกอันไหม?
 Suggestion,ข้อเสนอแนะ
 Suggestion:,ข้อเสนอแนะ:
-Suggestion(s) not found.,Suggestion(s) not found.
+suggestion.not_accepted.added_values_not_suggested,Some of the accepted values do not exist in the suggestion: {values}. Cannot accept values that are not suggested.
+suggestion.not_accepted.invalid_thesaurus_id,Id is invalid: {id} ({thesaurus}).
+suggestion.not_accepted.invalid_thesaurus_ids,Ids are invalid: {ids} ({thesaurus}).
+suggestion.not_accepted.mixed_extractors,All suggestions must come from the same extractor
+suggestion.not_accepted.not_found,Suggestion(s) not found.
+suggestion.not_accepted.partial_not_allowed,Partial acceptance is only allowed for multiselects or relationships.
+suggestion.not_accepted.removed_values_suggested,Some of the removed values exist in the suggestion: {values}. Cannot remove values that are suggested.
+suggestion.not_accepted.shared_ids_not_found,The following sharedIds do not exist in the database: {sharedIds}.
+suggestion.not_accepted.shared_ids_of_other_template,The following sharedIds do not match the content template in the relationship property: {sharedIds}.
+suggestion.not_accepted.with_error,Some Suggestions have an error.
 Suggestions,คำแนะนำ
 suggestions,ข้อเสนอแนะ
 Suggestions sent,ข้อเสนอแนะได้ส่งไปแล้ว
@@ -1633,14 +1638,14 @@ Target entity type,ประเภทเอนทิตีเป้าหมา�
 Target relationship type,ประเภทความสัมพันธ์เป้าหมาย
 Target Template,แม่แบบเป้าหมาย
 Target template,แม่แบบเป้าหมาย
-Target Template does not have a Property with the id {id},Target Template does not have a Property with the id {id}
-Target template with id {id} was not found,Target template with id {id} was not found
+TARGET_RELATIONSHIP_TYPE_DOES_NOT_EXIST,Cannot create an Extractor with a Target relationship type that does not exist
+TARGET_SOURCE_TEMPLATE_EQUAL,Target and Source template cannot be the same
+TARGET_TEMPLATE_NOT_FOUND,Target template with id {id} was not found
 Target:,เป้าหมาย:
 Target's role in the relationship Source-Target.,บทบาทของ Target ในความสัมพันธ์ระหว่าง Source และ Target
+targetLanguageInTranslations,"Translations cannot include ""{language}"": it is the target language of the request."
 Tasks,งาน
 Template,แม่แบบ
-"template ""{id}"" does not exists","template ""{id}"" does not exists"
-Template (ID: {templateId}) is already the default.,Template (ID: {templateId}) is already the default.
 Template changes are being applied to all related entities.,การเปลี่ยนแปลงแม่แบบกำลังถูกนำไปใช้กับทุกเอนทิตีที่เกี่ยวข้อง
 Template color,สีของแม่แบบ
 Template colors,สีของแม่แบบ
@@ -1648,69 +1653,70 @@ Template colors,สีของแม่แบบ
               type. Otherwise the chart palette is used as fallback.","สีของแม่แบบจะถูกใช้เมื่อเปรียบเทียบแหล่งข้อมูล หรือเมื่อมิติเป็นประเภทเอนทิตี
  ในกรณีอื่น ๆ จะใช้ชุดสีของแผนภูมิเป็นตัวเลือกสำรอง"
 Template conflict,ความขัดแย้งระหว่างแม่แบบ
-Template contains duplicate property name: [name={name}].,Template contains duplicate property name: [name={name}].
-"Template contains duplicate property name: [name={name}]. Conflicts: ""{conflictingLabel}"" ({conflictingType}) and ""{label}"" ({type}).","Template contains duplicate property name: [name={name}]. Conflicts: ""{conflictingLabel}"" ({conflictingType}) and ""{label}"" ({type})."
-Template has the missing Property. Type = {type},Template has the missing Property. Type = {type}
-template is being processed you can not update it yet,template is being processed you can not update it yet
 Template name,ชื่อแม่แบบ
 Template name already exists,ชื่อแม่แบบนี้มีอยู่แล้ว
 Template processing completed.,การประมวลผลแม่แบบเสร็จสิ้นแล้ว
 Template saved successfully.,แม่แบบถูกบันทึกเรียบร้อยแล้ว
 Template with a long number of entities,"แม่แบบได้เปลี่ยนแปลงแล้ว และข้อมูลที่เกี่ยวข้องจะได้รับการจัดทำดัชนีใหม่
 กระบวนการนี้อาจใช้เวลาหลายนาที คุณต้องการดำเนินการต่อหรือไม่?"
+TEMPLATE_MISSING,"template ""{id}"" does not exists"
+template.cannot_delete_default,The default template cannot be deleted. Please set a different template as the default before deleting this one.
+template.default_not_found,"A default template is required, but none is configured in the system."
+template.default_template_conflict.already_the_default,Template (ID: {templateId}) is already the default.
+template.default_template_conflict.not_the_default,The provided template (ID: {templateId}) is not the current default.
+template.denormalized_property_update,Cannot update denormalized property of a relationship property. The following properties try to do so: {properties}
+template.duplicated_property_name,Template contains duplicate property name: [name={name}].
+template.duplicated_property_name.conflict,"Template contains duplicate property name: [name={name}]. Conflicts: ""{conflictingLabel}"" ({conflictingType}) and ""{label}"" ({type})."
+template.field_is_required_error,The following field is required. Field = {fieldName}
+template.in_use,Cannot delete a template that has existing entities. Please remove the related entities first.
+template.mapping_conflict,mapping conflict
+template.property.common_property_have_invalid_property_error,You have tried to create a CommonProperty with wrong properties. isCommonProperty = false
+template.property.creation_date_property_have_invalid_name_error,The following PropertyName is not valid for CreationDateProperty. PropertyName = {name}
+template.property.creation_date_property_have_invalid_type_error,The following type is not valid for CreationDateProperty. Type = {type}
+template.property.inherited_type_mismatch_error,"Property with the name ""{name}"" has an inheritance mismatch. It must inherit the property ""{existingType}"", but a configuration to inherit the property ""{attemptedType}"" was provided."
+template.property.inherited_type_mismatch_error.expected_inheritance,"Property with the name ""{name}"" has an inheritance mismatch. It must inherit the property ""{existingType}"", but a configuration to not inherit any property was provided."
+template.property.inherited_type_mismatch_error.unexpected_inheritance,"Property with the name ""{name}"" has an inheritance mismatch. It must not inherit any property, but a configuration to inherit the property ""{attemptedType}"" was provided."
+template.property.invalid_property_comparison_type_error,Can only compare with another {expectedType}
+template.property.invalid_style_type_error,The following style type is not valid for Image Property. Type = {type}
+template.property.modified_date_property_have_invalid_name_error,The following PropertyName is not valid for CreationDateProperty. PropertyName = {name}
+template.property.modified_date_property_have_invalid_type_error,The following type is not valid for ModifiedDateProperty. Type = {type}
+template.property.nested_property_type_not_available_error,The nested Property type is not available for your organization {props}
+template.property.property_comparison_error,Trying to compare different properties.
+template.property.property_not_unique_on_the_system_error,The following Template has a used Name on the system. Name = {templateName}
+template.property.property_type_change_error,Can't change property types.
+template.property.property_type_mismatch_error,"Property with the name ""{existingName}"" must have type ""{existingType}"", but type ""{attemptedType}"" was provided."
+template.property.related_template_mismatch_error,"""{label}"" links to a different template than the property with the same name in ""{existingTemplateName}"". Properties with the same name must use the same relationship type and related template. Rename this property to save the template."
+template.property.related_template_mismatch_error.another_template,"""{label}"" links to a different template than the property with the same name in another template. Properties with the same name must use the same relationship type and related template. Rename this property to save the template."
+template.property.relation_type_mismatch_error,"""{label}"" uses a different relationship type than the property with the same name in ""{existingTemplateName}"". Properties with the same name must use the same relationship type and related template. Rename this property to save the template."
+template.property.relation_type_mismatch_error.another_template,"""{label}"" uses a different relationship type than the property with the same name in another template. Properties with the same name must use the same relationship type and related template. Rename this property to save the template."
+template.property.relationship_target_property_not_found_error,"The provided Target Property with id ""{propertyId}"" was not found on Template with id ""{templateId}"""
+template.property.relationship_target_type_mismatch_error,"The provided Target Property type ""{providedType}"" does not match with the Target Template type ""{existingType}"""
+template.property.relationship_type_does_not_exist_error,"The Relationship Type with Id ""{relationType}"" was not found."
+template.property.select_property_with_invalid_thesaurus_error,The following Thesaurus does not exist. Thesaurus Id = {thesaurusId}
+template.property.thesaurus_mismatch_error,"Property with the name ""{existingName}"" has a thesaurus mismatch. It must be linked to {existingContent} thesaurus, but a link to {attemptedContent} thesaurus was provided."
+template.property.title_property_have_invalid_name_error,The following PropertyName is not valid for TitleProperty. PropertyName = {name}
+template.property.title_property_have_invalid_type_error,The following type is not valid for {propertyName}. Type = {type}
+template.property.title_property_not_found_error,The following Property was not found. PropertyName = {propertyName}
+template.template.property_not_found_in_template_error,Property with name {propertyName} not found in template {templateInfo}
+template.template.template_does_not_exist_error,"The Template with Id ""{templateId}"" was not found."
+template.template.template_with_missing_common_property_error,Template has the missing Property. Type = {type}
+template.template.unhandled_property_type_error,The following type was not handled. Type = {type}
 Template(s),แม่แบบ
 Template(s) deleted successfully.,แม่แบบถูกลบสำเร็จแล้ว
+templateBeingProcessed,template is being processed you can not update it yet
 Templates,แม่แบบ
+TEMPLATES_REQUIRED,an extractor must target at least one template
 Templates:,แม่แบบ:
 Tertiary text,ข้อความลำดับที่สาม
 Text,ข้อความ
 Text references limit warning,จำนวนการอ้างอิงข้อความถูกจำกัดไว้ชั่วคราวที่สูงสุด 300 รายการ เรากำลังดำเนินการแก้ไขปัญหานี้อยู่
-"The content of the file ""{filename}"" is not in storage","The content of the file ""{filename}"" is not in storage"
-"The CSV Import with Id ""{importId}"" does not have a failed rows CSV report.","The CSV Import with Id ""{importId}"" does not have a failed rows CSV report."
-"The CSV Import with Id ""{importId}"" was not found.","The CSV Import with Id ""{importId}"" was not found."
-The default template cannot be deleted. Please set a different template as the default before deleting this one.,The default template cannot be deleted. Please set a different template as the default before deleting this one.
-"The email ""{email}"" already exists","The email ""{email}"" already exists"
-"The file ""{filename}"" already has an OCR task","The file ""{filename}"" already has an OCR task"
-"The file ""{filename}"" is not a document","The file ""{filename}"" is not a document"
-The file type is not supported for creation,The file type is not supported for creation
-The following field is required. Field = {fieldName},The following field is required. Field = {fieldName}
-The following Property was not found. PropertyName = {propertyName},The following Property was not found. PropertyName = {propertyName}
-The following PropertyName is not valid for CreationDateProperty. PropertyName = {name},The following PropertyName is not valid for CreationDateProperty. PropertyName = {name}
-The following PropertyName is not valid for TitleProperty. PropertyName = {name},The following PropertyName is not valid for TitleProperty. PropertyName = {name}
-The following sharedIds do not exist in the database: {sharedIds}.,The following sharedIds do not exist in the database: {sharedIds}.
-The following sharedIds do not match the content template in the relationship property: {sharedIds}.,The following sharedIds do not match the content template in the relationship property: {sharedIds}.
-The following style type is not valid for Image Property. Type = {type},The following style type is not valid for Image Property. Type = {type}
-The following Template has a used Name on the system. Name = {templateName},The following Template has a used Name on the system. Name = {templateName}
-The following Thesaurus does not exist. Thesaurus Id = {thesaurusId},The following Thesaurus does not exist. Thesaurus Id = {thesaurusId}
-The following type is incorrect for {serviceName}. Type = {actualType},The following type is incorrect for {serviceName}. Type = {actualType}
-The following type is not valid for {propertyName}. Type = {type},The following type is not valid for {propertyName}. Type = {type}
-The following type is not valid for CreationDateProperty. Type = {type},The following type is not valid for CreationDateProperty. Type = {type}
-The following type is not valid for ModifiedDateProperty. Type = {type},The following type is not valid for ModifiedDateProperty. Type = {type}
-The following type was not handled. Type = {type},The following type was not handled. Type = {type}
-"The group name ""{name}"" already exists","The group name ""{name}"" already exists"
-The nested Property type is not available for your organization {props},The nested Property type is not available for your organization {props}
-The OCR feature has no service url configured,The OCR feature has no service url configured
-"The OCR service does not support the language ""{language}""","The OCR service does not support the language ""{language}"""
-The OCR service is unavailable,The OCR service is unavailable
 "The process of extracting the paragraphs has successfully started. Check the Status
               column for updates on the process.","กระบวนการสกัดย่อหน้าได้เริ่มขึ้นแล้วอย่างสำเร็จ โปรดตรวจสอบคอลัมน์ ""สถานะ""
 เพื่อติดตามความคืบหน้าของกระบวนการ"
-"The provided Target Property type ""{providedType}"" does not match with the Target Template type ""{existingType}""","The provided Target Property type ""{providedType}"" does not match with the Target Template type ""{existingType}"""
-"The provided Target Property with id ""{propertyId}"" was not found on Template with id ""{templateId}""","The provided Target Property with id ""{propertyId}"" was not found on Template with id ""{templateId}"""
-The provided template (ID: {templateId}) is not the current default.,The provided template (ID: {templateId}) is not the current default.
-"The Relationship Type with Id ""{relationType}"" was not found.","The Relationship Type with Id ""{relationType}"" was not found."
-The request body is not valid JSON,เนื้อหาของคำขอไม่ใช่ JSON ที่ถูกต้อง
 The request could not be processed.,ไม่สามารถดำเนินการตามคำขอได้
-The selected page does not exist,The selected page does not exist
-The selected page is not enabled for entity view,The selected page is not enabled for entity view
 The source of this template is a sync.,แหล่งที่มาของแม่แบบนี้มาจากการซิงค์
-"The Template with Id ""{templateId}"" was not found.","The Template with Id ""{templateId}"" was not found."
-"The Thesaurus with Id ""{thesaurusId}"" was not found","The Thesaurus with Id ""{thesaurusId}"" was not found"
 The token does not validate against the secret key,โทเคนนี้ไม่ผ่านการตรวจสอบความถูกต้องกับกุญแจลับ
 The token does not validate against the secret key!,โทเคนนี้ไม่ผ่านการตรวจสอบความถูกต้องกับกุญแจลับ!
-The translation service is unavailable,The translation service is unavailable
-"The username ""{username}"" already exists","The username ""{username}"" already exists"
-"The value ""{value}"" does not exist in the referenced Thesaurus ""{thesaurusName}""","The value ""{value}"" does not exist in the referenced Thesaurus ""{thesaurusName}"""
 the words within 5 of each other,คำที่อยู่ห่างกันไม่เกิน 5 คำ
 Theme and branding,ธีมและภาพลักษณ์แบรนด์
 Theme colors,สีธีม
@@ -1737,6 +1743,11 @@ Thesaurus created successfully.,พจนานุกรมคำพ้องค
 Thesaurus name,ชื่อในพจนานุกรมคำพ้องความหมาย
 Thesaurus name already exists,ชื่อในพจนานุกรมคำพ้องความหมายมีอยู่แล้ว
 Thesaurus saved,กลุ่มคำอธิบายที่บันทึกแล้ว
+thesaurus.csv_mixed_nesting_in_row,CSV ไม่ถูกต้อง: ค่าทั้งหมดในแถวหนึ่งต้องเป็นแบบซ้อนกันหรือแบบไม่ซ้อนกัน
+thesaurus.csv_nested_value_without_parent,ไฟล์ CSV ไม่ถูกต้อง: ค่าที่ซ้อนกันต้องอยู่ใต้ค่าที่ไม่ซ้อนกัน
+thesaurus.in_use,Cannot delete thesaurus with {templateCount} associated templates. Please remove the related templates first.
+thesaurus.thesaurus_not_found_error,"The Thesaurus with Id ""{thesaurusId}"" was not found"
+thesaurus.thesaurus_with_name_duplicated_error,"A thesaurus with name ""{name}"" already exists"
 This action may take some time while we add the extra language to the entire collection.,ขั้นตอนนี้อาจใช้เวลาสักพัก เนื่องจากเรากำลังเพิ่มภาษาเพิ่มเติมเข้าไปในคอลเลกชันทั้งหมด
 This area allows you to append custom Javascript to the page. This opens up a new universe of possibilities.,พื้นที่นี้อนุญาตให้คุณใส่โค้ดจาว่าสคริปได้ มันจะช่วยให้คุณสามารถค้นพบความเป็นไปได้ใหม่ๆ
 This chart type cannot display the current data.,ประเภทกราฟนี้ไม่สามารถแสดงข้อมูลปัจจุบันได้
@@ -1766,7 +1777,6 @@ This import is waiting in queue.,การนำเข้านี้กำล�
 This label already exists in this template,ป้ายนี้อยู่แล้วในแม่แบบนี้
 This link no longer works,ลิงก์นี้ใช้ไม่ได้อีกต่อไป
 This page does not need Markdown,หน้านี้ไม่จำเป็นต้องใช้ Markdown
-This page is in use by the following templates: {templateNames}. Remove the page from the templates before trying again.,This page is in use by the following templates: {templateNames}. Remove the page from the templates before trying again.
 "This page uses HTML only (Markdown is not processed). You can embed maps, charts, entity
           lists, and other components.","หน้านี้ใช้ HTML เท่านั้น (Markdown ไม่ได้รับการประมวลผล) คุณสามารถฝังแผนที่ แผนภูมิ
 รายชื่อเอนทิตี และองค์ประกอบอื่นๆ ได้"
@@ -1822,22 +1832,19 @@ Training sample,ตัวอย่างการฝึกอบรม
 Translate,แปลภาษา
 Translating,Translating
 Translation,การแปล
-"Translation ""{language}"" is missing the translatable property ""{property}"".","Translation ""{language}"" is missing the translatable property ""{property}""."
-Translation for language '{language}' does not exist. {availableLanguages},Translation for language '{language}' does not exist. {availableLanguages}
-"Translation language ""{language}"" is not installed.","Translation language ""{language}"" is not installed."
-Translation service did not return translated_text,Translation service did not return translated_text
 Translation service is unavailable,Translation service is unavailable
-Translation service request failed,Translation service request failed
+translation.language_not_installed,"Language ""{language}"" is not installed."
+translation.predefined_not_available,Predefined translation for locale {locale} is not available
 Translations,การแปล
-"Translations are missing the installed language ""{language}"".","Translations are missing the installed language ""{language}""."
 Translations are still pending,การแปลยังไม่เสร็จ
-"Translations cannot include ""{language}"": it is the target language of the request.","Translations cannot include ""{language}"": it is the target language of the request."
 Translations imported.,ได้นำเข้าการแปลแล้ว
 Translations reset successfully,การตั้งค่าการแปลได้คืนค่าสำเร็จแล้ว
 Translations saved,บันทึกการแปล
+translationService.invalid_response,Translation service did not return translated_text
+translationService.request_failed,Translation service request failed
+translationService.service_unavailable,The translation service is unavailable
 Tree,ต้นไม้
 Try a different search or clear filters.,ลองค้นหาด้วยคำค้นหาอื่น หรือล้างตัวกรอง
-Trying to compare different properties.,Trying to compare different properties.
 Turn off inline translation,ปิดการแปลแบบทันที
 Turn off live translate,ปิดการแปลแบบเรียลไทม์
 "Two categorical dimensions enable stacked bar charts (e.g. country with sex
@@ -1845,27 +1852,23 @@ Turn off live translate,ปิดการแปลแบบเรียลไ�
 ) ได้"
 Two-Factor Authentication,การยืนยันตัวตนสองขั้นตอน
 Two-factor authentication enabled,เปิดใช้งานการยืนยันตัวตนสองขั้นตอนแล้ว
-Two-factor authentication failed.,การยืนยันตัวตนสองขั้นตอนไม่สำเร็จ
-Two-factor authentication is already enabled,Two-factor authentication is already enabled
 Two-factor authentication secret,รหัสลับสำหรับการยืนยันตัวตนสองขั้นตอน
 Two-factor verification failed,การตรวจสอบสองขั้นตอนล้มเหลว
 Two-factor verification failed. Check the code and try again.,การยืนยันสองขั้นตอนไม่สำเร็จ ตรวจสอบรหัสแล้วลองอีกครั้ง
 Two-step verification,การตรวจสอบสองขั้นตอน
-Two-step verification token required,จำเป็นต้องใช้โทเค็นการยืนยันสองขั้นตอน
 Type,ประเภท
 Type to filter…,พิมพ์เพื่อกรอง…
 U,U
 "Unable to save, failed response","ไม่สามารถบันทึกได้, การตอบสนองล้มเหลว"
 Unauthorized,ไม่ได้รับอนุญาต
-Unauthorized _id property,Unauthorized _id property
-Unauthorized public template,Unauthorized public template
 Unexpected error,ข้อผิดพลาดที่ไม่คาดคิด
 Uninstall,ถอนการติดตั้ง
 Uninstall language,ถอนการติดตั้งภาษา
 Uninstalling language,การถอนการติดตั้งภาษา
 Unknown entity,เอนทิตีที่ไม่ทราบ
-Unknown language keys: {keys},Unknown language keys: {keys}
 Unknown template,แม่แบบที่ไม่ทราบชื่อ
+unknownTargetLanguage,"Language ""{language}"" is not installed."
+unknownTranslationLanguage,"Translation language ""{language}"" is not installed."
 Unlink,ยกเลิกการเชื่อมโยง
 Unlock account,ปลดล็อกบัญชี
 Unsaved changes,การเปลี่ยนแปลงที่ยังไม่บันทึก
@@ -1916,12 +1919,27 @@ Used in templates — cannot delete,ใช้ในเทมเพลต — ไ
 Used in templates and {{count}} refs — cannot delete,Used in templates and {{count}} refs — cannot delete
 Used in templates and {n} refs — cannot delete,ใช้ในเทมเพลตและ {n} การอ้างอิง — ไม่สามารถลบได้
 User,ผู้ใช้
-User {id} not found,User {id} not found
 User Action,การดำเนินการของผู้ใช้
-"User group ""{id}"" not found","User group ""{id}"" not found"
 User Role,บทบาทของผู้ใช้
 User updated,ผู้ใช้ได้รับการอัปเดตแล้ว
-User username not found,User username not found
+user.delete_self,Users cannot delete themselves
+user.delete_system_user,Cannot delete system users
+user.duplicated_email,"The email ""{email}"" already exists"
+user.duplicated_user,"The username ""{username}"" already exists"
+user.invalid_credentials,Invalid username or password
+user.invalid_unlock_code,Invalid username or unlock code
+user.last_admin,Cannot remove the last remaining admin
+user.last_user,Cannot delete last remaining user
+user.not_found,User {id} not found
+user.recovery_key_not_found,Recovery key not found
+user.two_factor_already_enabled,Two-factor authentication is already enabled
+user.two_factor_token_invalid,การยืนยันตัวตนสองขั้นตอนไม่สำเร็จ
+user.two_factor_token_required,จำเป็นต้องใช้โทเค็นการยืนยันสองขั้นตอน
+user.update.own_role,Cannot change own role
+user.update.system_user,Cannot modify system user
+usergroup.duplicate_member_ids,Duplicate member ids: {memberIds}
+usergroup.duplicated_name,"The group name ""{name}"" already exists"
+usergroup.not_found,"User group ""{id}"" not found"
 Username,ชื่อผู้ใช้
 Username is required,จำเป็นต้องใส่ชื่อผู้ใช้
 Username is too long,ชื่อผู้ใช้ยาวเกินไป
@@ -1930,7 +1948,6 @@ Username is too short,ชื่อผู้ใช้สั้นเกินไ�
 Usernames cannot have spaces,ชื่อผู้ใช้ไม่สามารถมีช่องว่างได้
 Users,ผู้ใช้
 Users & Groups,ผู้ใช้และกลุ่ม
-Users cannot delete themselves,Users cannot delete themselves
 Using Authenticator,การใช้ Authenticator
 Using URLs,การใช้ URL
 Uwazi,Uwazi
@@ -1999,7 +2016,6 @@ You can create metadata templates in,คุณสามารถสร้าง�
 "You can delete at most 10,000 entities at once.","คุณสามารถลบเอนทิตีได้สูงสุด 10,000 รายการในครั้งเดียว"
 "You can embed advanced components like maps, charts and entity lists in your page.",คุณสามารถฝังองค์ประกอบขั้นสูง เช่น แผนที่ แผนภูมิ และรายชื่อเอนทิตี ลงในหน้าของคุณได้
 You do not have write permission on all entities,คุณไม่มีสิทธิ์การเขียนสำหรับทุกเอนทิตี
-You have tried to create a CommonProperty with wrong properties. isCommonProperty = false,You have tried to create a CommonProperty with wrong properties. isCommonProperty = false
 You have unsaved changes. Discard them? This action cannot be undone.,มีการเปลี่ยนแปลงที่ยังไม่ได้บันทึก คุณต้องการยกเลิกการเปลี่ยนแปลงเหล่านี้หรือไม่? การดำเนินการนี้ไม่สามารถย้อนกลับได้
 You have unsaved changes. Do you want to continue?,มีการเปลี่ยนแปลงที่ยังไม่ถูกบันทึก คุณต้องการดำเนินการต่อหรือไม่?
 You should activate this feature for enhanced account security,คุณควรเปิดใช้งานคุณสมบัตินี้เพื่อเพิ่มความปลอกภัยให้กับบัญชีของคุณ
@@ -2041,3 +2057,9 @@ Zoom out library view,ขยายออกไปยังมุมมองไ�
 "Re-translate {{language}} from {{source}} — replaces what is there","Re-translate {{language}} from {{source}} — replaces what is there"
 "Select {{name}}, {{type}}, {{size}}","Select {{name}}, {{type}}, {{size}}"
 "Select {{name}}, {{type}}, {{size}}, {{duration}}","Select {{name}}, {{type}}, {{size}}, {{duration}}"
+validation_error.invalid_date,must be a date ({format})
+validation_error.required,must have required property '{property}'
+validation_error.taken,The name {name} is taken
+validation_error.invalid_type,"Invalid input: expected {expected}, received {received}"
+validation_error.too_small,Too small: expected {origin} to have >= {minimum}
+validation_error.additionalProperties,must NOT have additional properties: {property}

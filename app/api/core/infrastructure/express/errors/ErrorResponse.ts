@@ -1,5 +1,7 @@
 import { ApplicationError, ExternalServiceError, ValidationError } from '#errors';
 import type { ProblemDetails } from '#shared/apiClient/ProblemDetails.js';
+import { DependentServiceUnavailable } from './DependentServiceUnavailable.js';
+import { FieldPointer } from './FieldPointer.js';
 import { HttpErrorStatus } from './HttpErrorStatus.js';
 
 type LogLevel = 'debug' | 'warning';
@@ -14,8 +16,6 @@ type ErrorResponseBody = ProblemDetails & {
 };
 
 const VALIDATION_FAILED = 'validation failed';
-
-const SERVICE_UNAVAILABLE = 'A dependent service is unavailable';
 
 /**
  * The HTTP response for an error that belongs to the error contract. Any other error returns
@@ -67,7 +67,7 @@ class ErrorResponse {
         ...(requestId ? { requestId } : {}),
         type: 'not_found',
         status: 404,
-        detail,
+        message: detail,
       },
       headers: {},
       logLevel: 'debug',
@@ -87,19 +87,21 @@ class ErrorResponse {
         // 400, the text of the error.
         error: status === 422 ? VALIDATION_FAILED : error.message,
         prettyMessage: [VALIDATION_FAILED, ...lines].join('\n'),
-        validations: error.errors.map(({ pointer, message, code }) => ({
-          instancePath: pointer,
+        validations: error.errors.map(({ pointer, message, type }) => ({
+          instancePath: FieldPointer.toJsonPointer(pointer),
           message,
-          keyword: code,
+          keyword: type,
         })),
         ...withRequestId,
         type: 'validation_error',
         status,
-        detail: error.message,
-        errors: error.errors.map(fieldError => ({
-          ...fieldError,
-          instancePath: fieldError.pointer,
-          keyword: fieldError.code,
+        errors: error.errors.map(({ pointer, type, template, params }) => ({
+          pointer,
+          type,
+          message: template,
+          ...(params ? { params } : {}),
+          instancePath: FieldPointer.toJsonPointer(pointer),
+          keyword: type,
         })),
       },
       headers: {},
@@ -118,8 +120,7 @@ class ErrorResponse {
         ...withRequestId,
         type: error.code,
         status,
-        detail: error.message,
-        template: error.template,
+        message: error.template,
         params: error.params,
       },
       headers: {},
@@ -132,7 +133,8 @@ class ErrorResponse {
     withRequestId: { requestId?: string }
   ) {
     const status = HttpErrorStatus.of(error) ?? 503;
-    const text = error.template ?? SERVICE_UNAVAILABLE;
+    const shown = error.template ? error : new DependentServiceUnavailable(error);
+    const text = shown.template ?? '';
     const headers: Record<string, string> =
       error.retryAfterMs === undefined
         ? {}
@@ -144,10 +146,9 @@ class ErrorResponse {
         error: text,
         prettyMessage: text,
         ...withRequestId,
-        type: 'service_unavailable',
+        type: shown.code,
         status,
-        detail: text,
-        template: text,
+        message: text,
         params: {},
         retryable: true,
       },

@@ -1,4 +1,4 @@
-name: Create pre-release
+name: Create release
 
 on:
   push:
@@ -8,6 +8,7 @@ on:
 permissions:
   contents: read
   packages: write
+  pull-requests: read
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -33,6 +34,17 @@ jobs:
         id: version
         run: echo "version=$(jq -r .version package.json)" >> "$GITHUB_OUTPUT"
 
+      - name: Detect release PR
+        id: detect_release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          pr_json="$(gh api "repos/${{ github.repository }}/commits/${{ github.sha }}/pulls" -H "Accept: application/vnd.github+json" 2>/dev/null || echo '[]')"
+          is_release="$(jq -r '[.[] | .labels[]?.name] | contains(["release"])' <<< "$pr_json")"
+          echo "is_release=$is_release" >> "$GITHUB_OUTPUT"
+          jq -r '.[0].body // ""' <<< "$pr_json" > release_summary.txt
+
       - name: Log in to GHCR
         uses: docker/login-action@v3
         with:
@@ -55,26 +67,38 @@ jobs:
           # built instead of rebuilding on production.
           echo "Promoting image for tree $TREE"
 
+          source="$REGISTRY/$BACKEND_IMAGE:tree-$TREE"
+          version_ref="$REGISTRY/$BACKEND_IMAGE:$VERSION"
+
           # Fail before mutating anything:
           # 1) The source image must exist.
-          docker buildx imagetools inspect "$REGISTRY/$BACKEND_IMAGE:tree-$TREE" >/dev/null
-          # 2) The version tag must not already exist. Version tags are
-          #    immutable: this enforces that package.json was bumped before
-          #    merging (the release step also fails on a duplicate release tag).
-          if docker buildx imagetools inspect "$REGISTRY/$BACKEND_IMAGE:$VERSION" >/dev/null 2>&1; then
-            echo "Refusing to publish: $REGISTRY/$BACKEND_IMAGE:$VERSION already exists (version not bumped)."
-            exit 1
+          docker buildx imagetools inspect "$source" >/dev/null
+          # 2) The version tag is immutable. It may already exist because a
+          #    previous attempt of this run published it (a retry after a later
+          #    step failed), so skip instead of failing. If it exists and points
+          #    elsewhere, package.json was not bumped before merging, so fail.
+          if docker buildx imagetools inspect "$version_ref" >/dev/null 2>&1; then
+            if [ "$(docker buildx imagetools inspect --raw "$version_ref")" = "$(docker buildx imagetools inspect --raw "$source")" ]; then
+              echo "Version tag $version_ref already points at tree $TREE; nothing to publish."
+            else
+              echo "Refusing to publish: $version_ref already exists and differs from $source (version not bumped)."
+              exit 1
+            fi
+          else
+            echo "Promoting $source -> latest, $VERSION"
+            docker buildx imagetools create \
+              --tag "$REGISTRY/$BACKEND_IMAGE:latest" \
+              --tag "$version_ref" \
+              "$source"
           fi
 
-          source="$REGISTRY/$BACKEND_IMAGE:tree-$TREE"
-          echo "Promoting $source -> latest, $VERSION"
-          docker buildx imagetools create \
-            --tag "$REGISTRY/$BACKEND_IMAGE:latest" \
-            --tag "$REGISTRY/$BACKEND_IMAGE:$VERSION" \
-            "$source"
-
       - name: Pre release
+        if: steps.detect_release.outputs.is_release == 'false'
         run: ./scripts/pre-release-production.sh ${{ secrets.DEPLOY_SERVER }} ${{ secrets.DEPLOY_USER }} ${{ secrets.GH_TOKEN }}
+
+      - name: Create release
+        if: steps.detect_release.outputs.is_release == 'true'
+        run: ./scripts/release-production.sh ${{ secrets.GH_TOKEN }}
 
       - name: Create Sentry release
         uses: getsentry/action-release@v1
@@ -141,4 +165,4 @@ jobs:
           GH_TOKEN: ${{ secrets.GH_TOKEN }}
         run: |
           version="$(node -p "require('./package.json').version")"
-          gh release upload "$version" uwazi.tgz
+          gh release upload "$version" uwazi.tgz --clobber

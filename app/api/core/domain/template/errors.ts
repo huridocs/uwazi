@@ -105,12 +105,12 @@ export class InvalidStyleTypeError extends ApplicationError<{ type: string }> {
 
 export class TemplateWithDuplicatedPropertyError extends ValidationError {
   constructor(property: Property, conflictingProperty?: Property) {
-    const field = { pointer: '', code: 'uniquePropertyFields' };
     super(
       [
         conflictingProperty
           ? {
-              ...field,
+              pointer: '',
+              type: 'template.duplicated_property_name.conflict',
               template:
                 'Template contains duplicate property name: [name={name}]. Conflicts: "{conflictingLabel}" ({conflictingType}) and "{label}" ({type}).',
               params: {
@@ -122,7 +122,8 @@ export class TemplateWithDuplicatedPropertyError extends ValidationError {
               },
             }
           : {
-              ...field,
+              pointer: '',
+              type: 'template.duplicated_property_name',
               template: 'Template contains duplicate property name: [name={name}].',
               params: { name: property.name },
             },
@@ -138,7 +139,7 @@ export class InheritedPropertyCanNotBeDeleted extends ValidationError {
       [
         {
           pointer: '',
-          code: 'noDeleteInheritedProperty',
+          type: 'noDeleteInheritedProperty',
           template:
             'Properties can not be deleted because are being inherited: [properties={properties}]',
           params: { properties: properties.map(p => p.name).join(',') },
@@ -189,23 +190,23 @@ export class PropertyThesaurusMismatchError extends ApplicationError<{
 
 export class PropertyInheritedTypeMismatchError extends ApplicationError<Params> {
   constructor(existing: V1RelationshipProperty, attempted: V1RelationshipProperty) {
-    super({
-      code: 'template.property.inherited_type_mismatch_error',
-      ...PropertyInheritedTypeMismatchError.describe(
+    super(
+      PropertyInheritedTypeMismatchError.describe(
         existing.name,
         existing.inherit?.type,
         attempted.inherit?.type
-      ),
-    });
+      )
+    );
   }
 
   private static describe(
     name: string,
     existingType?: string,
     attemptedType?: string
-  ): { template: string; params: Params } {
+  ): { code: string; template: string; params: Params } {
     if (existingType && attemptedType) {
       return {
+        code: 'template.property.inherited_type_mismatch_error',
         template:
           'Property with the name "{name}" has an inheritance mismatch. It must inherit the property "{existingType}", but a configuration to inherit the property "{attemptedType}" was provided.',
         params: { name, existingType, attemptedType },
@@ -213,12 +214,14 @@ export class PropertyInheritedTypeMismatchError extends ApplicationError<Params>
     }
     if (existingType) {
       return {
+        code: 'template.property.inherited_type_mismatch_error.expected_inheritance',
         template:
           'Property with the name "{name}" has an inheritance mismatch. It must inherit the property "{existingType}", but a configuration to not inherit any property was provided.',
         params: { name, existingType },
       };
     }
     return {
+      code: 'template.property.inherited_type_mismatch_error.unexpected_inheritance',
       template:
         'Property with the name "{name}" has an inheritance mismatch. It must not inherit any property, but a configuration to inherit the property "{attemptedType}" was provided.',
       params: { name, attemptedType: attemptedType ?? '' },
@@ -232,18 +235,17 @@ export class PropertyRelationTypeMismatchError extends ApplicationError<Params> 
     attempted: V1RelationshipProperty,
     existingTemplateName?: string
   ) {
-    const code = 'template.property.relation_type_mismatch_error';
     const { label } = attempted;
     super(
       existingTemplateName
         ? {
-            code,
+            code: 'template.property.relation_type_mismatch_error',
             template:
               '"{label}" uses a different relationship type than the property with the same name in "{existingTemplateName}". Properties with the same name must use the same relationship type and related template. Rename this property to save the template.',
             params: { label, existingTemplateName },
           }
         : {
-            code,
+            code: 'template.property.relation_type_mismatch_error.another_template',
             template:
               '"{label}" uses a different relationship type than the property with the same name in another template. Properties with the same name must use the same relationship type and related template. Rename this property to save the template.',
             params: { label },
@@ -258,18 +260,17 @@ export class PropertyRelatedTemplateMismatchError extends ApplicationError<Param
     attempted: V1RelationshipProperty,
     existingTemplateName?: string
   ) {
-    const code = 'template.property.related_template_mismatch_error';
     const { label } = attempted;
     super(
       existingTemplateName
         ? {
-            code,
+            code: 'template.property.related_template_mismatch_error',
             template:
               '"{label}" links to a different template than the property with the same name in "{existingTemplateName}". Properties with the same name must use the same relationship type and related template. Rename this property to save the template.',
             params: { label, existingTemplateName },
           }
         : {
-            code,
+            code: 'template.property.related_template_mismatch_error.another_template',
             template:
               '"{label}" links to a different template than the property with the same name in another template. Properties with the same name must use the same relationship type and related template. Rename this property to save the template.',
             params: { label },
@@ -389,12 +390,21 @@ export class NestedPropertyNotAvailableError extends ApplicationError<{ props: s
 }
 
 export class DefaultTemplateConflictError extends ApplicationError<{ templateId: string }> {
-  constructor({ template, templateId }: { template: string; templateId: string }) {
-    super({ code: 'template.default_template_conflict', template, params: { templateId } });
+  constructor({
+    code,
+    template,
+    templateId,
+  }: {
+    code: string;
+    template: string;
+    templateId: string;
+  }) {
+    super({ code, template, params: { templateId } });
   }
 
   static notTheDefault(templateId: string) {
     return new DefaultTemplateConflictError({
+      code: 'template.default_template_conflict.not_the_default',
       template: 'The provided template (ID: {templateId}) is not the current default.',
       templateId,
     });
@@ -402,6 +412,7 @@ export class DefaultTemplateConflictError extends ApplicationError<{ templateId:
 
   static alreadyTheDefault(templateId: string) {
     return new DefaultTemplateConflictError({
+      code: 'template.default_template_conflict.already_the_default',
       template: 'Template (ID: {templateId}) is already the default.',
       templateId,
     });
@@ -484,8 +495,8 @@ export class TemplatePropertiesSwapNames extends ValidationError {
     super(
       [
         {
-          pointer: `/${propertyName}`,
-          code: 'propertiesSwapNames',
+          pointer: propertyName,
+          type: 'propertiesSwapNames',
           template: 'Properties cannot swap names',
         },
       ],
@@ -499,8 +510,8 @@ export class TemplateBeingProcessed extends ValidationError {
     super(
       [
         {
-          pointer: '/processing',
-          code: 'templateBeingProcessed',
+          pointer: 'processing',
+          type: 'templateBeingProcessed',
           template: 'template is being processed you can not update it yet',
         },
       ],

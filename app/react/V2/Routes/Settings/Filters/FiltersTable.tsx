@@ -5,7 +5,6 @@ import { IncomingHttpHeaders } from 'http';
 import { useSetAtom } from 'jotai';
 import { RowSelectionState } from '@tanstack/react-table';
 import { CheckCircleIcon } from '@heroicons/react/24/outline';
-import { FetchResponseError } from '#shared/JSONRequest.js';
 import { t, Translate } from '#app/I18N/index.js';
 import { mergeClientSettings } from '#V2/atoms/mergeClientSettings.js';
 import { settingsAtom } from '#V2/atoms/index.js';
@@ -15,6 +14,7 @@ import { SettingsContent } from '#V2/Components/Layouts/SettingsContent.js';
 import { Button, Table, ConfirmNavigationModal } from '#V2/Components/UI/index.js';
 import { useRequestStatus } from '#V2/atoms/requestStatusAtom.js';
 import { apiErrorToRequestError } from '#V2/shared/errorUtils.js';
+import { useServices } from '#V2/services/index.js';
 import {
   createColumns,
   AddTemplatesModal,
@@ -54,6 +54,7 @@ const FiltersTable = () => {
   const blocker = useBlocker(hasChanges);
   const setAtom = useSetAtom(sidepanelAtom);
   const { notify } = useRequestStatus();
+  const { settings: settingsService } = useServices();
   const setSettings = useSetAtom(settingsAtom);
   const revalidator = useRevalidator();
 
@@ -118,14 +119,14 @@ const FiltersTable = () => {
   const handleSave = async () => {
     setDisabled(true);
     const filtersToSave = sanitizeFilters(currentFilters.current);
-    const [response, error] = await settingsAPI.save({ filters: filtersToSave });
+    const [response, error] = await settingsService.save({ filters: filtersToSave });
     if (error) {
       setDisabled(false);
       notify(
         'error',
         t('System', 'An error occurred', null, false),
         undefined,
-        (error as FetchResponseError | undefined)?.message || undefined
+        error.detail ?? error.message
       );
       return;
     }
