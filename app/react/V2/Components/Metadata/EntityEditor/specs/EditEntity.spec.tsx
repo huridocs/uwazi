@@ -69,6 +69,6 @@ describe('EditEntity form shell', () => {
 
     const form = screen.getByTestId('entity-edit-form');
     expect(form).toHaveAttribute('data-edit-form', '');
-    expect(form).toHaveClass('block', 'space-y-[var(--field-gap)]', 'px-3', 'pt-3');
+    expect(form).toHaveClass('block', 'space-y-(--field-gap)', 'px-3', 'pt-3');
   });
 });
