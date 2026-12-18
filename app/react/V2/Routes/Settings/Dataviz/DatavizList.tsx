@@ -114,8 +114,9 @@ const DatavizList = () => {
               <Button type="button" onClick={() => setShowModal(true)} variant="danger">
                 <Translate>Delete</Translate>
               </Button>
-              <Translate>Selected</Translate> {selected.length} <Translate>of</Translate>
-              {rows.length}
+              <Translate params={{ selected: selected.length, total: rows.length }}>
+                {'Selected {{selected}} of {{total}}'}
+              </Translate>
             </div>
           )}
           {selected.length === 0 && (

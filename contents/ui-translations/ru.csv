@@ -1,6 +1,13 @@
 Key,Russian
 """Costa Rica""","""Коста-Рика"""
 """the status""~5","""правовой статус""~5"
+{{empty}} of {{total}} other languages empty,{{empty}} of {{total}} other languages empty
+{{selected}} of {{total}},{{selected}} of {{total}}
+**{{current}}** of **{{total}}** hubs,**{{current}}** of **{{total}}** hubs
+"**{{relationships}}** relationships, **{{entities}}** entities","**{{relationships}}** relationships, **{{entities}}** entities"
+**{{selected}}** selected of **{{shown}}** shown of **{{total}}** entities,**{{selected}}** selected of **{{shown}}** shown of **{{total}}** entities
+**{{shown}}** shown of **{{total}}** entities,**{{shown}}** shown of **{{total}}** entities
+**{{start}}-{{end}}** of **{{total}}**,**{{start}}-{{end}}** of **{{total}}**
 *land,*ландия
 *please keep this key secret and don't share it.,"*Пожалуйста, держите этот ключ в секрете и никому его не сообщайте."
 + Add data source,+ Добавить источник данных
@@ -86,6 +93,7 @@ Added at the end of the thesaurus.,Added at the end of the thesaurus.
 Added in,Added in
 Added language,Добавлен язык
 Added new user,Добавлен новый пользователь
+"Added relation type ""{{name}}""","Added relation type ""{{name}}"""
 "Added relation type ""{name}""","Добавлен тип отношения ""{name}"""
 added to hub with the following errors:,добавлено в хаб со следующими ошибками:
 added to hub.,добавлено в хаб.
@@ -140,6 +148,9 @@ application.property_creator.incorrect_property_type_error,The following type is
 Apply,Применить
 Are you sure you want to continue?,"Вы уверены, что хотите продолжить?"
 Are you sure you want to delete,"Вы уверены, что хотите удалить"
+"Are you sure you want to delete ""{{name}}""?","Are you sure you want to delete ""{{name}}""?"
+Are you sure you want to delete {{count}} files?,Are you sure you want to delete {{count}} files?
+Are you sure you want to delete {{count}} relationships? This action cannot be undone.,Are you sure you want to delete {{count}} relationships? This action cannot be undone.
 "Are you sure you want to delete the selected visualizations? This action cannot be
               undone.","Вы уверены, что хотите удалить выбранные визуализации? Это действие нельзя
  отменить."
@@ -313,6 +324,8 @@ Cookie preferences,Настройки файлов cookie
 Copied,Скопировано
 Copied to clipboard,Скопировано в буфер обмена
 Copy,Копировать
+Copy {{count}} field,Copy {{count}} field
+Copy {{count}} fields,Copy {{count}} fields
 Copy From,Копировать из
 Copy from,Копировать из
 Copy from this entity,Копировать из этого объекта
@@ -442,6 +455,10 @@ Default template set successfully.,Шаблон по умолчанию уста
 Default View,Вид по умолчанию
 Delete,Удалить
 DELETE,Удалить
+Delete {{count}} entities?,Delete {{count}} entities?
+Delete {{count}} entity?,Delete {{count}} entity?
+Delete {{count}} files,Delete {{count}} files
+Delete {{count}} files?,Delete {{count}} files?
 Delete entities and documents,Удаление объектов и документов
 Delete entry,Удалить запись
 Delete file,Удалить файл
@@ -501,6 +518,7 @@ Done creating thesauri,Создание тезаурусов завершено
 Done extracting files,Извлечение файлов завершено
 Done scanning,Сканирование завершено
 Download,Скачать
+Download {{count}} files,Download {{count}} files
 Download a third-party authenticator app from your mobile store.,Загрузите приложение-аутентификатор стороннего разработчика из магазина приложений на вашем мобильном устройстве.
 Download all,Скачать всё
 Download failed rows,"Скачать строки, по которым произошла ошибка"
@@ -564,6 +582,7 @@ Entities across all languages,Объекты во всех языках
 Entities created,Созданные объекты
 Entities updated,Обновленные объекты
 Entity,Объект
+Entity {{sharedId}} not found,Entity {{sharedId}} not found
 Entity creation stage completed.,Этап создания объектов завершён.
 Entity deleted,Объект удален
 Entity Page,Страница объекта
@@ -651,6 +670,7 @@ files,файлы
 Files and database usage,Использование файлов и баз данных
 Files list,Список файлов
 Fill,Заполнить
+Fill {{languages}} from {{language}},Fill {{languages}} from {{language}}
 Filter,Фильтр
 Filter unauthorized relationships,"По умолчанию связи, указывающие на объекты с ограниченным доступом, видны анонимным пользователям, но не являются кликабельными. При включении этой опции такие связи полностью скрываются, чтобы публичные пользователи не знали о существовании ограниченного контента."
 Filters,Фильтры
@@ -752,6 +772,7 @@ ID:,ID:
 "If you want to continue, please type","Если вы хотите продолжить, пожалуйста, введите"
 Image,Изображение
 Image doesn't match the required size.,Изображение не соответствует требуемому размеру.
+Image doesn't match the required size. Actual: {{actual}}. Expected: {{expected}},Image doesn't match the required size. Actual: {{actual}}. Expected: {{expected}}
 Import,Импортировать
 Import asset,Импортировать ресурс
 Import CSV,Импортировать CSV
@@ -995,6 +1016,7 @@ New user,Новый пользователь
 New value in,New value in
 Next,Следующий
 No,Нет
+No {{language}} {{label}} yet,No {{language}} {{label}} yet
 No attachments,Нет вложений
 No audio or video on this entity,Для этого объекта отсутствуют аудио- и видеоматериалы
 No chart types match your search.,Ни один из типов диаграмм не соответствует вашему запросу.
@@ -1193,6 +1215,8 @@ Please type in,Введите
 Please type in letters and numbers from the image to start the export.,"Пожалуйста, введите буквы и цифры с изображения для того, чтобы начать экспорт."
 Portrait,Книжная
 Pre-filled from your selection. Edit as needed.,Поле уже заполнено в соответствии с вашим выбором. При необходимости внесите изменения.
+Predefined translation for locale {locale} is not available,Predefined translation for locale {locale} is not available
+"Predefined translation key ""{key}"" is not available for locale ""{language}"".","Predefined translation key ""{key}"" is not available for locale ""{language}""."
 Preflight scan completed.,Предварительное сканирование завершено.
 Preparing required relationships.,Подготовка необходимых связей.
 Preparing required thesauri values.,Подготовка необходимых значений тезауруса.
@@ -1224,6 +1248,7 @@ Process selected,Обработать выбранное
 Processed,Обработано
 Processed rows,Обработанные строки
 Processing,Обработка
+Processing {{count}} entities,Processing {{count}} entities
 Progress,Прогресс
 Properties,Свойства
 Properties from other templates in the collection using the same label,"Свойства из других шаблонов в коллекциях, использующих ту же метку"
@@ -1280,6 +1305,9 @@ Range,Диапазон
 RAW,RAW
 "Re-runs the query against your current collection. Use this after importing
                         or editing entities—not when changing chart settings (save handles that).",Повторно запускает запрос по текущей коллекции. Используйте эту функцию после импорта или редактирования объектов — но не при изменении настроек диаграммы (это уже учитывается при сохранении).
+Re-translate {{language}} {{label}},Re-translate {{language}} {{label}}
+Re-translate {{language}} from {{source}},Re-translate {{language}} from {{source}}
+Re-translate {{language}} from {{source}} — replaces what is there,Re-translate {{language}} from {{source}} — replaces what is there
 Re-uploaded document,Повторно загруженный документ
 Ready,Готово
 Receiving email,Электронная почта получателя
@@ -1322,6 +1350,7 @@ Remember username,Запомнить имя пользователя
 Remote public form destination not configured,Remote public form destination not configured
 Remote Server Unreachable,Не удается установить соединение с удаленным сервером
 Remove,Удалить
+Remove {{title}} from selection,Remove {{title}} from selection
 Remove data source,Удалить источник данных
 Remove filter,Удалить фильтр
 Remove from connection,Удалить связь
@@ -1434,6 +1463,8 @@ Seconds,Секунды
 Secret keys,Секретные ключи
 Security,Безопасность
 Select,Выбрать
+"Select {{name}}, {{type}}, {{size}}","Select {{name}}, {{type}}, {{size}}"
+"Select {{name}}, {{type}}, {{size}}, {{duration}}","Select {{name}}, {{type}}, {{size}}, {{duration}}"
 Select & Search,Выбор и поиск
 "Select a dimension to see supported chart types, or use Metric for a total count.","Выберите измерение, чтобы увидеть поддерживаемые типы диаграмм, или воспользуйтесь типом ""Метрика"" для просмотра общего количества."
 Select a document to connect to a specific paragraph,"Выберите документ, чтобы создать связь с конкретным абзацем."
@@ -1467,6 +1498,8 @@ Select...,Выбрать...
 Select…,Выбрать…
 Selected,Выбрано
 selected,выбранный
+Selected {{selected}} of {{total}},Selected {{selected}} of {{total}}
+Selected **{{selected}}** of **{{total}}**,Selected **{{selected}}** of **{{total}}**
 Selected entities,Выбранные объекты
 selected of,выбран из
 Selected or suggested,Выбранное или предложенное
@@ -1514,6 +1547,7 @@ Shared as editor,Поделились как с редактором
 Shared as viewer,Поделились как со зрителем
 Show actions,Показать действия
 Show all,Показать все
+Show all {{count}} files,Show all {{count}} files
 Show cookie policy,Показать политику cookie
 Show details,Показать подробности
 Show filters,Показать фильтры
@@ -1521,13 +1555,16 @@ Show in cards,Показать в карточках
 Show information,Показать информацию
 Show less,Показать меньше
 Show more,Показать больше
+Show more — {{count}} remaining,Show more — {{count}} remaining
 Show password,Показать пароль
 Show remaining in panel,Показать оставшуюся часть в панели
 Show the matches in,Показать совпадения в
 Show the selected records,Показать выбранные записи
 Show toolbar,Показать панель инструментов
 Showing,Показано
+Showing **{{from}}-{{to}}** of **{{total}}**,Showing **{{from}}-{{to}}** of **{{total}}**
 Showing the top,Отображаются первые
+Showing the top {{cap}} of {{total}} relationships,Showing the top {{cap}} of {{total}} relationships
 Shown in the header at,Показан в шапке в размере
 shown of,показано от
 Side panel tabs,Вкладки боковой панели
@@ -1615,6 +1652,7 @@ Table of contents,Содержание
 Table of contents saved successfully,Оглавление успешно сохранено
 Table view,Табличный вид
 Tall,Высокая
+Target and Source template cannot be the same,Target and Source template cannot be the same
 Target entity,Целевой объект
 Target entity type,Тип целевого объекта
 Target relationship type,Целевой тип отношений
@@ -1815,6 +1853,7 @@ Translating,Translating
 Translation,Перевод
 Translation service is unavailable,Translation service is unavailable
 translation.language_not_installed,"Language ""{language}"" is not installed."
+translation.predefined_key_not_found,"Predefined translation key ""{key}"" is not available for locale ""{language}""."
 translation.predefined_not_available,Predefined translation for locale {locale} is not available
 Translations,Переводы
 Translations are still pending,Переводы ещё выполняются
@@ -1869,6 +1908,7 @@ Updated settings,Обновленные настройки
 Updated translations,Обновленные переводы
 Updated user,Обновленный пользователь
 Updating template properties across,Обновление свойств шаблонов в
+Updating template properties across {{count}} entities ...,Updating template properties across {{count}} entities ...
 Updating…,Обновляется…
 Upload,Загрузить
 Upload and select file,Загрузить и выбрать файл
@@ -1883,6 +1923,7 @@ Uploaded document,Загруженный документ
 Uploaded file,Загруженный файл
 Uploading,Идет загрузка
 Uploading ...,Загрузка...
+Uploading {{filename}} {{progress}}%,Uploading {{filename}} {{progress}}%
 Uploads,Загрузки
 URL,URL
 Use,Использовать
@@ -1894,8 +1935,10 @@ Use image,Использовать изображение
 если это требуется."
 Use this image?,Использовать это изображение?
 Use URL,Использовать URL
+Used in {{count}} refs — cannot delete,Used in {{count}} refs — cannot delete
 Used in {n} refs — cannot delete,Используется в {n} ссылках — удалить нельзя
 Used in templates — cannot delete,Используется в шаблонах — удалить нельзя
+Used in templates and {{count}} refs — cannot delete,Used in templates and {{count}} refs — cannot delete
 Used in templates and {n} refs — cannot delete,Используется в шаблонах и {n} ссылках — удалить нельзя
 User,Пользователь
 User Action,Действие пользователя
@@ -1938,6 +1981,12 @@ Uwazi UI,Интерфейс Uwazi
 uwazi.io,uwazi.io
 Validating,Проверка
 Validating file structure and headers.,Проверка структуры файла и заголовков.
+validation_error.additionalProperties,must NOT have additional properties: {property}
+validation_error.invalid_date,must be a date ({format})
+validation_error.invalid_type,"Invalid input: expected {expected}, received {received}"
+validation_error.required,must have required property '{property}'
+validation_error.taken,The name {name} is taken
+validation_error.too_small,Too small: expected {origin} to have >= {minimum}
 Value,Значение
 Value and percentage,Значение и процент
 Value cannot be transformed to the correct type,Значение не может быть преобразовано в нужный тип
@@ -1983,6 +2032,7 @@ With your Uwazi username.,С именем пользователя Uwazi.
 words that start with these letters,"слова, которые начинаются с этих букв"
 "words that start with these letters, such as jurisdiction and jurists","слова, которые начинаются с этих букв, например юрисдикция и юрисдикционный"
 "words together and in that order, unlike without quotes","слова вместе и в этом порядке, иначе чем без кавычек"
+Write the {{language}} {{label}} first,Write the {{language}} {{label}} first
 x,x
 x less,меньше
 x more,больше
@@ -2009,9 +2059,3 @@ Zoom in,Увеличить масштаб
 Zoom in library view,Увеличить масштаб просмотра библиотеки
 Zoom out,Уменьшить масштаб
 Zoom out library view,Уменьшить масштаб просмотра библиотеки
-validation_error.invalid_date,must be a date ({format})
-validation_error.required,must have required property '{property}'
-validation_error.taken,The name {name} is taken
-validation_error.invalid_type,"Invalid input: expected {expected}, received {received}"
-validation_error.too_small,Too small: expected {origin} to have >= {minimum}
-validation_error.additionalProperties,must NOT have additional properties: {property}

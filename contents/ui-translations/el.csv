@@ -1,6 +1,13 @@
 Key,Greek
 """Costa Rica""","""Κόστα Ρίκα"""
 """the status""~5","""η κατάσταση""~5"
+{{empty}} of {{total}} other languages empty,{{empty}} of {{total}} other languages empty
+{{selected}} of {{total}},{{selected}} of {{total}}
+**{{current}}** of **{{total}}** hubs,**{{current}}** of **{{total}}** hubs
+"**{{relationships}}** relationships, **{{entities}}** entities","**{{relationships}}** relationships, **{{entities}}** entities"
+**{{selected}}** selected of **{{shown}}** shown of **{{total}}** entities,**{{selected}}** selected of **{{shown}}** shown of **{{total}}** entities
+**{{shown}}** shown of **{{total}}** entities,**{{shown}}** shown of **{{total}}** entities
+**{{start}}-{{end}}** of **{{total}}**,**{{start}}-{{end}}** of **{{total}}**
 *land,*λανδία
 *please keep this key secret and don't share it.,*κρατήστε μυστικό αυτό το κλειδί και μην το μοιραστείτε με κανέναν.
 + Add data source,+ Προσθήκη πηγής δεδομένων
@@ -86,6 +93,7 @@ Added at the end of the thesaurus.,Added at the end of the thesaurus.
 Added in,Added in
 Added language,Προστέθηκε γλώσσα
 Added new user,Προστέθηκε νέος χρήστης
+"Added relation type ""{{name}}""","Added relation type ""{{name}}"""
 "Added relation type ""{name}""",Προστέθηκε ο τύπος σχέσης «{name}»
 added to hub with the following errors:,προστέθηκε στον κόμβο με τα ακόλουθα σφάλματα:
 added to hub.,προστέθηκε στον κόμβο.
@@ -140,6 +148,9 @@ application.property_creator.incorrect_property_type_error,The following type is
 Apply,Εφαρμογή
 Are you sure you want to continue?,Θέλετε σίγουρα να συνεχίσετε;
 Are you sure you want to delete,Είστε σίγουροι ότι θέλετε να διαγράψετε
+"Are you sure you want to delete ""{{name}}""?","Are you sure you want to delete ""{{name}}""?"
+Are you sure you want to delete {{count}} files?,Are you sure you want to delete {{count}} files?
+Are you sure you want to delete {{count}} relationships? This action cannot be undone.,Are you sure you want to delete {{count}} relationships? This action cannot be undone.
 "Are you sure you want to delete the selected visualizations? This action cannot be
               undone.","Είστε σίγουροι ότι θέλετε να διαγράψετε τις επιλεγμένες απεικονίσεις; Αυτή η ενέργεια δεν μπορεί να
               αναιρεθεί."
@@ -312,6 +323,8 @@ Cookie preferences,Προτιμήσεις για τα cookies
 Copied,Αντιγράφηκε
 Copied to clipboard,Αντιγράφηκε στο πρόχειρο
 Copy,Αντιγραφή
+Copy {{count}} field,Copy {{count}} field
+Copy {{count}} fields,Copy {{count}} fields
 Copy From,Αντιγραφή από
 Copy from,Αντιγραφή από
 Copy from this entity,Αντιγραφή από αυτή την οντότητα
@@ -441,6 +454,10 @@ Default template set successfully.,Το προεπιλεγμένο πρότυπ�
 Default View,Προεπιλεγμένη προβολή
 Delete,Διαγραφή
 DELETE,ΔΙΑΓΡΑΦΗ
+Delete {{count}} entities?,Delete {{count}} entities?
+Delete {{count}} entity?,Delete {{count}} entity?
+Delete {{count}} files,Delete {{count}} files
+Delete {{count}} files?,Delete {{count}} files?
 Delete entities and documents,Διαγραφή οντοτήτων και εγγράφων
 Delete entry,Διαγραφή εγγραφής
 Delete file,Διαγραφή αρχείου
@@ -500,6 +517,7 @@ Done creating thesauri,Ολοκληρώθηκε η δημιουργία των �
 Done extracting files,Ολοκληρώθηκε η εξαγωγή των αρχείων
 Done scanning,Ολοκληρώθηκε η σάρωση
 Download,Λήψη
+Download {{count}} files,Download {{count}} files
 Download a third-party authenticator app from your mobile store.,Κατεβάστε μια εφαρμογή πιστοποίησης ταυτότητας από το το κατάστημα εφαρμογών της συσκευής σας.
 Download all,Λήψη όλων
 Download failed rows,Λήψη σειρών που απέτυχαν
@@ -563,6 +581,7 @@ Entities across all languages,Οντότητες σε όλες τις γλώσσ
 Entities created,Δημιουργημένες οντότητες
 Entities updated,Ενημερωμένες οντότητες
 Entity,Οντότητα
+Entity {{sharedId}} not found,Entity {{sharedId}} not found
 Entity creation stage completed.,Ολοκληρώθηκε το στάδιο δημιουργίας της οντότητας.
 Entity deleted,Η οντότητα διαγράφηκε
 Entity Page,Σελίδα οντότητας
@@ -650,6 +669,7 @@ files,αρχεία
 Files and database usage,Χρήση αρχείων και βάσης δεδομένων
 Files list,Λίστα αρχείων
 Fill,Συμπλήρωση
+Fill {{languages}} from {{language}},Fill {{languages}} from {{language}}
 Filter,Φίλτρο
 Filter unauthorized relationships,"Από προεπιλογή, οι σχέσεις που οδηγούν σε περιορισμένες οντότητες είναι ορατές σε ανώνυμους χρήστες, αλλά χωρίς ενεργό σύνδεσμο. Όταν αυτή η επιλογή είναι ενεργοποιημένη, αυτές οι σχέσεις αποκρύπτονται πλήρως, εμποδίζοντας τους δημόσιους χρήστες να γνωρίζουν ότι υπάρχει περιορισμένο περιεχόμενο."
 Filters,Φίλτρα
@@ -751,6 +771,7 @@ ID:,Αναγνωριστικό:
 "If you want to continue, please type","Αν θέλετε να συνεχίσετε, πληκτρολογήστε"
 Image,Εικόνα
 Image doesn't match the required size.,Η εικόνα δεν έχει το απαιτούμενο μέγεθος.
+Image doesn't match the required size. Actual: {{actual}}. Expected: {{expected}},Image doesn't match the required size. Actual: {{actual}}. Expected: {{expected}}
 Import,Εισαγωγή
 Import asset,Εισαγωγή αρχείου
 Import CSV,Εισαγωγή CSV
@@ -994,6 +1015,7 @@ New user,Νέος χρήστης
 New value in,New value in
 Next,Επόμενο
 No,Όχι
+No {{language}} {{label}} yet,No {{language}} {{label}} yet
 No attachments,Δεν υπάρχουν συνημμένα αρχεία
 No audio or video on this entity,Δεν υπάρχει ήχος ή βίντεο για αυτή την οντότητα
 No chart types match your search.,Δεν υπάρχουν τύποι γραφημάτων που να αντιστοιχούν στην αναζήτησή σας.
@@ -1194,6 +1216,8 @@ Please type in,Πληκτρολογήστε
 Please type in letters and numbers from the image to start the export.,Πληκτρολογήστε γράμματα και αριθμούς από την εικόνα για να ξεκινήσει η εξαγωγή.
 Portrait,Κατακόρυφο
 Pre-filled from your selection. Edit as needed.,Έχει συμπληρωθεί εκ των προτέρων με βάση την επιλογή σας. Επεξεργαστείτε το όπως κρίνετε απαραίτητο.
+Predefined translation for locale {locale} is not available,Predefined translation for locale {locale} is not available
+"Predefined translation key ""{key}"" is not available for locale ""{language}"".","Predefined translation key ""{key}"" is not available for locale ""{language}""."
 Preflight scan completed.,Ολοκληρώθηκε ο προκαταρκτικός έλεγχος.
 Preparing required relationships.,Προετοιμασία των απαιτούμενων σχέσεων.
 Preparing required thesauri values.,Προετοιμασία των απαιτούμενων τιμών του θησαυρού όρων.
@@ -1225,6 +1249,7 @@ Process selected,Επεξεργασία επιλεγμένων
 Processed,Επεξεργασμένο
 Processed rows,Επεξεργασμένες σειρές
 Processing,Επεξεργασία σε εξέλιξη
+Processing {{count}} entities,Processing {{count}} entities
 Progress,Πρόοδος
 Properties,Ιδιότητες
 Properties from other templates in the collection using the same label,Ιδιότητες από άλλα πρότυπα της συλλογής που χρησιμοποιούν την ίδια ετικέτα
@@ -1282,6 +1307,9 @@ RAW,RAW
 "Re-runs the query against your current collection. Use this after importing
                         or editing entities—not when changing chart settings (save handles that).","Εκτελεί εκ νέου την ερώτηση στην τρέχουσα συλλογή σας. Χρησιμοποιήστε αυτή τη λειτουργία μετά την εισαγωγή
  ή την επεξεργασία οντοτήτων — όχι όταν αλλάζετε τις ρυθμίσεις του γραφήματος (αυτό το χειρίζεται η αποθήκευση)."
+Re-translate {{language}} {{label}},Re-translate {{language}} {{label}}
+Re-translate {{language}} from {{source}},Re-translate {{language}} from {{source}}
+Re-translate {{language}} from {{source}} — replaces what is there,Re-translate {{language}} from {{source}} — replaces what is there
 Re-uploaded document,Επαναφορτωμένο έγγραφο
 Ready,Έτοιμο
 Receiving email,Λήψη email
@@ -1325,6 +1353,7 @@ Remember username,Να θυμάσαι το όνομα χρήστη
 Remote public form destination not configured,Remote public form destination not configured
 Remote Server Unreachable,Απομακρυσμένος διακομιστής μη προσβάσιμος
 Remove,Αφαίρεση
+Remove {{title}} from selection,Remove {{title}} from selection
 Remove data source,Αφαίρεση πηγής δεδομένων
 Remove filter,Αφαίρεση φίλτρου
 Remove from connection,Αποσύνδεση
@@ -1437,6 +1466,8 @@ Seconds,Δευτερόλεπτα
 Secret keys,Μυστικά κλειδιά
 Security,Ασφάλεια
 Select,Επιλογή
+"Select {{name}}, {{type}}, {{size}}","Select {{name}}, {{type}}, {{size}}"
+"Select {{name}}, {{type}}, {{size}}, {{duration}}","Select {{name}}, {{type}}, {{size}}, {{duration}}"
 Select & Search,Επιλογή & Αναζήτηση
 "Select a dimension to see supported chart types, or use Metric for a total count.",Επιλέξτε μια διάσταση για να δείτε τους υποστηριζόμενους τύπους γραφημάτων ή χρησιμοποιήστε το «Μετρικό» για τον συνολικό αριθμό.
 Select a document to connect to a specific paragraph,Επιλέξτε ένα έγγραφο για να το συνδέσετε με μια συγκεκριμένη παράγραφο
@@ -1470,6 +1501,8 @@ Select...,Επιλέξτε...
 Select…,Επιλογή…
 Selected,Επιλεγμένα
 selected,επιλεγμένα
+Selected {{selected}} of {{total}},Selected {{selected}} of {{total}}
+Selected **{{selected}}** of **{{total}}**,Selected **{{selected}}** of **{{total}}**
 Selected entities,Επιλεγμένες οντότητες
 selected of,επιλεγμένα από
 Selected or suggested,Επιλεγμένα ή προτεινόμενα
@@ -1517,6 +1550,7 @@ Shared as editor,Κοινοποιήθηκε ως επιμελητής
 Shared as viewer,Κοινοποιήθηκε ως θεατής
 Show actions,Εμφάνιση ενεργειών
 Show all,Εμφάνιση όλων
+Show all {{count}} files,Show all {{count}} files
 Show cookie policy,Εμφάνιση πολιτικής cookie
 Show details,Εμφάνιση λεπτομερειών
 Show filters,Εμφάνιση φίλτρων
@@ -1524,13 +1558,16 @@ Show in cards,Εμφάνιση σε κάρτες
 Show information,Εμφάνιση πληροφοριών
 Show less,Εμφάνιση λιγότερων
 Show more,Εμφάνιση περισσότερων
+Show more — {{count}} remaining,Show more — {{count}} remaining
 Show password,Εμφάνιση κωδικού πρόσβασης
 Show remaining in panel,Εμφάνιση του υπολοίπου στο πλαίσιο
 Show the matches in,Εμφάνιση των αντιστοιχίσεων σε
 Show the selected records,Εμφάνιση των επιλεγμένων εγγραφών
 Show toolbar,Εμφάνιση γραμμής εργαλείων
 Showing,Εμφάνιση
+Showing **{{from}}-{{to}}** of **{{total}}**,Showing **{{from}}-{{to}}** of **{{total}}**
 Showing the top,Εμφάνιση των κορυφαίων
+Showing the top {{cap}} of {{total}} relationships,Showing the top {{cap}} of {{total}} relationships
 Shown in the header at,Εμφανίζεται στην κεφαλίδα σε
 shown of,εμφανιζόμενα από
 Side panel tabs,Καρτέλες πλευρικού πίνακα
@@ -1618,6 +1655,7 @@ Table of contents,Πίνακας περιεχομένων
 Table of contents saved successfully,Ο πίνακας περιεχομένων αποθηκεύτηκε με επιτυχία
 Table view,Προβολή πίνακα
 Tall,Ψηλή
+Target and Source template cannot be the same,Target and Source template cannot be the same
 Target entity,Οντότητα-στόχος
 Target entity type,Τύπος οντότητας-στόχου
 Target relationship type,Τύπος σχέσης στόχου
@@ -1819,6 +1857,7 @@ Translating,Translating
 Translation,Μετάφραση
 Translation service is unavailable,Translation service is unavailable
 translation.language_not_installed,"Language ""{language}"" is not installed."
+translation.predefined_key_not_found,"Predefined translation key ""{key}"" is not available for locale ""{language}""."
 translation.predefined_not_available,Predefined translation for locale {locale} is not available
 Translations,Μεταφράσεις
 Translations are still pending,Οι μεταφράσεις εκκρεμούν ακόμη
@@ -1873,6 +1912,7 @@ Updated settings,Οι ρυθμίσεις ενημερώθηκαν
 Updated translations,Οι μεταφράσεις ενημερώθηκαν
 Updated user,Ο χρήστης ενημερώθηκε
 Updating template properties across,Ενημερώνονται ιδιότητες προτύπου σε
+Updating template properties across {{count}} entities ...,Updating template properties across {{count}} entities ...
 Updating…,Ενημέρωση…
 Upload,Μεταφόρτωση
 Upload and select file,Μεταφόρτωση και επιλογή αρχείου
@@ -1887,6 +1927,7 @@ Uploaded document,Το έγγραφο μεταφορτώθηκε
 Uploaded file,Το αρχείο μεταφορτώθηκε
 Uploading,Μεταφόρτωση
 Uploading ...,Μεταφόρτωση...
+Uploading {{filename}} {{progress}}%,Uploading {{filename}} {{progress}}%
 Uploads,Μεταφορτώσεις
 URL,URL
 Use,Χρήση
@@ -1898,8 +1939,10 @@ Use image,Χρήση εικόνας
  χρειαστεί."
 Use this image?,Χρήση αυτής της εικόνας;
 Use URL,Χρήση URL
+Used in {{count}} refs — cannot delete,Used in {{count}} refs — cannot delete
 Used in {n} refs — cannot delete,Χρησιμοποιείται σε {n} αναφορές — δεν είναι δυνατή η διαγραφή
 Used in templates — cannot delete,Χρησιμοποιείται σε πρότυπα — δεν είναι δυνατή η διαγραφή
+Used in templates and {{count}} refs — cannot delete,Used in templates and {{count}} refs — cannot delete
 Used in templates and {n} refs — cannot delete,Χρησιμοποιείται σε πρότυπα και {n} αναφορές — δεν είναι δυνατή η διαγραφή
 User,Χρήστης
 User Action,Ενέργεια χρήστη
@@ -1942,6 +1985,12 @@ Uwazi UI,Uwazi UI
 uwazi.io,uwazi.io
 Validating,Έλεγχος
 Validating file structure and headers.,Έλεγχος της δομής του αρχείου και των κεφαλίδων.
+validation_error.additionalProperties,must NOT have additional properties: {property}
+validation_error.invalid_date,must be a date ({format})
+validation_error.invalid_type,"Invalid input: expected {expected}, received {received}"
+validation_error.required,must have required property '{property}'
+validation_error.taken,The name {name} is taken
+validation_error.too_small,Too small: expected {origin} to have >= {minimum}
 Value,Αξία
 Value and percentage,Τιμή και ποσοστό
 Value cannot be transformed to the correct type,Η τιμή δεν μπορεί να μετατραπεί στον σωστό τύπο
@@ -1987,6 +2036,7 @@ With your Uwazi username.,Με το όνομα χρήστη σας στο Uwazi.
 words that start with these letters,λέξεις που αρχίζουν με αυτά τα γράμματα
 "words that start with these letters, such as jurisdiction and jurists","λέξεις που αρχίζουν με αυτά τα γράμματα, όπως δικαιοσύνη και δικαιώματα"
 "words together and in that order, unlike without quotes","οι λέξεις μαζί και με αυτή τη σειρά, διαφορετικά από ό,τι χωρίς εισαγωγικά"
+Write the {{language}} {{label}} first,Write the {{language}} {{label}} first
 x,x
 x less,λιγότερα
 x more,περισσότερα
@@ -2013,9 +2063,3 @@ Zoom in,Μεγέθυνση
 Zoom in library view,Μεγέθυνση προβολής βιβλιοθήκης
 Zoom out,Σμίκρυνση
 Zoom out library view,Σμίκρυνση προβολής βιβλιοθήκης
-validation_error.invalid_date,must be a date ({format})
-validation_error.required,must have required property '{property}'
-validation_error.taken,The name {name} is taken
-validation_error.invalid_type,"Invalid input: expected {expected}, received {received}"
-validation_error.too_small,Too small: expected {origin} to have >= {minimum}
-validation_error.additionalProperties,must NOT have additional properties: {property}

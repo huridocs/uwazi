@@ -218,8 +218,9 @@ const RelationshipsActionBar = ({ compact = false }: RelationshipsActionBarProps
               {hasSelection && (
                 <>
                   <span className="text-xs text-ink-secondary">
-                    <Translate>Selected</Translate> {selectedCount} <Translate>of</Translate>{' '}
-                    {totalCount}
+                    <Translate params={{ selected: selectedCount, total: totalCount }}>
+                      {'Selected {{selected}} of {{total}}'}
+                    </Translate>
                   </span>
                   <Button
                     variant="danger"
@@ -253,10 +254,11 @@ const RelationshipsActionBar = ({ compact = false }: RelationshipsActionBarProps
                 Are you sure you want to delete this relationship? This action cannot be undone.
               </Translate>
             ) : (
-              <span>
-                <Translate>Are you sure you want to delete</Translate> {selectedCount}{' '}
-                <Translate>relationships? This action cannot be undone.</Translate>
-              </span>
+              <Translate params={{ count: selectedCount }}>
+                {
+                  'Are you sure you want to delete {{count}} relationships? This action cannot be undone.'
+                }
+              </Translate>
             )
           }
           acceptButton={<Translate>Delete</Translate>}

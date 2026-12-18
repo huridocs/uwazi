@@ -1,6 +1,13 @@
 Key,Korean
 """Costa Rica""","""인권 침해"""
 """the status""~5","""법적 상태""~5"
+{{empty}} of {{total}} other languages empty,{{empty}} of {{total}} other languages empty
+{{selected}} of {{total}},{{selected}} of {{total}}
+**{{current}}** of **{{total}}** hubs,**{{current}}** of **{{total}}** hubs
+"**{{relationships}}** relationships, **{{entities}}** entities","**{{relationships}}** relationships, **{{entities}}** entities"
+**{{selected}}** selected of **{{shown}}** shown of **{{total}}** entities,**{{selected}}** selected of **{{shown}}** shown of **{{total}}** entities
+**{{shown}}** shown of **{{total}}** entities,**{{shown}}** shown of **{{total}}** entities
+**{{start}}-{{end}}** of **{{total}}**,**{{start}}-{{end}}** of **{{total}}**
 *land,*랜드
 *please keep this key secret and don't share it.,*이 키는 비밀로 유지하시고 다른 사람과 공유하지 마십시오.
 + Add data source,+ 데이터 소스 추가
@@ -86,6 +93,7 @@ Added at the end of the thesaurus.,Added at the end of the thesaurus.
 Added in,Added in
 Added language,언어 추가
 Added new user,새 사용자 추가됨
+"Added relation type ""{{name}}""","Added relation type ""{{name}}"""
 "Added relation type ""{name}""","관계 유형 ""{name}""을 추가했습니다."
 added to hub with the following errors:,다음 오류와 함께 허브에 추가되었습니다:
 added to hub.,허브에 추가되었습니다.
@@ -140,6 +148,9 @@ application.property_creator.incorrect_property_type_error,The following type is
 Apply,적용
 Are you sure you want to continue?,정말 계속하시겠습니까?
 Are you sure you want to delete,정말 삭제하시겠습니까?
+"Are you sure you want to delete ""{{name}}""?","Are you sure you want to delete ""{{name}}""?"
+Are you sure you want to delete {{count}} files?,Are you sure you want to delete {{count}} files?
+Are you sure you want to delete {{count}} relationships? This action cannot be undone.,Are you sure you want to delete {{count}} relationships? This action cannot be undone.
 "Are you sure you want to delete the selected visualizations? This action cannot be
               undone.","선택한 시각화 항목을 정말 삭제하시겠습니까? 이 작업은
 되돌릴 수 없습니다."
@@ -310,6 +321,8 @@ Cookie preferences,쿠키 설정
 Copied,복사됨
 Copied to clipboard,클립보드에 복사됨
 Copy,복사
+Copy {{count}} field,Copy {{count}} field
+Copy {{count}} fields,Copy {{count}} fields
 Copy From,외부 복사
 Copy from,다음에서 복사
 Copy from this entity,이 엔티티에서 복사
@@ -439,6 +452,10 @@ Default template set successfully.,기본 템플릿이 성공적으로 설정되
 Default View,기본 보기
 Delete,삭제
 DELETE,삭제
+Delete {{count}} entities?,Delete {{count}} entities?
+Delete {{count}} entity?,Delete {{count}} entity?
+Delete {{count}} files,Delete {{count}} files
+Delete {{count}} files?,Delete {{count}} files?
 Delete entities and documents,엔티티 및 문서 삭제
 Delete entry,항목 삭제
 Delete file,파일 삭제
@@ -498,6 +515,7 @@ Done creating thesauri,시소러스 생성이 완료되었습니다.
 Done extracting files,파일 추출이 완료되었습니다.
 Done scanning,스캔 완료
 Download,다운로드
+Download {{count}} files,Download {{count}} files
 Download a third-party authenticator app from your mobile store.,모바일 앱 스토어에서 타사 인증 앱을 다운로드하세요.
 Download all,모두 다운로드
 Download failed rows,다운로드에 실패한 행
@@ -561,6 +579,7 @@ Entities across all languages,모든 언어의 엔티티
 Entities created,생성된 엔티티
 Entities updated,업데이트된 엔티티
 Entity,엔티티
+Entity {{sharedId}} not found,Entity {{sharedId}} not found
 Entity creation stage completed.,엔티티 생성 단계가 완료되었습니다.
 Entity deleted,엔티티가 삭제되었습니다.
 Entity Page,엔티티 페이지
@@ -648,6 +667,7 @@ files,파일
 Files and database usage,파일 및 데이터베이스 사용량
 Files list,파일 목록
 Fill,채우기
+Fill {{languages}} from {{language}},Fill {{languages}} from {{language}}
 Filter,필터
 Filter unauthorized relationships,"기본적으로, 제한된 엔티티를 가리키는 관계는 익명 사용자에게 표시되지만 링크는 연결되지 않습니다. 이 기능을 활성화하면 해당 관계가 완전히 숨겨져, 일반 사용자가 제한된 콘텐츠가 존재한다는 사실을 알 수 없게 됩니다."
 Filters,필터
@@ -749,6 +769,7 @@ ID:,ID:
 "If you want to continue, please type",계속하려면 다음을 입력하십시오:
 Image,이미지
 Image doesn't match the required size.,이미지 크기가 지정된 크기와 일치하지 않습니다.
+Image doesn't match the required size. Actual: {{actual}}. Expected: {{expected}},Image doesn't match the required size. Actual: {{actual}}. Expected: {{expected}}
 Import,업로드
 Import asset,자산 가져오기
 Import CSV,CSV 업로드
@@ -987,6 +1008,7 @@ New user,신규 사용자
 New value in,New value in
 Next,다음
 No,아니오
+No {{language}} {{label}} yet,No {{language}} {{label}} yet
 No attachments,첨부파일 없음
 No audio or video on this entity,이 엔티티에는 오디오나 비디오가 없습니다.
 No chart types match your search.,검색 조건에 맞는 차트 유형이 없습니다.
@@ -1187,6 +1209,8 @@ Please type in,다음 내용을 입력해 주세요
 Please type in letters and numbers from the image to start the export.,이미지에 있는 문자와 숫자를 입력해 추출을 시작하십시오.
 Portrait,세로
 Pre-filled from your selection. Edit as needed.,선택하신 내용으로 미리 채워져 있습니다. 필요에 따라 수정하세요.
+Predefined translation for locale {locale} is not available,Predefined translation for locale {locale} is not available
+"Predefined translation key ""{key}"" is not available for locale ""{language}"".","Predefined translation key ""{key}"" is not available for locale ""{language}""."
 Preflight scan completed.,프리플라이트 스캔이 완료되었습니다.
 Preparing required relationships.,필요한 관계를 준비하고 있습니다.
 Preparing required thesauri values.,필요한 시소러스 값을 준비하고 있습니다.
@@ -1218,6 +1242,7 @@ Process selected,선택 항목 처리
 Processed,처리됨
 Processed rows,처리된 행
 Processing,처리 중
+Processing {{count}} entities,Processing {{count}} entities
 Progress,진행 상황
 Properties,속성
 Properties from other templates in the collection using the same label,이 컬렉션 내 다른 템플릿의 속성이 동일한 라벨을 사용하고 있습니다.
@@ -1275,6 +1300,9 @@ RAW,RAW
 "Re-runs the query against your current collection. Use this after importing
                         or editing entities—not when changing chart settings (save handles that).","현재 컬렉션을 대상으로 쿼리를 다시 실행합니다. 엔티티를 가져오거나
 편집한 후에 이 기능을 사용하세요. 차트 설정을 변경할 때는 사용하지 마세요(차트 설정 변경 시 자동으로 처리됩니다)."
+Re-translate {{language}} {{label}},Re-translate {{language}} {{label}}
+Re-translate {{language}} from {{source}},Re-translate {{language}} from {{source}}
+Re-translate {{language}} from {{source}} — replaces what is there,Re-translate {{language}} from {{source}} — replaces what is there
 Re-uploaded document,다시 업로드된 문서
 Ready,준비됨
 Receiving email,수신 이메일 주소
@@ -1318,6 +1346,7 @@ Remember username,사용자 이름 기억하기
 Remote public form destination not configured,Remote public form destination not configured
 Remote Server Unreachable,원격 서버에 연결할 수 없음
 Remove,제거
+Remove {{title}} from selection,Remove {{title}} from selection
 Remove data source,데이터 소스 제거
 Remove filter,필터 제거
 Remove from connection,연결 해제
@@ -1430,6 +1459,8 @@ Seconds,초
 Secret keys,비밀 키
 Security,보안
 Select,선택
+"Select {{name}}, {{type}}, {{size}}","Select {{name}}, {{type}}, {{size}}"
+"Select {{name}}, {{type}}, {{size}}, {{duration}}","Select {{name}}, {{type}}, {{size}}, {{duration}}"
 Select & Search,선택 및 검색
 "Select a dimension to see supported chart types, or use Metric for a total count.","지원되는 차트 유형을 확인하려면 차원을 선택하거나, 총 개수를 확인하려면 ‘지표’를 사용하세요."
 Select a document to connect to a specific paragraph,특정 단락에 연결할 문서를 선택하세요
@@ -1463,6 +1494,8 @@ Select...,선택
 Select…,선택…
 Selected,선택됨
 selected,선택 완료
+Selected {{selected}} of {{total}},Selected {{selected}} of {{total}}
+Selected **{{selected}}** of **{{total}}**,Selected **{{selected}}** of **{{total}}**
 Selected entities,선택한 엔티티
 selected of,~ 중 선택됨
 Selected or suggested,선택된 또는 추천된
@@ -1510,6 +1543,7 @@ Shared as editor,편집자로 공유
 Shared as viewer,뷰어로 공유
 Show actions,작업 표시
 Show all,모두 보기
+Show all {{count}} files,Show all {{count}} files
 Show cookie policy,쿠키 정책 보기
 Show details,자세히 보기
 Show filters,필터 보기
@@ -1517,13 +1551,16 @@ Show in cards,카드에 표시하기
 Show information,정보 보기
 Show less,더 적게 보기
 Show more,자세히 보기
+Show more — {{count}} remaining,Show more — {{count}} remaining
 Show password,비밀번호 표시
 Show remaining in panel,패널에 남은 항목 표시
 Show the matches in,일치 항목 표시:
 Show the selected records,선택한 레코드 보기
 Show toolbar,도구 모음 표시
 Showing,표시 중
+Showing **{{from}}-{{to}}** of **{{total}}**,Showing **{{from}}-{{to}}** of **{{total}}**
 Showing the top,상위 결과 표시
+Showing the top {{cap}} of {{total}} relationships,Showing the top {{cap}} of {{total}} relationships
 Shown in the header at,헤더에 표시되는 크기
 shown of,/
 Side panel tabs,사이드 패널 탭
@@ -1611,6 +1648,7 @@ Table of contents,목차
 Table of contents saved successfully,목차가 성공적으로 저장되었습니다.
 Table view,테이블 뷰
 Tall,높음
+Target and Source template cannot be the same,Target and Source template cannot be the same
 Target entity,대상 엔티티
 Target entity type,대상 엔티티 유형
 Target relationship type,대상 관계 유형
@@ -1812,6 +1850,7 @@ Translating,Translating
 Translation,번역
 Translation service is unavailable,Translation service is unavailable
 translation.language_not_installed,"Language ""{language}"" is not installed."
+translation.predefined_key_not_found,"Predefined translation key ""{key}"" is not available for locale ""{language}""."
 translation.predefined_not_available,Predefined translation for locale {locale} is not available
 Translations,번역
 Translations are still pending,번역이 아직 진행 중입니다
@@ -1866,6 +1905,7 @@ Updated settings,업데이트된 설정
 Updated translations,업데이트된 번역본
 Updated user,업데이트된 사용자
 Updating template properties across,전체에서 템플릿 속성 업데이트
+Updating template properties across {{count}} entities ...,Updating template properties across {{count}} entities ...
 Updating…,업데이트 중…
 Upload,업로드
 Upload and select file,업로드 및 파일 선택
@@ -1880,6 +1920,7 @@ Uploaded document,업로드된 문서
 Uploaded file,업로드된 파일
 Uploading,업로드 중
 Uploading ...,업로드 중
+Uploading {{filename}} {{progress}}%,Uploading {{filename}} {{progress}}%
 Uploads,업로드
 URL,URL
 Use,사용
@@ -1891,8 +1932,10 @@ Use image,이미지 사용
 URL의 로케일 쿼리 매개변수를 변경하십시오."
 Use this image?,이 이미지를 사용할까요?
 Use URL,URL 사용
+Used in {{count}} refs — cannot delete,Used in {{count}} refs — cannot delete
 Used in {n} refs — cannot delete,{n}개의 참조에 사용 중 — 삭제할 수 없음
 Used in templates — cannot delete,템플릿에 사용 중 — 삭제할 수 없음
+Used in templates and {{count}} refs — cannot delete,Used in templates and {{count}} refs — cannot delete
 Used in templates and {n} refs — cannot delete,템플릿 및 {n} 개의 참조에 사용됨 — 삭제할 수 없음
 User,사용자
 User Action,사용자 작업
@@ -1935,6 +1978,12 @@ Uwazi UI,Uwazi UI
 uwazi.io,uwazi.io
 Validating,검증
 Validating file structure and headers.,파일 구조 및 헤더를 검증 중입니다.
+validation_error.additionalProperties,must NOT have additional properties: {property}
+validation_error.invalid_date,must be a date ({format})
+validation_error.invalid_type,"Invalid input: expected {expected}, received {received}"
+validation_error.required,must have required property '{property}'
+validation_error.taken,The name {name} is taken
+validation_error.too_small,Too small: expected {origin} to have >= {minimum}
 Value,값
 Value and percentage,값과 백분율
 Value cannot be transformed to the correct type,값을 올바른 형식으로 변환할 수 없습니다.
@@ -1980,6 +2029,7 @@ With your Uwazi username.,Uwazi 사용자 이름으로.
 words that start with these letters,이 글자로 시작하는 단어
 "words that start with these letters, such as jurisdiction and jurists","이 글자로 시작하는 단어, 예를 들어 법률과 법원"
 "words together and in that order, unlike without quotes","단어를 그 순서대로 함께, 따옴표 없을 때와 다름"
+Write the {{language}} {{label}} first,Write the {{language}} {{label}} first
 x,x
 x less,덜 보기
 x more,더 보기
@@ -2006,9 +2056,3 @@ Zoom in,확대
 Zoom in library view,라이브러리 뷰 확대
 Zoom out,축소
 Zoom out library view,라이브러리 뷰 축소
-validation_error.invalid_date,must be a date ({format})
-validation_error.required,must have required property '{property}'
-validation_error.taken,The name {name} is taken
-validation_error.invalid_type,"Invalid input: expected {expected}, received {received}"
-validation_error.too_small,Too small: expected {origin} to have >= {minimum}
-validation_error.additionalProperties,must NOT have additional properties: {property}

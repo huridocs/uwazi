@@ -18,10 +18,15 @@ jest.mock('../EntityFilesContext', () => ({
   useEntityFiles: () => mockEntityFiles,
 }));
 
-jest.mock('#app/I18N/index.js', () => ({
-  Translate: ({ children }: { children: React.ReactNode }) => <>{children}</>,
-  t: (_ctx: string, key: string) => key,
-}));
+jest.mock('#app/I18N/index.js', () => {
+  const { applyTranslationParams } = jest.requireActual('#shared/translate.js');
+  return {
+    Translate: ({ children, params }: { children: string; params?: Record<string, unknown> }) => (
+      <>{applyTranslationParams(children, params)}</>
+    ),
+    t: (_ctx: string, key: string, ...rest: unknown[]) => applyTranslationParams(key, rest[3]),
+  };
+});
 
 const fileRow = ({
   rowId,

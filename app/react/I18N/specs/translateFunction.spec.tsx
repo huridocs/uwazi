@@ -23,7 +23,8 @@ describe('t function', () => {
   };
 
   beforeEach(() => {
-    atomStore.set(translationsAtom, translations);
+    // Clone so socket handlers that mutate contexts in place cannot poison later tests.
+    atomStore.set(translationsAtom, JSON.parse(JSON.stringify(translations)));
     atomStore.set(localeAtom, locale);
     locale = 'es';
   });
@@ -140,6 +141,27 @@ describe('t function', () => {
     it('should use it as default text', () => {
       renderEnvironment('System', 'not translated', undefined, false);
       expect(renderResult.getByText('not translated')).toBeInTheDocument();
+    });
+  });
+
+  describe('params interpolation', () => {
+    it('should interpolate params when returning a component', () => {
+      renderEnvironment('System', 'welcomeName', 'Hello {{name}}, welcome!', true, undefined, {
+        name: 'Juan',
+      });
+      expect(renderResult.getByText('Hola Juan, bienvenido!')).toBeInTheDocument();
+    });
+
+    it('should interpolate params when returning a string', () => {
+      const result = t('System', 'welcomeName', 'Hello {{name}}, welcome!', false, undefined, {
+        name: 'Ana',
+      });
+      expect(result).toBe('Hola Ana, bienvenido!');
+    });
+
+    it('should leave missing placeholders unchanged', () => {
+      const result = t('System', 'welcomeName', 'Hello {{name}}, welcome!', false, undefined, {});
+      expect(result).toBe('Hola {{name}}, bienvenido!');
     });
   });
 

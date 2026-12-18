@@ -148,7 +148,7 @@ const EntityFilesBlock = () => {
           className="self-start text-xs font-medium text-ink-secondary"
           onClick={() => setExpanded(true)}
         >
-          <Translate>Show all</Translate> {files.total} <Translate>files</Translate>
+          <Translate params={{ count: files.total }}>{'Show all {{count}} files'}</Translate>
         </button>
       ) : null}
       {preview ? <FilePreviewModal row={preview} onClose={() => setPreview(null)} /> : null}

@@ -1,6 +1,13 @@
 Key,Arabic
 """Costa Rica""","""كوستاريكا"""
 """the status""~5","""الوضع القانوني""~5"
+{{empty}} of {{total}} other languages empty,{{empty}} of {{total}} other languages empty
+{{selected}} of {{total}},{{selected}} of {{total}}
+**{{current}}** of **{{total}}** hubs,**{{current}}** of **{{total}}** hubs
+"**{{relationships}}** relationships, **{{entities}}** entities","**{{relationships}}** relationships, **{{entities}}** entities"
+**{{selected}}** selected of **{{shown}}** shown of **{{total}}** entities,**{{selected}}** selected of **{{shown}}** shown of **{{total}}** entities
+**{{shown}}** shown of **{{total}}** entities,**{{shown}}** shown of **{{total}}** entities
+**{{start}}-{{end}}** of **{{total}}**,**{{start}}-{{end}}** of **{{total}}**
 *land,*ستان
 *please keep this key secret and don't share it.,*يرجى الحفاظ على سرية هذا الرمز وعدم مشاركته مع أي شخص.
 + Add data source,+ إضافة مصدر بيانات
@@ -86,6 +93,7 @@ Added at the end of the thesaurus.,Added at the end of the thesaurus.
 Added in,Added in
 Added language,لغة مضافة
 Added new user,تمت إضافة مستخدم جديد
+"Added relation type ""{{name}}""","Added relation type ""{{name}}"""
 "Added relation type ""{name}""","تمت إضافة نوع العلاقة ""{name}"""
 added to hub with the following errors:,تمت إضافته إلى المركز مع الأخطاء التالية:
 added to hub.,أُضيفت إلى المركز.
@@ -140,6 +148,9 @@ application.property_creator.incorrect_property_type_error,The following type is
 Apply,تطبيق
 Are you sure you want to continue?,هل أنت متأكد من أنك تريد المتابعة؟
 Are you sure you want to delete,هل أنت متأكد من أنك تريد حذف
+"Are you sure you want to delete ""{{name}}""?","Are you sure you want to delete ""{{name}}""?"
+Are you sure you want to delete {{count}} files?,Are you sure you want to delete {{count}} files?
+Are you sure you want to delete {{count}} relationships? This action cannot be undone.,Are you sure you want to delete {{count}} relationships? This action cannot be undone.
 "Are you sure you want to delete the selected visualizations? This action cannot be
               undone.","هل أنت متأكد من رغبتك في حذف العروض المرئية المحددة؟ لا يمكن
  التراجع عن هذا الإجراء."
@@ -312,6 +323,8 @@ Cookie preferences,تفضيلات ملفات تعريف الارتباط
 Copied,تم النسخ
 Copied to clipboard,تم نسخه إلى الحافظة
 Copy,نسخ
+Copy {{count}} field,Copy {{count}} field
+Copy {{count}} fields,Copy {{count}} fields
 Copy From,النسخ من
 Copy from,النسخ من
 Copy from this entity,النسخ من هذا الكيان
@@ -441,6 +454,10 @@ Default template set successfully.,تم تعيين القالب الافتراض
 Default View,العرض الافتراضي
 Delete,حذف
 DELETE,حذف
+Delete {{count}} entities?,Delete {{count}} entities?
+Delete {{count}} entity?,Delete {{count}} entity?
+Delete {{count}} files,Delete {{count}} files
+Delete {{count}} files?,Delete {{count}} files?
 Delete entities and documents,حذف الكيانات والمستندات
 Delete entry,حذف الإدخال
 Delete file,مسح الملف
@@ -500,6 +517,7 @@ Done creating thesauri,تم الانتهاء من إنشاء قوائم المر
 Done extracting files,تم استخراج الملفات
 Done scanning,انتهى المسح
 Download,تحميل
+Download {{count}} files,Download {{count}} files
 Download a third-party authenticator app from your mobile store.,قم بتنزيل تطبيق مصادقة تابع لجهة خارجية من متجر التطبيقات على هاتفك المحمول.
 Download all,تنزيل الكل
 Download failed rows,تنزيل الصفوف التي فشل تحميلها
@@ -563,6 +581,7 @@ Entities across all languages,الكيانات في جميع اللغات
 Entities created,الكيانات التي تم إنشاؤها
 Entities updated,الكيانات التي تم تحديثها
 Entity,كيان
+Entity {{sharedId}} not found,Entity {{sharedId}} not found
 Entity creation stage completed.,اكتملت مرحلة إنشاء الكيان.
 Entity deleted,تم حذف الكيان
 Entity Page,صفحة الكيان
@@ -650,6 +669,7 @@ files,الملفات
 Files and database usage,استخدام الملفات وقواعد البيانات
 Files list,قائمة الملفات
 Fill,تعبئة
+Fill {{languages}} from {{language}},Fill {{languages}} from {{language}}
 Filter,تصفية
 Filter unauthorized relationships,بشكل افتراضي، تكون العلاقات التي تشير إلى كيانات محظورة مرئية للمستخدمين المجهولين، لكنها غير مرتبطة. وعند تمكين هذه الميزة، تُخفى هذه العلاقات تمامًا، مما يمنع المستخدمين العاديين من معرفة وجود محتوى محظور.
 Filters,قوائم تصفيه البيانات
@@ -751,6 +771,7 @@ ID:,رقم التعريف:
 "If you want to continue, please type",إذا كنت ترغب في المتابعة، يرجى كتابة
 Image,صورة
 Image doesn't match the required size.,الصورة لا تتوافق مع الحجم المطلوب.
+Image doesn't match the required size. Actual: {{actual}}. Expected: {{expected}},Image doesn't match the required size. Actual: {{actual}}. Expected: {{expected}}
 Import,استيراد
 Import asset,استيراد الأصول
 Import CSV,استيراد ملف القيم المفصولة بفواصل
@@ -994,6 +1015,7 @@ New user,مستخدم جديد
 New value in,New value in
 Next,التالي
 No,لا
+No {{language}} {{label}} yet,No {{language}} {{label}} yet
 No attachments,لا توجد مرفقات
 No audio or video on this entity,لا يوجد صوت أو فيديو لهذا الكيان
 No chart types match your search.,لا توجد أنواع من الرسوم البيانية تتطابق مع بحثك.
@@ -1194,6 +1216,8 @@ Please type in,يرجى كتابة
 Please type in letters and numbers from the image to start the export.,يرجى كتابة الحروف والأرقام من الصورة لبدء التصدير.
 Portrait,عمودي
 Pre-filled from your selection. Edit as needed.,تم ملؤها مسبقًا وفقًا لاختيارك. قم بتعديلها حسب الحاجة.
+Predefined translation for locale {locale} is not available,Predefined translation for locale {locale} is not available
+"Predefined translation key ""{key}"" is not available for locale ""{language}"".","Predefined translation key ""{key}"" is not available for locale ""{language}""."
 Preflight scan completed.,اكتمل الفحص التمهيدي.
 Preparing required relationships.,إعداد العلاقات المطلوبة.
 Preparing required thesauri values.,إعداد قيم المعجم المصطلحي المطلوبة.
@@ -1225,6 +1249,7 @@ Process selected,معالجة العناصر المحددة
 Processed,تمت معالجته
 Processed rows,الصفوف التي تمت معالجتها
 Processing,معالجة
+Processing {{count}} entities,Processing {{count}} entities
 Progress,التقدم
 Properties,الخصائص
 Properties from other templates in the collection using the same label,خصائص من قوالب أخرى في المجموعة تستخدم التسمية نفسها
@@ -1282,6 +1307,9 @@ RAW,RAW
 "Re-runs the query against your current collection. Use this after importing
                         or editing entities—not when changing chart settings (save handles that).","إعادة تشغيل الاستعلام على المجموعة الحالية. استخدم هذه الميزة بعد استيراد
  أو تعديل الكيانات — وليس عند تغيير إعدادات المخطط (فعمليّة الحفظ تتولى ذلك)."
+Re-translate {{language}} {{label}},Re-translate {{language}} {{label}}
+Re-translate {{language}} from {{source}},Re-translate {{language}} from {{source}}
+Re-translate {{language}} from {{source}} — replaces what is there,Re-translate {{language}} from {{source}} — replaces what is there
 Re-uploaded document,وثيقة أعيد تحميلها
 Ready,جاهز
 Receiving email,البريد الالكتروني المستقبل
@@ -1325,6 +1353,7 @@ Remember username,تذكّر اسم المستخدم
 Remote public form destination not configured,Remote public form destination not configured
 Remote Server Unreachable,لا يمكن الوصول إلى الخادم البعيد
 Remove,إزالة
+Remove {{title}} from selection,Remove {{title}} from selection
 Remove data source,إزالة مصدر البيانات
 Remove filter,إزالة عامل التصفية
 Remove from connection,إزالة من الارتباط
@@ -1437,6 +1466,8 @@ Seconds,ثوانٍ
 Secret keys,المفاتيح السرية
 Security,الأمان
 Select,اختر
+"Select {{name}}, {{type}}, {{size}}","Select {{name}}, {{type}}, {{size}}"
+"Select {{name}}, {{type}}, {{size}}, {{duration}}","Select {{name}}, {{type}}, {{size}}, {{duration}}"
 Select & Search,اختر وابحث
 "Select a dimension to see supported chart types, or use Metric for a total count.",اختر بعدًا ما للاطلاع على أنواع المخططات المدعومة، أو استخدم «المقياس» للحصول على العدد الإجمالي.
 Select a document to connect to a specific paragraph,اختر مستندًا للربط بفقرة معينة
@@ -1470,6 +1501,8 @@ Select...,اختار...
 Select…,تحديد…
 Selected,مُختار
 selected,المحدد
+Selected {{selected}} of {{total}},Selected {{selected}} of {{total}}
+Selected **{{selected}}** of **{{total}}**,Selected **{{selected}}** of **{{total}}**
 Selected entities,الكيانات المحددة
 selected of,مختار من
 Selected or suggested,مختارة أو مقترحة
@@ -1517,6 +1550,7 @@ Shared as editor,المشاركة كمحرر
 Shared as viewer,المشاركة كمشاهد
 Show actions,إظهار الإجراءات
 Show all,إظهار الكل
+Show all {{count}} files,Show all {{count}} files
 Show cookie policy,عرض سياسة ملف تعريف الارتباط
 Show details,إظهار التفاصيل
 Show filters,إظهار عوامل التصفية
@@ -1524,13 +1558,16 @@ Show in cards,اظهر في البطاقات
 Show information,عرض المعلومات
 Show less,إظهار أقل
 Show more,أظهر المزيد
+Show more — {{count}} remaining,Show more — {{count}} remaining
 Show password,إظهار كلمة المرور
 Show remaining in panel,إظهار ما تبقى في اللوحة
 Show the matches in,إظهار المطابقات في
 Show the selected records,إظهار السجلات المحددة
 Show toolbar,إظهار شريط الأدوات
 Showing,عرض
+Showing **{{from}}-{{to}}** of **{{total}}**,Showing **{{from}}-{{to}}** of **{{total}}**
 Showing the top,عرض الجزء العلوي
+Showing the top {{cap}} of {{total}} relationships,Showing the top {{cap}} of {{total}} relationships
 Shown in the header at,يظهر في الترويسة بحجم
 shown of,مبين
 Side panel tabs,علامات تبويب اللوحة الجانبية
@@ -1618,6 +1655,7 @@ Table of contents,جدول المحتويات
 Table of contents saved successfully,تم حفظ جدول المحتويات بنجاح
 Table view,معاينة الجدول
 Tall,مرتفع
+Target and Source template cannot be the same,Target and Source template cannot be the same
 Target entity,الكيان المستهدف
 Target entity type,نوع الكيان المستهدف
 Target relationship type,نوع العلاقة المستهدفة
@@ -1819,6 +1857,7 @@ Translating,Translating
 Translation,الترجمة
 Translation service is unavailable,Translation service is unavailable
 translation.language_not_installed,"Language ""{language}"" is not installed."
+translation.predefined_key_not_found,"Predefined translation key ""{key}"" is not available for locale ""{language}""."
 translation.predefined_not_available,Predefined translation for locale {locale} is not available
 Translations,الترجمات
 Translations are still pending,الترجمات لا تزال قيد الانتظار
@@ -1873,6 +1912,7 @@ Updated settings,تم تحديث الإعدادات
 Updated translations,تم تحديث الترجمات
 Updated user,تم تحديث المستخدم
 Updating template properties across,تحديث خصائص القوالب في جميع أنحاء
+Updating template properties across {{count}} entities ...,Updating template properties across {{count}} entities ...
 Updating…,جاري التحديث…
 Upload,رفع
 Upload and select file,حمل الملف واختره
@@ -1887,6 +1927,7 @@ Uploaded document,المستند الذي تم تحميله
 Uploaded file,الملف الذي تم تحميله
 Uploading,جاري التحميل
 Uploading ...,تحميل...
+Uploading {{filename}} {{progress}}%,Uploading {{filename}} {{progress}}%
 Uploads,تحميلات
 URL,عنوان URL
 Use,استخدام
@@ -1898,8 +1939,10 @@ Use image,استخدام الصورة
  لزم الأمر."
 Use this image?,استخدام هذه الصورة؟
 Use URL,استخدام عنوان URL
+Used in {{count}} refs — cannot delete,Used in {{count}} refs — cannot delete
 Used in {n} refs — cannot delete,تم استخدامه في {n} مرجع — لا يمكن حذفه
 Used in templates — cannot delete,يُستخدم في القوالب — لا يمكن حذفه
+Used in templates and {{count}} refs — cannot delete,Used in templates and {{count}} refs — cannot delete
 Used in templates and {n} refs — cannot delete,يُستخدم في القوالب و{n} مرجعًا — لا يمكن حذفه
 User,المستخدم
 User Action,إجراء المستخدم
@@ -1942,6 +1985,12 @@ Uwazi UI,واجهة استخدام أوازي
 uwazi.io,uwazi.io
 Validating,التحقق من الصحة
 Validating file structure and headers.,التحقق من صحة بنية الملف ورؤوسه.
+validation_error.additionalProperties,must NOT have additional properties: {property}
+validation_error.invalid_date,must be a date ({format})
+validation_error.invalid_type,"Invalid input: expected {expected}, received {received}"
+validation_error.required,must have required property '{property}'
+validation_error.taken,The name {name} is taken
+validation_error.too_small,Too small: expected {origin} to have >= {minimum}
 Value,قيمة
 Value and percentage,القيمة والنسبة المئوية
 Value cannot be transformed to the correct type,لا يمكن تحويل القيمة إلى النوع الصحيح
@@ -1987,6 +2036,7 @@ With your Uwazi username.,باسم مستخدم Uwazi.
 words that start with these letters,كلمات تبدأ بهذه الأحرف
 "words that start with these letters, such as jurisdiction and jurists",كلمات تبدأ بهذه الأحرف، مثل قانون وقانوني
 "words together and in that order, unlike without quotes",الكلمات معًا وبهذا الترتيب، بخلاف كتابتها بلا علامات تنصيص
+Write the {{language}} {{label}} first,Write the {{language}} {{label}} first
 x,x
 x less,X أقل
 x more,X أكثر
@@ -2013,9 +2063,3 @@ Zoom in,تكبير
 Zoom in library view,تكبير في المعاينة المكتبية
 Zoom out,تصغير
 Zoom out library view,تصغير في المعاينة المكتبية
-validation_error.invalid_date,must be a date ({format})
-validation_error.required,must have required property '{property}'
-validation_error.taken,The name {name} is taken
-validation_error.invalid_type,"Invalid input: expected {expected}, received {received}"
-validation_error.too_small,Too small: expected {origin} to have >= {minimum}
-validation_error.additionalProperties,must NOT have additional properties: {property}

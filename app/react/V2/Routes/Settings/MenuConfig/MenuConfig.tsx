@@ -17,6 +17,7 @@ import { MenuForm } from './components/MenuForm.js';
 import { columns } from './components/TableComponents.js';
 import { Link, formatMenuLinks, sanitizeIds } from './shared.js';
 import { useRequestStatus } from '#V2/atoms/requestStatusAtom.js';
+import { useServices } from '#V2/services/index.js';
 
 const menuSidepanelTitle = (link?: Link & { parentId?: string }): string => {
   const isNew = link?.title === '';
@@ -48,6 +49,7 @@ const MenuConfig = () => {
   const [selectedLinks, setSelectedLinks] = useState<RowSelectionState>({});
   const [isSidepanelOpen, setIsSidepanelOpen] = useState(false);
   const { notify } = useRequestStatus();
+  const { settings: settingsService } = useServices();
   const revalidator = useRevalidator();
   const [formValues, setFormValues] = useState<Link & { parentId?: string }>();
   const [showModal, setShowModal] = useState(false);
@@ -75,7 +77,7 @@ const MenuConfig = () => {
   };
 
   const save = async () => {
-    const [settings, error] = await SettingsAPI.saveLinks(linkState.map(sanitizeIds));
+    const [settings, error] = await settingsService.saveLinks(linkState.map(sanitizeIds));
     if (error) {
       notify(
         'error',
@@ -154,12 +156,18 @@ const MenuConfig = () => {
               >
                 <Translate>Delete</Translate>
               </Button>
-              <Translate>Selected</Translate>&nbsp;{Object.keys(selectedLinks).length}&nbsp;
-              <Translate>of</Translate>&nbsp;
-              {linkState.reduce(
-                (acc, link) => acc + (link.type === 'group' ? (link.subRows?.length || 1) + 1 : 1),
-                0
-              )}
+              <Translate
+                params={{
+                  selected: Object.keys(selectedLinks).length,
+                  total: linkState.reduce(
+                    (acc, link) =>
+                      acc + (link.type === 'group' ? (link.subRows?.length || 1) + 1 : 1),
+                    0
+                  ),
+                }}
+              >
+                {'Selected {{selected}} of {{total}}'}
+              </Translate>
             </div>
           )}
           {Object.keys(selectedLinks).length === 0 && (

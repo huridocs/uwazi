@@ -1,4 +1,5 @@
 import React from 'react';
+import { Translate } from '#app/I18N/index.js';
 import { ConfirmationModal } from '#V2/Components/UI/index.js';
 import { useEntityFiles } from './EntityFilesContext.js';
 
@@ -10,10 +11,20 @@ const FilesDeleteConfirmationModal = () => {
   }
 
   const isBulk = pendingDeleteRows.length > 1;
-  const header = isBulk ? `Delete ${pendingDeleteRows.length} files?` : 'Delete file?';
-  const body = isBulk
-    ? `Are you sure you want to delete ${pendingDeleteRows.length} files?`
-    : `Are you sure you want to delete "${pendingDeleteRows[0].displayName}"?`;
+  const header = isBulk ? (
+    <Translate params={{ count: pendingDeleteRows.length }}>{'Delete {{count}} files?'}</Translate>
+  ) : (
+    'Delete file?'
+  );
+  const body = isBulk ? (
+    <Translate params={{ count: pendingDeleteRows.length }}>
+      {'Are you sure you want to delete {{count}} files?'}
+    </Translate>
+  ) : (
+    <Translate params={{ name: pendingDeleteRows[0].displayName }}>
+      {'Are you sure you want to delete "{{name}}"?'}
+    </Translate>
+  );
 
   return (
     <ConfirmationModal

@@ -152,8 +152,11 @@ const RelationshipTypes = () => {
               >
                 <Translate>Delete</Translate>
               </Button>
-              <Translate>Selected</Translate> {selectedItems.length} <Translate>of</Translate>
-              {relationshipTypes.length}
+              <Translate
+                params={{ selected: selectedItems.length, total: relationshipTypes.length }}
+              >
+                {'Selected {{selected}} of {{total}}'}
+              </Translate>
             </div>
           )}
           {selectedItems.length === 0 && (

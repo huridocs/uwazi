@@ -1,6 +1,13 @@
 Key,Ukrainian
 """Costa Rica""","""Коста-Ріка"""
 """the status""~5","""правовий статус""~5"
+{{empty}} of {{total}} other languages empty,{{empty}} of {{total}} other languages empty
+{{selected}} of {{total}},{{selected}} of {{total}}
+**{{current}}** of **{{total}}** hubs,**{{current}}** of **{{total}}** hubs
+"**{{relationships}}** relationships, **{{entities}}** entities","**{{relationships}}** relationships, **{{entities}}** entities"
+**{{selected}}** selected of **{{shown}}** shown of **{{total}}** entities,**{{selected}}** selected of **{{shown}}** shown of **{{total}}** entities
+**{{shown}}** shown of **{{total}}** entities,**{{shown}}** shown of **{{total}}** entities
+**{{start}}-{{end}}** of **{{total}}**,**{{start}}-{{end}}** of **{{total}}**
 *land,*ландія
 *please keep this key secret and don't share it.,"*будь ласка, зберігайте цей ключ у таємниці та не передавайте його нікому."
 + Add data source,+ Додати джерело даних
@@ -86,6 +93,7 @@ Added at the end of the thesaurus.,Added at the end of the thesaurus.
 Added in,Added in
 Added language,Додано мову
 Added new user,Додано нового користувача
+"Added relation type ""{{name}}""","Added relation type ""{{name}}"""
 "Added relation type ""{name}""","Додано тип зв’язку ""{name}"""
 added to hub with the following errors:,додано до хабу з наступними помилками:
 added to hub.,додано до хабу.
@@ -140,6 +148,9 @@ application.property_creator.incorrect_property_type_error,The following type is
 Apply,Подати заявку
 Are you sure you want to continue?,"Ви впевнені, що хочете продовжувати?"
 Are you sure you want to delete,"Ви впевнені, що хочете видалити"
+"Are you sure you want to delete ""{{name}}""?","Are you sure you want to delete ""{{name}}""?"
+Are you sure you want to delete {{count}} files?,Are you sure you want to delete {{count}} files?
+Are you sure you want to delete {{count}} relationships? This action cannot be undone.,Are you sure you want to delete {{count}} relationships? This action cannot be undone.
 "Are you sure you want to delete the selected visualizations? This action cannot be
               undone.","Ви впевнені, що хочете видалити вибрані візуалізації? Цю дію неможливо
  скасувати."
@@ -313,6 +324,8 @@ Cookie preferences,Налаштування файлів cookie
 Copied,Скопійовано
 Copied to clipboard,Скопійовано в буфер обміну
 Copy,Копіювати
+Copy {{count}} field,Copy {{count}} field
+Copy {{count}} fields,Copy {{count}} fields
 Copy From,Копіювати з
 Copy from,Копіювати з
 Copy from this entity,Копіювати з цього об'єкта
@@ -442,6 +455,10 @@ Default template set successfully.,Шаблон за замовчуванням 
 Default View,Вигляд за замовчуванням
 Delete,Видалити
 DELETE,Видалити
+Delete {{count}} entities?,Delete {{count}} entities?
+Delete {{count}} entity?,Delete {{count}} entity?
+Delete {{count}} files,Delete {{count}} files
+Delete {{count}} files?,Delete {{count}} files?
 Delete entities and documents,Видалити документи та об'єкти
 Delete entry,Видалити запис
 Delete file,Видалити файл
@@ -501,6 +518,7 @@ Done creating thesauri,Створення тезаурусів завершен�
 Done extracting files,Витягнення файлів завершено
 Done scanning,Сканування завершено
 Download,Завантажити
+Download {{count}} files,Download {{count}} files
 Download a third-party authenticator app from your mobile store.,Завантажте сторонній додаток-автентифікатор з вашого мобільного магазину.
 Download all,Завантажити все
 Download failed rows,"Завантажити рядки, для яких сталася помилка"
@@ -564,6 +582,7 @@ Entities across all languages,Сутності всіма мовами
 Entities created,Створені об’єкти
 Entities updated,Оновлені об’єкти
 Entity,Об'єкт
+Entity {{sharedId}} not found,Entity {{sharedId}} not found
 Entity creation stage completed.,Етап створення об’єкта завершено.
 Entity deleted,Сутність видалено
 Entity Page,Сторінка сутності
@@ -651,6 +670,7 @@ files,файли
 Files and database usage,Використання файлів і баз даних
 Files list,Список файлів
 Fill,Заповнити
+Fill {{languages}} from {{language}},Fill {{languages}} from {{language}}
 Filter,Фільтр
 Filter unauthorized relationships,"За замовчуванням зв’язки, що вказують на об’єкти з обмеженим доступом, відображаються анонімним користувачам, але не пов’язані з ними. Якщо цю опцію увімкнути, такі зв’язки повністю приховуються, що не дозволяє звичайним користувачам дізнатися про існування вмісту з обмеженим доступом."
 Filters,Фільтри
@@ -752,6 +772,7 @@ ID:,ПОСВІДЧЕННЯ ОСОБИ:
 "If you want to continue, please type","Якщо ви хочете продовжити, будь ласка, введіть"
 Image,Зображення
 Image doesn't match the required size.,Зображення не відповідає необхідному розміру.
+Image doesn't match the required size. Actual: {{actual}}. Expected: {{expected}},Image doesn't match the required size. Actual: {{actual}}. Expected: {{expected}}
 Import,Імпортувати
 Import asset,Імпортний актив
 Import CSV,Імпортувати CSV
@@ -995,6 +1016,7 @@ New user,Новий користувач
 New value in,New value in
 Next,Наступний
 No,Ні
+No {{language}} {{label}} yet,No {{language}} {{label}} yet
 No attachments,Немає вкладень
 No audio or video on this entity,У цьому об’єкті немає аудіо чи відео
 No chart types match your search.,Жоден тип діаграми не відповідає вашому запиту.
@@ -1195,6 +1217,8 @@ Please type in,"Будь ласка, введіть"
 Please type in letters and numbers from the image to start the export.,"Будь ласка, введіть літери та цифри з зображення, щоб розпочати експорт."
 Portrait,Книжкова
 Pre-filled from your selection. Edit as needed.,Попередньо заповнено відповідно до вашого вибору. Відредагуйте за потреби.
+Predefined translation for locale {locale} is not available,Predefined translation for locale {locale} is not available
+"Predefined translation key ""{key}"" is not available for locale ""{language}"".","Predefined translation key ""{key}"" is not available for locale ""{language}""."
 Preflight scan completed.,Попереднє сканування завершено.
 Preparing required relationships.,Підготовка необхідних зв’язків.
 Preparing required thesauri values.,Підготовка необхідних значень тезаурусу.
@@ -1226,6 +1250,7 @@ Process selected,Вибрано процес
 Processed,Оброблено
 Processed rows,Оброблені рядки
 Processing,Обробка
+Processing {{count}} entities,Processing {{count}} entities
 Progress,Прогрес
 Properties,Властивості
 Properties from other templates in the collection using the same label,"Властивості з інших шаблонів у колекціях, які використовують цю ж мітку"
@@ -1283,6 +1308,9 @@ RAW,RAW
 "Re-runs the query against your current collection. Use this after importing
                         or editing entities—not when changing chart settings (save handles that).","Повторно виконує запит щодо вашої поточної колекції. Використовуйте цю функцію після імпорту
 або редагування об’єктів — але не під час зміни налаштувань діаграми (це робить функція ""Зберегти"")."
+Re-translate {{language}} {{label}},Re-translate {{language}} {{label}}
+Re-translate {{language}} from {{source}},Re-translate {{language}} from {{source}}
+Re-translate {{language}} from {{source}} — replaces what is there,Re-translate {{language}} from {{source}} — replaces what is there
 Re-uploaded document,Перезавантажений документ
 Ready,Готово
 Receiving email,Електронна пошта одержувача
@@ -1326,6 +1354,7 @@ Remember username,Запам’ятати ім’я користувача
 Remote public form destination not configured,Remote public form destination not configured
 Remote Server Unreachable,Віддалений сервер недоступний
 Remove,Видалити
+Remove {{title}} from selection,Remove {{title}} from selection
 Remove data source,Видалити джерело даних
 Remove filter,Видалити фільтр
 Remove from connection,Видалити зі зв’язку
@@ -1438,6 +1467,8 @@ Seconds,Секунди
 Secret keys,Секретні ключі
 Security,Безпека
 Select,Виберіть
+"Select {{name}}, {{type}}, {{size}}","Select {{name}}, {{type}}, {{size}}"
+"Select {{name}}, {{type}}, {{size}}, {{duration}}","Select {{name}}, {{type}}, {{size}}, {{duration}}"
 Select & Search,Вибір та пошук
 "Select a dimension to see supported chart types, or use Metric for a total count.","Виберіть параметр, щоб переглянути типи діаграм, що підтримуються, або скористайтеся параметром ""Показник"", щоб отримати загальну кількість."
 Select a document to connect to a specific paragraph,"Виберіть документ, щоб перейти до конкретного абзацу"
@@ -1471,6 +1502,8 @@ Select...,Вибрати...
 Select…,Вибрати…
 Selected,Вибране
 selected,вибраний
+Selected {{selected}} of {{total}},Selected {{selected}} of {{total}}
+Selected **{{selected}}** of **{{total}}**,Selected **{{selected}}** of **{{total}}**
 Selected entities,Вибрані об'єкти
 selected of,вибраний із
 Selected or suggested,Вибрані або запропоновані
@@ -1518,6 +1551,7 @@ Shared as editor,Поширено для редагування
 Shared as viewer,Поширено для перегляду
 Show actions,Показати дії
 Show all,Показати все
+Show all {{count}} files,Show all {{count}} files
 Show cookie policy,Показати політику cookie
 Show details,Показати деталі
 Show filters,Показати фільтри
@@ -1525,13 +1559,16 @@ Show in cards,Показати в картках
 Show information,Показати інформацію
 Show less,Показати менше
 Show more,Показати більше
+Show more — {{count}} remaining,Show more — {{count}} remaining
 Show password,Показати пароль
 Show remaining in panel,Показати залишок у панелі
 Show the matches in,Показати збіги в
 Show the selected records,Показати вибрані записи
 Show toolbar,Показати панель інструментів
 Showing,Показати
+Showing **{{from}}-{{to}}** of **{{total}}**,Showing **{{from}}-{{to}}** of **{{total}}**
 Showing the top,Показано найпопулярніші
+Showing the top {{cap}} of {{total}} relationships,Showing the top {{cap}} of {{total}} relationships
 Shown in the header at,Показано в шапці у розмірі
 shown of,показано від
 Side panel tabs,Вкладки бічної панелі
@@ -1619,6 +1656,7 @@ Table of contents,Зміст
 Table of contents saved successfully,Зміст збережено успішно
 Table view,Табличний вигляд
 Tall,Висока
+Target and Source template cannot be the same,Target and Source template cannot be the same
 Target entity,Цільовий об’єкт
 Target entity type,Тип цільового об’єкта
 Target relationship type,Тип цільового зв'язку
@@ -1820,6 +1858,7 @@ Translating,Translating
 Translation,Переклад
 Translation service is unavailable,Translation service is unavailable
 translation.language_not_installed,"Language ""{language}"" is not installed."
+translation.predefined_key_not_found,"Predefined translation key ""{key}"" is not available for locale ""{language}""."
 translation.predefined_not_available,Predefined translation for locale {locale} is not available
 Translations,Переклади
 Translations are still pending,Переклади ще виконуються
@@ -1874,6 +1913,7 @@ Updated settings,Оновлені налаштування
 Updated translations,Оновлені переклади
 Updated user,Оновлений користувач
 Updating template properties across,Оновлення властивостей шаблону в усіх
+Updating template properties across {{count}} entities ...,Updating template properties across {{count}} entities ...
 Updating…,Оновлення…
 Upload,Вивантажити
 Upload and select file,Завантажити й вибрати файл
@@ -1888,6 +1928,7 @@ Uploaded document,Завантажений документ
 Uploaded file,Завантажений файл
 Uploading,Виконується завантаження
 Uploading ...,Завантаження...
+Uploading {{filename}} {{progress}}%,Uploading {{filename}} {{progress}}%
 Uploads,Завантаження
 URL,URL
 Use,Використати
@@ -1899,8 +1940,10 @@ Use image,Використати зображення
  якщо це необхідно."
 Use this image?,Використати це зображення?
 Use URL,Використовувати URL-адресу
+Used in {{count}} refs — cannot delete,Used in {{count}} refs — cannot delete
 Used in {n} refs — cannot delete,Використовується в {n} посиланнях — видалити не можна
 Used in templates — cannot delete,Використовується в шаблонах — видалити не можна
+Used in templates and {{count}} refs — cannot delete,Used in templates and {{count}} refs — cannot delete
 Used in templates and {n} refs — cannot delete,Використовується в шаблонах та {n} посиланнях — видалити не можна
 User,Користувач
 User Action,Дія користувача
@@ -1943,6 +1986,12 @@ Uwazi UI,Інтерфейс користувача Uwazi
 uwazi.io,uwazi.io
 Validating,Перевірка
 Validating file structure and headers.,Перевірка структури файлу та заголовків.
+validation_error.additionalProperties,must NOT have additional properties: {property}
+validation_error.invalid_date,must be a date ({format})
+validation_error.invalid_type,"Invalid input: expected {expected}, received {received}"
+validation_error.required,must have required property '{property}'
+validation_error.taken,The name {name} is taken
+validation_error.too_small,Too small: expected {origin} to have >= {minimum}
 Value,Значення
 Value and percentage,Значення і відсоток
 Value cannot be transformed to the correct type,Значення не може бути перетворено до правильного типу
@@ -1988,6 +2037,7 @@ With your Uwazi username.,З іменем користувача Uwazi.
 words that start with these letters,"слова, що починаються на ці літери"
 "words that start with these letters, such as jurisdiction and jurists","слова, що починаються на ці літери, наприклад юрисдикція та юрисдикційний"
 "words together and in that order, unlike without quotes","слова разом і в цьому порядку, інакше ніж без лапок"
+Write the {{language}} {{label}} first,Write the {{language}} {{label}} first
 x,x
 x less,менше
 x more,більше
@@ -2014,9 +2064,3 @@ Zoom in,Збільшити масштаб
 Zoom in library view,Збільшити масштаб перегляду бібліотеки
 Zoom out,Зменшити масштаб
 Zoom out library view,Зменшити масштаб перегляду бібліотеки
-validation_error.invalid_date,must be a date ({format})
-validation_error.required,must have required property '{property}'
-validation_error.taken,The name {name} is taken
-validation_error.invalid_type,"Invalid input: expected {expected}, received {received}"
-validation_error.too_small,Too small: expected {origin} to have >= {minimum}
-validation_error.additionalProperties,must NOT have additional properties: {property}
