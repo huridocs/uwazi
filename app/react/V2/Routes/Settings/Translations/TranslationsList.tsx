@@ -1,13 +1,11 @@
 import React from 'react';
-import { IncomingHttpHeaders } from 'http';
-import { useLoaderData, LoaderFunction } from 'react-router';
+import { useLoaderData } from 'react-router';
 import { createColumnHelper } from '@tanstack/react-table';
 import type { TableFeatures } from '#V2/Components/UI/Table/tableFeatures.js';
 import { Translate } from '#app/I18N/index.js';
 import { ClientTranslationContextSchema, ClientTranslationSchema } from '#app/istore.js';
 import { Table } from '#V2/Components/UI/index.js';
 import { SettingsContent } from '#app/V2/Components/Layouts/SettingsContent.js';
-import * as translationsAPI from '#V2/api/translations/index.js';
 import {
   ContextPill,
   RenderButton,
@@ -19,11 +17,6 @@ import {
 type TranslationContext = ClientTranslationContextSchema & { rowId: string };
 
 const columnHelper = createColumnHelper<TableFeatures, TranslationContext>();
-
-const translationsListLoader =
-  (headers?: IncomingHttpHeaders): LoaderFunction =>
-  async () =>
-    translationsAPI.get(headers);
 
 const TranslationsList = () => {
   const translations = useLoaderData() as ClientTranslationSchema[];
@@ -103,4 +96,4 @@ const TranslationsList = () => {
 };
 
 export type { TranslationContext };
-export { TranslationsList, translationsListLoader };
+export { TranslationsList };

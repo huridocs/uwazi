@@ -8,6 +8,19 @@ import { RequestParams } from '#app/utils/RequestParams.js';
 import { TranslationValue } from '#V2/shared/types.js';
 import { httpRequest } from '#shared/superagent.js';
 import { loadingProgressBar as loadingBar } from '#app/App/LoadingProgressBar.js';
+import type { ApiResponse } from '#V2/api/ApiResponse.js';
+import { apiClient } from '#V2/api/client.js';
+import { requestHeaders } from '#V2/api/requestHeaders.js';
+import type { LanguageISO6391 } from '#shared/types/commonTypes.js';
+
+type TranslationEntry = {
+  key: string;
+  value: string;
+  language: LanguageISO6391;
+  context: { id: string; label: string; type: string };
+};
+
+type LegacyTranslationsResponse = { rows: ClientTranslationSchema[] };
 
 const filterTranslationsByContext = (
   translations: ClientTranslationSchema[],
@@ -18,22 +31,44 @@ const filterTranslationsByContext = (
     return { ...language, contexts };
   });
 
+const legacyQueryFromParams = (params?: Params): { context?: string } => {
+  if (!params?.context || typeof params.context !== 'string') {
+    return {};
+  }
+  return { context: params.context };
+};
+
+/** GET /api/translations — returns language rows (unwraps `{ rows }`). */
 const get = async (
   headers?: IncomingHttpHeaders,
   params?: Params
-): Promise<ClientTranslationSchema[]> => {
-  const requestParams = new RequestParams({ ...params }, headers);
-  const response = I18NApi.get(requestParams);
-  return response;
+): Promise<ApiResponse<ClientTranslationSchema[]>> => {
+  const [data, error] = await apiClient.getJson<LegacyTranslationsResponse>(
+    'translations',
+    legacyQueryFromParams(params),
+    { headers: requestHeaders(headers) }
+  );
+
+  if (error) {
+    return [undefined as never, error];
+  }
+
+  return [data?.rows ?? []];
 };
 
-const getV2 = async (
-  headers?: IncomingHttpHeaders,
-  parameters?: Params
-): Promise<ClientTranslationSchema[]> => {
-  const params = new RequestParams(parameters, headers);
-  const response = api.get('v2/translations', params);
-  return response;
+/** GET /api/v2/translations — flat translation entries. */
+const getV2 = async (headers?: IncomingHttpHeaders): Promise<ApiResponse<TranslationEntry[]>> => {
+  const [data, error] = await apiClient.getJson<TranslationEntry[]>(
+    'v2/translations',
+    {},
+    { headers: requestHeaders(headers) }
+  );
+
+  if (error) {
+    return [undefined as never, error];
+  }
+
+  return [data ?? []];
 };
 
 const post = async (
@@ -92,3 +127,4 @@ const importTranslations = async (
 };
 
 export { get, getV2, post, postV2, importTranslations };
+export type { TranslationEntry };

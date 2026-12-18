@@ -25,7 +25,7 @@ jest.mock('#V2/Components/UI/Notifications/NotificationsPanel.js', () => ({
 }));
 jest.mock('#app/App/Cookiepopup.js', () => ({ Cookiepopup: () => null }));
 jest.mock('#app/App/Confirm.js', () => ({ Confirm: () => null }));
-jest.mock('#app/I18N/index.js', () => ({
+jest.mock('#app/I18N/TranslateModal.js', () => ({
   TranslateModal: () => null,
 }));
 

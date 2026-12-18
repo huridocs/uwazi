@@ -7,7 +7,7 @@ import { Cookiepopup } from '#app/App/Cookiepopup.js';
 import { Matomo, CleanInsights } from '#app/V2/Components/Analitycs/index.js';
 import { settingsAtom } from '#V2/atoms/settingsAtom.js';
 import { ThemeProvider } from '#V2/theme/ThemeProvider.js';
-import { TranslateModal } from '#app/I18N/index.js';
+import { TranslateModal } from '#app/I18N/TranslateModal.js';
 import { inlineEditAtom } from '#V2/atoms/index.js';
 import { NotificationsPanel } from '#V2/Components/UI/Notifications/NotificationsPanel.js';
 import { Header } from '#app/V2/Components/UI/Header/Header.js';
