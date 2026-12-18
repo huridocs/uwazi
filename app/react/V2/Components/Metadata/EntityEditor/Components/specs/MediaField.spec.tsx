@@ -120,6 +120,12 @@ describe('MediaField timelinks', () => {
   it('sizes the player to the field', () => {
     render(<Harness defaultValue="/api/files/video.mp4" />);
 
+    expect(screen.getByText('Video')).toHaveClass('text-sm', 'font-semibold', 'text-ink');
+    expect(screen.getByText('Timelinks')).toHaveClass(
+      'text-xs',
+      'font-medium',
+      'text-ink-secondary'
+    );
     expect(screen.getByTestId('media-player')).toHaveAttribute('data-width', '100%');
   });
 

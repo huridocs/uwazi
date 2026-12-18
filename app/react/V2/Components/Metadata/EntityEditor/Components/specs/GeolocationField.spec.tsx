@@ -60,6 +60,10 @@ describe('GeolocationField clear', () => {
   it('clears the point', () => {
     render(<Harness value={point} />);
 
+    expect(screen.getByText('Place').closest('label')).toHaveClass('text-sm');
+    expect(screen.getByText('Latitude').closest('label')).toHaveClass('text-xs');
+    expect(screen.getByText('Longitude').closest('label')).toHaveClass('text-xs');
+
     const clear = screen.getByRole('button', { name: 'Clear' });
     expect(clear.className).not.toContain('absolute');
     expect(screen.getByTestId('map').parentElement?.contains(clear)).toBe(false);

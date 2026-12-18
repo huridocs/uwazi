@@ -22,6 +22,7 @@ import type { EditEntityFormValues } from '../functions/buildEditEntityDefaultVa
 import { EntityField } from './EntityField.js';
 import { FieldClearButton } from './FieldClearButton.js';
 import { EntityTranslationField } from './EntityTranslationField.js';
+import { useEntityLanguageRow } from './useInstalledEntityLanguages.js';
 
 const clearTranslatedLink = (
   propertyName: string,
@@ -97,6 +98,7 @@ const LinkField = <TFormValues extends FieldValues = FieldValues>({
     disabled: !translatableName,
   });
   const required = Boolean(registerOptions?.required);
+  const showLanguageRow = useEntityLanguageRow() && Boolean(translatableName);
 
   useEffect(() => {
     if (!translatableName) return;
@@ -207,7 +209,7 @@ const LinkField = <TFormValues extends FieldValues = FieldValues>({
                   />
                 </div>
               </div>
-              {translatableName ? (
+              {showLanguageRow && translatableName ? (
                 <EntityTranslationField
                   propertyName={translatableName}
                   label={label}
