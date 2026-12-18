@@ -1185,6 +1185,23 @@ header button svg:not([class*='notification-kind-icon']),
     color 600000s 0s;
 }
 
+[data-edit-form] {
+  --field-gap: 1.375rem;
+}
+
+[data-edit-form] [data-part='field'] > [data-field-message]:last-child {
+  margin-bottom: calc(var(--field-gap) * -1);
+}
+
+[data-edit-form] label.text-sm {
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+[data-edit-form] textarea {
+  display: block;
+}
+
 .tw-content.dark .login-art {
   filter: brightness(0.82) saturate(0.95);
 }

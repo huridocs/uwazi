@@ -253,7 +253,7 @@ const MediaFieldPreview = ({
 
       <div className="flex min-w-0 flex-col gap-3">
         <div className="flex items-center justify-between gap-2">
-          <span className="text-sm font-semibold">
+          <span className="text-xs font-medium text-ink-secondary">
             <Translate>Timelinks</Translate>
           </span>
           <Button
@@ -458,7 +458,7 @@ const MediaField = <TFormValues extends FieldValues = FieldValues>({
 
           return (
             <>
-              <div className="text-sm font-normal text-ink">
+              <div className="text-sm font-semibold text-ink">
                 <Translate context={context}>{label}</Translate>
                 {registerOptions?.required && '*'}
               </div>
@@ -502,8 +502,6 @@ const MediaField = <TFormValues extends FieldValues = FieldValues>({
                 </div>
               )}
 
-              <EntityFieldError showError={showError} message={message} />
-
               <MediaPickerModal
                 isOpen={modalOpen}
                 onClose={() => setModalOpen(false)}
@@ -512,6 +510,8 @@ const MediaField = <TFormValues extends FieldValues = FieldValues>({
                 attachments={allAttachments}
                 currentValue={rawValue}
               />
+
+              <EntityFieldError showError={showError} message={message} />
             </>
           );
         }}

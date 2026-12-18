@@ -60,7 +60,7 @@ const EntityTranslationField = React.memo(
       linkSource: paired ? linkSource : undefined,
     });
 
-    if (!current || languages.length < 2) return <>{messageSlot}</>;
+    if (!current || languages.length < 2) return null;
 
     return (
       <MultiLanguageField
