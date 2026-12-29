@@ -271,7 +271,7 @@
     "redux-thunk": "^2.4.2",
     "reselect": "^4.1.8",
     "rsmq": "^0.13.0",
-    "sanitize-html": "2.17.5",
+    "sanitize-html": "2.18.2",
     "serialize-javascript": "^6.0.1",
     "sharp": "0.35.5",
     "sift": "^17.1.3",
