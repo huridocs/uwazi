@@ -15,7 +15,7 @@ describe('privateInstanceMiddleware', () => {
 
   beforeEach(() => {
     jest.restoreAllMocks();
-    req = { url: '' } as Request;
+    req = { url: '', path: '' } as Request;
     res = {
       status: jest.fn(),
       json: jest.fn(),
@@ -66,10 +66,25 @@ describe('privateInstanceMiddleware', () => {
       await setSettings({ private: true });
     });
 
-    it.each(['url/login', 'url/setpassword/somehash', 'url/unlockaccount/someAccount'])(
-      'should call next for the allowed route %s',
-      async url => {
-        req.url = url;
+    it.each([
+      '/login',
+      '/setpassword/somehash',
+      '/unlockaccount/someAccount',
+      '/embed/dataviz/abc123',
+    ])('should call next for the allowed route %s', async path => {
+      req.path = path;
+      req.url = path;
+
+      await run();
+
+      expect(next).toHaveBeenCalled();
+    });
+
+    it.each(['/api/recoverpassword', '/api/resetpassword', '/api/unlockaccount', '/api/public'])(
+      'should call next for the allowed api call %s',
+      async path => {
+        req.path = path;
+        req.url = path;
 
         await run();
 
@@ -77,22 +92,11 @@ describe('privateInstanceMiddleware', () => {
       }
     );
 
-    it.each([
-      'host:port/api/recoverpassword',
-      'host:port/api/resetpassword',
-      'host:port/api/unlockaccount',
-    ])('should call next for the allowed api call %s', async url => {
-      req.url = url;
-
-      await run();
-
-      expect(next).toHaveBeenCalled();
-    });
-
-    it.each(['host:port/api/someendpoint', 'host:port/uploaded_documents/somefile.png'])(
+    it.each(['/api/someendpoint', '/uploaded_documents/somefile.png'])(
       'should return 401 for the forbidden route %s',
-      async url => {
-        req.url = url;
+      async path => {
+        req.path = path;
+        req.url = path;
 
         await run();
 
@@ -103,22 +107,64 @@ describe('privateInstanceMiddleware', () => {
     );
 
     it('should redirect to /login for any other route', async () => {
-      req.url = 'host:port/some/page';
+      req.path = '/some/page';
+      req.url = '/some/page';
 
       await run();
 
-      expect(res.redirect).toHaveBeenCalledWith('/login');
+      expect(res.redirect).toHaveBeenCalledWith('/login?redirect=%2Fsome%2Fpage');
       expect(next).not.toHaveBeenCalled();
     });
 
     it('should keep the requested url on the login redirect', async () => {
       req.originalUrl = '/en/library/?q=some-search';
+      req.path = '/en/library/';
+      req.url = '/en/library/?q=some-search';
 
       await run();
 
       expect(res.redirect).toHaveBeenCalledWith(
         '/login?redirect=%2Fen%2Flibrary%2F%3Fq%3Dsome-search'
       );
+    });
+
+    it.each([
+      ['/api/entities', '/api/entities?sharedId=abc123&login'],
+      ['/api/thesauris', '/api/thesauris?login'],
+      ['/api/files/file.pdf', '/api/files/file.pdf?login'],
+    ])('should return 401 for %s instead of allowing the request', async (path, url) => {
+      req.path = path;
+      req.url = url;
+
+      await run();
+
+      expect(res.status).toHaveBeenCalledWith(401);
+      expect(res.json).toHaveBeenCalledWith({ error: 'Unauthorized' });
+      expect(next).not.toHaveBeenCalled();
+    });
+
+    it('should redirect /en/library/ to login instead of serving it', async () => {
+      req.path = '/en/library/';
+      req.url = '/en/library/?x=login';
+
+      await run();
+
+      expect(res.redirect).toHaveBeenCalledWith('/login?redirect=%2Fen%2Flibrary%2F%3Fx%3Dlogin');
+      expect(next).not.toHaveBeenCalled();
+    });
+
+    it.each([
+      ['/login', '/login?redirect=%2Fsome%2Fpage'],
+      ['/setpassword/abc', '/setpassword/abc?login'],
+      ['/api/public', '/api/public?login'],
+      ['/api/recoverpassword', '/api/recoverpassword?login'],
+    ])('should still allow the genuine allowed route %s with a query string', async (path, url) => {
+      req.path = path;
+      req.url = url;
+
+      await run();
+
+      expect(next).toHaveBeenCalled();
     });
   });
 });
