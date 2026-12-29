@@ -80,19 +80,17 @@ describe('privateInstanceMiddleware', () => {
       expect(next).toHaveBeenCalled();
     });
 
-    it.each([
-      '/api/recoverpassword',
-      '/api/resetpassword',
-      '/api/unlockaccount',
-      '/api/public',
-    ])('should call next for the allowed api call %s', async path => {
-      req.path = path;
-      req.url = path;
+    it.each(['/api/recoverpassword', '/api/resetpassword', '/api/unlockaccount', '/api/public'])(
+      'should call next for the allowed api call %s',
+      async path => {
+        req.path = path;
+        req.url = path;
 
-      await run();
+        await run();
 
-      expect(next).toHaveBeenCalled();
-    });
+        expect(next).toHaveBeenCalled();
+      }
+    );
 
     it.each(['/api/someendpoint', '/uploaded_documents/somefile.png'])(
       'should return 401 for the forbidden route %s',
