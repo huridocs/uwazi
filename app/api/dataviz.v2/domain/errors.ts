@@ -29,34 +29,48 @@ export class DatavizNotFoundError extends DatavizError {
 }
 
 export class DatavizInvalidQueryError extends DatavizError {
-  constructor({ template, cause }: { template: string; cause?: unknown }) {
-    super({ code: 'DATAVIZ_INVALID_QUERY', template, cause });
+  constructor({ code, template, cause }: { code: string; template: string; cause?: unknown }) {
+    super({ code, template, cause });
   }
 
   static nameRequired() {
-    return new DatavizInvalidQueryError({ template: 'Dataviz name is required' });
+    return new DatavizInvalidQueryError({
+      code: 'dataviz.invalid_query.name_required',
+      template: 'Dataviz name is required',
+    });
   }
 
   static sourceRequired() {
-    return new DatavizInvalidQueryError({ template: 'At least one data source is required' });
+    return new DatavizInvalidQueryError({
+      code: 'dataviz.invalid_query.source_required',
+      template: 'At least one data source is required',
+    });
   }
 
   static measureRequired() {
-    return new DatavizInvalidQueryError({ template: 'At least one measure is required' });
+    return new DatavizInvalidQueryError({
+      code: 'dataviz.invalid_query.measure_required',
+      template: 'At least one measure is required',
+    });
   }
 
   static dimensionRequired() {
     return new DatavizInvalidQueryError({
+      code: 'dataviz.invalid_query.dimension_required',
       template: 'At least one dimension is required for this measure',
     });
   }
 
   static relationshipJoinNotSupported() {
-    return new DatavizInvalidQueryError({ template: 'Relationship joins are not supported yet' });
+    return new DatavizInvalidQueryError({
+      code: 'dataviz.invalid_query.relationship_join_not_supported',
+      template: 'Relationship joins are not supported yet',
+    });
   }
 
   static manualCannotBeRefreshed() {
     return new DatavizInvalidQueryError({
+      code: 'dataviz.invalid_query.manual_cannot_be_refreshed',
       template: 'Manual data visualizations cannot be refreshed',
     });
   }

@@ -75,10 +75,14 @@ const CustomUploadImagePickerModal = ({
           />
           <div className="mt-3 min-w-0 text-xs text-ink-tertiary">
             {uploadProgress.filename ? (
-              <>
-                <Translate>Uploading</Translate> {uploadProgress.filename}{' '}
-                {uploadProgress.progress ?? 0}%
-              </>
+              <Translate
+                params={{
+                  filename: uploadProgress.filename,
+                  progress: uploadProgress.progress ?? 0,
+                }}
+              >
+                {'Uploading {{filename}} {{progress}}%'}
+              </Translate>
             ) : null}
           </div>
           {dropzoneFeedback || validationFeedback ? (

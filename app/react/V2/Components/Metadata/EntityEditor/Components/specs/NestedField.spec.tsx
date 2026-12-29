@@ -57,6 +57,14 @@ describe('NestedField clear', () => {
     expect(screen.queryByRole('button', { name: 'Clear' })).not.toBeInTheDocument();
   });
 
+  it('reserves a validation line as the last line of the field', () => {
+    const { container } = render(<Harness value={[]} />);
+    const line = container.querySelector('[data-part="field"]')?.lastElementChild;
+
+    expect(line).toHaveAttribute('data-field-message', '');
+    expect(line).toHaveClass('min-h-4', 'text-meta', 'leading-4', 'text-seal');
+  });
+
   it('shows no clear control when the nested value is empty or disabled', () => {
     const { unmount } = render(<Harness value={[]} />);
 

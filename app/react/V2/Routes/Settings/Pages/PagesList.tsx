@@ -109,8 +109,9 @@ const PagesList = () => {
               >
                 <Translate>Delete</Translate>
               </Button>
-              <Translate>Selected</Translate> {selectedPages.length} <Translate>of</Translate>
-              {pages.length}
+              <Translate params={{ selected: selectedPages.length, total: pages.length }}>
+                {'Selected {{selected}} of {{total}}'}
+              </Translate>
             </div>
           )}
           {selectedPages.length === 0 && (

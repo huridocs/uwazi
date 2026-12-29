@@ -53,11 +53,15 @@ const writeLocaleCsv = async (
   await writeFile(path.join(translationsDir, `${locale}.csv`), `${lines.join('\n')}\n`);
 };
 
+/** The text a new key starts with in every locale: its English text, else the key itself. */
+type EnglishByKey = ReadonlyMap<string, string>;
+
 type LocaleUpdateInput = {
   existing: TranslationEntry[];
   locale: string;
   toAdd: string[];
   toRemove: Set<string>;
+  english: EnglishByKey;
 };
 
 const nextLocaleEntries = ({
@@ -65,6 +69,7 @@ const nextLocaleEntries = ({
   locale,
   toAdd,
   toRemove,
+  english,
 }: LocaleUpdateInput): { entries: TranslationEntry[]; added: string[]; removed: string[] } => {
   const existingKeys = new Set(existing.map(entry => entry.key));
   const removed = existing.filter(entry => toRemove.has(entry.key)).map(entry => entry.key);
@@ -72,20 +77,25 @@ const nextLocaleEntries = ({
   return {
     entries: [
       ...existing.filter(entry => !toRemove.has(entry.key)),
-      ...added.map(key => ({ key, value: key, locale })),
+      ...added.map(key => ({ key, value: english.get(key) ?? key, locale })),
     ],
     added,
     removed,
   };
 };
 
+type CsvKeyUpdates = {
+  add: string[];
+  remove?: string[];
+  english?: EnglishByKey;
+};
+
 const applyCsvKeyUpdates = async (
   translationsDir: string,
-  addKeys: string[],
-  removeKeys: string[] = []
+  { add, remove = [], english = new Map() }: CsvKeyUpdates
 ): Promise<{ addedKeys: string[]; removedKeys: string[] }> => {
-  const toAdd = [...new Set(addKeys.filter(Boolean))];
-  const toRemove = new Set(removeKeys.filter(Boolean));
+  const toAdd = [...new Set(add.filter(Boolean))];
+  const toRemove = new Set(remove.filter(Boolean));
   if (!toAdd.length && !toRemove.size) {
     return { addedKeys: [], removedKeys: [] };
   }
@@ -96,7 +106,7 @@ const applyCsvKeyUpdates = async (
   await Promise.all(
     locales.map(async locale => {
       const existing = await loadLocaleCsv(translationsDir, locale);
-      const next = nextLocaleEntries({ existing, locale, toAdd, toRemove });
+      const next = nextLocaleEntries({ existing, locale, toAdd, toRemove, english });
       if (next.entries.length !== existing.length) {
         await writeLocaleCsv(translationsDir, locale, next.entries);
       }
@@ -110,14 +120,26 @@ const applyCsvKeyUpdates = async (
   return summary;
 };
 
-const addMissingKeysToCsvs = async (translationsDir: string, keys: string[]): Promise<string[]> => {
-  const { addedKeys } = await applyCsvKeyUpdates(translationsDir, keys, []);
+const englishOfFindings = (findings: { key: string; english?: string }[]): EnglishByKey =>
+  new Map(findings.flatMap(({ key, english }) => (english === undefined ? [] : [[key, english]])));
+
+/** Each key starts with the English text its finding carries, else with the key itself. */
+const addMissingKeysToCsvs = async (
+  translationsDir: string,
+  keys: string[],
+  findings: { key: string; english?: string }[] = []
+): Promise<string[]> => {
+  const { addedKeys } = await applyCsvKeyUpdates(translationsDir, {
+    add: keys,
+    english: englishOfFindings(findings),
+  });
   return addedKeys;
 };
 
 export {
   addMissingKeysToCsvs,
   applyCsvKeyUpdates,
+  englishOfFindings,
   listLocales,
   loadEnglishTranslations,
   loadLocaleCsv,

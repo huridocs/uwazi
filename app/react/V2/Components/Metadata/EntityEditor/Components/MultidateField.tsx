@@ -64,99 +64,101 @@ const MultidateField = <TFormValues extends FieldValues = FieldValues>({
           const { showError, message } = getFieldErrorState(fieldState);
 
           return (
-            <div className="flex flex-col gap-1.5">
-              <div className="flex items-start justify-between gap-2">
-                <EntityFieldLabel
-                  htmlFor={`${field}.0`}
-                  context={context}
-                  label={label}
-                  required={Boolean(registerOptions?.required)}
-                  showError={showError}
-                />
-                {hasDate && !disabled ? (
-                  <FieldClearButton
-                    onClick={() => {
-                      rowKeysRef.current = [uniqueID()];
-                      onChange([{ value: null }]);
-                    }}
+            <>
+              <div className="flex flex-col gap-1.5">
+                <div className="flex items-start justify-between gap-2">
+                  <EntityFieldLabel
+                    htmlFor={`${field}.0`}
+                    context={context}
+                    label={label}
+                    required={Boolean(registerOptions?.required)}
+                    showError={showError}
                   />
-                ) : null}
-              </div>
-              <div className="flex flex-col gap-2">
-                {entries.map((entry, currentIndex) => (
-                  <div key={rowKeys[currentIndex]} className="flex items-center gap-2">
-                    <div className="min-w-0 flex-1">
-                      <DatePicker
-                        id={`${field}.${currentIndex}`}
-                        hideLabel
+                  {hasDate && !disabled ? (
+                    <FieldClearButton
+                      onClick={() => {
+                        rowKeysRef.current = [uniqueID()];
+                        onChange([{ value: null }]);
+                      }}
+                    />
+                  ) : null}
+                </div>
+                <div className="flex flex-col gap-2">
+                  {entries.map((entry, currentIndex) => (
+                    <div key={rowKeys[currentIndex]} className="flex items-center gap-2">
+                      <div className="min-w-0 flex-1">
+                        <DatePicker
+                          id={`${field}.${currentIndex}`}
+                          hideLabel
+                          disabled={disabled}
+                          hasErrors={showError}
+                          value={toPickerMs(entry.value)}
+                          onBlur={onBlur}
+                          ref={currentIndex === 0 ? ref : undefined}
+                          clearFieldAction={
+                            !disabled && entry.value !== null
+                              ? () => {
+                                  const latest = entriesRef.current;
+                                  onChange(
+                                    latest.map((current, indexToUpdate) =>
+                                      indexToUpdate === currentIndex
+                                        ? { ...current, value: null }
+                                        : current
+                                    )
+                                  );
+                                }
+                              : undefined
+                          }
+                          onChange={timestamp => {
+                            const seconds = fromPickerMs(timestamp, false);
+                            const latest = entriesRef.current;
+                            onChange(
+                              latest.map((current, indexToUpdate) =>
+                                indexToUpdate === currentIndex
+                                  ? { ...current, value: seconds }
+                                  : current
+                              )
+                            );
+                          }}
+                        />
+                      </div>
+                      <button
+                        type="button"
                         disabled={disabled}
-                        hasErrors={showError}
-                        value={toPickerMs(entry.value)}
-                        onBlur={onBlur}
-                        ref={currentIndex === 0 ? ref : undefined}
-                        clearFieldAction={
-                          !disabled && entry.value !== null
-                            ? () => {
-                                const latest = entriesRef.current;
-                                onChange(
-                                  latest.map((current, indexToUpdate) =>
-                                    indexToUpdate === currentIndex
-                                      ? { ...current, value: null }
-                                      : current
-                                  )
-                                );
-                              }
-                            : undefined
-                        }
-                        onChange={timestamp => {
-                          const seconds = fromPickerMs(timestamp, false);
-                          const latest = entriesRef.current;
+                        onClick={() => {
+                          if (entries.length === 1) {
+                            rowKeysRef.current = [uniqueID()];
+                            onChange([{ value: null }]);
+                            return;
+                          }
+                          rowKeysRef.current = rowKeys.filter((_, index) => index !== currentIndex);
                           onChange(
-                            latest.map((current, indexToUpdate) =>
-                              indexToUpdate === currentIndex
-                                ? { ...current, value: seconds }
-                                : current
-                            )
+                            entries.filter((_, indexToDelete) => indexToDelete !== currentIndex)
                           );
                         }}
-                      />
+                      >
+                        <Translate className="sr-only">Remove</Translate>
+                        <XCircleIcon className="h-4 w-4" />
+                      </button>
                     </div>
+                  ))}
+                  <div>
                     <button
                       type="button"
                       disabled={disabled}
                       onClick={() => {
-                        if (entries.length === 1) {
-                          rowKeysRef.current = [uniqueID()];
-                          onChange([{ value: null }]);
-                          return;
-                        }
-                        rowKeysRef.current = rowKeys.filter((_, index) => index !== currentIndex);
-                        onChange(
-                          entries.filter((_, indexToDelete) => indexToDelete !== currentIndex)
-                        );
+                        rowKeysRef.current = [...rowKeys, uniqueID()];
+                        onChange([...entries, { value: null }]);
                       }}
+                      className="rounded-lg border border-border px-3 py-2 text-sm"
                     >
-                      <Translate className="sr-only">Remove</Translate>
-                      <XCircleIcon className="h-4 w-4" />
+                      <Translate>Add date</Translate>
                     </button>
                   </div>
-                ))}
-                <div>
-                  <button
-                    type="button"
-                    disabled={disabled}
-                    onClick={() => {
-                      rowKeysRef.current = [...rowKeys, uniqueID()];
-                      onChange([...entries, { value: null }]);
-                    }}
-                    className="rounded-lg border border-border px-3 py-2 text-sm"
-                  >
-                    <Translate>Add date</Translate>
-                  </button>
                 </div>
               </div>
               <EntityFieldError showError={showError} message={message} />
-            </div>
+            </>
           );
         }}
       />

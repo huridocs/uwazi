@@ -201,7 +201,7 @@ describe('KeywordFacet', () => {
 
     expect(screen.getAllByText('Sin etiqueta')).toHaveLength(2);
     expect(screen.queryByText('No label')).not.toBeInTheDocument();
-    await user.click(screen.getAllByRole('checkbox')[0]);
+    await user.click(screen.getByRole('checkbox', { name: 'Sin etiqueta 2' }));
     expect(onToggle).toHaveBeenCalledWith('missing');
   });
 

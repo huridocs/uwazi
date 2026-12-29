@@ -205,7 +205,8 @@ describe('controller decorators', () => {
           {
             pointer: 'query',
             type: 'additionalProperties',
-            message: 'must NOT have additional properties: unknown',
+            message: 'must NOT have additional properties: {property}',
+            params: { property: 'unknown' },
             instancePath: '/query',
             keyword: 'additionalProperties',
           },

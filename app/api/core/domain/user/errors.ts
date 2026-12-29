@@ -53,16 +53,22 @@ class UserNotFound extends ApplicationError<{ id: string }> {
 }
 
 class UpdateUserError extends ApplicationError {
-  constructor({ template }: { template: string }) {
-    super({ code: 'user.update', template });
+  constructor({ code, template }: { code: string; template: string }) {
+    super({ code, template });
   }
 
   static ofSystemUser() {
-    return new UpdateUserError({ template: 'Cannot modify system user' });
+    return new UpdateUserError({
+      code: 'user.update.system_user',
+      template: 'Cannot modify system user',
+    });
   }
 
   static ofOwnRole() {
-    return new UpdateUserError({ template: 'Cannot change own role' });
+    return new UpdateUserError({
+      code: 'user.update.own_role',
+      template: 'Cannot change own role',
+    });
   }
 }
 

@@ -19,20 +19,23 @@ jest.mock('../EntityPdfFillField', () => {
     ...actual,
     EntityPdfFillField: ({
       children,
+      message,
     }: {
       children: (slot?: {
         overlay: React.ReactNode;
         onFocus: () => void;
         onClick: () => void;
       }) => React.ReactNode;
+      message?: React.ReactNode;
     }) => (
-      <>
+      <div data-part="field">
         {children({
           overlay: <div data-testid="pdf-fill-overlay" />,
           onFocus: jest.fn(),
           onClick: jest.fn(),
         })}
-      </>
+        {message}
+      </div>
     ),
   };
 });
@@ -133,7 +136,15 @@ describe('MarkdownField', () => {
     render(<Harness required />);
 
     fireEvent.click(screen.getByRole('button', { name: 'save' }));
-    expect(await screen.findByText(/required/i)).toBeInTheDocument();
+    const message = await screen.findByText(/required/i);
+    expect(message.closest('[data-field-message]')).toHaveClass(
+      'min-h-4',
+      'text-meta',
+      'leading-4'
+    );
+    expect(message.closest('[data-part="field"]')?.lastElementChild).toBe(
+      message.closest('[data-field-message]')
+    );
 
     fireEvent.click(screen.getByRole('tab', { name: 'Preview' }));
     expect(screen.getByText(/required/i)).toBeInTheDocument();

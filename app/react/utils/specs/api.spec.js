@@ -11,7 +11,7 @@ import * as notifyActions from '#app/Notifications/actions/notificationsActions.
 const mockRedirect = jest.fn();
 
 jest.mock('#app/I18N', () => {
-  const mockT = jest.fn((_context, key) => key);
+  const mockT = jest.fn((_context, key, text) => text || key);
   return {
     t: mockT,
     Translate: ({ children }) => children,
@@ -51,7 +51,7 @@ describe('api', () => {
     spyOn(store, 'dispatch');
     spyOn(notifyActions, 'notify').and.returnValue('notify action');
     I18N.t.mockClear();
-    I18N.t.mockImplementation((_context, key) => key);
+    I18N.t.mockImplementation((_context, key, text) => text || key);
     backend.restore();
     backend
       .get(`${APIURL}test_get`, JSON.stringify({ method: 'GET' }))
@@ -87,6 +87,26 @@ describe('api', () => {
       .get(`${APIURL}error_translatable`, {
         status: 500,
         body: { error: 'Some error message' },
+      })
+      .get(`${APIURL}contract_error`, {
+        status: 400,
+        body: {
+          error: 'User abc not found',
+          prettyMessage: 'User abc not found',
+          type: 'user.not_found',
+          message: 'User {id} not found',
+          params: { id: 'abc' },
+        },
+      })
+      .get(`${APIURL}contract_conflict`, {
+        status: 409,
+        body: {
+          error: 'The page abc changed',
+          prettyMessage: 'The page abc changed',
+          type: 'page.version_conflict',
+          message: 'The page {id} changed',
+          params: { id: 'abc' },
+        },
       })
       .get(`${APIURL}error_default_case`, {
         status: 403,
@@ -293,6 +313,30 @@ describe('api', () => {
           expect(I18N.t).toHaveBeenCalledWith('System', 'Some error message', null, false);
           // When translation returns same value (no translation found), falls back to generic message
           expect(I18N.t).toHaveBeenCalledWith('System', 'An error has occurred', null, false);
+        });
+      });
+
+      it('should translate an error of the contract by its type, filling in its params', async () => {
+        await testErrorHandling('contract_error', () => {
+          expect(I18N.t).toHaveBeenCalledWith(
+            'System',
+            'user.not_found',
+            'User {id} not found',
+            false
+          );
+          testNotificationDisplayed('User abc not found', 'danger');
+        });
+      });
+
+      it('should translate a conflict of the contract by its type', async () => {
+        await testErrorHandling('contract_conflict', () => {
+          expect(I18N.t).toHaveBeenCalledWith(
+            'System',
+            'page.version_conflict',
+            'The page {id} changed',
+            false
+          );
+          testNotificationDisplayed('The page abc changed', 'warning');
         });
       });
 

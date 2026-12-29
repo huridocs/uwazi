@@ -29,8 +29,7 @@ describe('ErrorResponse', () => {
           requestId,
           type: 'user.duplicated_user',
           status: 400,
-          detail: 'The username "joao" already exists',
-          template: 'The username "{username}" already exists',
+          message: 'The username "{username}" already exists',
           params: { username: 'joao' },
         },
       });
@@ -59,7 +58,7 @@ describe('ErrorResponse', () => {
           requestId,
           type: 'not_found',
           status: 404,
-          detail: 'Template not found',
+          message: 'Template not found',
         },
       });
     });
@@ -102,21 +101,18 @@ describe('ErrorResponse', () => {
           requestId,
           type: 'validation_error',
           status: 422,
-          detail: 'validation failed',
           errors: [
             {
               pointer: 'body.date',
               type: 'invalid_date',
-              template: 'must be a date ({format})',
+              message: 'must be a date ({format})',
               params: { format: 'YYYY-MM-DD' },
-              message: 'must be a date (YYYY-MM-DD)',
               instancePath: '/body/date',
               keyword: 'invalid_date',
             },
             {
               pointer: '',
               type: 'required',
-              template: "must have required property 'title'",
               message: "must have required property 'title'",
               instancePath: '',
               keyword: 'required',
@@ -138,7 +134,6 @@ describe('ErrorResponse', () => {
         error: 'validation failed',
         prettyMessage: 'validation failed\nThe name is taken',
         type: 'validation_error',
-        detail: 'The name is taken',
       });
     });
 
@@ -170,15 +165,14 @@ describe('ErrorResponse', () => {
           requestId,
           type: 'service_unavailable',
           status: 503,
-          detail: 'A dependent service is unavailable',
-          template: 'A dependent service is unavailable',
+          message: 'A dependent service is unavailable',
           params: {},
           retryable: true,
         },
       });
     });
 
-    it('should answer the text of the error when it has one', () => {
+    it('should answer the code and text of the error when it has a text', () => {
       const text = 'The OCR service is unavailable';
       const response = ErrorResponse.for(
         new ExternalServiceError('ocr', {
@@ -193,12 +187,23 @@ describe('ErrorResponse', () => {
         error: text,
         prettyMessage: text,
         requestId,
-        type: 'service_unavailable',
+        type: 'ocr.service_unavailable',
         status: 503,
-        detail: text,
-        template: text,
+        message: text,
         params: {},
         retryable: true,
+      });
+    });
+
+    it('should answer the generic code and text when the error has a code but no text', () => {
+      const response = ErrorResponse.for(
+        new ExternalServiceError('s3', { cause: new Error('SlowDown'), code: 's3.slow_down' }),
+        requestId
+      );
+
+      expect(response?.body).toMatchObject({
+        type: 'service_unavailable',
+        message: 'A dependent service is unavailable',
       });
     });
 

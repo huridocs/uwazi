@@ -102,8 +102,9 @@ const Templates = () => {
                   <Translate>Delete</Translate>
                 </Button>
                 <span className="text-ink-secondary">
-                  <Translate>Selected</Translate> {selectedItems.length} <Translate>of</Translate>{' '}
-                  {templates.length}
+                  <Translate params={{ selected: selectedItems.length, total: templates.length }}>
+                    {'Selected {{selected}} of {{total}}'}
+                  </Translate>
                 </span>
               </div>
             )}

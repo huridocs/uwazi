@@ -440,17 +440,11 @@ const IXSuggestions = () => {
             )}
             {selected.length > 0 && (
               <div className="text-center text-sm font-semibold text-ink">
-                <span className="font-light text-ink-muted">
-                  <Translate>Selected</Translate>
+                <span className="font-light text-ink-muted [&_strong]:font-semibold [&_strong]:text-ink">
+                  <Translate params={{ selected: selected.length, total: SUGGESTIONS_PER_PAGE }}>
+                    {'Selected **{{selected}}** of **{{total}}**'}
+                  </Translate>
                 </span>
-                &nbsp;
-                {selected.length}
-                &nbsp;
-                <span className="font-light text-ink-muted">
-                  <Translate>of</Translate>
-                </span>
-                &nbsp;
-                {SUGGESTIONS_PER_PAGE}
               </div>
             )}
           </div>

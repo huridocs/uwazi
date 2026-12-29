@@ -3,7 +3,7 @@ import React from 'react';
 import { connect } from 'react-redux';
 import { bindActionCreators } from 'redux';
 
-import { t } from '#app/I18N/index.js';
+import { t, Translate } from '#app/I18N/index.js';
 
 import { loadMoreReferences } from '../../ConnectionsList/actions/actions.js';
 
@@ -23,7 +23,9 @@ const LoadMoreRelationshipsButton = ({ totalHubs, requestedHubs, action, loadMor
     return (
       <div className="text-center">
         <p className="col-sm-12 text-center documents-counter">
-          <b>{requestedHubs}</b> {t('System', 'of')} <b>{totalHubs}</b> {t('System', 'hubs')}
+          <Translate params={{ current: requestedHubs, total: totalHubs }}>
+            {'**{{current}}** of **{{total}}** hubs'}
+          </Translate>
         </p>
         <button onClick={actionFunction} className="btn btn-default btn-load-more">
           {`${loadMoreAmmountDisplay}`} {t('System', 'x more')}

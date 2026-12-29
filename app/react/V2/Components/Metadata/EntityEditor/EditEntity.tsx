@@ -40,6 +40,7 @@ import {
 } from './functions/relationshipGrouping.js';
 import { sortByTemplatePropertyOrder } from '../sortByTemplatePropertyOrder.js';
 import { sortAvailableTemplates } from './functions/sortAvailableTemplates.js';
+import { templateTitleField } from '../templateTitleField.js';
 import {
   defaultRelationshipLookup,
   mergeRelationshipLookupOptions,
@@ -110,6 +111,7 @@ const EditEntity = ({
       templates.find(template => template._id === entity?.template),
     [entity?.template, selectedTemplate, templates]
   );
+  const titleField = templateTitleField(activeTemplate);
 
   const metadataProperties = useMemo(
     () => activeTemplate?.properties?.map(mapTemplateProperty) || [],
@@ -284,12 +286,13 @@ const EditEntity = ({
       <form
         id={formId}
         onSubmit={submit}
-        className="flex w-full min-w-0 flex-col gap-3 font-sans text-base text-ink"
+        className="block w-full min-w-0 space-y-(--field-gap) px-3 pt-3 font-sans text-base text-ink"
         data-testid="entity-edit-form"
+        data-edit-form=""
       >
         <TitleField<EditEntityFormValues>
-          context="System"
-          label="Title"
+          context={titleField.context}
+          label={titleField.label}
           field="title"
           registerOptions={{ required: true }}
           disabled={disabled}
@@ -307,25 +310,24 @@ const EditEntity = ({
         {isMetadataReady && (
           <Fragment key={selectedTemplate}>
             {displayProperties.map(property => (
-              <div key={property._id} className="flex flex-col gap-1">
-                <EditEntityPropertyField
-                  property={property}
-                  disabled={disabled}
-                  activeTemplateId={activeTemplate?._id ?? ''}
-                  thesauri={thesauri}
-                  templates={templates}
-                  metadataProperties={metadataProperties}
-                  entityMetadata={entity?.metadata}
-                  entitySharedId={entity?.sharedId ?? 'NEW_ENTITY'}
-                  entityAttachments={entityAttachments}
-                  pendingAttachments={pendingAttachments}
-                  registerPendingAttachment={registerPendingAttachment}
-                  removePendingAttachmentIfUnused={removePendingAttachmentIfUnused}
-                  onEditSource={onEditSource}
-                  relationshipLookup={relationshipLookup}
-                  relationshipLookupSearch={relationshipLookupSearch}
-                />
-              </div>
+              <EditEntityPropertyField
+                key={property._id}
+                property={property}
+                disabled={disabled}
+                activeTemplateId={activeTemplate?._id ?? ''}
+                thesauri={thesauri}
+                templates={templates}
+                metadataProperties={metadataProperties}
+                entityMetadata={entity?.metadata}
+                entitySharedId={entity?.sharedId ?? 'NEW_ENTITY'}
+                entityAttachments={entityAttachments}
+                pendingAttachments={pendingAttachments}
+                registerPendingAttachment={registerPendingAttachment}
+                removePendingAttachmentIfUnused={removePendingAttachmentIfUnused}
+                onEditSource={onEditSource}
+                relationshipLookup={relationshipLookup}
+                relationshipLookupSearch={relationshipLookupSearch}
+              />
             ))}
           </Fragment>
         )}

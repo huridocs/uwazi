@@ -77,6 +77,14 @@ describe('TextField clear', () => {
     expect(screen.getByTestId('form-value')).toHaveTextContent('');
   });
 
+  it('reserves a validation line as the last line of the field', () => {
+    const { container } = render(<Harness value="" />);
+    const line = container.querySelector('[data-part="field"]')?.lastElementChild;
+
+    expect(line).toHaveAttribute('data-field-message', '');
+    expect(line).toHaveClass('min-h-4', 'text-meta', 'leading-4', 'text-seal');
+  });
+
   it('shows no clear control when the value is empty or the field is disabled', () => {
     const { unmount } = render(<Harness value="" />);
 

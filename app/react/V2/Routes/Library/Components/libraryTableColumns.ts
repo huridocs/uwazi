@@ -1,5 +1,6 @@
 import type { Template } from '#app/apiResponseTypes.js';
 import type { PropertySchema, PropertyTypeSchema } from '#shared/types/commonTypes.js';
+import { templateTitleField } from '#V2/Components/Metadata/templateTitleField.js';
 
 type LibraryTableDensity = 'comfortable' | 'compact';
 
@@ -132,12 +133,33 @@ const propertyToColumn = (property: PropertySchema, templateId: string): Library
   width: propertyColumnWidth(property.type),
 });
 
+const builtinColumns = (
+  templates: Template[],
+  selectedTemplateIds: string[]
+): LibraryTableColumnDef[] => {
+  const selected = selectedTemplateIds.filter(Boolean);
+  if (selected.length !== 1) {
+    return [...BUILTIN_COLUMNS];
+  }
+  const title = templateTitleField(templates.find(template => template._id === selected[0]));
+  if (title.context === 'System') {
+    return [...BUILTIN_COLUMNS];
+  }
+  return BUILTIN_COLUMNS.map(column =>
+    column.id === 'title'
+      ? { ...column, label: title.label, translationContext: title.context }
+      : column
+  );
+};
+
 const libraryTableColumnGroups = (
   templates: Template[],
   selectedTemplateIds: string[]
 ): LibraryTableColumnGroup[] => {
   const scoped = scopedTemplates(templates, selectedTemplateIds);
-  const groups: LibraryTableColumnGroup[] = [{ id: 'builtins', columns: [...BUILTIN_COLUMNS] }];
+  const groups: LibraryTableColumnGroup[] = [
+    { id: 'builtins', columns: builtinColumns(templates, selectedTemplateIds) },
+  ];
 
   scoped.forEach(template => {
     const columns = (template.properties || []).map(property =>

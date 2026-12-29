@@ -7,7 +7,11 @@ const validateManualData = (manualData?: DatavizManualDataPayload): void => {
     parseManualDataPayload(manualData ?? {});
   } catch (error) {
     const template = error instanceof Error ? error.message : 'Invalid manual data';
-    throw new DatavizInvalidQueryError({ template, cause: error });
+    throw new DatavizInvalidQueryError({
+      code: 'dataviz.invalid_query.manual_data',
+      template,
+      cause: error,
+    });
   }
 };
 

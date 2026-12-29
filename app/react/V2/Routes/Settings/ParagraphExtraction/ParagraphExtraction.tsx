@@ -54,11 +54,12 @@ const ParagraphExtractorDashboard = () => {
               <Button variant="danger" type="button" onClick={() => setdeletedialogIsopen(true)}>
                 <Translate>Delete</Translate>
               </Button>
-              <div className="text-ink-secondary">
-                <Translate>Selected</Translate>
-                <span className="font-semibold text-ink">{selected.length}</span>
-                <Translate>of</Translate>
-                <span className="font-semibold text-ink">{paragraphExtractorData.length}</span>
+              <div className="text-ink-secondary [&_strong]:font-semibold [&_strong]:text-ink">
+                <Translate
+                  params={{ selected: selected.length, total: paragraphExtractorData.length }}
+                >
+                  {'Selected **{{selected}}** of **{{total}}**'}
+                </Translate>
               </div>
             </div>
           ) : (

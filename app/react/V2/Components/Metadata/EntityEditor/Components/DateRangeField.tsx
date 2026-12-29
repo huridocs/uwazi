@@ -59,53 +59,55 @@ const DateRangeField = <TFormValues extends FieldValues = FieldValues>({
           const { showError, message } = getFieldErrorState(fieldState);
 
           return (
-            <div className="flex flex-col gap-1.5">
-              <div className="flex items-start justify-between gap-2">
-                <EntityFieldLabel
-                  htmlFor={`${field}-from`}
-                  context={context}
-                  label={label}
-                  required={Boolean(registerOptions?.required)}
-                  showError={showError}
+            <>
+              <div className="flex flex-col gap-1.5">
+                <div className="flex items-start justify-between gap-2">
+                  <EntityFieldLabel
+                    htmlFor={`${field}-from`}
+                    context={context}
+                    label={label}
+                    required={Boolean(registerOptions?.required)}
+                    showError={showError}
+                  />
+                  {hasRange && !disabled ? (
+                    <FieldClearButton onClick={() => onChange({ from: null, to: null })} />
+                  ) : null}
+                </div>
+                <DateRangePicker
+                  id={field}
+                  hideLabel
+                  disabled={disabled}
+                  hasErrors={showError}
+                  from={toPickerMs(range.from)}
+                  to={toPickerMs(range.to)}
+                  onBlur={onBlur}
+                  ref={ref}
+                  onFromDateSelected={timestamp => {
+                    const next = {
+                      from: fromPickerMs(timestamp, false),
+                      to: rangeRef.current.to,
+                    };
+                    rangeRef.current = next;
+                    onChange(next);
+                  }}
+                  onToDateSelected={timestamp => {
+                    const next = {
+                      from: rangeRef.current.from,
+                      to: fromPickerMs(timestamp, true),
+                    };
+                    rangeRef.current = next;
+                    onChange(next);
+                  }}
+                  onClear={bound => {
+                    const { from, to } = rangeRef.current;
+                    const next = bound === 'from' ? { from: null, to } : { from, to: null };
+                    rangeRef.current = next;
+                    onChange(next);
+                  }}
                 />
-                {hasRange && !disabled ? (
-                  <FieldClearButton onClick={() => onChange({ from: null, to: null })} />
-                ) : null}
               </div>
-              <DateRangePicker
-                id={field}
-                hideLabel
-                disabled={disabled}
-                hasErrors={showError}
-                from={toPickerMs(range.from)}
-                to={toPickerMs(range.to)}
-                onBlur={onBlur}
-                ref={ref}
-                onFromDateSelected={timestamp => {
-                  const next = {
-                    from: fromPickerMs(timestamp, false),
-                    to: rangeRef.current.to,
-                  };
-                  rangeRef.current = next;
-                  onChange(next);
-                }}
-                onToDateSelected={timestamp => {
-                  const next = {
-                    from: rangeRef.current.from,
-                    to: fromPickerMs(timestamp, true),
-                  };
-                  rangeRef.current = next;
-                  onChange(next);
-                }}
-                onClear={bound => {
-                  const { from, to } = rangeRef.current;
-                  const next = bound === 'from' ? { from: null, to } : { from, to: null };
-                  rangeRef.current = next;
-                  onChange(next);
-                }}
-              />
               <EntityFieldError showError={showError} message={message} />
-            </div>
+            </>
           );
         }}
       />

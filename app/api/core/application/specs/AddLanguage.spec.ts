@@ -12,11 +12,14 @@ import { EventEmitterFactory } from '#api/core/libs/eventEmitter/EventEmitterFac
 import { search } from '#api/search/index.js';
 import { Dispatcher } from '#api/core/application/contracts/Dispatcher.js';
 import { PredefinedUITranslations } from '#api/core/application/contracts/PredefinedUITranslations.js';
+import { DispatcherFactory } from '#api/core/infrastructure/factories/DispatcherFactory.js';
 import { SystemUITranslationsServiceFactory } from '#api/core/infrastructure/factories/SystemUITranslationsServiceFactory.js';
 import { TranslationsDataSourceFactory } from '#api/core/infrastructure/factories/TranslationsDataSourceFactory.js';
 import { SettingsDataSourceFactory } from '#api/core/infrastructure/factories/SettingsDataSourceFactory.js';
 import { SettingsQueryServiceFactory } from '#api/core/infrastructure/factories/SettingsQueryServiceFactory.js';
 import { TransactionManagerFactory } from '#api/core/infrastructure/factories/TransactionManagerFactory.js';
+import { CloneLanguageEntitiesJob } from '#api/core/infrastructure/jobs/CloneLanguageEntitiesJob.js';
+import { getConnection } from '#api/core/infrastructure/mongodb/common/getConnectionForCurrentTenant.js';
 import {
   clearJobs,
   ensureBroadcastSettingsChangedRegistered,
@@ -279,6 +282,33 @@ describe('AddLanguage use case', () => {
             { from: 'en', to: 'zh' },
           ],
         });
+      });
+
+      it('should enqueue CloneLanguageEntitiesJob on the postgresCore-selected queue', async () => {
+        await clearJobs(getConnection());
+        await withFlag(async () =>
+          AddLanguageUseCaseFactory.default({
+            dispatcher: DispatcherFactory.default(),
+            systemUITranslations: createSystemUITranslations(),
+          }).execute({
+            languages: [{ key: 'es', label: 'Spanish' }],
+          })
+        );
+
+        const jobs = await testingEnvironment.jobs.getAll({
+          postgresCore,
+          mongoDb: getConnection(),
+        });
+        expect(jobs).toEqual(
+          expect.arrayContaining([
+            expect.objectContaining({
+              name: CloneLanguageEntitiesJob.name,
+              params: expect.objectContaining({
+                pairs: [{ from: 'en', to: 'es' }],
+              }),
+            }),
+          ])
+        );
       });
 
       it('should enqueue BroadcastSettingsChanged when languages are added', async () => {

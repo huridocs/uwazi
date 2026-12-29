@@ -24,16 +24,22 @@ export class PageReleaseNotFoundError extends ApplicationError<{
 }
 
 export class InvalidPageReleaseError extends ApplicationError {
-  constructor({ template }: { template: string }) {
-    super({ code: 'page.invalid_release', template });
+  constructor({ code, template }: { code: string; template: string }) {
+    super({ code, template });
   }
 
   static withoutMessage() {
-    return new InvalidPageReleaseError({ template: 'Release message is required' });
+    return new InvalidPageReleaseError({
+      code: 'page.invalid_release.without_message',
+      template: 'Release message is required',
+    });
   }
 
   static withoutSharedId() {
-    return new InvalidPageReleaseError({ template: 'Page must have a sharedId to publish' });
+    return new InvalidPageReleaseError({
+      code: 'page.invalid_release.without_shared_id',
+      template: 'Page must have a sharedId to publish',
+    });
   }
 }
 

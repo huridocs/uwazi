@@ -1,12 +1,53 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { useSetAtom } from 'jotai';
 import preview from '#storybook/preview';
 import { RequestStatus } from '#V2/Components/UI/Notifications/RequestStatus.js';
 import { NotificationsPanel } from '#V2/Components/UI/Notifications/NotificationsPanel.js';
 import { useRequestStatus } from '#V2/atoms/requestStatusAtom.js';
+import { localeAtom, translationsAtom } from '#V2/atoms/index.js';
+import { formatContractErrorNotification } from '#V2/shared/translateErrorMessage.js';
 
 const meta = preview.meta({
   title: 'Components/Notifications/RequestStatus',
 });
+
+/** System keys for the contract-error demo (production CSV shape: code → English template). */
+const CONTRACT_ERROR_TRANSLATIONS = {
+  en: {
+    'user.duplicated_user': 'The username "{username}" already exists',
+    'An error occurred': 'An error occurred',
+    'validation_error.invalid_date': 'must be a date ({format})',
+    'validation_error.required': "must have required property '{property}'",
+  },
+  es: {
+    'user.duplicated_user': 'El nombre de usuario "{username}" ya existe',
+    'An error occurred': 'Ha ocurrido un error',
+    'validation_error.invalid_date': 'debe ser una fecha ({format})',
+    'validation_error.required': "falta la propiedad obligatoria '{property}'",
+  },
+};
+
+const translateSystem = (locale: 'en' | 'es', key: string, text: string) =>
+  CONTRACT_ERROR_TRANSLATIONS[locale][key as keyof (typeof CONTRACT_ERROR_TRANSLATIONS)['en']] ??
+  text;
+
+const notifyFromContract = (
+  locale: 'en' | 'es',
+  problem: Parameters<typeof formatContractErrorNotification>[0],
+  notify: ReturnType<typeof useRequestStatus>['notify'],
+  openPanel?: ReturnType<typeof useRequestStatus>['openPanel']
+) => {
+  const contract = formatContractErrorNotification(problem, (key, text) =>
+    translateSystem(locale, key, text)
+  );
+  notify(
+    'error',
+    contract?.title ?? translateSystem(locale, 'An error occurred', 'An error occurred'),
+    undefined,
+    contract?.details
+  );
+  openPanel?.();
+};
 
 const statusColors: Record<string, string> = {
   success: 'text-green-600',
@@ -47,6 +88,7 @@ const ActionButton = ({
 const Playground = () => {
   const {
     notify,
+    openPanel,
     registerTask,
     updateTask,
     endTask,
@@ -62,8 +104,61 @@ const Playground = () => {
     tasks,
   } = useRequestStatus();
 
+  const setLocale = useSetAtom(localeAtom);
+  const setTranslations = useSetAtom(translationsAtom);
+  const [demoLocale, setDemoLocale] = useState<'en' | 'es'>('es');
   const [isRTL, setIsRTL] = useState(false);
   const [barColor, setBarColor] = useState('#12486B');
+
+  useEffect(() => {
+    setLocale(demoLocale);
+    setTranslations([
+      {
+        locale: 'en',
+        contexts: [{ id: 'System', label: 'System', values: CONTRACT_ERROR_TRANSLATIONS.en }],
+      },
+      {
+        locale: 'es',
+        contexts: [{ id: 'System', label: 'System', values: CONTRACT_ERROR_TRANSLATIONS.es }],
+      },
+    ]);
+  }, [demoLocale, setLocale, setTranslations]);
+
+  const fireDuplicatedUserError = () => {
+    notifyFromContract(
+      demoLocale,
+      {
+        type: 'user.duplicated_user',
+        message: 'The username "{username}" already exists',
+        params: { username: 'joao' },
+      },
+      notify,
+      openPanel
+    );
+  };
+
+  const fireValidationError = () => {
+    notifyFromContract(
+      demoLocale,
+      {
+        type: 'validation_error',
+        errors: [
+          {
+            type: 'invalid_date',
+            message: 'must be a date ({format})',
+            params: { format: 'YYYY-MM-DD' },
+          },
+          {
+            type: 'required',
+            message: "must have required property '{property}'",
+            params: { property: 'title' },
+          },
+        ],
+      },
+      notify,
+      openPanel
+    );
+  };
 
   const ago = (ms: number) => new Date(Date.now() - ms);
   const SEC = 1000;
@@ -87,13 +182,23 @@ const Playground = () => {
       undefined,
       ago(20 * MIN)
     );
-    notify(
-      'error',
-      'Failed to save entity.',
-      'A network timeout occurred. Please retry.',
-      'Error: ETIMEDOUT\n  at Socket.connect (net.js:1141:14)',
-      ago(2 * HR)
-    );
+    {
+      const contract = formatContractErrorNotification(
+        {
+          type: 'user.duplicated_user',
+          message: 'The username "{username}" already exists',
+          params: { username: 'joao' },
+        },
+        (key, text) => translateSystem(demoLocale, key, text)
+      );
+      notify(
+        'error',
+        contract?.title ?? translateSystem(demoLocale, 'An error occurred', 'An error occurred'),
+        undefined,
+        contract?.details,
+        ago(2 * HR)
+      );
+    }
     notify(
       'success',
       'Batch import completed.',
@@ -102,13 +207,33 @@ const Playground = () => {
       ago(25 * HR)
     );
     notify('warning', 'Storage usage above 80%.', undefined, undefined, ago(3 * DAY));
-    notify(
-      'error',
-      'Scheduled export failed.',
-      'Disk quota exceeded.',
-      'ENOSPC: no space left on device, write\n  at WriteStream.write (fs.js:812:3)',
-      ago(10 * DAY)
-    );
+    {
+      const contract = formatContractErrorNotification(
+        {
+          type: 'validation_error',
+          errors: [
+            {
+              type: 'invalid_date',
+              message: 'must be a date ({format})',
+              params: { format: 'YYYY-MM-DD' },
+            },
+            {
+              type: 'required',
+              message: "must have required property '{property}'",
+              params: { property: 'title' },
+            },
+          ],
+        },
+        (key, text) => translateSystem(demoLocale, key, text)
+      );
+      notify(
+        'error',
+        contract?.title ?? translateSystem(demoLocale, 'An error occurred', 'An error occurred'),
+        undefined,
+        contract?.details,
+        ago(10 * DAY)
+      );
+    }
   };
 
   const loadArabicNotifications = () => {
@@ -192,18 +317,7 @@ const Playground = () => {
                   )
                 }
               />
-              <ActionButton
-                label="Add Error"
-                variant="error"
-                onClick={() =>
-                  notify(
-                    'error',
-                    'Failed to save entity.',
-                    'A network timeout occurred. Please retry.',
-                    'Error: ETIMEDOUT\n  at Socket.connect (net.js:1141:14)\n  at TCPConnectWrap.afterConnect (net.js:1138:16)'
-                  )
-                }
-              />
+              <ActionButton label="Add Error" variant="error" onClick={fireDuplicatedUserError} />
               <ActionButton
                 label="Add Info"
                 variant="info"
@@ -219,8 +333,28 @@ const Playground = () => {
                 variant="info"
                 onClick={loadArabicNotifications}
               />
+              <ActionButton
+                label="Contract error (user.duplicated_user)"
+                variant="error"
+                onClick={fireDuplicatedUserError}
+              />
+              <ActionButton
+                label="Contract validation_error + sub-errors"
+                variant="error"
+                onClick={fireValidationError}
+              />
+              <ActionButton
+                label={demoLocale === 'es' ? 'Locale: ES (click → EN)' : 'Locale: EN (click → ES)'}
+                variant="info"
+                onClick={() => setDemoLocale(prev => (prev === 'es' ? 'en' : 'es'))}
+              />
               <ActionButton label="Clear All" variant="danger" onClick={clearAll} />
             </div>
+            <p className="text-xs text-gray-500">
+              {
+                'Contract buttons use production keys (type + params). Open the beacon to see the translated notification. Sub-errors use validation_error.<type>.'
+              }
+            </p>
           </div>
 
           {/* Tasks */}

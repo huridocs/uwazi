@@ -59,7 +59,7 @@ describe('Error handling middleware', () => {
         requestId: contextRequestId,
         type: 'internal_error',
         status: 500,
-        detail: 'A server side error has occurred',
+        message: 'A server side error has occurred',
       })
     );
   });
@@ -242,8 +242,7 @@ describe('Error handling middleware', () => {
         requestId: contextRequestId,
         type: 'user.last_admin',
         status: 400,
-        detail: 'Cannot remove the last remaining admin',
-        template: 'Cannot remove the last remaining admin',
+        message: 'Cannot remove the last remaining admin',
         params: {},
       });
       expect(next).not.toHaveBeenCalled();
@@ -342,8 +341,7 @@ describe('Error handling middleware', () => {
         requestId: contextRequestId,
         type: 'request.malformed_body',
         status: 400,
-        detail: 'The request body is not valid JSON',
-        template: 'The request body is not valid JSON',
+        message: 'The request body is not valid JSON',
         params: {},
       });
     });

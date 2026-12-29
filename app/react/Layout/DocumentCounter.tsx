@@ -17,25 +17,23 @@ export const DocumentCounter = (props: EntityCounterProps) => {
     entityTotal,
     hitsTotalRelation,
   } = props;
-  const totalEntitiesValue = <b> {`${entityTotal}${hitsTotalRelation === 'gte' ? '+' : ''}`} </b>;
-  const entityCounter = (
-    <>
-      {selectedEntitiesCount > 0 && (
-        <>
-          <b> {selectedEntitiesCount} </b> <Translate>selected of</Translate>
-        </>
-      )}
-      <b> {entityListCount} </b> <Translate>shown of</Translate>
-      {totalEntitiesValue}
-      <Translate>entities</Translate>
-    </>
-  );
+  const totalEntities = `${entityTotal}${hitsTotalRelation === 'gte' ? '+' : ''}`;
+  const entityCounter =
+    selectedEntitiesCount > 0 ? (
+      <Translate
+        params={{ selected: selectedEntitiesCount, shown: entityListCount, total: totalEntities }}
+      >
+        {'**{{selected}}** selected of **{{shown}}** shown of **{{total}}** entities'}
+      </Translate>
+    ) : (
+      <Translate params={{ shown: entityListCount, total: totalEntities }}>
+        {'**{{shown}}** shown of **{{total}}** entities'}
+      </Translate>
+    );
   const connectionsCounter = (
-    <>
-      <b>{totalConnectionsCount!} </b>
-      <Translate>relationships</Translate>, <b>{totalEntitiesValue} </b>
-      <Translate>entities</Translate>
-    </>
+    <Translate params={{ relationships: totalConnectionsCount, entities: totalEntities }}>
+      {'**{{relationships}}** relationships, **{{entities}}** entities'}
+    </Translate>
   );
 
   return <span>{totalConnectionsCount === undefined ? entityCounter : connectionsCounter}</span>;

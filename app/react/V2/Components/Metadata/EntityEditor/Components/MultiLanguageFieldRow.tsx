@@ -54,9 +54,13 @@ const retranslateTitle = ({
   if (!source) return writeSourceFirstHint(current, label);
   return t(
     'System',
-    `Re-translate ${languageLabel(language)} from ${languageLabel(current)}${value ? ' — replaces what is there' : ''}`,
+    value
+      ? 'Re-translate {{language}} from {{source}} — replaces what is there'
+      : 'Re-translate {{language}} from {{source}}',
     null,
-    false
+    false,
+    undefined,
+    { language: languageLabel(language), source: languageLabel(current) }
   );
 };
 
@@ -85,12 +89,10 @@ const MultiLanguageFieldRow = React.memo(
     const onInput = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
       setDraft(event.target.value);
     };
-    const placeholder = t(
-      'System',
-      `No ${languageLabel(language)} ${label.toLowerCase()} yet`,
-      null,
-      false
-    );
+    const placeholder = t('System', 'No {{language}} {{label}} yet', null, false, undefined, {
+      language: languageLabel(language),
+      label: label.toLowerCase(),
+    });
     const ariaLabel = `${languageLabel(language)} ${label.toLowerCase()}`;
     const showAiTranslated = !busy && isAiTranslated(draft);
     const showStatus = busy || showAiTranslated || showRetranslate;
@@ -166,9 +168,11 @@ const MultiLanguageFieldRow = React.memo(
                     })}
                     aria-label={t(
                       'System',
-                      `Re-translate ${languageLabel(language)} ${label.toLowerCase()}`,
+                      'Re-translate {{language}} {{label}}',
                       null,
-                      false
+                      false,
+                      undefined,
+                      { language: languageLabel(language), label: label.toLowerCase() }
                     )}
                     className={`flex h-6 w-6 items-center justify-center rounded-md transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-carbon/40 ${
                       source && !disabled && !serviceUnavailable

@@ -8,6 +8,7 @@ import { SettingsContent } from '#V2/Components/Layouts/SettingsContent.js';
 import { Button, Tabs, ConfirmNavigationModal } from '#V2/Components/UI/index.js';
 import { CodeEditor } from '#V2/Components/CodeEditor/index.js';
 import { useRequestStatus } from '#V2/atoms/requestStatusAtom.js';
+import { useServices } from '#V2/services/index.js';
 
 type LoaderResponse = Pick<ClientSettings, 'allowcustomJS' | 'customCSS' | 'customJS'>;
 
@@ -30,28 +31,13 @@ const Customisation = () => {
   const [hasChanges, setHasChanges] = useState(false);
   const blocker = useBlocker(hasChanges);
   const { notify } = useRequestStatus();
+  const { settings: settingsService } = useServices();
 
   useEffect(() => {
     if (blocker.state === 'blocked') {
       setShowModal(true);
     }
   }, [blocker]);
-
-  const handleSave = async () => {
-    if (hasChanges) {
-      const [, error] = await settingsAPI.save({
-        customCSS: cssContent,
-        customJS: jsContent,
-      });
-
-      if (error) {
-        notify('error', t('System', 'An error occurred', null, false), undefined, error.message);
-      } else {
-        notify('success', t('System', 'Saved successfully.', null, false));
-        setHasChanges(false);
-      }
-    }
-  };
 
   return (
     <div className="tw-content" style={{ width: '100%', height: '100%', overflowY: 'auto' }}>
@@ -111,7 +97,28 @@ const Customisation = () => {
         </SettingsContent.Body>
 
         <SettingsContent.Footer className="text-end">
-          <Button variant="success" disabled={!hasChanges} onClick={async () => handleSave()}>
+          <Button
+            variant="success"
+            disabled={!hasChanges}
+            onClick={async () => {
+              if (!hasChanges) return;
+              const [, error] = await settingsService.save({
+                customCSS: cssContent,
+                customJS: jsContent,
+              });
+              if (error) {
+                notify(
+                  'error',
+                  t('System', 'An error occurred', null, false),
+                  undefined,
+                  error.message
+                );
+              } else {
+                notify('success', t('System', 'Saved successfully.', null, false));
+                setHasChanges(false);
+              }
+            }}
+          >
             <Translate>Save</Translate>
           </Button>
         </SettingsContent.Footer>

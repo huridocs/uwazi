@@ -144,19 +144,19 @@ const renderCaretIcon = (open: boolean) => {
 };
 
 const groupOptions = (options: SearchSelectOption[]) => {
-  const groups = new Map<string, SearchSelectOption[]>();
+  const sections: Array<{ label: string; options: SearchSelectOption[] }> = [];
 
   options.forEach(option => {
-    const groupLabel = option.group ?? '';
-    const current = groups.get(groupLabel) ?? [];
-    current.push(option);
-    groups.set(groupLabel, current);
+    const label = option.group ?? '';
+    const current = sections.at(-1);
+    if (current?.label === label) {
+      current.options.push(option);
+      return;
+    }
+    sections.push({ label, options: [option] });
   });
 
-  return Array.from(groups.entries()).map(([label, groupOptionsList]) => ({
-    label,
-    options: groupOptionsList,
-  }));
+  return sections;
 };
 
 // eslint-disable-next-line max-statements
@@ -371,7 +371,7 @@ const SearchSelect = ({
 
           {groupedOptions.map(({ label: groupLabel, options: groupItems }) => (
             <li
-              key={groupLabel || 'default'}
+              key={`${groupLabel}:${groupItems[0].value}`}
               role={groupLabel ? 'group' : 'presentation'}
               aria-label={groupLabel || undefined}
             >
@@ -391,6 +391,7 @@ const SearchSelect = ({
                     aria-selected={isSelected}
                     className={cx(
                       compactSelectOptionClassName,
+                      groupLabel && 'ps-5',
                       isSelected && compactSelectOptionSelectedClassName
                     )}
                     onMouseDown={event => event.preventDefault()}

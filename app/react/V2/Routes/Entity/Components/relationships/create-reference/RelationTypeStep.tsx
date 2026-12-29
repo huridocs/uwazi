@@ -65,7 +65,9 @@ const RelationTypeStep = ({
       }
       notify(
         'success',
-        t('System', 'Added relation type "{name}"', null, false).replace('{name}', result.type.name)
+        t('System', 'Added relation type "{{name}}"', null, false, undefined, {
+          name: result.type.name,
+        })
       );
       onRelationshipTypeSelect(result.type._id);
       setDraftName('');

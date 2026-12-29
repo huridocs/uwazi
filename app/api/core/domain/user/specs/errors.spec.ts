@@ -69,13 +69,13 @@ describe('user errors', () => {
     },
     {
       error: UpdateUserError.ofSystemUser(),
-      code: 'user.update',
+      code: 'user.update.system_user',
       message: 'Cannot modify system user',
       params: {},
     },
     {
       error: UpdateUserError.ofOwnRole(),
-      code: 'user.update',
+      code: 'user.update.own_role',
       message: 'Cannot change own role',
       params: {},
     },

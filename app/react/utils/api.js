@@ -4,6 +4,7 @@ import { notify } from '#app/Notifications/actions/notificationsActions.js';
 import { store } from '#app/store.js';
 import { loadingProgressBar as loadingBar } from '#app/App/LoadingProgressBar.js';
 import { t } from '#app/I18N/index.js';
+import { translateErrorMessage } from '#V2/shared/translateErrorMessage.js';
 
 import { isAuthPath, loginUrl, rememberReturnPath } from '#shared/authReturn.js';
 import { APIURL } from '../config.js';
@@ -56,12 +57,17 @@ function extractMessageFromError(error) {
   return `${t('System', 'An error has occurred', null, false)}${error.json.requestId ? `, ${t('System', 'it has been logged with request id #', null, false)}${error.json.requestId}.` : '.'}`;
 }
 
+const translateKey = (key, text) => t('System', key, text, false);
+
+const translateError = json =>
+  translateErrorMessage(json, translateKey) ?? t('System', json.error, null, false);
+
 function extractMessageFromValidation(error) {
   if (!error.json.validations) {
-    return t('System', error.json.error, null, false);
+    return translateError(error.json);
   }
 
-  const translatedError = t('System', error.json.error, null, false);
+  const translatedError = translateError(error.json);
   return error.json.validations.reduce((message, validationError, index) => {
     const separator = index < error.json.validations.length - 1 ? ',' : '';
     return `${message} ${t('System', validationError.instancePath, null, false)} ${t('System', validationError.message, null, false)}${separator}`;
@@ -98,7 +104,7 @@ const handleErrorStatus = error => {
 
     case 409: {
       errorMessage = error.json.error;
-      store.dispatch(notify(t('System', error.json.error, null, false), 'warning'));
+      store.dispatch(notify(translateError(error.json), 'warning'));
       break;
     }
 
@@ -111,7 +117,11 @@ const handleErrorStatus = error => {
     case isNonUsualApiError(error): {
       errorMessage = error.json.prettyMessage || error.json.error;
       store.dispatch(
-        notify(t('System', error.json.prettyMessage || error.json.error, null, false), 'danger')
+        notify(
+          translateErrorMessage(error.json, translateKey) ??
+            t('System', error.json.prettyMessage || error.json.error, null, false),
+          'danger'
+        )
       );
       break;
     }
@@ -129,7 +139,7 @@ const handleErrorStatus = error => {
 
     default: {
       if (error.json?.error) {
-        errorMessage = t('System', error.json.error, null, false);
+        errorMessage = translateError(error.json);
         store.dispatch(notify(errorMessage, 'danger'));
       } else {
         errorMessage = 'An error occurred';

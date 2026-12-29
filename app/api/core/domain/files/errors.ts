@@ -26,29 +26,49 @@ export class ProcessingFileFailed extends Error {
 }
 
 export class FileNotFound extends ApplicationError<Params> {
-  constructor({ template, params = {} }: { template: string; params?: Params }) {
-    super({ code: 'file.not_found', template, params });
+  constructor({
+    code,
+    template,
+    params = {},
+  }: {
+    code: string;
+    template: string;
+    params?: Params;
+  }) {
+    super({ code, template, params });
   }
 
   static withId(id: string) {
-    return new FileNotFound({ template: 'file with id: {id} not found', params: { id } });
+    return new FileNotFound({
+      code: 'file.not_found.with_id',
+      template: 'file with id: {id} not found',
+      params: { id },
+    });
   }
 
   static named(filename: string) {
-    return new FileNotFound({ template: 'file: {filename} not found', params: { filename } });
+    return new FileNotFound({
+      code: 'file.not_found.named',
+      template: 'file: {filename} not found',
+      params: { filename },
+    });
   }
 
   static withoutToc() {
-    return new FileNotFound({ template: 'no document without toc found' });
+    return new FileNotFound({
+      code: 'file.not_found.without_toc',
+      template: 'no document without toc found',
+    });
   }
 
   /** Says nothing about the file: it is missing, or the user may not know it exists. */
   static undisclosed() {
-    return new FileNotFound({ template: 'file not found' });
+    return new FileNotFound({ code: 'file.not_found', template: 'file not found' });
   }
 
   static inStorage(filename: string) {
     return new FileNotFound({
+      code: 'file.not_found.in_storage',
       template: 'The content of the file "{filename}" is not in storage',
       params: { filename },
     });

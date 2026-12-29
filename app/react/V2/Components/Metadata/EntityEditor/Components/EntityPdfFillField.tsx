@@ -11,6 +11,7 @@ type EntityPdfFillFieldProps<TFormValues extends FieldValues> = {
   disabled?: boolean;
   placement?: PdfFillPlacement;
   pdfFill?: PdfFillTarget;
+  message?: React.ReactNode;
   children: (slot?: EntityPdfFillSlot) => React.ReactNode;
 };
 
@@ -38,6 +39,7 @@ const EntityPdfFillField = <TFormValues extends FieldValues>({
   disabled,
   placement,
   pdfFill,
+  message,
   children,
 }: EntityPdfFillFieldProps<TFormValues>) => (
   <EntityField>
@@ -54,6 +56,7 @@ const EntityPdfFillField = <TFormValues extends FieldValues>({
     ) : (
       <>{children()}</>
     )}
+    {message}
   </EntityField>
 );
 

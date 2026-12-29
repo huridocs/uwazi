@@ -1,4 +1,5 @@
 import React from 'react';
+import { Translate } from '#app/I18N/index.js';
 import { ConfirmationModal } from '#V2/Components/UI/index.js';
 import type { Entity } from '#V2/api/entities/types.js';
 import { EntityProvider } from '#V2/Routes/Entity/Components/context/EntityContext.js';
@@ -15,8 +16,11 @@ type LibrarySelectionDialogsProps = {
   onClosePermissions: () => void;
 };
 
-const deleteTitle = (count: number) =>
-  `Delete ${count.toLocaleString()} ${count === 1 ? 'entity' : 'entities'}?`;
+const deleteTitle = (count: number) => (
+  <Translate params={{ count: count.toLocaleString() }}>
+    {count === 1 ? 'Delete {{count}} entity?' : 'Delete {{count}} entities?'}
+  </Translate>
+);
 
 const LibrarySelectionDialogs = ({
   dialog,

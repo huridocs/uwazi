@@ -13,11 +13,53 @@ import needsAuthorization from '#api/auth/authMiddleware.js';
 import { GetTranslationsController } from './GetTranslationsController.js';
 import { GetTranslationEntriesController } from './GetTranslationEntriesController.js';
 import { PopulateTranslationsController } from './PopulateTranslationsController.js';
+import { GetSystemUITranslationDefaultController } from './GetSystemUITranslationDefaultController.js';
 import { SaveTranslationsController } from './SaveTranslationsController.js';
 import { SaveTranslationEntriesController } from './SaveTranslationEntriesController.js';
 
 type UploadedFileRequest = Request & { file?: Express.Multer.File };
 type DeleteTranslationRequest = Request & { query: { key: LanguageISO6391 } };
+
+const registerPopulateRoutes = (app: Application) => {
+  app.post(
+    '/api/translations/populate',
+    needsAuthorization(),
+    validation.validateRequest({
+      type: 'object',
+      properties: {
+        body: {
+          type: 'object',
+          properties: {
+            locale: { type: 'string' },
+          },
+          required: ['locale'],
+        },
+      },
+      required: ['body'],
+    }),
+    PopulateTranslationsController.createHandler()
+  );
+
+  app.get(
+    '/api/translations/defaultKey',
+    needsAuthorization(),
+    validation.validateRequest({
+      type: 'object',
+      properties: {
+        query: {
+          type: 'object',
+          properties: {
+            locale: { type: 'string' },
+            key: { type: 'string' },
+          },
+          required: ['locale', 'key'],
+        },
+      },
+      required: ['query'],
+    }),
+    GetSystemUITranslationDefaultController.createHandler()
+  );
+};
 
 const translationsRoutes = (app: Application) => {
   app.get('/api/translations', GetTranslationsController.createHandler());
@@ -94,25 +136,7 @@ const translationsRoutes = (app: Application) => {
     SaveTranslationsController.createHandler()
   );
 
-  app.post(
-    '/api/translations/populate',
-    needsAuthorization(),
-    validation.validateRequest({
-      type: 'object',
-      properties: {
-        body: {
-          type: 'object',
-          properties: {
-            locale: { type: 'string' },
-          },
-          required: ['locale'],
-        },
-      },
-      required: ['body'],
-    }),
-
-    PopulateTranslationsController.createHandler()
-  );
+  registerPopulateRoutes(app);
 
   app.post(
     '/api/translations/setasdeafult',

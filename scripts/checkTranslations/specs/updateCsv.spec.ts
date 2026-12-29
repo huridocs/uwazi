@@ -120,6 +120,39 @@ describe('runUpdateTranslationsCsv', () => {
     await expectContextStubs(contextFile, result);
   });
 
+  it('adds an error keyed by its code, with the template as the text in every locale', async () => {
+    const { root, srcDir, csvDir, contextFile } = await makeFixture();
+    await writeFile(
+      path.join(srcDir, 'errors.ts'),
+      `import { ApplicationError } from '#errors';
+class ThingMissing extends ApplicationError {
+  constructor() {
+    super({ code: 'thing.missing', template: 'Thing "{name}" not found' });
+  }
+}
+`
+    );
+
+    const result = await runUpdateTranslationsCsv({
+      dir: srcDir,
+      translationsDir: csvDir,
+      contextFile,
+      dry: false,
+      prune: false,
+      cwd: root,
+    });
+
+    expect(result.addedKeys).toContain('thing.missing');
+    expect(await readFile(path.join(csvDir, 'en.csv'), 'utf8')).toContain(
+      'thing.missing,"Thing ""{name}"" not found"'
+    );
+    expect(await readFile(path.join(csvDir, 'es.csv'), 'utf8')).toContain(
+      'thing.missing,"Thing ""{name}"" not found"'
+    );
+    const context = await loadTranslationContext(contextFile);
+    expect(context.find(row => row.key === 'thing.missing')).toBeDefined();
+  });
+
   it('does not write on --dry', async () => {
     const { root, srcDir, csvDir, contextFile } = await makeFixture();
     const before = await readFile(path.join(csvDir, 'en.csv'), 'utf8');

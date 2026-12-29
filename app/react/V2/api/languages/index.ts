@@ -89,5 +89,37 @@ const populateTranslations = async (
   return [data];
 };
 
-export { getAll, addLanguage, deleteLanguage, setDefaultLanguage, populateTranslations };
-export type { LanguageInput };
+type TranslationKeyDefaultResult = {
+  locale: string;
+  key: string;
+  value: string;
+};
+
+/** Reads the shipped System UI CSV default for one key/locale. Does not write the DB. */
+const getTranslationKeyDefault = async (
+  locale: LanguageISO6391 | string,
+  key: string,
+  headers?: IncomingHttpHeaders
+): Promise<ApiResponse<TranslationKeyDefaultResult>> => {
+  const [data, error] = await apiClient.getJson<TranslationKeyDefaultResult>(
+    'translations/defaultKey',
+    { locale, key },
+    { headers: requestHeaders(headers) }
+  );
+
+  if (error) {
+    return [undefined as never, error];
+  }
+
+  return [data];
+};
+
+export {
+  getAll,
+  addLanguage,
+  deleteLanguage,
+  setDefaultLanguage,
+  populateTranslations,
+  getTranslationKeyDefault,
+};
+export type { LanguageInput, TranslationKeyDefaultResult };

@@ -2,7 +2,6 @@
 import React from 'react';
 import type { FieldError } from 'react-hook-form';
 import { Translate } from '#app/I18N/index.js';
-import { InputError } from '#V2/Components/Forms/InputError.js';
 import { Label } from '#V2/Components/Forms/Label.js';
 import { getFieldErrorMessage } from './fieldErrorMessage.js';
 
@@ -49,8 +48,11 @@ type EntityFieldErrorProps = {
   message?: React.ReactNode;
 };
 
-const EntityFieldError = ({ showError, message }: EntityFieldErrorProps) =>
-  showError && message ? <InputError>{message}</InputError> : null;
+const EntityFieldError = ({ showError, message }: EntityFieldErrorProps) => (
+  <p data-field-message="" className="min-h-4 text-meta leading-4 text-seal">
+    {showError ? message : null}
+  </p>
+);
 
 const translationMessageSlot = (showError: boolean, message?: React.ReactNode) =>
   showError && message ? <span className="text-meta text-seal">{message}</span> : undefined;

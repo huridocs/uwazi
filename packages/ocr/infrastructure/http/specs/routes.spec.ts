@@ -186,9 +186,9 @@ describe('ocr routes', () => {
 
       const { body } = await request(app).post('/api/files/scan.pdf/ocr').expect(503);
       expect(body).toMatchObject({
-        type: 'service_unavailable',
+        type: 'ocr.service_unavailable',
         error: 'The OCR service is unavailable',
-        template: 'The OCR service is unavailable',
+        message: 'The OCR service is unavailable',
         retryable: true,
       });
     });

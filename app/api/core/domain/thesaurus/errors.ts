@@ -13,17 +13,16 @@ export class ThesaurusNotFoundError extends ApplicationError<{ thesaurusId: stri
 
 export class ThesaurusNameAlreadyExistsError extends ValidationError {
   constructor(name: string) {
-    const code = 'thesaurus.thesaurus_with_name_duplicated_error';
     super(
       [
         {
           pointer: '',
-          type: code,
+          type: 'thesaurus.thesaurus_with_name_duplicated_error',
           template: 'A thesaurus with name "{name}" already exists',
           params: { name },
         },
       ],
-      { code }
+      { code: 'thesaurus.thesaurus_with_name_duplicated_error' }
     );
   }
 }

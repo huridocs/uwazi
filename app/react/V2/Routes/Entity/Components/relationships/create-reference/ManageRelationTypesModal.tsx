@@ -50,7 +50,9 @@ const reportCreatedRelationType = (
   }
   actions.notify(
     'success',
-    t('System', 'Added relation type "{name}"', null, false).replace('{name}', result.type.name)
+    t('System', 'Added relation type "{{name}}"', null, false, undefined, {
+      name: result.type.name,
+    })
   );
   actions.setDraftName('');
   actions.setDuplicateError(false);

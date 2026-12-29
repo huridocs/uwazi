@@ -2,6 +2,7 @@ export type UsageKind =
   | 't-call'
   | 'translate-jsx'
   | 'error-template'
+  | 'error-template-without-code'
   | 'jsx-text'
   | 'attribute'
   | 'component-prop'
@@ -16,7 +17,10 @@ export type FindingKind =
   | 'untranslated-notify'
   | 'composed-string'
   | 'missing-key'
-  | 'unused-key';
+  | 'unused-key'
+  | 'error-without-code'
+  | 'error-code-conflict'
+  | 'error-text-mismatch';
 
 export type Severity = 'error' | 'warning';
 
@@ -54,6 +58,8 @@ export type Finding = {
   fixable: boolean;
   attrName?: string;
   reason?: string;
+  /** The English text of a key that is not English itself: the template of an error's code. */
+  english?: string;
 };
 
 export type CheckTranslationsOptions = {

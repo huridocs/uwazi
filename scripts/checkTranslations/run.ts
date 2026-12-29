@@ -12,6 +12,9 @@ import { listSourceFilesIn } from './walkFiles.js';
 const KIND_ORDER: Finding['kind'][] = [
   'unwrapped-jsx-text',
   'missing-key',
+  'error-without-code',
+  'error-code-conflict',
+  'error-text-mismatch',
   'untranslated-attribute',
   'untranslated-notify',
   'untranslated-label',
@@ -107,6 +110,10 @@ Checks System UI copy against contents/ui-translations and prints a table
 After adding keys, fill locale values: yarn check-untranslated-csv --only-new
 (see docs/frontend.md). CI does not fail on untranslated locale values.
 
+Errors from #errors are keyed by their code: each template needs a literal \`code\` (a field
+error, its \`type\`) next to it, one code has one text, and the code's row in en.csv has the
+template as its English text. Tag a class no user sees with @untranslated.
+
 Not flagged: entity/template/thesaurus copy (separate translation system),
 member expressions such as entity.title, no-translate subtrees, tests/stories.
 `;
@@ -164,7 +171,7 @@ const applyFixes = async ({
     ...findings.filter(finding => finding.kind === 'missing-key').map(finding => finding.key),
     ...fixed.map(finding => finding.key),
   ];
-  const addedKeys = await addMissingKeysToCsvs(translationsDir, keysToAdd);
+  const addedKeys = await addMissingKeysToCsvs(translationsDir, keysToAdd, findings);
   await addContextStubs(contextFile, stubsForAddedKeys(findings, addedKeys, cwd));
   const leftoverWithoutAddedKeys = leftover.filter(
     finding => finding.kind !== 'missing-key' || !addedKeys.includes(finding.key)

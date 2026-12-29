@@ -106,8 +106,9 @@ const RelationshipsGraphView = ({
     <div ref={containerRef} className="relative h-full min-h-0 overflow-hidden bg-warm">
       {truncated > 0 && (
         <div className="absolute left-1/2 top-2 z-10 -translate-x-1/2 rounded-md border border-border bg-paper/90 px-3 py-1 text-micro text-ink-tertiary shadow-sm">
-          <Translate>Showing the top</Translate> {GRAPH_CAP} <Translate>of</Translate>{' '}
-          {(GRAPH_CAP + truncated).toLocaleString()} <Translate>relationships</Translate>
+          <Translate params={{ cap: GRAPH_CAP, total: (GRAPH_CAP + truncated).toLocaleString() }}>
+            {'Showing the top {{cap}} of {{total}} relationships'}
+          </Translate>
         </div>
       )}
       <RelationshipsGraphZoomControls

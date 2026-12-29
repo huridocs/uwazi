@@ -706,7 +706,7 @@ describe('ixextractors', () => {
           templates: [fixtureFactory.id('personTemplate').toString()],
         })
       ).rejects.toMatchObject({
-        code: IXValidationError.codes.PROPERTY_MISSING,
+        code: IXValidationError.codes.SOURCE_PROPERTY_MISSING,
       });
       const extractor = await ixTestAccess.readExtractorByName('invalid extractor');
       expect(extractor).toBe(undefined);

@@ -6,6 +6,7 @@ import {
   addLanguage,
   deleteLanguage,
   getAll,
+  getTranslationKeyDefault,
   populateTranslations,
   setDefaultLanguage,
 } from '../index.js';
@@ -83,6 +84,22 @@ describe('V2 languages API', () => {
     expect(apiClient.postJson).toHaveBeenCalledWith(
       'translations/populate',
       { locale: 'es' },
+      { headers: undefined }
+    );
+  });
+
+  it('getTranslationKeyDefault gets the locale and key', async () => {
+    jest
+      .mocked(apiClient.getJson)
+      .mockResolvedValue([{ locale: 'es', key: 'Search', value: 'Buscar' }]);
+
+    const [data, error] = await getTranslationKeyDefault('es', 'Search');
+
+    expect(error).toBeUndefined();
+    expect(data).toEqual({ locale: 'es', key: 'Search', value: 'Buscar' });
+    expect(apiClient.getJson).toHaveBeenCalledWith(
+      'translations/defaultKey',
+      { locale: 'es', key: 'Search' },
       { headers: undefined }
     );
   });

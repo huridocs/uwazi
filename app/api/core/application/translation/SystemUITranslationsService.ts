@@ -3,6 +3,10 @@ import { SettingsDataSource } from '#api/core/application/contracts/SettingsData
 import { TransactionManager } from '#api/core/application/contracts/TransactionManager.js';
 import { TranslationsDataSource } from '#api/core/application/contracts/TranslationsDataSource.js';
 import { Translation } from '#api/core/domain/translation/Translation.js';
+import {
+  LanguageNotInstalled,
+  PredefinedTranslationKeyNotFound,
+} from '#api/core/domain/translation/errors.js';
 import { SYSTEM_UI_TRANSLATION_CONTEXT } from '#api/core/domain/translation/systemUITranslationContext.js';
 import { LanguageISO6391 } from '#shared/types/commonTypes.js';
 
@@ -54,6 +58,24 @@ class SystemUITranslationsService {
     );
 
     return new Map(entries);
+  }
+
+  /**
+   * Same as getDefaults, but only for one System UI key.
+   * Reads files, so call it before opening the transaction.
+   */
+  async getDefaultsForKey(locale: LanguageISO6391, key: string): Promise<SystemUIDefaults> {
+    const defaults = await this.getDefaults(locale);
+    if (!defaults.has(locale)) {
+      throw new LanguageNotInstalled(locale);
+    }
+
+    const localeValues = defaults.get(locale)!;
+    if (!(key in localeValues)) {
+      throw new PredefinedTranslationKeyNotFound(locale, key);
+    }
+
+    return new Map([...defaults].map(([language, values]) => [language, { [key]: values[key] }]));
   }
 
   async applyDefaults(locale: LanguageISO6391, defaults: SystemUIDefaults): Promise<void> {
