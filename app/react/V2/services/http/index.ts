@@ -7,6 +7,7 @@ import { httpSearchService } from './HttpSearchService.js';
 import { httpSettingsService } from './HttpSettingsService.js';
 import { httpTemplatesService } from './HttpTemplatesService.js';
 import { httpThesaurusService } from './HttpThesaurusService.js';
+import { httpTranslationsService } from './HttpTranslationsService.js';
 import { httpUserGroupsService } from './HttpUserGroupsService.js';
 import { httpUsersService } from './HttpUsersService.js';
 
@@ -21,6 +22,7 @@ const httpServices: V2Services = {
   search: httpSearchService,
   languages: httpLanguagesService,
   settings: httpSettingsService,
+  translations: httpTranslationsService,
 };
 
 export {
@@ -33,5 +35,6 @@ export {
   httpSearchService,
   httpLanguagesService,
   httpSettingsService,
+  httpTranslationsService,
   httpServices,
 };

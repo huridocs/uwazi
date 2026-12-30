@@ -9,5 +9,4 @@ export * as actions from './actions/I18NActions.js';
 export { I18NLink as I18NLinkV2 } from './I18NLinkV2.js';
 export { Translate } from './Translate.js';
 export { t } from './translateFunction.js';
-export { TranslateModal } from './TranslateModal.js';
 export { I18NLink, I18NUtils };

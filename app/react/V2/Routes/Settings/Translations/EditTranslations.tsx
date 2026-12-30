@@ -2,21 +2,11 @@
 /* eslint-disable react/jsx-props-no-spreading */
 /* eslint-disable max-lines */
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import {
-  Params,
-  useLoaderData,
-  LoaderFunction,
-  useBlocker,
-  Link,
-  ActionFunction,
-  useFetcher,
-} from 'react-router';
+import { useLoaderData, useBlocker, Link, ActionFunction, useFetcher } from 'react-router';
 import { ArrowPathIcon, InformationCircleIcon } from '@heroicons/react/20/solid';
-import { IncomingHttpHeaders } from 'http';
 import { useForm } from 'react-hook-form';
 import RenderIfVisibleModule from 'react-render-if-visible';
 import { t, Translate } from '#app/I18N/index.js';
-import { advancedSort } from '#app/utils/advancedSort.js';
 import { ClientTranslationSchema } from '#app/istore.js';
 import { InputField } from '#V2/Components/Forms/index.js';
 import { SettingsContent } from '#V2/Components/Layouts/SettingsContent.js';
@@ -24,10 +14,8 @@ import { Button, ToggleButton, ConfirmNavigationModal } from '#V2/Components/UI/
 import { resolveDefaultExport } from '#shared/resolveDefaultExport.js';
 import * as translationsAPI from '#V2/api/translations/index.js';
 import * as languagesAPI from '#V2/api/languages/index.js';
-import { settingsAtom } from '#V2/atoms/settingsAtom.js';
 import { useRequestStatus } from '#V2/atoms/requestStatusAtom.js';
 import { availableLanguages } from '#shared/language/index.js';
-import { getStore } from '#shared/atomStore/index.js';
 import { Settings } from '#shared/types/settingsType.js';
 import { FetchResponseError } from '#shared/JSONRequest.js';
 import { LanguagePill } from './components/LanguagePill.js';
@@ -41,29 +29,6 @@ const RenderIfVisible = resolveDefaultExport<React.ComponentType<{ children: Rea
   Fallback,
   c => typeof c === 'function'
 );
-
-const editTranslationsLoader =
-  (headers?: IncomingHttpHeaders): LoaderFunction =>
-  async ({ params }: { params: Params }) => {
-    const translations = await translationsAPI.get(headers, params);
-    const settings = getStore().get(settingsAtom);
-    const sortedTranslations = translations.map(language => {
-      const sortedContexts = language.contexts.map(context => {
-        const sortedContextKeys = advancedSort(Object.keys(context.values)) as string[];
-
-        const sortedContext = sortedContextKeys.reduce((results, contextKey) => {
-          const value = context.values[contextKey];
-          return { ...results, [contextKey]: value };
-        }, {});
-
-        return { ...context, values: sortedContext };
-      });
-
-      return { ...language, contexts: sortedContexts };
-    });
-
-    return { translations: sortedTranslations, settings };
-  };
 
 const submitTranslations = async (formData: FormData, context?: string) => {
   const values = formData.get('data');
@@ -616,4 +581,4 @@ const EditTranslations = () => {
   );
 };
 
-export { EditTranslations, editTranslationsLoader, editTranslationsAction };
+export { EditTranslations, editTranslationsAction };

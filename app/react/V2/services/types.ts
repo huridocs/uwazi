@@ -6,6 +6,7 @@ import type { SearchService } from './contracts/SearchService.js';
 import type { SettingsService } from './contracts/SettingsService.js';
 import type { TemplatesService } from './contracts/TemplatesService.js';
 import type { ThesaurusService } from './contracts/ThesaurusService.js';
+import type { TranslationsService } from './contracts/TranslationsService.js';
 import type { UserGroupsService } from './contracts/UserGroupsService.js';
 import type { UsersService } from './contracts/UsersService.js';
 
@@ -20,6 +21,7 @@ interface V2Services {
   search: SearchService;
   languages: LanguagesService;
   settings: SettingsService;
+  translations: TranslationsService;
 }
 
 export type { V2Services };

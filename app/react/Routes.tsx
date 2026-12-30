@@ -18,13 +18,11 @@ import { ViewerRoute } from './Viewer/ViewerRoute.js';
 import { ClientSettings } from '#app/apiResponseTypes.js';
 import {
   TranslationsList,
-  translationsListLoader,
-} from '#V2/Routes/Settings/Translations/TranslationsList.js';
-import {
   EditTranslations,
-  editTranslationsLoader,
   editTranslationsAction,
-} from '#V2/Routes/Settings/Translations/EditTranslations.js';
+  createTranslationsListLoader,
+  createEditTranslationsLoader,
+} from '#V2/Routes/Settings/Translations/index.js';
 import { Dashboard, dashboardLoader } from '#V2/Routes/Settings/Dashboard/Dashboard.js';
 import {
   EditThesaurus,
@@ -494,12 +492,12 @@ const getRoutesLayout = ({
         <Route
           index
           element={adminsOnlyRoute(<TranslationsList />)}
-          loader={translationsListLoader(headers)}
+          loader={createTranslationsListLoader(services)(headers)}
         />
         <Route
           path="edit/:context"
           element={adminsOnlyRoute(<EditTranslations />)}
-          loader={editTranslationsLoader(headers)}
+          loader={createEditTranslationsLoader(services)(headers)}
           action={editTranslationsAction()}
         />
       </Route>
